@@ -1231,6 +1231,11 @@
     "identity": "chatgpt:2026-27:GW13:task2:afternoon-rotation:700cc41e4d9900bae286",
     "status": "delivered"
   },
+  "2026-11-28-bonus-magnets.json": {
+    "at": "2026-11-28T21:50:44.671163+00:00",
+    "identity": "chatgpt:2026-27:GW11:task2:bonus-magnets:bb9b8aa4058f6e66977c",
+    "status": "delivered"
+  },
   "2026-11-28-defender-watch.json": {
     "at": "2026-11-28T15:09:39.907487+00:00",
     "identity": "chatgpt:2026-27:GW13:task2:defender-watch:0ffde11fc6358bed6c40",
