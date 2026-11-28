@@ -12,38 +12,6 @@
     "trigger": "2026-11-14T16:00:00-05:00",
     "type": "captaincy"
   },
-  "2026-11-14:midfielders": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:33.079221+00:00",
-    "confirmed_telegram_message_ids": [
-      402
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:midfielders",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T10:45:00-05:00",
-    "type": "midfielders"
-  },
-  "2026-11-14:news": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:28.846179+00:00",
-    "confirmed_telegram_message_ids": [
-      421
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:news",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      421
-    ],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T10:00:00-05:00",
-    "type": "news"
-  },
   "2026-11-14:price_changes:confirmed-price-changes:GW11": {
     "attempts": 0,
     "completed_at": "2026-11-14T23:23:41.184264+00:00",
@@ -56,23 +24,6 @@
     "timestamp": "2026-11-14T23:23:01.782496+00:00",
     "trigger": "2026-11-14T17:30:00-05:00",
     "type": "confirmed-price-changes"
-  },
-  "2026-11-14:prices": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:41.170413+00:00",
-    "confirmed_telegram_message_ids": [
-      424
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:prices",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      424
-    ],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T12:00:00-05:00",
-    "type": "prices"
   },
   "2026-11-14:review": {
     "attempts": 1,
@@ -104,19 +55,6 @@
     "trigger": "2026-11-14T18:30:00-05:00",
     "type": "sell"
   },
-  "2026-11-14:task1:captain-differential:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:37.960673+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:task1:captain-differential:GW11",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T11:30:00-05:00",
-    "type": "captain-differential"
-  },
   "2026-11-14:task1:deadline-watch:GW11": {
     "attempts": 1,
     "completed_at": "2026-11-14T23:23:41.176737+00:00",
@@ -134,23 +72,6 @@
     "trigger": "2026-11-14T16:30:00-05:00",
     "type": "deadline-watch"
   },
-  "2026-11-14:task1:player-radar-comparison:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:31.582454+00:00",
-    "confirmed_telegram_message_ids": [
-      422
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:task1:player-radar-comparison:GW11",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      422
-    ],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T10:30:00-05:00",
-    "type": "player-radar-comparison"
-  },
   "2026-11-14:task2:defender-watch:GW11": {
     "attempts": 1,
     "completed_at": "2026-11-15T03:04:06.544916+00:00",
@@ -167,19 +88,6 @@
     "timestamp": "2026-11-15T03:03:54.608611+00:00",
     "trigger": "2026-11-14T09:30:00-05:00",
     "type": "defender-watch"
-  },
-  "2026-11-14:task2:four-midfielders:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:24.168903+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:task2:four-midfielders:GW11",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T09:30:00-05:00",
-    "type": "four-midfielders"
   },
   "2026-11-14:task2:four-team-targets:GW11": {
     "attempts": 1,
@@ -211,36 +119,6 @@
     "trigger": "2026-11-14T15:30:00-05:00",
     "type": "market-verdict"
   },
-  "2026-11-14:team_analysis": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:36.442868+00:00",
-    "confirmed_telegram_message_ids": [
-      423
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:team_analysis",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      423
-    ],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T11:00:00-05:00",
-    "type": "team_analysis"
-  },
-  "2026-11-14:transfer": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T19:28:41.177598+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-14:transfer",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T14:00:00-05:00",
-    "type": "transfer"
-  },
   "2026-11-14:transfer_suggestions": {
     "attempts": 1,
     "completed_at": "2026-11-14T23:23:03.791298+00:00",
@@ -255,173 +133,6 @@
     "timestamp": "2026-11-14T23:23:01.782496+00:00",
     "trigger": "2026-11-14T15:00:00-05:00",
     "type": "transfer_suggestions"
-  },
-  "2026-11-14T19:28:21.503797+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-14T19:28:21.816361+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "gw10-four-midfielders.json",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-03T16:09:40.289362+00:00",
-        "type": "gw10-four-midfielders.json"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:24.168903+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:task2:four-midfielders:GW11",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T09:30:00-05:00",
-        "type": "four-midfielders"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:28.846179+00:00",
-        "confirmed_telegram_message_ids": [
-          421
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:news",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          421
-        ],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T10:00:00-05:00",
-        "type": "news"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:31.582454+00:00",
-        "confirmed_telegram_message_ids": [
-          422
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:task1:player-radar-comparison:GW11",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          422
-        ],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T10:30:00-05:00",
-        "type": "player-radar-comparison"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:33.079221+00:00",
-        "confirmed_telegram_message_ids": [
-          402
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:midfielders",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T10:45:00-05:00",
-        "type": "midfielders"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:36.442868+00:00",
-        "confirmed_telegram_message_ids": [
-          423
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:team_analysis",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          423
-        ],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T11:00:00-05:00",
-        "type": "team_analysis"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:37.960673+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:task1:captain-differential:GW11",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T11:30:00-05:00",
-        "type": "captain-differential"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:41.170413+00:00",
-        "confirmed_telegram_message_ids": [
-          424
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:prices",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          424
-        ],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T12:00:00-05:00",
-        "type": "prices"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T19:28:41.177598+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-11-14:transfer",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T14:00:00-05:00",
-        "type": "transfer"
-      },
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-14T19:28:45.289413+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-11-14T19:28:21.503797+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T19:28:21.503797+00:00",
-        "trigger": "2026-11-14T19:28:21.503797+00:00",
-        "type": "2026-11-14T19:28:21.503797+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-14T19:28:21.503797+00:00"
-  },
-  "2026-11-14T19:28:21.503797+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-14T19:28:45.289413+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-14T19:28:21.503797+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-14T19:28:21.503797+00:00",
-    "trigger": "2026-11-14T19:28:21.503797+00:00",
-    "type": "2026-11-14T19:28:21.503797+00:00:news"
   },
   "2026-11-14T19:54:34.228657+00:00": {
     "posts": [
@@ -10412,6 +10123,24 @@
     "trigger": "2026-11-28T09:30:00-05:00",
     "type": "defender-watch"
   },
+  "2026-11-28:task2:scouting-rotation": {
+    "attempts": 1,
+    "completed_at": "2026-11-28T19:30:07.113562+00:00",
+    "confirmed_telegram_message_ids": [
+      665
+    ],
+    "display_name": "FPL Player Performance Comparisons",
+    "error": null,
+    "generated": true,
+    "post_id": "2026-11-28:task2:scouting-rotation",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      665
+    ],
+    "timestamp": "2026-11-28T19:30:01.602078+00:00",
+    "trigger": "2026-11-28T14:30:00-05:00",
+    "type": "scouting-rotation"
+  },
   "2026-11-28T00:18:53.374328+00:00": {
     "posts": [
       {
@@ -10836,6 +10565,30 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-11-28T19:15:08.903868+00:00"
+  },
+  "2026-11-28T19:30:01.602078+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-11-28T19:30:07.113562+00:00",
+        "confirmed_telegram_message_ids": [
+          665
+        ],
+        "display_name": "FPL Player Performance Comparisons",
+        "error": null,
+        "generated": true,
+        "post_id": "2026-11-28:task2:scouting-rotation",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          665
+        ],
+        "timestamp": "2026-11-28T19:30:01.602078+00:00",
+        "trigger": "2026-11-28T14:30:00-05:00",
+        "type": "scouting-rotation"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-11-28T19:30:01.602078+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day1": {
     "attempts": 1,
