@@ -1,11 +1,12 @@
 {
-  "at": "2026-11-28T23:22:16.329008+00:00",
-  "eastern_at": "2026-11-28T18:22:16.329008-05:00",
+  "at": "2026-11-28T23:30:01.515271+00:00",
+  "eastern_at": "2026-11-28T18:30:01.515271-05:00",
   "last_news_scan": "2026-11-28T23:21:34.932338+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "post": "sell",
-    "trigger": "2026-11-28T18:30:00-05:00"
+    "display_name": "Six-Gameweek FDR Grid",
+    "post": "saturday-fdr-grid",
+    "trigger": "2026-11-28T20:00:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [
@@ -34,11 +35,11 @@
       "trigger": "2026-11-29T06:00:00-05:00"
     }
   ],
-  "posts_due": 0,
+  "posts_due": 1,
   "posts_failed": 0,
-  "posts_generated": 0,
+  "posts_generated": 1,
   "posts_pending_trigger": 6,
-  "posts_processed": 0,
+  "posts_processed": 1,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
@@ -57,7 +58,7 @@
       ]
     ],
     "post": "price-prediction",
-    "source_updated_at": "2026-11-28T23:05:11.620515+00:00",
+    "source_updated_at": "2026-11-28T23:20:11.934906+00:00",
     "status": "skipped-schedule-conflict",
     "update_at": "2026-11-29T00:00:00+00:00"
   },
@@ -65,6 +66,6 @@
   "queue_items_unprocessed": 0,
   "scheduled_cron": "43 * * * *",
   "source_error": null,
-  "status": "no-new-verified-content",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }
