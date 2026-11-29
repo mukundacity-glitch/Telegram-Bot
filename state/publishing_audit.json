@@ -10397,6 +10397,23 @@
     "status": "RUN",
     "timestamp": "2026-11-28T23:30:01.515271+00:00"
   },
+  "2026-11-29:daily_stats": {
+    "attempts": 1,
+    "completed_at": "2026-11-29T12:30:56.917398+00:00",
+    "confirmed_telegram_message_ids": [
+      672
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-11-29:daily_stats",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      672
+    ],
+    "timestamp": "2026-11-29T12:30:51.604823+00:00",
+    "trigger": "2026-11-29T07:30:00-05:00",
+    "type": "daily_stats"
+  },
   "2026-11-29:elite": {
     "attempts": 1,
     "completed_at": "2026-11-29T11:30:11.632677+00:00",
@@ -10613,6 +10630,29 @@
     ],
     "status": "RUN",
     "timestamp": "2026-11-29T11:30:03.030582+00:00"
+  },
+  "2026-11-29T12:30:51.604823+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-11-29T12:30:56.917398+00:00",
+        "confirmed_telegram_message_ids": [
+          672
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-11-29:daily_stats",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          672
+        ],
+        "timestamp": "2026-11-29T12:30:51.604823+00:00",
+        "trigger": "2026-11-29T07:30:00-05:00",
+        "type": "daily_stats"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-11-29T12:30:51.604823+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day1": {
     "attempts": 1,
