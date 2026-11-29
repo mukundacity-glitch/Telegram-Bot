@@ -10570,6 +10570,25 @@
     "trigger": "2026-11-29T10:30:03.371391+00:00",
     "type": "2026-11-29T10:30:03.371391+00:00:news"
   },
+  "2026-11-29T11:00:45.616192+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-11-29T11:00:49.521980+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": "RequiredInput: Understat did not return structured match data",
+        "generated": false,
+        "post_id": "2026-27:GW13:task1:chance-creators",
+        "status": "RETRY",
+        "telegram_message_ids": [],
+        "timestamp": "2026-11-29T11:00:45.616192+00:00",
+        "trigger": "2026-11-29T06:00:00-05:00",
+        "type": "chance-creators"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-11-29T11:00:45.616192+00:00"
+  },
   "2026-27:GW10:task2:weekly-analysis:day1": {
     "attempts": 1,
     "completed_at": "2026-11-16T00:10:53.617078+00:00",
@@ -10952,6 +10971,19 @@
     "timestamp": "2026-11-26T18:14:07.851451+00:00",
     "trigger": "2026-11-26T17:00:00+00:00",
     "type": "value-board"
+  },
+  "2026-27:GW13:task1:chance-creators": {
+    "attempts": 1,
+    "completed_at": "2026-11-29T11:00:49.521980+00:00",
+    "confirmed_telegram_message_ids": [],
+    "error": "RequiredInput: Understat did not return structured match data",
+    "generated": false,
+    "post_id": "2026-27:GW13:task1:chance-creators",
+    "status": "RETRY",
+    "telegram_message_ids": [],
+    "timestamp": "2026-11-29T11:00:45.616192+00:00",
+    "trigger": "2026-11-29T06:00:00-05:00",
+    "type": "chance-creators"
   },
   "rotation:2026-11-15:GW11": {
     "attempts": 1,
