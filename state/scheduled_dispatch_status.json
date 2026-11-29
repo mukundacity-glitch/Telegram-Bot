@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-29T03:32:04.292823+00:00",
-  "eastern_at": "2026-11-28T22:32:04.292823-05:00",
+  "at": "2026-11-29T03:32:46.513947+00:00",
+  "eastern_at": "2026-11-28T22:32:46.513947-05:00",
   "last_news_scan": "2026-11-29T02:46:18.688921+00:00",
   "new_posts": 0,
   "next_due": {
@@ -65,7 +65,7 @@
   },
   "queue_enumerated": false,
   "queue_items_unprocessed": null,
-  "scheduled_cron": "15 0,20,21,23 * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "deferred-telegram-spacing",
   "telegram_messages_sent": 0
