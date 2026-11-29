@@ -3603,6 +3603,22 @@
       663
     ]
   },
+  "2026-27:GW11:task2:weekly-analysis:day6": {
+    "at": "2026-11-29T17:30:01.053413+00:00",
+    "attempts": 1,
+    "caption_hashtags": 4,
+    "edition": "weekly-analysis",
+    "file": "outbox/2026-11-29-weekly-analysis.json",
+    "generated": true,
+    "identity": "chatgpt:2026-27:GW13:task2:weekly-analysis:8e21e56f6c6d4c9d7328",
+    "pages": 1,
+    "publisher_exit_code": 0,
+    "status": "delivered",
+    "task": "task2",
+    "telegram_message_ids": [
+      675
+    ]
+  },
   "2026-27:GW12:task1:captaincy-comparison": {
     "at": "2026-11-26T10:30:00.893271+00:00",
     "attempts": 1,
@@ -3716,7 +3732,7 @@
     "task": "task1"
   },
   "_consecutive_cost_snapshot": {
-    "at": "2026-11-29T17:26:48.171050+00:00",
+    "at": "2026-11-29T17:30:01.050422+00:00",
     "deadline": "2026-11-30T00:00:00+00:00",
     "players": {
       "1": {

@@ -1276,6 +1276,11 @@
     "identity": "chatgpt:2026-27:GW13:task1:form-minutes-targets:867e9dbc6940ab9e7862",
     "status": "delivered"
   },
+  "2026-11-29-weekly-analysis.json": {
+    "at": "2026-11-29T17:30:02.942448+00:00",
+    "identity": "chatgpt:2026-27:GW13:task2:weekly-analysis:8e21e56f6c6d4c9d7328",
+    "status": "delivered"
+  },
   "gw10-four-midfielders.json": {
     "at": "2026-11-13T16:50:31.597225+00:00",
     "reason": "ValueError: Edition is stale or generated timestamp invalid; refresh instead of replaying",
