@@ -1,12 +1,11 @@
 {
-  "at": "2026-11-29T00:15:08.884881+00:00",
-  "eastern_at": "2026-11-28T19:15:08.884881-05:00",
+  "at": "2026-11-29T01:00:28.836614+00:00",
+  "eastern_at": "2026-11-28T20:00:28.836614-05:00",
   "last_news_scan": "2026-11-28T23:21:34.932338+00:00",
   "new_posts": 0,
   "next_due": {
-    "display_name": "Six-Gameweek FDR Grid",
-    "post": "saturday-fdr-grid",
-    "trigger": "2026-11-28T20:00:00-05:00"
+    "post": "vortex-captain",
+    "trigger": "2026-11-28T21:00:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [
@@ -59,7 +58,7 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-11-29T07:43:00+00:00",
-    "source_updated_at": "2026-11-29T00:05:25.545997+00:00",
+    "source_updated_at": "2026-11-29T00:50:10.336140+00:00",
     "status": "waiting",
     "trigger": "2026-11-29T20:30:00+00:00",
     "update_at": "2026-11-30T00:00:00+00:00"
