@@ -1271,6 +1271,11 @@
     "identity": "chatgpt:2026-27:GW13:task2:afternoon-rotation:471b47d5ae0f72256690",
     "status": "delivered"
   },
+  "2026-11-29-assists-vs-shot-quality.json": {
+    "at": "2026-11-29T21:30:05.638302+00:00",
+    "identity": "chatgpt:2026-27:GW13:task2:assists-vs-shot-quality:b634e2b3730a3f589993",
+    "status": "delivered"
+  },
   "2026-11-29-defender-watch.json": {
     "at": "2026-11-29T14:30:11.400874+00:00",
     "identity": "chatgpt:2026-27:GW13:task2:defender-watch:03f48b4dc35d53cd829c",

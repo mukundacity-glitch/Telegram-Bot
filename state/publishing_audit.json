@@ -33,25 +33,6 @@
     "trigger": "2026-11-15T13:30:00-05:00",
     "type": "afternoon-rotation"
   },
-  "2026-11-15:task2:goalkeeper-striker-watch:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-15T21:08:16.113098+00:00",
-    "confirmed_telegram_message_ids": [
-      434,
-      435
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-15:task2:goalkeeper-striker-watch:GW11",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      434,
-      435
-    ],
-    "timestamp": "2026-11-15T21:07:56.051353+00:00",
-    "trigger": "2026-11-15T10:30:00-05:00",
-    "type": "goalkeeper-striker-watch"
-  },
   "2026-11-15:task2:scouting-rotation": {
     "attempts": 1,
     "completed_at": "2026-11-16T03:05:46.532108+00:00",
@@ -68,31 +49,6 @@
     "timestamp": "2026-11-16T03:05:40.564745+00:00",
     "trigger": "2026-11-15T14:30:00-05:00",
     "type": "scouting-rotation"
-  },
-  "2026-11-15T21:07:56.051353+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-15T21:08:16.113098+00:00",
-        "confirmed_telegram_message_ids": [
-          434,
-          435
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-15:task2:goalkeeper-striker-watch:GW11",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          434,
-          435
-        ],
-        "timestamp": "2026-11-15T21:07:56.051353+00:00",
-        "trigger": "2026-11-15T10:30:00-05:00",
-        "type": "goalkeeper-striker-watch"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-15T21:07:56.051353+00:00"
   },
   "2026-11-15T23:10:11.825177+00:00": {
     "posts": [
@@ -10305,6 +10261,24 @@
     "trigger": "2026-11-29T13:30:00-05:00",
     "type": "afternoon-rotation"
   },
+  "2026-11-29:task2:assists-vs-shot-quality": {
+    "attempts": 1,
+    "completed_at": "2026-11-29T21:30:08.895553+00:00",
+    "confirmed_telegram_message_ids": [
+      678
+    ],
+    "display_name": "Assists per 90 vs xG per Shot",
+    "error": null,
+    "generated": true,
+    "post_id": "2026-11-29:task2:assists-vs-shot-quality",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      678
+    ],
+    "timestamp": "2026-11-29T21:30:03.111520+00:00",
+    "trigger": "2026-11-29T16:30:00-05:00",
+    "type": "assists-vs-shot-quality"
+  },
   "2026-11-29:task2:defender-watch:GW13": {
     "attempts": 1,
     "completed_at": "2026-11-29T14:30:15.170728+00:00",
@@ -10816,6 +10790,30 @@
     "timestamp": "2026-11-29T20:45:49.724939+00:00",
     "trigger": "2026-11-29T20:45:49.724939+00:00",
     "type": "2026-11-29T20:45:49.724939+00:00:news"
+  },
+  "2026-11-29T21:30:03.111520+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-11-29T21:30:08.895553+00:00",
+        "confirmed_telegram_message_ids": [
+          678
+        ],
+        "display_name": "Assists per 90 vs xG per Shot",
+        "error": null,
+        "generated": true,
+        "post_id": "2026-11-29:task2:assists-vs-shot-quality",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          678
+        ],
+        "timestamp": "2026-11-29T21:30:03.111520+00:00",
+        "trigger": "2026-11-29T16:30:00-05:00",
+        "type": "assists-vs-shot-quality"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-11-29T21:30:03.111520+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day1": {
     "attempts": 1,
