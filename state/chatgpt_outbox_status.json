@@ -1281,6 +1281,11 @@
     "identity": "chatgpt:2026-27:GW13:task1:form-minutes-targets:867e9dbc6940ab9e7862",
     "status": "delivered"
   },
+  "2026-11-29-scouting-rotation.json": {
+    "at": "2026-11-29T19:30:59.290302+00:00",
+    "identity": "chatgpt:2026-27:GW13:task2:scouting-rotation:b7e959cb188149c74963",
+    "status": "delivered"
+  },
   "2026-11-29-weekly-analysis.json": {
     "at": "2026-11-29T17:30:02.942448+00:00",
     "identity": "chatgpt:2026-27:GW13:task2:weekly-analysis:8e21e56f6c6d4c9d7328",
