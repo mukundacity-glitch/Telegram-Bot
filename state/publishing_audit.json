@@ -1,21 +1,4 @@
 {
-  "2026-11-14:sell": {
-    "attempts": 1,
-    "completed_at": "2026-11-14T23:53:12.765594+00:00",
-    "confirmed_telegram_message_ids": [
-      427
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-14:sell",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      427
-    ],
-    "timestamp": "2026-11-14T23:52:43.608445+00:00",
-    "trigger": "2026-11-14T18:30:00-05:00",
-    "type": "sell"
-  },
   "2026-11-14:task2:defender-watch:GW11": {
     "attempts": 1,
     "completed_at": "2026-11-15T03:04:06.544916+00:00",
@@ -32,68 +15,6 @@
     "timestamp": "2026-11-15T03:03:54.608611+00:00",
     "trigger": "2026-11-14T09:30:00-05:00",
     "type": "defender-watch"
-  },
-  "2026-11-14:task2:market-verdict:GW11": {
-    "attempts": 2,
-    "completed_at": "2026-11-14T23:53:07.644861+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": "RuntimeError: Equivalent album already published/pending; refusing duplicate",
-    "generated": true,
-    "post_id": "2026-11-14:task2:market-verdict:GW11",
-    "status": "RETRY",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-14T23:52:43.608445+00:00",
-    "trigger": "2026-11-14T15:30:00-05:00",
-    "type": "market-verdict"
-  },
-  "2026-11-14T23:52:43.608445+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-14T23:52:43.817359+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "gw10-four-midfielders.json",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T23:52:43.608445+00:00",
-        "trigger": "2026-11-03T16:09:40.289362+00:00",
-        "type": "gw10-four-midfielders.json"
-      },
-      {
-        "attempts": 2,
-        "completed_at": "2026-11-14T23:53:07.644861+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": "RuntimeError: Equivalent album already published/pending; refusing duplicate",
-        "generated": true,
-        "post_id": "2026-11-14:task2:market-verdict:GW11",
-        "status": "RETRY",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-14T23:52:43.608445+00:00",
-        "trigger": "2026-11-14T15:30:00-05:00",
-        "type": "market-verdict"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-14T23:53:12.765594+00:00",
-        "confirmed_telegram_message_ids": [
-          427
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-14:sell",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          427
-        ],
-        "timestamp": "2026-11-14T23:52:43.608445+00:00",
-        "trigger": "2026-11-14T18:30:00-05:00",
-        "type": "sell"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-14T23:52:43.608445+00:00"
   },
   "2026-11-15:daily_stats": {
     "attempts": 1,
@@ -10528,6 +10449,11 @@
     "status": "RUN",
     "timestamp": "2026-11-28T23:30:01.515271+00:00"
   },
+  "2026-11-29T00:15:08.884881+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-11-29T00:15:08.884881+00:00"
+  },
   "2026-27:GW10:task2:weekly-analysis:day1": {
     "attempts": 1,
     "completed_at": "2026-11-16T00:10:53.617078+00:00",
@@ -10910,19 +10836,6 @@
     "timestamp": "2026-11-26T18:14:07.851451+00:00",
     "trigger": "2026-11-26T17:00:00+00:00",
     "type": "value-board"
-  },
-  "gw10-four-midfielders.json": {
-    "attempts": 0,
-    "completed_at": "2026-11-14T23:52:43.817359+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "gw10-four-midfielders.json",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-14T23:52:43.608445+00:00",
-    "trigger": "2026-11-03T16:09:40.289362+00:00",
-    "type": "gw10-four-midfielders.json"
   },
   "rotation:2026-11-15:GW11": {
     "attempts": 1,
