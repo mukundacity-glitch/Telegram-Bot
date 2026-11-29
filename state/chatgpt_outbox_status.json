@@ -1251,6 +1251,11 @@
     "identity": "chatgpt:2026-27:GW13:task2:scouting-rotation:2b29397e7d00e3207cd1",
     "status": "delivered"
   },
+  "2026-11-28-top-100k-ownership.json": {
+    "at": "2026-11-29T03:31:15.977857+00:00",
+    "identity": "chatgpt:2026-27:GW12:task2:top-100k-ownership:9772f1b6a7ba07f5d261",
+    "status": "delivered"
+  },
   "2026-11-28-vortex-captain.json": {
     "at": "2026-11-29T02:01:12.794355+00:00",
     "identity": "chatgpt:2026-27:GW13:three_daily:vortex-captain:901f924d0b76a8e71cba",
