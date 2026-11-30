@@ -1316,6 +1316,11 @@
     "identity": "chatgpt:2026-27:GW13:task1:form-minutes-targets:e5c2c181a3c942f57351",
     "status": "delivered"
   },
+  "2026-11-30-market-trends-next-five.json": {
+    "at": "2026-11-30T14:51:10.616753+00:00",
+    "identity": "chatgpt:2026-27:GW13:task1:market-trends-next-five:911206786a37d8195076",
+    "status": "delivered"
+  },
   "gw10-four-midfielders.json": {
     "at": "2026-11-13T16:50:31.597225+00:00",
     "reason": "ValueError: Edition is stale or generated timestamp invalid; refresh instead of replaying",
