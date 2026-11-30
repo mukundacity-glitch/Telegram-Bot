@@ -1311,6 +1311,11 @@
     "identity": "chatgpt:2026-27:GW13:task1:captaincy-comparison:b3421dd56473ca3db3b2",
     "status": "delivered"
   },
+  "2026-11-30-defender-watch.json": {
+    "at": "2026-11-30T15:37:28.902478+00:00",
+    "identity": "chatgpt:2026-27:GW13:task2:defender-watch:8ea6bebf9f94a3939d9b",
+    "status": "delivered"
+  },
   "2026-11-30-form-minutes-targets.json": {
     "at": "2026-11-30T14:06:00.195423+00:00",
     "identity": "chatgpt:2026-27:GW13:task1:form-minutes-targets:e5c2c181a3c942f57351",
