@@ -1306,6 +1306,11 @@
     "identity": "chatgpt:2026-27:GW13:task2:weekly-analysis:8e21e56f6c6d4c9d7328",
     "status": "delivered"
   },
+  "2026-11-30-afternoon-rotation.json": {
+    "at": "2026-11-30T22:54:03.409526+00:00",
+    "identity": "chatgpt:2026-27:GW13:task2:afternoon-rotation:e00776849efd8f83e7e9",
+    "status": "delivered"
+  },
   "2026-11-30-captaincy-comparison.json": {
     "at": "2026-11-30T10:39:59.682794+00:00",
     "identity": "chatgpt:2026-27:GW13:task1:captaincy-comparison:b3421dd56473ca3db3b2",

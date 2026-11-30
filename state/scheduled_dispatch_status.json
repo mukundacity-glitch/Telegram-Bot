@@ -1,13 +1,14 @@
 {
-  "at": "2026-11-30T22:07:29.498847+00:00",
-  "eastern_at": "2026-11-30T17:07:29.498847-05:00",
+  "at": "2026-11-30T22:53:58.277355+00:00",
+  "eastern_at": "2026-11-30T17:53:58.277355-05:00",
   "last_news_scan": "2026-11-30T16:22:37.704362+00:00",
   "new_posts": 1,
   "next_due": {
-    "post": "afternoon-rotation",
-    "trigger": "2026-11-30T22:52:33.199291+00:00"
+    "display_name": "FPL Player Performance Comparisons",
+    "post": "scouting-rotation",
+    "trigger": "2026-11-30T23:39:05.860556+00:00"
   },
-  "next_telegram_at": "2026-11-30T22:52:33.199291+00:00",
+  "next_telegram_at": "2026-11-30T23:39:05.860556+00:00",
   "pending_triggers": [
     {
       "post": "start-bench-board",
@@ -42,7 +43,7 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-11-30T07:43:00+00:00",
-    "source_updated_at": "2026-11-30T21:50:13.653573+00:00",
+    "source_updated_at": "2026-11-30T22:35:13.939554+00:00",
     "status": "skipped-schedule-conflict",
     "trigger": "2026-11-30T21:30:00+00:00",
     "update_at": "2026-12-01T00:00:00+00:00"
