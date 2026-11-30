@@ -10879,6 +10879,19 @@
     "trigger": "2026-11-30T09:30:00-05:00",
     "type": "defender-watch"
   },
+  "2026-11-30:task2:goalkeeper-striker-watch": {
+    "attempts": 1,
+    "completed_at": "2026-11-30T16:22:37.845153+00:00",
+    "confirmed_telegram_message_ids": [],
+    "error": "RequiredInput: Missing verified advance research for existing weekly edition",
+    "generated": false,
+    "post_id": "2026-11-30:task2:goalkeeper-striker-watch",
+    "status": "RETRY",
+    "telegram_message_ids": [],
+    "timestamp": "2026-11-30T16:22:37.704362+00:00",
+    "trigger": "2026-11-30T10:30:00-05:00",
+    "type": "goalkeeper-striker-watch"
+  },
   "2026-11-30T00:15:07.797033+00:00": {
     "posts": [],
     "status": "RUN",
@@ -11184,6 +11197,51 @@
     ],
     "status": "RUN",
     "timestamp": "2026-11-30T15:37:20.581569+00:00"
+  },
+  "2026-11-30T16:22:37.704362+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-11-30T16:22:37.845153+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": "RequiredInput: Missing verified advance research for existing weekly edition",
+        "generated": false,
+        "post_id": "2026-11-30:task2:goalkeeper-striker-watch",
+        "status": "RETRY",
+        "telegram_message_ids": [],
+        "timestamp": "2026-11-30T16:22:37.704362+00:00",
+        "trigger": "2026-11-30T10:30:00-05:00",
+        "type": "goalkeeper-striker-watch"
+      },
+      {
+        "attempts": 0,
+        "completed_at": "2026-11-30T16:22:37.948491+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": null,
+        "generated": false,
+        "post_id": "2026-11-30T16:22:37.704362+00:00:news",
+        "status": "CHECKED",
+        "telegram_message_ids": [],
+        "timestamp": "2026-11-30T16:22:37.704362+00:00",
+        "trigger": "2026-11-30T16:22:37.704362+00:00",
+        "type": "2026-11-30T16:22:37.704362+00:00:news"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-11-30T16:22:37.704362+00:00"
+  },
+  "2026-11-30T16:22:37.704362+00:00:news": {
+    "attempts": 0,
+    "completed_at": "2026-11-30T16:22:37.948491+00:00",
+    "confirmed_telegram_message_ids": [],
+    "error": null,
+    "generated": false,
+    "post_id": "2026-11-30T16:22:37.704362+00:00:news",
+    "status": "CHECKED",
+    "telegram_message_ids": [],
+    "timestamp": "2026-11-30T16:22:37.704362+00:00",
+    "trigger": "2026-11-30T16:22:37.704362+00:00",
+    "type": "2026-11-30T16:22:37.704362+00:00:news"
   },
   "2026-27:GW10:task2:weekly-analysis:day2": {
     "attempts": 1,
