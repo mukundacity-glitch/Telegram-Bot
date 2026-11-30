@@ -1,0 +1,593 @@
+{
+  "task": "task2",
+  "edition": "sunday-chance-watch",
+  "season": "2026-27",
+  "gameweek": 13,
+  "title": "SUNDAY CHANCE WATCH",
+  "caption": "🎯 SUNDAY CHANCE WATCH | GW13 · 29 Nov 2026\n0 midfielders and 4 forwards clear all three per-90 thresholds.\nThe board groups players by xG, shots and opposition-box touches.\n450+ season minutes through GW11. Source: FPL Core match stats. Who makes your watchlist?\n\n#FPL #GW13 #FPLVORTEX #PremierLeague",
+  "facts": {
+    "players": [],
+    "edition": "sunday-chance-watch",
+    "extra": {
+      "season": "2026-27",
+      "through": 11,
+      "rows": {
+        "MIDFIELDERS": [
+          {
+            "player_id": 12,
+            "name": "Saka",
+            "photo": 223340,
+            "code": 3,
+            "rates": [
+              0.5282608696,
+              2.5585284281,
+              5.8695652174
+            ],
+            "mask": 5,
+            "minutes": 598
+          },
+          {
+            "player_id": 426,
+            "name": "B.Fernandes",
+            "photo": 141746,
+            "code": 1,
+            "rates": [
+              0.434,
+              3.5,
+              2.6
+            ],
+            "mask": 3,
+            "minutes": 900
+          },
+          {
+            "player_id": 16,
+            "name": "Madueke",
+            "photo": 248857,
+            "code": 3,
+            "rates": [
+              0.2032818533,
+              3.3011583012,
+              7.471042471
+            ],
+            "mask": 6,
+            "minutes": 518
+          },
+          {
+            "player_id": 427,
+            "name": "Mbeumo",
+            "photo": 446008,
+            "code": 1,
+            "rates": [
+              0.453442623,
+              2.9508196721,
+              4.5245901639
+            ],
+            "mask": 1,
+            "minutes": 915
+          },
+          {
+            "player_id": 68,
+            "name": "Tavernier",
+            "photo": 201658,
+            "code": 91,
+            "rates": [
+              0.4110160428,
+              2.1176470588,
+              3.0802139037
+            ],
+            "mask": 1,
+            "minutes": 935
+          },
+          {
+            "player_id": 53,
+            "name": "Manzambi",
+            "photo": 614071,
+            "code": 7,
+            "rates": [
+              0.3091081594,
+              3.4155597723,
+              4.440227704
+            ],
+            "mask": 2,
+            "minutes": 527
+          },
+          {
+            "player_id": 399,
+            "name": "Cherki",
+            "photo": 466052,
+            "code": 43,
+            "rates": [
+              0.3030769231,
+              2.9230769231,
+              6.3076923077
+            ],
+            "mask": 4,
+            "minutes": 585
+          },
+          {
+            "player_id": 460,
+            "name": "Willock",
+            "photo": 200089,
+            "code": 4,
+            "rates": [
+              0.2954198473,
+              3.1603053435,
+              4.1221374046
+            ],
+            "mask": 2,
+            "minutes": 655
+          },
+          {
+            "player_id": 67,
+            "name": "Rayan",
+            "photo": 499604,
+            "code": 91,
+            "rates": [
+              0.2907120743,
+              3.0650154799,
+              4.5510835913
+            ],
+            "mask": 2,
+            "minutes": 969
+          },
+          {
+            "player_id": 627,
+            "name": "Barcola",
+            "photo": 482616,
+            "code": 14,
+            "rates": [
+              0.2894817073,
+              2.0579268293,
+              7.6829268293
+            ],
+            "mask": 4,
+            "minutes": 656
+          },
+          {
+            "player_id": 105,
+            "name": "Anthony",
+            "photo": 444180,
+            "code": 94,
+            "rates": [
+              0.2769230769,
+              2.2540250447,
+              5.7960644007
+            ],
+            "mask": 4,
+            "minutes": 559
+          },
+          {
+            "player_id": 377,
+            "name": "Munoz",
+            "photo": 551499,
+            "code": 14,
+            "rates": [
+              0.2495798319,
+              2.6470588235,
+              5.2941176471
+            ],
+            "mask": 4,
+            "minutes": 476
+          },
+          {
+            "player_id": 264,
+            "name": "Bobb",
+            "photo": 477555,
+            "code": 54,
+            "rates": [
+              0.2349264706,
+              1.7647058824,
+              6.6176470588
+            ],
+            "mask": 4,
+            "minutes": 816
+          },
+          {
+            "player_id": 95,
+            "name": "O.Dango",
+            "photo": 533463,
+            "code": 94,
+            "rates": [
+              0.2174852652,
+              1.9449901768,
+              5.1277013752
+            ],
+            "mask": 4,
+            "minutes": 509
+          },
+          {
+            "player_id": 591,
+            "name": "Enciso",
+            "photo": 474120,
+            "code": 40,
+            "rates": [
+              0.2174102285,
+              3.5255712731,
+              2.9379760609
+            ],
+            "mask": 2,
+            "minutes": 919
+          },
+          {
+            "player_id": 237,
+            "name": "Ndiaye",
+            "photo": 440993,
+            "code": 43,
+            "rates": [
+              0.2067137809,
+              1.8021201413,
+              5.6183745583
+            ],
+            "mask": 4,
+            "minutes": 849
+          },
+          {
+            "player_id": 268,
+            "name": "King",
+            "photo": 577725,
+            "code": 54,
+            "rates": [
+              0.2048697622,
+              2.3442808607,
+              6.3193657984
+            ],
+            "mask": 4,
+            "minutes": 883
+          },
+          {
+            "player_id": 286,
+            "name": "Belloumi",
+            "photo": 540324,
+            "code": 88,
+            "rates": [
+              0.1984615385,
+              3.0,
+              4.2692307692
+            ],
+            "mask": 2,
+            "minutes": 780
+          },
+          {
+            "player_id": 512,
+            "name": "Kudus",
+            "photo": 460842,
+            "code": 6,
+            "rates": [
+              0.1934713376,
+              2.1496815287,
+              5.5891719745
+            ],
+            "mask": 4,
+            "minutes": 628
+          },
+          {
+            "player_id": 367,
+            "name": "Gakpo",
+            "photo": 243298,
+            "code": 14,
+            "rates": [
+              0.1847682119,
+              2.5331125828,
+              5.6622516556
+            ],
+            "mask": 4,
+            "minutes": 604
+          },
+          {
+            "player_id": 428,
+            "name": "Cunha",
+            "photo": 430871,
+            "code": 1,
+            "rates": [
+              0.1737683089,
+              2.516644474,
+              5.2729693742
+            ],
+            "mask": 4,
+            "minutes": 751
+          },
+          {
+            "player_id": 400,
+            "name": "Doku",
+            "photo": 248875,
+            "code": 43,
+            "rates": [
+              0.1666666667,
+              2.2222222222,
+              11.8518518519
+            ],
+            "mask": 4,
+            "minutes": 486
+          },
+          {
+            "player_id": 514,
+            "name": "Tel",
+            "photo": 511499,
+            "code": 6,
+            "rates": [
+              0.1232365145,
+              2.4273858921,
+              8.77593361
+            ],
+            "mask": 4,
+            "minutes": 482
+          },
+          {
+            "player_id": 557,
+            "name": "Tzolis",
+            "photo": 439509,
+            "code": 3,
+            "rates": [
+              0.073605948,
+              1.5055762082,
+              5.3531598513
+            ],
+            "mask": 4,
+            "minutes": 538
+          },
+          {
+            "player_id": 397,
+            "name": "Semenyo",
+            "photo": 437730,
+            "code": 43,
+            "rates": [
+              0.0553345389,
+              1.3019891501,
+              5.5334538879
+            ],
+            "mask": 4,
+            "minutes": 553
+          }
+        ],
+        "FORWARDS": [
+          {
+            "player_id": 411,
+            "name": "Haaland",
+            "photo": 223094,
+            "code": 43,
+            "rates": [
+              0.741122449,
+              3.8571428571,
+              6.3367346939
+            ],
+            "mask": 7,
+            "minutes": 980
+          },
+          {
+            "player_id": 249,
+            "name": "Barry",
+            "photo": 586309,
+            "code": 11,
+            "rates": [
+              0.7100649351,
+              3.6038961039,
+              5.3571428571
+            ],
+            "mask": 7,
+            "minutes": 924
+          },
+          {
+            "player_id": 379,
+            "name": "Isak",
+            "photo": 219168,
+            "code": 14,
+            "rates": [
+              0.6704191617,
+              3.3413173653,
+              6.1437125749
+            ],
+            "mask": 7,
+            "minutes": 835
+          },
+          {
+            "player_id": 526,
+            "name": "Solanke",
+            "photo": 154566,
+            "code": 6,
+            "rates": [
+              0.5247292419,
+              3.4115523466,
+              6.0108303249
+            ],
+            "mask": 7,
+            "minutes": 554
+          },
+          {
+            "player_id": 552,
+            "name": "Brobbey",
+            "photo": 441264,
+            "code": 56,
+            "rates": [
+              0.6081861958,
+              2.455858748,
+              5.7784911717
+            ],
+            "mask": 5,
+            "minutes": 623
+          },
+          {
+            "player_id": 165,
+            "name": "João Pedro",
+            "photo": 475168,
+            "code": 8,
+            "rates": [
+              0.5268714012,
+              2.763915547,
+              6.0460652591
+            ],
+            "mask": 5,
+            "minutes": 521
+          },
+          {
+            "player_id": 106,
+            "name": "Thiago",
+            "photo": 502500,
+            "code": 94,
+            "rates": [
+              0.4489104116,
+              2.2881355932,
+              5.0121065375
+            ],
+            "mask": 5,
+            "minutes": 826
+          },
+          {
+            "player_id": 569,
+            "name": "Gonzalo",
+            "photo": 551466,
+            "code": 54,
+            "rates": [
+              0.4349642005,
+              2.5775656325,
+              5.369928401
+            ],
+            "mask": 5,
+            "minutes": 838
+          },
+          {
+            "player_id": 166,
+            "name": "N.Jackson",
+            "photo": 517052,
+            "code": 7,
+            "rates": [
+              0.4005,
+              2.7,
+              5.4
+            ],
+            "mask": 5,
+            "minutes": 800
+          },
+          {
+            "player_id": 167,
+            "name": "Delap",
+            "photo": 463034,
+            "code": 17,
+            "rates": [
+              0.3377922078,
+              3.2727272727,
+              5.2597402597
+            ],
+            "mask": 6,
+            "minutes": 770
+          },
+          {
+            "player_id": 79,
+            "name": "Evanilson",
+            "photo": 444102,
+            "code": 91,
+            "rates": [
+              0.5378755365,
+              2.9935622318,
+              4.7317596567
+            ],
+            "mask": 1,
+            "minutes": 932
+          },
+          {
+            "player_id": 346,
+            "name": "Calvert-Lewin",
+            "photo": 177815,
+            "code": 2,
+            "rates": [
+              0.5319037657,
+              2.3535564854,
+              3.6715481172
+            ],
+            "mask": 1,
+            "minutes": 956
+          },
+          {
+            "player_id": 492,
+            "name": "Awoniyi",
+            "photo": 210156,
+            "code": 9,
+            "rates": [
+              0.5315682281,
+              2.382892057,
+              4.7657841141
+            ],
+            "mask": 1,
+            "minutes": 491
+          },
+          {
+            "player_id": 464,
+            "name": "Wissa",
+            "photo": 216646,
+            "code": 4,
+            "rates": [
+              0.4286312849,
+              2.6396648045,
+              4.1480446927
+            ],
+            "mask": 1,
+            "minutes": 716
+          },
+          {
+            "player_id": 138,
+            "name": "Kostoulas",
+            "photo": 647850,
+            "code": 36,
+            "rates": [
+              0.3449602122,
+              3.1034482759,
+              4.774535809
+            ],
+            "mask": 2,
+            "minutes": 754
+          }
+        ]
+      },
+      "eligible": {
+        "MIDFIELDERS": 99,
+        "FORWARDS": 21
+      },
+      "incomplete": {
+        "MIDFIELDERS": 0,
+        "FORWARDS": 0
+      },
+      "sources": [
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv"
+      ]
+    },
+    "fixtures": [],
+    "publication_date": "2026-11-29"
+  },
+  "generated_at": "2026-11-30T01:00:00.870177+00:00",
+  "publish_at": "2026-11-30T01:00:35.796129+00:00",
+  "data_retrieval_at_et": "2026-11-29T20:00:00.870177-05:00",
+  "graphic_generated_at_et": "2026-11-29T20:00:37.881865-05:00",
+  "deadline": "2026-11-29T23:00:00-05:00",
+  "pre_deadline": false,
+  "qa_passed": true,
+  "generation_owner": "github-actions",
+  "sources": [
+    "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "https://fantasy.premierleague.com/api/fixtures/",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv"
+  ],
+  "images": [
+    "outbox/assets/2026-11-29-sunday-chance-watch-GW13.png"
+  ]
+}
