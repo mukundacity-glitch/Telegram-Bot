@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-01T12:17:31.138696+00:00",
-  "eastern_at": "2026-12-01T07:17:31.138696-05:00",
+  "at": "2026-12-01T12:18:15.508651+00:00",
+  "eastern_at": "2026-12-01T07:18:15.508651-05:00",
   "last_news_scan": "2026-12-01T10:31:21.912633+00:00",
-  "new_posts": 1,
+  "new_posts": 0,
   "next_due": {
-    "post": "news",
+    "post": "due-queue",
     "trigger": "2026-12-01T13:02:35.416187+00:00"
   },
   "next_telegram_at": "2026-12-01T13:02:35.416187+00:00",
@@ -14,11 +14,11 @@
       "trigger": "2026-12-01T15:00:00+00:00"
     }
   ],
-  "posts_due": 2,
+  "posts_due": null,
   "posts_failed": 0,
-  "posts_generated": 1,
+  "posts_generated": 0,
   "posts_pending_trigger": 1,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
@@ -41,10 +41,10 @@
     "status": "skipped-schedule-conflict",
     "update_at": "2026-12-02T00:00:00+00:00"
   },
-  "queue_enumerated": true,
-  "queue_items_unprocessed": 1,
-  "scheduled_cron": "0,30 0-3,9-23 * * *",
+  "queue_enumerated": false,
+  "queue_items_unprocessed": null,
+  "scheduled_cron": "13 * * * *",
   "source_error": null,
-  "status": "published",
-  "telegram_messages_sent": 1
+  "status": "deferred-telegram-spacing",
+  "telegram_messages_sent": 0
 }
