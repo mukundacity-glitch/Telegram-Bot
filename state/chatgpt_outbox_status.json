@@ -1346,6 +1346,11 @@
     "identity": "chatgpt:2026-27:GW13:task2:weekly-analysis:ff577ed57ca8726ce0f7",
     "status": "delivered"
   },
+  "2026-12-01-form-minutes-targets.json": {
+    "at": "2026-12-01T13:48:53.545497+00:00",
+    "identity": "chatgpt:2026-27:GW13:task1:form-minutes-targets:be7bd5e5753c9842e255",
+    "status": "delivered"
+  },
   "2026-12-01-start-bench-board.json": {
     "at": "2026-12-01T12:17:33.387608+00:00",
     "identity": "chatgpt:2026-27:GW13:task1:start-bench-board:344edb0c8dcbe5944030",
