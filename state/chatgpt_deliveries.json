@@ -3491,5 +3491,18 @@
     "telegram_message_id": 669,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-11-29T02:01:12.794355+00:00"
+  },
+  "chatgpt:2026-27:GW14:task1:form-minutes-targets:6973bcd90c2a7d3fd371:page1": {
+    "caption_sha256": "83d3b7494158dfa8b3a50edaaecd2da321901c9097efd8fef19c96eae8450e78",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_message_id": "1577397605904810036",
+    "gameweek": 14,
+    "source": "",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-01T18:54:55.478277+00:00",
+    "telegram_message_id": 702,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-01T18:54:53.482001+00:00"
   }
 }

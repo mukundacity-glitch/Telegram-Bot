@@ -76,23 +76,6 @@
     "trigger": "2026-11-17T18:30:00-05:00",
     "type": "sell"
   },
-  "2026-11-17:task1:player-radar-comparison:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-17T18:48:23.133694+00:00",
-    "confirmed_telegram_message_ids": [
-      455
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-17:task1:player-radar-comparison:GW11",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      455
-    ],
-    "timestamp": "2026-11-17T18:48:18.364970+00:00",
-    "trigger": "2026-11-17T11:30:00-05:00",
-    "type": "player-radar-comparison"
-  },
   "2026-11-17:task2:afternoon-rotation": {
     "attempts": 1,
     "completed_at": "2026-11-17T20:18:33.946823+00:00",
@@ -179,29 +162,6 @@
     "timestamp": "2026-11-18T02:00:01.050695+00:00",
     "trigger": "2026-11-17T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-17T18:48:18.364970+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-17T18:48:23.133694+00:00",
-        "confirmed_telegram_message_ids": [
-          455
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-17:task1:player-radar-comparison:GW11",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          455
-        ],
-        "timestamp": "2026-11-17T18:48:18.364970+00:00",
-        "trigger": "2026-11-17T11:30:00-05:00",
-        "type": "player-radar-comparison"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-17T18:48:18.364970+00:00"
   },
   "2026-11-17T19:33:22.958146+00:00": {
     "posts": [
@@ -10928,6 +10888,23 @@
     "trigger": "2026-12-01T08:30:00-05:00",
     "type": "form-minutes-targets"
   },
+  "2026-12-01:task1:form-minutes-targets:GW14": {
+    "attempts": 1,
+    "completed_at": "2026-12-01T18:54:56.323018+00:00",
+    "confirmed_telegram_message_ids": [
+      702
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-01:task1:form-minutes-targets:GW14",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      702
+    ],
+    "timestamp": "2026-12-01T18:54:44.604584+00:00",
+    "trigger": "2026-12-01T08:30:00-05:00",
+    "type": "form-minutes-targets"
+  },
   "2026-12-01:task2:defender-watch:GW13": {
     "attempts": 1,
     "completed_at": "2026-12-01T14:35:49.236391+00:00",
@@ -11248,6 +11225,29 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-01T18:09:39.192041+00:00"
+  },
+  "2026-12-01T18:54:44.604584+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-01T18:54:56.323018+00:00",
+        "confirmed_telegram_message_ids": [
+          702
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-01:task1:form-minutes-targets:GW14",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          702
+        ],
+        "timestamp": "2026-12-01T18:54:44.604584+00:00",
+        "trigger": "2026-12-01T08:30:00-05:00",
+        "type": "form-minutes-targets"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-01T18:54:44.604584+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day3": {
     "attempts": 1,
