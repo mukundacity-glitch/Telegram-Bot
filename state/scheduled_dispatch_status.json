@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-01T18:54:44.604584+00:00",
-  "eastern_at": "2026-12-01T13:54:44.604584-05:00",
+  "at": "2026-12-01T19:40:25.634871+00:00",
+  "eastern_at": "2026-12-01T14:40:25.634871-05:00",
   "last_news_scan": "2026-12-01T10:31:21.912633+00:00",
   "new_posts": 1,
   "next_due": {
-    "post": "defender-watch",
-    "trigger": "2026-12-01T19:39:55.477918+00:00"
+    "post": "afternoon-rotation",
+    "trigger": "2026-12-01T20:25:34.008293+00:00"
   },
-  "next_telegram_at": "2026-12-01T19:39:55.477918+00:00",
+  "next_telegram_at": "2026-12-01T20:25:34.008293+00:00",
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -58,7 +58,7 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-01T07:43:00+00:00",
-    "source_updated_at": "2026-12-01T18:20:17.176068+00:00",
+    "source_updated_at": "2026-12-01T19:20:17.299957+00:00",
     "status": "skipped-schedule-conflict",
     "trigger": "2026-12-01T15:30:00+00:00",
     "update_at": "2026-12-02T00:00:00+00:00"
