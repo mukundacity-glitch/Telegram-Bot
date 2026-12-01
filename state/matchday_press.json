@@ -139,7 +139,7 @@
     "was_update": false
   },
   "2026:GW13": {
-    "checked": "2026-12-01T13:02:36.681085+00:00",
+    "checked": "2026-12-01T14:33:57.307328+00:00",
     "facts": {
       "8": {
         "club": "Crystal Palace",
@@ -151,7 +151,7 @@
         "url": "https://www.cpfc.co.uk/news/first-team/frank-on-the-challenge-of-facing-chelsea-and-finding-solutions/"
       }
     },
-    "schedule_checked": "2026-12-01T13:48:41.340147+00:00",
+    "schedule_checked": "2026-12-01T14:33:57.307328+00:00",
     "timetable": {
       "2026-11-30": {
         "slots": [
@@ -240,9 +240,9 @@
     }
   },
   "2026:GW14": {
-    "checked": "2026-12-01T13:02:36.681085+00:00",
+    "checked": "2026-12-01T14:33:57.307328+00:00",
     "facts": {},
-    "schedule_checked": "2026-12-01T13:48:41.340147+00:00",
+    "schedule_checked": "2026-12-01T14:33:57.307328+00:00",
     "timetable": {}
   }
 }

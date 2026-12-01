@@ -1,24 +1,24 @@
 {
-  "at": "2026-12-01T13:49:45.500811+00:00",
-  "eastern_at": "2026-12-01T08:49:45.500811-05:00",
+  "at": "2026-12-01T14:35:37.146425+00:00",
+  "eastern_at": "2026-12-01T09:35:37.146425-05:00",
   "last_news_scan": "2026-12-01T10:31:21.912633+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "post": "due-queue",
-    "trigger": "2026-12-01T14:33:55.718731+00:00"
+    "post": "news",
+    "trigger": "2026-12-01T15:20:46.958392+00:00"
   },
-  "next_telegram_at": "2026-12-01T14:33:55.718731+00:00",
+  "next_telegram_at": "2026-12-01T15:20:46.958392+00:00",
   "pending_triggers": [
     {
       "post": "final-gameweek-news",
       "trigger": "2026-12-01T15:00:00+00:00"
     }
   ],
-  "posts_due": null,
+  "posts_due": 2,
   "posts_failed": 0,
-  "posts_generated": 0,
+  "posts_generated": 1,
   "posts_pending_trigger": 1,
-  "posts_processed": 0,
+  "posts_processed": 1,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
@@ -37,14 +37,14 @@
       ]
     ],
     "post": "price-prediction",
-    "source_updated_at": "2026-12-01T13:35:14.288397+00:00",
+    "source_updated_at": "2026-12-01T14:20:14.280151+00:00",
     "status": "skipped-schedule-conflict",
     "update_at": "2026-12-02T00:00:00+00:00"
   },
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 1,
   "scheduled_cron": "58 * * * *",
   "source_error": null,
-  "status": "deferred-telegram-spacing",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }
