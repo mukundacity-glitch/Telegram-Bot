@@ -139,8 +139,17 @@
     "was_update": false
   },
   "2026:GW13": {
-    "checked": "2026-12-01T14:33:57.307328+00:00",
+    "checked": "2026-12-01T18:08:16.964820+00:00",
     "facts": {
+      "14": {
+        "club": "Liverpool",
+        "news": "The Reds duo have been absent in recent weeks, with Gakpo suffering a muscle injury while on international duty for the Netherlands.",
+        "opponent": 20,
+        "published": "2026-12-01T14:27:00+00:00",
+        "quote": "Neither of them will be available for tomorrow,",
+        "title": "Liverpool v Sunderland: Team news",
+        "url": "https://www.liverpoolfc.com/news/liverpool-sunderland-team-news-premier-league"
+      },
       "8": {
         "club": "Crystal Palace",
         "news": "Delivering his pre-match press conference ahead of the midweek Premier League clash at Stamford Bridge, Frank said he believes a difficult situation can be turned around, starting with the trip to Chelsea.",
@@ -151,7 +160,7 @@
         "url": "https://www.cpfc.co.uk/news/first-team/frank-on-the-challenge-of-facing-chelsea-and-finding-solutions/"
       }
     },
-    "schedule_checked": "2026-12-01T15:20:48.539845+00:00",
+    "schedule_checked": "2026-12-01T18:08:16.964820+00:00",
     "timetable": {
       "2026-11-30": {
         "slots": [
@@ -240,9 +249,9 @@
     }
   },
   "2026:GW14": {
-    "checked": "2026-12-01T14:33:57.307328+00:00",
+    "checked": "2026-12-01T18:08:16.964820+00:00",
     "facts": {},
-    "schedule_checked": "2026-12-01T15:20:48.539845+00:00",
+    "schedule_checked": "2026-12-01T18:08:16.964820+00:00",
     "timetable": {}
   }
 }
