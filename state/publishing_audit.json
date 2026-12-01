@@ -250,38 +250,6 @@
     "trigger": "2026-11-17T21:00:00-05:00",
     "type": "vortex-captain"
   },
-  "2026-11-17T12:15:14.901380+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-17T12:15:19.971142+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-11-17T12:15:14.901380+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-17T12:15:14.901380+00:00",
-        "trigger": "2026-11-17T12:15:14.901380+00:00",
-        "type": "2026-11-17T12:15:14.901380+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-17T12:15:14.901380+00:00"
-  },
-  "2026-11-17T12:15:14.901380+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-17T12:15:19.971142+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-17T12:15:14.901380+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-17T12:15:14.901380+00:00",
-    "trigger": "2026-11-17T12:15:14.901380+00:00",
-    "type": "2026-11-17T12:15:14.901380+00:00:news"
-  },
   "2026-11-17T12:30:01.286553+00:00": {
     "posts": [
       {
@@ -11320,6 +11288,29 @@
     "status": "RUN",
     "timestamp": "2026-12-01T11:32:21.279472+00:00"
   },
+  "2026-12-01T12:17:31.138696+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-01T12:17:35.914393+00:00",
+        "confirmed_telegram_message_ids": [
+          696
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-27:GW13:task1:start-bench-board",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          696
+        ],
+        "timestamp": "2026-12-01T12:17:31.138696+00:00",
+        "trigger": "2026-12-01T12:00:00+00:00",
+        "type": "start-bench-board"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-01T12:17:31.138696+00:00"
+  },
   "2026-27:GW10:task2:weekly-analysis:day3": {
     "attempts": 1,
     "completed_at": "2026-11-17T19:33:26.615715+00:00",
@@ -11749,6 +11740,23 @@
     "timestamp": "2026-11-30T14:51:08.923373+00:00",
     "trigger": "2026-11-29T16:30:00+00:00",
     "type": "market-trends-next-five"
+  },
+  "2026-27:GW13:task1:start-bench-board": {
+    "attempts": 1,
+    "completed_at": "2026-12-01T12:17:35.914393+00:00",
+    "confirmed_telegram_message_ids": [
+      696
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-27:GW13:task1:start-bench-board",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      696
+    ],
+    "timestamp": "2026-12-01T12:17:31.138696+00:00",
+    "trigger": "2026-12-01T12:00:00+00:00",
+    "type": "start-bench-board"
   },
   "2026-27:GW13:task1:value-board": {
     "attempts": 1,
