@@ -51,7 +51,7 @@ def _order(row):
     return (0, -row["cs"], -row["goals"], row["team"]["short_name"], row["fixture"])
 
 
-def caption(rows, gameweek, stamp):
+def caption(rows, gameweek, stamp, *, source="The Odds API"):
     ranked = [row for row in sorted(rows, key=_order) if row["opponent"] is not None]
 
     def leaders(order, metric):
@@ -69,9 +69,11 @@ def caption(rows, gameweek, stamp):
     clean = leaders(ranked, lambda row: clean_sheet_cell(row["cs"]))
     attack = leaders(sorted(ranked, key=lambda row: -row["goals"]), lambda row: goals_cell(row["goals"]))
     stamp = stamp.astimezone(EASTERN).strftime("%b %d, %I:%M %p %Z")
-    return (f"GW{gameweek} LIVE MARKET ODDS | Projected goals & clean sheets\n"
+    title = "LIVE MARKET ODDS" if source == "The Odds API" else "MODEL FORECAST"
+    timing = "Odds as of" if source == "The Odds API" else "Model as of"
+    return (f"GW{gameweek} {title} | Projected goals & clean sheets\n"
             f"Clean sheets: {clean}\nGoals: {attack}\n"
-            f"The Odds API | Odds as of {stamp}\n#FPL #FPLCommunity #FPLVORTEX")
+            f"{source} | {timing} {stamp}\n#FPL #FPLCommunity #FPLVORTEX")
 
 
 def local_badge(team, assets=ASSETS):
@@ -102,9 +104,11 @@ def _font(size):
     return ImageFont.truetype("DejaVuSansCondensed-Bold.ttf", size)
 
 
-def render(rows, gameweek, stamp, output, *, now=None, badge_loader=local_badge):
+def render(rows, gameweek, stamp, output, *, now=None, badge_loader=local_badge, source="The Odds API"):
     now = now or datetime.now(timezone.utc)
-    if not timedelta(0) <= now - stamp <= MAX_AGE:
+    if source not in {"The Odds API", "VORTEX model", "Official FPL xG model"}:
+        raise ValueError("Unrecognized projection source")
+    if not timedelta(0) <= now - stamp <= (MAX_AGE if source == "The Odds API" else timedelta(hours=3)):
         raise ValueError("Market odds are stale or future-dated")
     if not rows:
         raise ValueError("No market projections to render")
@@ -122,7 +126,7 @@ def render(rows, gameweek, stamp, output, *, now=None, badge_loader=local_badge)
     draw.rounded_rectangle((34, 32, 1046, 113), radius=21, fill=NAVY, outline=GOLD, width=3)
     draw.text((540, 73), "FANTASY PREMIER LEAGUE", font=_font(62), fill=GOLD, anchor="mm")
     draw.rounded_rectangle((115, 123, 965, 190), radius=17, fill=NAVY, outline=GOLD, width=2)
-    draw.text((540, 157), f"LIVE MARKET ODDS - GW{gameweek}", font=_font(49), fill=WHITE, anchor="mm")
+    draw.text((540, 157), f"{'LIVE MARKET ODDS' if source == 'The Odds API' else 'MODEL FORECAST'} - GW{gameweek}", font=_font(49), fill=WHITE, anchor="mm")
     draw.rounded_rectangle((88, 199, 992, 260), radius=18, fill=GOLD)
     draw.text((540, 230), "PROJECTED GOALS & CLEAN SHEETS", font=_font(43), fill=NAVY, anchor="mm")
 
@@ -160,7 +164,7 @@ def render(rows, gameweek, stamp, output, *, now=None, badge_loader=local_badge)
     draw.rounded_rectangle((24, 1852, 1056, 1907), radius=13, fill=NAVY)
     with Image.open(ASSETS / "branding" / "fpl_vortex_full.png") as logo:
         paste_contain(image, logo.convert("RGBA"), (34, 1856, 211, 1903))
-    draw.text((227, 1880), "THE ODDS API • OFFICIAL FPL FIXTURES", font=_font(23), fill=WHITE, anchor="lm")
+    draw.text((227, 1880), f"{source.upper()} • OFFICIAL FPL FIXTURES", font=_font(23), fill=WHITE, anchor="lm")
     draw.text((1040, 1880), "@FPLVORTEXM", font=_font(25), fill=GOLD, anchor="rm")
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
