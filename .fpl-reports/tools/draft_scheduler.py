@@ -149,13 +149,21 @@ def execute(jobs,state,root,handler,*,clock=now_utc,preview=False):
             error_type = type(exc).__name__
             if not preview:
                 state.setdefault("pending", {})[job["key"]] = {**job, "last_error": error_type}
-            results.append({**job,"status":"retry_required","error_type":error_type})
+            reason = "missing_odds_api_key" if isinstance(exc, MissingMarketAuthorization) else "generation_failed"
+            results.append({**job,"status":"retry_required","error_type":error_type,"reason":reason})
+            print(f"Draft incomplete: {kind} GW{job['gameweek']} — {reason} ({error_type})", flush=True)
     return results
+
+
+class MissingMarketAuthorization(ValueError):
+    """Required market source is not configured for this environment."""
 
 
 def handlers(snapshot, *, preview=False, state=None):
     markets={}
     def market(gw):
+        if not os.environ.get("ODDS_API_KEY", "").strip():
+            raise MissingMarketAuthorization("ODDS_API_KEY required for verified market reports")
         if gw not in markets:
             from src.projected_goals import resolve_projection_rows
             chosen=for_event(snapshot,gw)
