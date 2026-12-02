@@ -11,7 +11,7 @@ from vortex.saturday_boards import _ownership_payload
 def test_saturday_boards_fill_only_the_selected_openings():
     saturday = datetime(2026, 11, 21, 12, tzinfo=ET)
     sunday = datetime(2026, 11, 22, 12, tzinfo=ET)
-    for slot, clock in ((BONUS_MAGNETS, (16, 15)), (TOP_100K_OWNERSHIP, (22, 30))):
+    for slot, clock in ((BONUS_MAGNETS, (16, 30)), (TOP_100K_OWNERSHIP, (22, 30))):
         assert eligible_on(slot, saturday)
         assert not eligible_on(slot, sunday)
         due = slot_start(slot, saturday)

@@ -203,10 +203,10 @@ def price_schedule(snapshot, now, update, state):
         if local.weekday()==4:
             posts.append(("rotation-planner",local.replace(hour=20,minute=0,second=0,microsecond=0)))
         # Existing documented research starts, never move these workflows.
-        ranges = [("transfer-research",1,13,17),("desk-research",4,13,15),
+        ranges = [("transfer-research",0,13,78),("desk-research",4,13,62),
                   ("radar-research",5,58,12)]
         if local.weekday() in (4,5):
-            ranges.append(("matrix-research",15,28,12))
+            ranges.append(("matrix-research",10,58,15) if local.weekday() == 5 else ("matrix-research",15,28,15))
         if local.weekday()==0:
             ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",4,43,15)])
         if local.weekday()==1:
@@ -291,7 +291,8 @@ def opportunity(snapshot, now, state):
                                    "season":season,"checked_at":checked.isoformat(),
                                    "fetched_at":snapshot.fetched_at.isoformat(),"players":price_observation(snapshot),
                                    "research_at":research_at.isoformat(),"post_at":trigger.isoformat()}
-        return None, {**info,"status":"research-verified"}
+            return None, {**info,"status":"research-verified"}
+        return None, {**info,"status":"waiting"}
     if now < trigger:
         return None, {**info,"status":"waiting"}
     proof=research_evidence(snapshot,now,update,state,research_at=research_at,post_at=trigger)

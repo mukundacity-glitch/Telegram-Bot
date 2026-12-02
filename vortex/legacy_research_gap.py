@@ -4,7 +4,7 @@ from .autonomous_schedule import ET, season_id
 from .research_gap import MIN_RESEARCH_GAP, verified_gap
 
 WINDOWS = {
-    "goalkeeper-striker-watch": (0, 3, 13, 10, 30),
+    "goalkeeper-striker-watch": (0, 3, 13, 15, 30),
     "positional-vulnerability": (1, 3, 13, 15, 30),
     "monday-defence-watch": (0, 4, 43, 20, 0),
 }

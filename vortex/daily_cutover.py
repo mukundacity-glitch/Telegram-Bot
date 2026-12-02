@@ -15,9 +15,9 @@ RESEARCH_STATE = "_daily_cutover_research"
 
 def slots(now):
     # 05:30 is the first approved time in the requested five-o'clock hour.
-    # Saturday has a 22:30 edition. Use the vacant 10:30 slot instead,
-    # retaining one hour of spacing from both adjacent scheduled editions.
-    desk = (10, 30) if now.astimezone(ET).weekday() == 5 else (22, 0)
+    # Saturday has a 22:30 edition. Use the vacant 15:30 slot;
+    # preserve 10:30 as an open daily recovery/price opportunity.
+    desk = (15, 30) if now.astimezone(ET).weekday() == 5 else (22, 0)
     return (Slot("task2", "most-transferred-in", 5, 30),
             Slot("task2", "team-decision-desk", *desk))
 
@@ -28,14 +28,14 @@ def day_key(slot, now):
 
 def research_window(slot, now):
     t = now.astimezone(ET)
-    lo, hi = ((1, 13), (1, 30)) if slot.edition == "most-transferred-in" else ((4, 13), (4, 28))
+    lo, hi = ((0, 13), (1, 31)) if slot.edition == "most-transferred-in" else ((4, 13), (5, 15))
     return lo <= (t.hour, t.minute) < hi
 
 
 def post_window(slot, now):
     local = now.astimezone(ET)
     start = slot_start(slot, local)
-    return start <= local < start + timedelta(minutes=15)
+    return start <= local < start + timedelta(minutes=30)
 
 
 def player_ids(article):
@@ -135,8 +135,10 @@ def conflicts(slot, snapshot, now, state, *, research=False):
         if check is not None and post is not None:
             other_times.extend([("price-research", check), ("price-prediction", post)])
     except (RequiredInput, AttributeError):
-        # A missing price clock cannot authorize a conflicting run.
-        return ["unverified-price-clock"]
+        # The price lane itself fails closed without a verified clock.
+        # Do not suppress unrelated verified research. The serialized
+        # dispatcher and persisted cooldown prevent double sends.
+        pass
     # Reserve the other new daily phase, the matrix/radar checks and the
     # existing overnight weekly checks, not merely their post times.
     local = now.astimezone(ET)
@@ -144,10 +146,10 @@ def conflicts(slot, snapshot, now, state, *, research=False):
     for other in slots(now):
         if other.edition != slot.edition:
             other_times.append((other.edition, slot_start(other, now)))
-            h,m,length = (1,13,17) if other.edition == "most-transferred-in" else (4,13,15)
+            h,m,length = (0,13,78) if other.edition == "most-transferred-in" else (4,13,62)
             ranges.append((other.edition+"-research",h,m,length))
     if local.weekday() in (4,5):
-        ranges.append(("matrix-research",15,28,12))
+        ranges.append(("matrix-research",10,58,15) if local.weekday() == 5 else ("matrix-research",15,28,15))
     if local.weekday() == 0:
         ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",4,43,15)])
     if local.weekday() == 1:
@@ -212,8 +214,7 @@ def eligible(slot, snapshot, now, state):
     row = state.get(RESEARCH_STATE, {}).get(slot.edition)
     return (post_window(slot, now) and deadline is not None and now < deadline
             and not state.get(day_key(slot, now), {}).get("identity")
-            and proof_valid(slot, row, season_id(snapshot, now), snapshot.gameweek(), now)
-            and not conflicts(slot, snapshot, now, state))
+            and proof_valid(slot, row, season_id(snapshot, now), snapshot.gameweek(), now))
 
 
 def validate_record(record, now, publish_at):

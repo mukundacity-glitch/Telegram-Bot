@@ -26,12 +26,12 @@ ET = ZoneInfo('America/New_York')
 def rotation_due(now):
     """Friday 20:00 ET, using the existing Friday rotation publication slot."""
     local = now.astimezone(ET)
-    return local.weekday() == 4 and (20, 0) <= (local.hour, local.minute) < (20, 15)
+    return local.weekday() == 4 and (20, 0) <= (local.hour, local.minute) < (20, 30)
 
 
 def rotation_research_due(now):
     local = now.astimezone(ET)
-    return local.weekday() == 4 and (15, 28) <= (local.hour, local.minute) < (15, 40)
+    return local.weekday() == 4 and (15, 28) <= (local.hour, local.minute) < (17, 0)
 
 
 def rotation_research_valid(snapshot, now, state):
@@ -52,11 +52,18 @@ def prepare_rotation_research(snapshot, now, *, clock=None):
         return False
     from .rotation_planner import build_rotation_plan
     from .autonomous_schedule import season_id
-    plan = build_rotation_plan(snapshot, now)
     state = _read(READY)
+    post = now.astimezone(ET).replace(hour=20, minute=0, second=0, microsecond=0)
+    if rotation_research_valid(snapshot, post, state):
+        return False
+    plan = build_rotation_plan(snapshot, now)
+    checked = clock() if clock else now
+    from .research_gap import verified_gap
+    if not verified_gap(checked.isoformat(), post):
+        return False
     state.update(initialized=True, research={
         'date': now.astimezone(ET).date().isoformat(), 'gw': plan.gameweek,
-        'season': season_id(snapshot, now), 'checked_at': (clock() if clock else now).isoformat(),
+        'season': season_id(snapshot, now), 'checked_at': checked.isoformat(),
         'club_ids': [club['id'] for club in plan.clubs],
     })
     save_journal(READY, state)
