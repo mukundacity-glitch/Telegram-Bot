@@ -233,3 +233,32 @@ def test_observed_settlement_is_bounded_by_real_snapshots(world):
     observed=state[SETTLEMENT_KEY]
     assert observed["last_before"]==before.isoformat() and observed["first_after"]==after.isoformat()
     assert valid_settlement(observed,season_id(s,after),after)
+
+
+def test_alternate_existing_heartbeat_when_half_hours_are_occupied(world, monkeypatch):
+    from vortex import autonomous_schedule, schedule, daily_cutover
+    from vortex.autonomous_schedule import Slot, ET
+    from vortex.price_prediction_board import price_schedule
+    s, _, _, _ = world
+    now=datetime(2026,12,2,2,43,tzinfo=ET)
+    update=now.replace(hour=8,minute=13)
+    monkeypatch.setattr(autonomous_schedule,'SLOTS',(
+        Slot('existing','previous',5,28),Slot('existing','next',7,13)))
+    monkeypatch.setattr(schedule,'SLOT_HOURS',{})
+    monkeypatch.setattr(daily_cutover,'slots',lambda *_: ())
+    monkeypatch.setattr(autonomous_schedule,'special_triggers',lambda *_: [])
+    research,post,conflicts=price_schedule(s,now,update,{})
+    assert research==now
+    assert post==now.replace(hour=6,minute=13)
+    assert conflicts
+
+
+def test_delayed_price_research_cannot_weaken_three_hour_proof():
+    from vortex.price_prediction_board import price_research_window
+    from vortex.autonomous_schedule import ET
+    start=datetime(2026,12,2,2,43,tzinfo=ET)
+    post=start.replace(hour=10,minute=30)
+    assert price_research_window(start+timedelta(hours=2),start,post)
+    assert price_research_window(post-timedelta(hours=3),start,post)
+    assert not price_research_window(post-timedelta(hours=3)+timedelta(seconds=1),start,post)
+    assert not price_research_window(start-timedelta(seconds=1),start,post)
