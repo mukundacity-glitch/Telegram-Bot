@@ -149,30 +149,32 @@ def execute(jobs,state,root,handler,*,clock=now_utc,preview=False):
             error_type = type(exc).__name__
             if not preview:
                 state.setdefault("pending", {})[job["key"]] = {**job, "last_error": error_type}
-            reason = "missing_odds_api_key" if isinstance(exc, MissingMarketAuthorization) else "generation_failed"
+            reason = "generation_failed"
             results.append({**job,"status":"retry_required","error_type":error_type,"reason":reason})
             print(f"Draft incomplete: {kind} GW{job['gameweek']} — {reason} ({error_type})", flush=True)
     return results
 
 
-class MissingMarketAuthorization(ValueError):
-    """Required market source is not configured for this environment."""
-
-
 def handlers(snapshot, *, preview=False, state=None):
     markets={}
     def market(gw):
-        if not os.environ.get("ODDS_API_KEY", "").strip():
-            raise MissingMarketAuthorization("ODDS_API_KEY required for verified market reports")
         if gw not in markets:
-            from src.projected_goals import resolve_projection_rows
+            from src.projected_goals import market_rows
+            from src.market_odds import fetch_market_odds
+            from src.native_forecasts import model_rows
+            import requests
             chosen=for_event(snapshot,gw)
-            actual,rows,stamp,source=resolve_projection_rows(chosen,now_utc())
+            if os.environ.get("ODDS_API_KEY", "").strip():
+                try:
+                    actual,rows,stamp=market_rows(chosen,fetch_market_odds(),now_utc())
+                    source="The Odds API"
+                except (ValueError,RuntimeError,requests.RequestException):
+                    actual,rows,stamp,source=model_rows(chosen,now_utc())
+            else:
+                actual,rows,stamp,source=model_rows(chosen,now_utc())
             if actual!=gw:
-                raise ValueError("Market gameweek mismatch")
-            if source!="The Odds API":
-                raise ValueError("Solio fallback available only for internal review; public graphic not supported")
-            markets[gw]=(rows,stamp)
+                raise ValueError("Projection gameweek mismatch")
+            markets[gw]=(rows,stamp,source)
         return markets[gw]
 
     def run(job,directory):
@@ -197,9 +199,9 @@ def handlers(snapshot, *, preview=False, state=None):
             return {"press_report_verified": result.get("press_release_eligible") is True}
         elif kind.startswith("projected_"):
             from src.rendering.projected_goals import caption, clean_sheet_cell, goals_cell, render
-            rows,stamp=market(gw)
-            render(rows,gw,stamp,directory/"projected.png")
-            (directory/"caption.txt").write_text(caption(rows,gw,stamp),encoding="utf-8")
+            rows,stamp,source=market(gw)
+            render(rows,gw,stamp,directory/"projected.png",source=source)
+            (directory/"caption.txt").write_text(caption(rows,gw,stamp,source=source),encoding="utf-8")
             facts = sorted((row["team"]["id"], row.get("fixture") or 0,
                             clean_sheet_cell(row["cs"])[0] if row["opponent"] is not None else "",
                             goals_cell(row["goals"])[0] if row["opponent"] is not None else "")
@@ -208,7 +210,7 @@ def handlers(snapshot, *, preview=False, state=None):
         elif kind=="players":
             from src.players_to_consider import fetch_history,build_forecasts,select,caption
             from src.rendering.players_to_consider import render,player_asset
-            rows,stamp=market(gw)
+            rows,stamp,source=market(gw)
             eligible=[p["id"] for p in snapshot["bootstrap"]["elements"]
                       if p.get("status")=="a" and p.get("element_type") in (2,3,4)
                       and p.get("minutes",0)>=240 and p.get("chance_of_playing_next_round") in (None,100)]
@@ -221,14 +223,14 @@ def handlers(snapshot, *, preview=False, state=None):
                     except ValueError:
                         continue
             checked=now_utc()
-            if checked-stamp>timedelta(minutes=30):
+            if checked-stamp>timedelta(minutes=30 if source=="The Odds API" else 180):
                 raise ValueError("Market odds expired during history check")
             forecast=build_forecasts(chosen,evidence,rows,checked)
             actual,picks=select(chosen,evidence,forecast,rows,checked)
             if actual!=gw:
                 raise ValueError("Player gameweek mismatch")
             render(picks,gw,directory/"players.png",portrait_loader=lambda code:player_asset(code,official=True))
-            (directory/"caption.txt").write_text(caption(gw,picks),encoding="utf-8")
+            (directory/"caption.txt").write_text(caption(gw,picks,source=source),encoding="utf-8")
         elif kind.startswith("availability_"):
             from src.availability_roundup import build_roundup,caption,audit_text
             from src.rendering.availability_roundup import render
