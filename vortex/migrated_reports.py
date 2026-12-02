@@ -61,8 +61,9 @@ def persist():
                    cwd=ROOT, check=True, timeout=120)
 
 
-def run(now=None, *, client=None):
-    now = now or datetime.now(timezone.utc)
+def run(now=None, *, client=None, clock=None):
+    clock = clock or (lambda: datetime.now(timezone.utc))
+    now = now or clock()
     if os.getenv("FPL_MIGRATED_REPORTS_ENABLED") != "true":
         return 0
     if os.getenv("GITHUB_REF") != "refs/heads/main" or os.getenv("GITHUB_EVENT_NAME") != "schedule":
@@ -75,9 +76,9 @@ def run(now=None, *, client=None):
     for path in QUEUE.glob("*/receipt.json"):
         row = json.loads(path.read_text())
         if datetime.fromisoformat(row["due"]) <= now < datetime.fromisoformat(row["expires"]):
-            if row["key"] not in prior and not any(
-                old.get("content_key") == row["content_key"] for old in prior.values()
-            ):
+            if not any(old.get("status") != "rejected" and
+                       (identity == row["key"] or old.get("content_key") == row["content_key"])
+                       for identity, old in prior.items()):
                 rows.append((row["due"], row["key"], path.parent, row))
     if not rows:
         return 0
@@ -85,7 +86,7 @@ def run(now=None, *, client=None):
     images, caption = verified_files(folder, row)
     client = client or TelegramClient()
     client.verify_destination()
-    now = datetime.now(timezone.utc)
+    now = clock()
     if not gap_available(report, now) or now >= datetime.fromisoformat(row["expires"]):
         return 0
     # Commit a pre-send fence before any external write. A crash or ambiguous
@@ -114,12 +115,21 @@ def run(now=None, *, client=None):
         if len(ids) != len(images) or any(type(i) is not int or i <= 0 for i in ids):
             raise RuntimeError("Telegram delivery receipt incomplete")
         prior[key].update(status="confirmed", telegram_message_ids=ids, delivered=True,
-                          telegram_message_id=ids[0], telegram_delivered_at=datetime.now(timezone.utc).isoformat())
+                          telegram_message_id=ids[0], telegram_delivered_at=clock().isoformat())
         save_journal(RECEIPTS, prior)
+    except Exception as exc:
+        # Retry only an explicit rejection. Network uncertainty or an invalid
+        # acknowledgement retains the pre-send fence for manual reconciliation.
+        if getattr(exc, "confirmed_rejection", False):
+            prior[key].update(status="rejected", failure_type=type(exc).__name__)
+            save_journal(RECEIPTS, prior)
+        else:
+            print("::error::Migrated Telegram acceptance uncertain; reconcile receipt before retrying.")
+        raise
     finally:
-        checkpoint(datetime.now(timezone.utc))
+        checkpoint(clock())
         persist()
-    print("Confirmed migrated Telegram report:", key)
+    print("Confirmed migrated Telegram report:", key, "Telegram message IDs:", ids)
     return 1
 
 
