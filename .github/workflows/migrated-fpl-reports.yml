@@ -69,6 +69,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY || secrets.THE_ODDS_API_KEY }}
           PYTHONPATH: ${{ github.workspace }}/.telegram-report-source
           WC_FH_SOURCE: ${{ github.workspace }}/.wc-fh-source
+          FPL_EDITORIAL_MODEL_URL: ${{ vars.FPL_EDITORIAL_MODEL_URL || '' }}
           FPL_MANAGER_ID: ${{ vars.FPL_MANAGER_ID || '145784' }}
           FPL_TELEGRAM_HANDLE: '@FPLVortexDailyBot'
           FPL_DISCORD_HANDLE: '@fplvortex'
@@ -80,7 +81,7 @@ jobs:
           SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
         run: |
           if [ -z "$ODDS_API_KEY" ]; then
-            echo "::warning::ODDS_API_KEY (or THE_ODDS_API_KEY) missing; projected_pre, projected_after and players require verified market odds. Other draft paths will still run."
+            echo "ODDS_API_KEY not configured; use existing verified VORTEX/FPL forecast pipeline with model attribution."
           fi
           if [ "$EVENT" != schedule ]; then
             python -m tools.draft_scheduler --preview-all --output-dir artifacts/migrated-reports
