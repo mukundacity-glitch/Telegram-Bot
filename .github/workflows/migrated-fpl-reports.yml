@@ -51,6 +51,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r .fpl-reports/requirements.txt -r .telegram-report-source/requirements.txt 'numpy>=2,<3' 'scipy>=1.14,<2'
+      - name: Run archived report and supplemental queue regression tests
+        if: github.event_name != 'schedule'
+        run: |
+          (cd .fpl-reports && python -m pytest -q)
+          python -m pytest -q tests/test_migrated_reports.py
       - name: Generate official-data reports without any publishing credentials
         working-directory: .fpl-reports
         env:
