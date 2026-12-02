@@ -1366,6 +1366,11 @@
     "identity": "chatgpt:2026-27:GW14:task1:form-minutes-targets:6973bcd90c2a7d3fd371",
     "status": "delivered"
   },
+  "2026-12-01-scouting-rotation.json": {
+    "at": "2026-12-02T00:50:07.160121+00:00",
+    "identity": "chatgpt:2026-27:GW14:task2:scouting-rotation:37f47eb5645315ff2a49",
+    "status": "delivered"
+  },
   "2026-12-01-start-bench-board.json": {
     "at": "2026-12-01T12:17:33.387608+00:00",
     "identity": "chatgpt:2026-27:GW13:task1:start-bench-board:344edb0c8dcbe5944030",
