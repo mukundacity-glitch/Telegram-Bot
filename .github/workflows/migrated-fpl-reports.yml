@@ -63,6 +63,12 @@ jobs:
         run: |
           (cd .fpl-reports && python -m pytest -q)
           python -m pytest -q tests/test_migrated_reports.py
+      - name: Verify existing Telegram destination without sending
+        if: github.event_name != 'schedule'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -c 'from vortex.telegram import TelegramClient; TelegramClient().verify_destination()'
       - name: Generate official-data reports without any publishing credentials
         working-directory: .fpl-reports
         env:
