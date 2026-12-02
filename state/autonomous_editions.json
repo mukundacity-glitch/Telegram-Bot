@@ -3571,6 +3571,22 @@
       705
     ]
   },
+  "2026-12-01:task2:tuesday-set-pieces": {
+    "at": "2026-12-02T01:36:30.247057+00:00",
+    "attempts": 1,
+    "caption_hashtags": 4,
+    "edition": "tuesday-set-pieces",
+    "file": "outbox/2026-12-01-tuesday-set-pieces.json",
+    "generated": true,
+    "identity": "chatgpt:2026-27:GW14:task2:tuesday-set-pieces:90a1bc60fe5ac737bb54",
+    "pages": 1,
+    "publisher_exit_code": 0,
+    "status": "delivered",
+    "task": "task2",
+    "telegram_message_ids": [
+      706
+    ]
+  },
   "2026-27:GW10:task1:captaincy-comparison": {
     "caption_hashtags": 4,
     "edition": "captaincy-comparison",
@@ -4100,7 +4116,7 @@
     ]
   },
   "_consecutive_cost_snapshot": {
-    "at": "2026-12-02T00:50:03.145551+00:00",
+    "at": "2026-12-02T01:35:09.719600+00:00",
     "deadline": "2026-12-03T00:00:00+00:00",
     "players": {
       "1": {
@@ -6923,7 +6939,7 @@
     "season": "2026-27"
   },
   "_price_ownership": {
-    "at": "2026-12-02T00:50:03.145551+00:00",
+    "at": "2026-12-02T01:35:09.719600+00:00",
     "players": {
       "101188": 0.0,
       "101282": 0.5,
@@ -7291,7 +7307,7 @@
       "477547": 0.0,
       "477555": 0.4,
       "480455": 2.2,
-      "480457": 2.5,
+      "480457": 2.6,
       "481283": 0.4,
       "481624": 0.1,
       "481655": 0.4,
@@ -7603,7 +7619,7 @@
     }
   },
   "_price_ownership_previous": {
-    "at": "2026-12-02T00:03:42.255119+00:00",
+    "at": "2026-12-02T00:50:03.145551+00:00",
     "players": {
       "101188": 0.0,
       "101282": 0.5,
@@ -7749,7 +7765,7 @@
       "215059": 0.5,
       "215136": 4.7,
       "215379": 3.6,
-      "215413": 6.7,
+      "215413": 6.8,
       "215711": 0.0,
       "216051": 1.1,
       "216055": 0.1,

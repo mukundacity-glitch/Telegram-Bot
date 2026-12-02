@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-02T00:50:04.837806+00:00",
-  "eastern_at": "2026-12-01T19:50:04.837806-05:00",
+  "at": "2026-12-02T01:36:30.247057+00:00",
+  "eastern_at": "2026-12-01T20:36:30.247057-05:00",
   "last_news_scan": "2026-12-01T10:31:21.912633+00:00",
   "new_posts": 1,
   "next_due": {
     "post": "positional-vulnerability",
-    "trigger": "2026-12-02T01:35:09.094528+00:00"
+    "trigger": "2026-12-02T02:21:34.531936+00:00"
   },
-  "next_telegram_at": "2026-12-02T01:35:09.094528+00:00",
+  "next_telegram_at": "2026-12-02T02:21:34.531936+00:00",
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -58,7 +58,7 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-02T07:43:00+00:00",
-    "source_updated_at": "2026-12-02T00:35:09.693322+00:00",
+    "source_updated_at": "2026-12-02T01:20:10.777479+00:00",
     "status": "waiting",
     "trigger": "2026-12-02T15:30:00+00:00",
     "update_at": "2026-12-03T00:00:00+00:00"

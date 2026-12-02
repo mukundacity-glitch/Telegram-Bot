@@ -3543,5 +3543,18 @@
     "telegram_message_id": 705,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-02T00:50:07.160121+00:00"
+  },
+  "chatgpt:2026-27:GW14:task2:tuesday-set-pieces:90a1bc60fe5ac737bb54:page1": {
+    "caption_sha256": "9bc16a534facd94a82ba3c2ae61dcf9d63877dda5e3c076db555fd316ab7596a",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_message_id": "1577498683858223115",
+    "gameweek": 14,
+    "source": "",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-02T01:36:34.532333+00:00",
+    "telegram_message_id": 706,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-02T01:36:32.377374+00:00"
   }
 }
