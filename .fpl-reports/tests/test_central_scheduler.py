@@ -138,3 +138,18 @@ def test_unchanged_price_observation_records_a_baseline_without_a_post(tmp_path)
     assert state["official_price"] == observation
     assert not list(tmp_path.rglob("*.png"))
     assert not list(tmp_path.rglob("*.txt"))
+
+
+def test_market_reports_fail_closed_with_explicit_missing_key(tmp_path, monkeypatch):
+    from tools.draft_scheduler import handlers
+    monkeypatch.delenv("ODDS_API_KEY", raising=False)
+    snapshot = {**fixture(), "next_gameweek": 14,
+                "fetched_at": datetime.now(timezone.utc).isoformat()}
+    jobs = [{"kind": kind, "key": f"preview:gw14:{kind}", "gameweek": 14,
+             "target": NOW.isoformat(), "cutoff": None}
+            for kind in ("projected_pre", "projected_after", "players")]
+    rows = execute(jobs, new_state(), tmp_path, handlers(snapshot, preview=True),
+                   clock=lambda: NOW, preview=True)
+    assert [row["reason"] for row in rows] == ["missing_odds_api_key"] * 3
+    assert all(row["status"] == "retry_required" for row in rows)
+    assert not list(tmp_path.rglob("*.png"))
