@@ -8,8 +8,8 @@ from .brand_footer import approved_sell_logo, approved_social_footer, verify_exa
 RESEARCH = Path(__file__).resolve().parents[1] / "state" / "weekly_position_research.json"
 
 def research_due(now):
-    local = now.astimezone(ET)
-    return local.weekday() == 0 and (3,13) <= (local.hour,local.minute) < (3,28)
+    from .legacy_research_gap import research_due as due
+    return due("goalkeeper-striker-watch", now)
 
 def publication_due(now):
     local = now.astimezone(ET)
@@ -37,7 +37,11 @@ def prepare_research(snapshot, now, *, clock=None):
         return False
     slot = next(s for s in SLOTS if s.edition == "goalkeeper-striker-watch")
     plan = build(slot, snapshot, now, evidence)
-    write_state(RESEARCH, {"at": (clock() if clock else now).isoformat(), "gw": plan.gw,
+    checked = clock() if clock else now
+    if not research_due(checked):
+        print("Weekly research finished after the mandatory advance-research cutoff; not eligible")
+        return False
+    write_state(RESEARCH, {"at": checked.isoformat(), "gw": plan.gw,
                            "completed": sorted(evidence.completed),
                            "history": {str(pid): rows for pid, rows in evidence.history.items() if rows},
                            "selected": [p["id"] for p in plan.players]})
