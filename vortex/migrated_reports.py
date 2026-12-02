@@ -1,0 +1,127 @@
+"""Supplemental verified reports, using the existing serialized Telegram publisher."""
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+from PIL import Image
+
+from .publishing_window import allowed
+from .telegram_spacing import GAP, blocked_until, checkpoint
+from .telegram import TelegramClient
+from .syndication import load_journal, save_journal
+
+ROOT = Path(__file__).resolve().parents[1]
+QUEUE = ROOT / ".fpl-reports" / "delivery_queue"
+RECEIPTS = ROOT / "state" / "migrated_report_deliveries.json"
+
+
+def verified_files(folder, row):
+    images, texts = [], []
+    for name, expected in sorted(row["hashes"].items()):
+        if Path(name).name != name:
+            raise ValueError("Unsafe report filename")
+        path = folder / name
+        if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError("Report hash mismatch")
+        if path.suffix == ".png":
+            if path.stat().st_size > 10_000_000:
+                raise ValueError("Report PNG too large for Telegram")
+            with Image.open(path) as image:
+                if image.format != "PNG" or sum(image.size) > 10000:
+                    raise ValueError("Invalid report PNG")
+                image.verify()
+            images.append(path)
+        elif path.suffix == ".txt":
+            texts.append(path.read_text(encoding="utf-8").strip())
+    caption = "\n\n".join(texts)
+    if not 1 <= len(images) <= 10 or not 1 <= len(caption) <= 1024:
+        raise ValueError("Incomplete Telegram graphic/caption")
+    return images, caption
+
+
+def gap_available(report, now):
+    if (not allowed(now) or blocked_until(now) or not report.get("queue_enumerated")
+            or report.get("posts_due") != 0 or report.get("source_error")
+            or report.get("status") != "no-new-verified-content"):
+        return False
+    stamp = datetime.fromisoformat(report["at"])
+    if not timedelta(0) <= now - stamp <= timedelta(minutes=10):
+        return False
+    upcoming = (report.get("next_due") or {}).get("trigger")
+    if not upcoming or datetime.fromisoformat(upcoming) < now + GAP + timedelta(minutes=5):
+        return False
+    # Do not consume a known daily research/publishing window as spare time.
+    return True
+
+
+def persist():
+    subprocess.run(["bash", ".github/scripts/persist-publishing-receipts.sh"],
+                   cwd=ROOT, check=True, timeout=120)
+
+
+def run(now=None, *, client=None):
+    now = now or datetime.now(timezone.utc)
+    if os.getenv("FPL_MIGRATED_REPORTS_ENABLED") != "true":
+        return 0
+    if os.getenv("GITHUB_REF") != "refs/heads/main" or os.getenv("GITHUB_EVENT_NAME") != "schedule":
+        return 0
+    report = load_journal(ROOT / "state" / "scheduled_dispatch_status.json")
+    if not gap_available(report, now):
+        return 0
+    prior = load_journal(RECEIPTS)
+    rows = []
+    for path in QUEUE.glob("*/receipt.json"):
+        row = json.loads(path.read_text())
+        if datetime.fromisoformat(row["due"]) <= now < datetime.fromisoformat(row["expires"]):
+            if row["key"] not in prior and not any(
+                old.get("content_key") == row["content_key"] for old in prior.values()
+            ):
+                rows.append((row["due"], row["key"], path.parent, row))
+    if not rows:
+        return 0
+    _, key, folder, row = min(rows)
+    images, caption = verified_files(folder, row)
+    client = client or TelegramClient()
+    client.verify_destination()
+    now = datetime.now(timezone.utc)
+    if not gap_available(report, now) or now >= datetime.fromisoformat(row["expires"]):
+        return 0
+    # Commit a pre-send fence before any external write. A crash or ambiguous
+    # response requires reconciliation, rather than a duplicate post.
+    prior[key] = {"status": "attempted", "content_key": row["content_key"], "timestamp": now.isoformat()}
+    save_journal(RECEIPTS, prior)
+    checkpoint(now, timedelta(minutes=5))
+    persist()
+    try:
+        # The shared client enforces the cooldown. We already reserved this
+        # exact slot under the existing single-publisher lock, so use its
+        # low-level guarded request without a second cooldown reservation.
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            files = {f"photo{i}": (image.name, stack.enter_context(image.open("rb")), "image/png")
+                     for i, image in enumerate(images)}
+            if len(images) == 1:
+                payload = client._request("sendPhoto", {"chat_id": client.chat_id, "caption": caption},
+                                          {"photo": files["photo0"]})
+                ids = [payload["result"]["message_id"]]
+            else:
+                media = [{"type": "photo", "media": f"attach://photo{i}",
+                          **({"caption": caption} if i == 0 else {})} for i in range(len(images))]
+                payload = client._request("sendMediaGroup", {"chat_id": client.chat_id, "media": json.dumps(media)}, files)
+                ids = [item["message_id"] for item in payload["result"]]
+        if len(ids) != len(images) or any(type(i) is not int or i <= 0 for i in ids):
+            raise RuntimeError("Telegram delivery receipt incomplete")
+        prior[key].update(status="confirmed", telegram_message_ids=ids, delivered=True,
+                          telegram_message_id=ids[0], telegram_delivered_at=datetime.now(timezone.utc).isoformat())
+        save_journal(RECEIPTS, prior)
+    finally:
+        checkpoint(datetime.now(timezone.utc))
+        persist()
+    print("Confirmed migrated Telegram report:", key)
+    return 1
+
+
+if __name__ == "__main__":
+    run()
