@@ -146,6 +146,14 @@ def valid_settlement(row, season, now):
         return False
 
 
+def price_research_window(checked, research_at, post_at):
+    """Accept a delayed read-only baseline only with the full three-hour lead."""
+    from .research_gap import MIN_RESEARCH_GAP
+    return (checked.tzinfo is not None and research_at.tzinfo is not None
+            and post_at.tzinfo is not None
+            and research_at <= checked <= post_at - MIN_RESEARCH_GAP)
+
+
 def research_evidence(snapshot, now, update, state, *, research_at=None, post_at=None):
     """Match verified advance research to the T-1 run; require at least three elapsed hours."""
     from .autonomous_schedule import season_id
@@ -158,7 +166,7 @@ def research_evidence(snapshot, now, update, state, *, research_at=None, post_at
         checked = datetime.fromisoformat(row["checked_at"])
         if row.get("research_at") != research_at.isoformat() or row.get("post_at") != post_at.isoformat():
             return None
-        if not research_at <= checked < research_at+PRICE_GRACE:
+        if not price_research_window(checked, research_at, post_at):
             return None
         from .research_gap import verified_gap
         if snapshot.fetched_at <= checked or not verified_gap(row['checked_at'], post_at) or not verified_gap(row['checked_at'], now):
@@ -235,6 +243,16 @@ def price_schedule(snapshot, now, update, state):
                 continue
             if not conflicts(candidate_check,post):
                 return candidate_check,post,original
+    # Keep all existing fixed slots and the previously preferred half-hour
+    # fallback unchanged. If none fits, use another already-configured hourly
+    # heartbeat (13/28/43/58), not a new cron or a shortened cooldown.
+    for hour in range(day.hour,-1,-1):
+        for minute in (58,43,28,13):
+            post=day.replace(hour=hour,minute=minute,second=0,microsecond=0)
+            if not allowed(post) or post>=preferred or post.astimezone(timezone.utc)-candidate_check.astimezone(timezone.utc) < timedelta(hours=3,minutes=15):
+                continue
+            if not conflicts(candidate_check,post):
+                return candidate_check,post,original
     return None,None,original
 
 
@@ -265,11 +283,12 @@ def opportunity(snapshot, now, state):
         return None, {**info, "status":"closed"}
     if now >= trigger+PRICE_GRACE:
         return None, {**info, "status":"skipped-schedule-conflict" if conflicts else "missed-window"}
-    if research_at <= now < research_at+PRICE_GRACE:
+    checked = max(now, snapshot.fetched_at)
+    if price_research_window(checked, research_at, trigger):
         prior = state.get(RESEARCH_KEY,{})
         if prior.get("update_at") != update.isoformat() or prior.get("post_at") != trigger.isoformat() or prior.get("gw") != snapshot.gameweek() or prior.get("season") != season:
             state[RESEARCH_KEY] = {"update_at":update.isoformat(),"gw":snapshot.gameweek(),
-                                   "season":season,"checked_at":max(now,snapshot.fetched_at).isoformat(),
+                                   "season":season,"checked_at":checked.isoformat(),
                                    "fetched_at":snapshot.fetched_at.isoformat(),"players":price_observation(snapshot),
                                    "research_at":research_at.isoformat(),"post_at":trigger.isoformat()}
         return None, {**info,"status":"research-verified"}
