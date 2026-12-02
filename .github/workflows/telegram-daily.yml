@@ -199,7 +199,7 @@ jobs:
                 # Existing scheduled content always runs first. Imported reports
                 # may only use a genuinely spare slot under this same lock.
                 if [ "$FPL_MIGRATED_REPORTS_ENABLED" = 'true' ]; then
-                  python -m vortex.migrated_reports || result=$?
+                  python -m vortex.migrated_reports --started-at "$started" || result=$?
                 fi
               else
                 result=$?
