@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "feeds": [],
+  "social_feeds": [],
+  "official_discovery": {
+    "enabled": false,
+    "domains_per_query": 0,
+    "max_entries": 0,
+    "lookback_days": 0,
+    "query_terms": []
+  }
+}

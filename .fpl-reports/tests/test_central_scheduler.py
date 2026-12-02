@@ -1,0 +1,140 @@
+from datetime import datetime,timedelta,timezone
+from PIL import Image
+
+from src.central_scheduler import new_state,observe,plan
+from tools.draft_scheduler import execute
+
+NOW=datetime(2026,12,4,17,tzinfo=timezone.utc)
+DEADLINE=NOW+timedelta(hours=18)
+FIRST_KICKOFF=DEADLINE+timedelta(minutes=90)
+
+
+def fixture():
+    return {"bootstrap":{"events":[{"id":1,"deadline_time":"2026-08-21T17:30:00Z"},
+        {"id":13,"deadline_time":(NOW-timedelta(days=4)).isoformat(),"finished":True},
+        {"id":14,"deadline_time":DEADLINE.isoformat()}],"elements":[]},
+        "fixtures":[{"event":13,"team_h":1,"team_a":2,"finished":True},
+                    {"event":14,"team_h":1,"team_a":2,"finished":False,
+                     "kickoff_time":FIRST_KICKOFF.isoformat()}]}
+
+
+def test_pre_deadline_jobs_and_catchup():
+    state=new_state()
+    snapshot=fixture()
+    jobs=plan(snapshot,state,NOW)
+    assert [j["kind"] for j in jobs[:3]]==["press","projected_pre","players"]
+    state["done"][jobs[0]["key"]]={}
+    assert "press" not in [j["kind"] for j in plan(snapshot,state,NOW)]
+    assert "players" in [j["kind"] for j in plan(snapshot,state,DEADLINE-timedelta(minutes=3))]
+    assert not any(j["kind"] in {"press","projected_pre","players"} for j in plan(snapshot,state,DEADLINE))
+
+
+def test_post_completion_and_pre_kickoff_slots():
+    state=new_state()
+    snapshot=fixture()
+    observe(snapshot,state,NOW-timedelta(hours=6))
+    kinds=[j["kind"] for j in plan(snapshot,state,NOW)]
+    assert all(k in kinds for k in ("availability_after","availability_28h","projected_after"))
+    assert "xgi" not in kinds
+    assert len(state["observed_finished"])==1
+    observe(snapshot,state,NOW)
+    assert list(state["observed_finished"].values())==[(NOW-timedelta(hours=6)).isoformat()]
+
+
+def test_availability_starts_24_hours_before_earliest_official_kickoff():
+    snapshot = fixture()
+    snapshot["fixtures"].insert(0, {**snapshot["fixtures"][-1],
+        "kickoff_time": (FIRST_KICKOFF + timedelta(days=1)).isoformat()})
+    target = FIRST_KICKOFF - timedelta(hours=24)
+    state = new_state()
+
+    def pre_kickoff_jobs(at):
+        return [job for job in plan(snapshot, state, at) if job["kind"] == "availability_28h"]
+
+    assert not pre_kickoff_jobs(target - timedelta(minutes=1))
+    job, = pre_kickoff_jobs(target)
+    assert job["target"] == target.isoformat()
+    assert job["cutoff"] == DEADLINE.isoformat()
+    state["done"][job["key"]] = {}
+    assert not pre_kickoff_jobs(target + timedelta(minutes=5))
+
+
+def test_missing_kickoff_holds_only_the_pre_kickoff_edition():
+    snapshot = fixture()
+    del snapshot["fixtures"][-1]["kickoff_time"]
+    kinds = {job["kind"] for job in plan(snapshot, new_state(), NOW)}
+    assert "availability_28h" not in kinds
+    assert "press" in kinds
+
+
+def test_wednesday_editorial_uses_updated_availability_window():
+    now = datetime(2026, 12, 9, 19, 45, tzinfo=timezone.utc)
+    snapshot = fixture()
+    deadline = now + timedelta(hours=27, minutes=45)
+    snapshot["bootstrap"]["events"][-1]["deadline_time"] = deadline.isoformat()
+    snapshot["fixtures"][-1]["kickoff_time"] = (deadline + timedelta(minutes=90)).isoformat()
+    kinds = {job["kind"] for job in plan(snapshot, new_state(), now)}
+    assert "six_differentials" in kinds
+    assert "availability_28h" not in kinds
+
+
+def test_failed_press_does_not_block_other_drafts(tmp_path):
+    state=new_state()
+    jobs=plan(fixture(),state,NOW,preview=True)
+    def handler(job,directory):
+        if job["kind"]=="press":
+            raise ValueError("news not available")
+        Image.new("RGB",(400,400),"white").save(directory/"graphic.png")
+        (directory/"caption.txt").write_text("Verified draft")
+    results=execute(jobs,state,tmp_path,handler,clock=lambda:NOW)
+    assert [r["status"] for r in results]==["retry_required","generated","generated"]
+    assert not state["done"]
+    assert all(state["pending"][job["key"]]["last_error"] == "awaiting_verified_press_report"
+               for job in jobs[1:])
+
+
+def test_official_news_can_trigger_earlier_than_estimate():
+    state=new_state()
+    snapshot=fixture()
+    before=NOW-timedelta(hours=5)
+    snapshot["bootstrap"]["elements"]=[{"team":i,"news":"Official update","news_added":before.isoformat()} for i in (1,2)]
+    assert "press" in [j["kind"] for j in plan(snapshot,state,before)]
+
+
+def test_simultaneous_editions_coalesce(tmp_path):
+    state=new_state()
+    snapshot=fixture()
+    observe(snapshot,state,NOW-timedelta(hours=6))
+    jobs=[j for j in plan(snapshot,state,NOW) if j["kind"].startswith("availability_")]
+    def handler(job,directory):
+        Image.new("RGB",(400,400),"white").save(directory/"graphic.png")
+        (directory/"caption.txt").write_text("Verified draft")
+    assert [r["status"] for r in execute(jobs,state,tmp_path,handler,clock=lambda:NOW)]==["generated","coalesced"]
+
+
+def test_only_one_price_slot_at_1930_eastern_in_summer_and_winter():
+    for slot in (datetime(2026, 9, 4, 23, 30, tzinfo=timezone.utc),
+                 datetime(2026, 12, 5, 0, 30, tzinfo=timezone.utc)):
+        state = new_state()
+        price_jobs = lambda at: [job for job in plan(fixture(), state, at) if job["kind"] == "price"]
+        assert not price_jobs(slot - timedelta(minutes=30))
+        assert not price_jobs(slot - timedelta(minutes=10))
+        assert len(price_jobs(slot)) == 1
+        assert not price_jobs(slot + timedelta(minutes=20))
+        state["done"][price_jobs(slot)[0]["key"]] = {}
+        assert not price_jobs(slot + timedelta(minutes=15))
+
+
+def test_unchanged_price_observation_records_a_baseline_without_a_post(tmp_path):
+    state = new_state()
+    slot = datetime(2026, 12, 5, 0, 30, tzinfo=timezone.utc)
+    job = next(j for j in plan(fixture(), state, slot) if j["kind"] == "price")
+    observation = {"price_snapshot": {"1": {"now_cost": 56}}}
+    handler = lambda job, directory: {"changed": False, "comparable": True, "observation": observation}
+
+    results = execute([job], state, tmp_path, handler, clock=lambda: slot)
+
+    assert results[0]["status"] == "unchanged"
+    assert state["official_price"] == observation
+    assert not list(tmp_path.rglob("*.png"))
+    assert not list(tmp_path.rglob("*.txt"))
