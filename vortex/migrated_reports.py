@@ -41,12 +41,18 @@ def verified_files(folder, row):
     return images, caption
 
 
-def gap_available(report, now):
+def gap_available(report, now, started_at=None):
     if (not allowed(now) or blocked_until(now) or not report.get("queue_enumerated")
-            or report.get("posts_due") != 0 or report.get("source_error")
+            or report.get("posts_due") != report.get("posts_processed", 0)
+            or report.get("queue_items_unprocessed", 0) != 0
+            or report.get("new_posts") or report.get("posts_generated")
+            or report.get("posts_failed") or report.get("posts_retry_pending")
+            or report.get("source_error")
             or report.get("status") != "no-new-verified-content"):
         return False
     stamp = datetime.fromisoformat(report["at"])
+    if started_at is not None and stamp < started_at:
+        return False
     if not timedelta(0) <= now - stamp <= timedelta(minutes=10):
         return False
     upcoming = (report.get("next_due") or {}).get("trigger")
@@ -61,7 +67,7 @@ def persist():
                    cwd=ROOT, check=True, timeout=120)
 
 
-def run(now=None, *, client=None, clock=None):
+def run(now=None, *, client=None, clock=None, started_at=None):
     clock = clock or (lambda: datetime.now(timezone.utc))
     now = now or clock()
     if os.getenv("FPL_MIGRATED_REPORTS_ENABLED") != "true":
@@ -74,7 +80,7 @@ def run(now=None, *, client=None, clock=None):
     report = json.loads(report_path.read_text(encoding="utf-8"))
     if not isinstance(report, dict):
         raise RuntimeError("Invalid scheduled dispatch report; refusing unsafe delivery")
-    if not gap_available(report, now):
+    if not gap_available(report, now, started_at):
         return 0
     prior = load_journal(RECEIPTS)
     rows = []
@@ -84,15 +90,15 @@ def run(now=None, *, client=None, clock=None):
             if not any(old.get("status") != "rejected" and
                        (identity == row["key"] or old.get("content_key") == row["content_key"])
                        for identity, old in prior.items()):
-                rows.append((row["due"], row["key"], path.parent, row))
+                rows.append((row["expires"], row["due"], row["key"], path.parent, row))
     if not rows:
         return 0
-    _, key, folder, row = min(rows)
+    _, _, key, folder, row = min(rows)
     images, caption = verified_files(folder, row)
     client = client or TelegramClient()
     client.verify_destination()
     now = clock()
-    if not gap_available(report, now) or now >= datetime.fromisoformat(row["expires"]):
+    if not gap_available(report, now, started_at) or now >= datetime.fromisoformat(row["expires"]):
         return 0
     # Commit a pre-send fence before any external write. A crash or ambiguous
     # response requires reconciliation, rather than a duplicate post.
@@ -139,4 +145,9 @@ def run(now=None, *, client=None, clock=None):
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--started-at", type=int, required=True,
+                        help="Start of the current serialized native dispatch pass")
+    args = parser.parse_args()
+    run(started_at=datetime.fromtimestamp(args.started_at, timezone.utc))
