@@ -7,7 +7,11 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/migrate-x-report-scheduler]
-    paths: ['.github/workflows/migrated-fpl-reports.yml']
+    paths:
+      - '.github/workflows/migrated-fpl-reports.yml'
+      - '.fpl-reports/**'
+      - 'vortex/migrated_reports.py'
+      - 'tests/test_migrated_reports.py'
   pull_request:
     paths:
       - '.fpl-reports/**'
@@ -75,6 +79,9 @@ jobs:
           EVENT: ${{ github.event_name }}
           SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
         run: |
+          if [ -z "$ODDS_API_KEY" ]; then
+            echo "::warning::ODDS_API_KEY (or THE_ODDS_API_KEY) missing; projected_pre, projected_after and players require verified market odds. Other draft paths will still run."
+          fi
           if [ "$EVENT" != schedule ]; then
             python -m tools.draft_scheduler --preview-all --output-dir artifacts/migrated-reports
             python -m tools.audit_draft_artifacts artifacts/migrated-reports
