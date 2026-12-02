@@ -527,7 +527,18 @@ def prepare_weekly_research(snapshot, now, *, clock=None):
     return False, failed
 
 
+def protected_research_due(now):
+    from .daily_cutover import slots as daily_slots, research_window
+    from .autonomous_schedule import radar_research_due, fdr_phase
+    from .unified_runner import rotation_research_due
+    return (any(research_window(slot, now) for slot in daily_slots(now))
+            or radar_research_due(now) or rotation_research_due(now)
+            or fdr_phase(now) == 'research')
+
+
 def weekly_catchup_safe(report, now):
+    if protected_research_due(now):
+        return False
     # During an active publishing day, only use an idle pass or an established
     # cooldown. Never preempt an existing edition or a dedicated research pass.
     if report.get('status') == 'deferred-telegram-spacing':
@@ -572,7 +583,7 @@ def main():
                 return 0
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
-            if not allowed(now):
+            if not allowed(now) and not protected_research_due(now):
                 prepared, failed = prepare_weekly_research(snapshot, now)
                 if prepared:
                     record_price_ownership(snapshot, read_state(STATE_FILE))
