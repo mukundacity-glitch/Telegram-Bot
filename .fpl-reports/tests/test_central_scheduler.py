@@ -140,16 +140,28 @@ def test_unchanged_price_observation_records_a_baseline_without_a_post(tmp_path)
     assert not list(tmp_path.rglob("*.txt"))
 
 
-def test_market_reports_fail_closed_with_explicit_missing_key(tmp_path, monkeypatch):
+def test_market_jobs_use_existing_model_without_key(tmp_path, monkeypatch):
     from tools.draft_scheduler import handlers
+    from src import native_forecasts
+    from src.rendering import projected_goals
     monkeypatch.delenv("ODDS_API_KEY", raising=False)
-    snapshot = {**fixture(), "next_gameweek": 14,
-                "fetched_at": datetime.now(timezone.utc).isoformat()}
-    jobs = [{"kind": kind, "key": f"preview:gw14:{kind}", "gameweek": 14,
-             "target": NOW.isoformat(), "cutoff": None}
-            for kind in ("projected_pre", "projected_after", "players")]
-    rows = execute(jobs, new_state(), tmp_path, handlers(snapshot, preview=True),
-                   clock=lambda: NOW, preview=True)
-    assert [row["reason"] for row in rows] == ["missing_odds_api_key"] * 3
-    assert all(row["status"] == "retry_required" for row in rows)
-    assert not list(tmp_path.rglob("*.png"))
+    current = datetime.now(timezone.utc)
+    snapshot = {**fixture(), "next_gameweek": 14, "fetched_at": current.isoformat()}
+    calls = []
+    def native(chosen, now):
+        calls.append(chosen["next_gameweek"])
+        return 14, [{"team": {"id":1,"short_name":"AAA"}, "opponent":{"id":2},
+                     "fixture":1,"goals":1.4,"cs":.3}], current, "VORTEX model"
+    monkeypatch.setattr(native_forecasts, "model_rows", native)
+    def render(rows, gw, stamp, path, *, source):
+        assert source == "VORTEX model"
+        Image.new("RGB",(1080,1920)).save(path)
+    monkeypatch.setattr(projected_goals, "render", render)
+    run = handlers(snapshot, preview=True)
+    for kind in ("projected_pre","projected_after"):
+        folder = tmp_path/kind
+        folder.mkdir()
+        run({"kind":kind,"gameweek":14}, folder)
+        assert "VORTEX model" in (folder/"caption.txt").read_text()
+        assert "LIVE MARKET ODDS" not in (folder/"caption.txt").read_text()
+    assert calls == [14]
