@@ -105,3 +105,16 @@ def test_confirmed_rejection_can_retry(prepared_delivery):
     client._request.side_effect=None
     client._request.return_value={"result":{"message_id":124}}
     assert m.run(now,client=client,clock=lambda:now)==1
+
+
+def test_idle_news_check_can_release_spare_slot_but_stale_pass_cannot(monkeypatch):
+    now=datetime(2026,12,2,17,tzinfo=timezone.utc)
+    monkeypatch.setattr(m,"blocked_until",lambda now:None)
+    report={"queue_enumerated":True,"posts_due":1,"posts_processed":1,
+            "queue_items_unprocessed":0,"new_posts":0,"posts_generated":0,
+            "status":"no-new-verified-content","at":now.isoformat(),
+            "next_due":{"trigger":(now+timedelta(hours=1)).isoformat()}}
+    assert m.gap_available(report,now,now)
+    assert not m.gap_available(report,now+timedelta(seconds=1),now+timedelta(seconds=1))
+    assert not m.gap_available({**report,"posts_retry_pending":1},now,now)
+    assert not m.gap_available({**report,"queue_items_unprocessed":1},now,now)
