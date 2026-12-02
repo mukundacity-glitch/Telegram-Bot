@@ -1,0 +1,312 @@
+{
+  "task": "task2",
+  "edition": "chip-strategy",
+  "season": "2026-27",
+  "gameweek": 14,
+  "title": "FPL CHIP STRATEGY",
+  "caption": "🏆 FPL CHIP STRATEGY | GW14–18 · 01 Dec 2026\nBench Boost GW17 +12.0 xPts if all four start • Wildcard GW15 +8.9 xPts\nFree Hit GW14 +10.5 xPts • Triple Captain GW16 +6.0 xPts\nCheck your chips and squad first. Estimates use a £100m reference squad.\n#FPL #GW14 #FPLChips #FPLVORTEX",
+  "facts": {
+    "players": [],
+    "edition": "chip-strategy",
+    "extra": {
+      "weeks": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "span": "GW14–18",
+      "rows": {
+        "bboost": [
+          {
+            "gw": 14,
+            "xpts": 9.16,
+            "detail": "3/4 regular bench starters. Confirm all four can play.",
+            "player_id": null,
+            "conditional": true
+          },
+          {
+            "gw": 15,
+            "xpts": 10.58,
+            "detail": "3/4 regular bench starters. Confirm all four can play.",
+            "player_id": null,
+            "conditional": true
+          },
+          {
+            "gw": 16,
+            "xpts": 11.54,
+            "detail": "3/4 regular bench starters. Confirm all four can play.",
+            "player_id": null,
+            "conditional": true
+          },
+          {
+            "gw": 17,
+            "xpts": 11.98,
+            "detail": "3/4 regular bench starters. Confirm all four can play.",
+            "player_id": null,
+            "conditional": true
+          },
+          {
+            "gw": 18,
+            "xpts": 11.59,
+            "detail": "3/4 regular bench starters. Confirm all four can play.",
+            "player_id": null,
+            "conditional": true
+          }
+        ],
+        "wildcard": [
+          {
+            "gw": 14,
+            "xpts": 17.69,
+            "detail": "Permanent rebuild, with gain measured through GW18.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 15,
+            "xpts": 8.93,
+            "detail": "Permanent rebuild, with gain measured through GW18.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 16,
+            "xpts": 5.95,
+            "detail": "Permanent rebuild, with gain measured through GW18.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 17,
+            "xpts": 2.86,
+            "detail": "Permanent rebuild, with gain measured through GW18.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 18,
+            "xpts": 1.4,
+            "detail": "Permanent rebuild, with gain measured through GW18.",
+            "player_id": null,
+            "conditional": false
+          }
+        ],
+        "freehit": [
+          {
+            "gw": 14,
+            "xpts": 10.46,
+            "detail": "One-week rebuild. Squad reverts next GW.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 15,
+            "xpts": 3.99,
+            "detail": "One-week rebuild. Squad reverts next GW.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 16,
+            "xpts": 3.61,
+            "detail": "One-week rebuild. Squad reverts next GW.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 17,
+            "xpts": 1.69,
+            "detail": "One-week rebuild. Squad reverts next GW.",
+            "player_id": null,
+            "conditional": false
+          },
+          {
+            "gw": 18,
+            "xpts": 1.4,
+            "detail": "One-week rebuild. Squad reverts next GW.",
+            "player_id": null,
+            "conditional": false
+          }
+        ],
+        "3xc": [
+          {
+            "gw": 14,
+            "xpts": 5.92,
+            "detail": "Wirtz vs CHE (A) • best captain in reference XI",
+            "player_id": 366,
+            "conditional": false
+          },
+          {
+            "gw": 15,
+            "xpts": 5.8,
+            "detail": "Wirtz vs LEE (H) • best captain in reference XI",
+            "player_id": 366,
+            "conditional": false
+          },
+          {
+            "gw": 16,
+            "xpts": 6.01,
+            "detail": "Tavernier vs COV (H) • best captain in reference XI",
+            "player_id": 68,
+            "conditional": false
+          },
+          {
+            "gw": 17,
+            "xpts": 5.96,
+            "detail": "Wirtz vs HUL (A) • best captain in reference XI",
+            "player_id": 366,
+            "conditional": false
+          },
+          {
+            "gw": 18,
+            "xpts": 5.5,
+            "detail": "Tavernier vs CRY (A) • best captain in reference XI",
+            "player_id": 68,
+            "conditional": false
+          }
+        ]
+      },
+      "cards": {
+        "bboost": {
+          "pick": {
+            "gw": 17,
+            "xpts": 11.98,
+            "detail": "3/4 regular bench starters. Confirm all four can play.",
+            "player_id": null,
+            "conditional": true
+          },
+          "peak": {
+            "gw": 17,
+            "xpts": 11.98,
+            "detail": "3/4 regular bench starters. Confirm all four can play.",
+            "player_id": null,
+            "conditional": true
+          },
+          "usage": 25.4,
+          "through": 12,
+          "expires": 19
+        },
+        "wildcard": {
+          "pick": {
+            "gw": 15,
+            "xpts": 8.93,
+            "detail": "Permanent rebuild, with gain measured through GW18.",
+            "player_id": null,
+            "conditional": false
+          },
+          "peak": {
+            "gw": 14,
+            "xpts": 17.69,
+            "detail": "Permanent rebuild, with gain measured through GW18.",
+            "player_id": null,
+            "conditional": false
+          },
+          "usage": 37.6,
+          "through": 12,
+          "expires": 19
+        },
+        "freehit": {
+          "pick": {
+            "gw": 14,
+            "xpts": 10.46,
+            "detail": "One-week rebuild. Squad reverts next GW.",
+            "player_id": null,
+            "conditional": false
+          },
+          "peak": {
+            "gw": 14,
+            "xpts": 10.46,
+            "detail": "One-week rebuild. Squad reverts next GW.",
+            "player_id": null,
+            "conditional": false
+          },
+          "usage": 19.4,
+          "through": 12,
+          "expires": 19
+        },
+        "3xc": {
+          "pick": {
+            "gw": 16,
+            "xpts": 6.01,
+            "detail": "Tavernier vs COV (H) • best captain in reference XI",
+            "player_id": 68,
+            "conditional": false
+          },
+          "peak": {
+            "gw": 16,
+            "xpts": 6.01,
+            "detail": "Tavernier vs COV (H) • best captain in reference XI",
+            "player_id": 68,
+            "conditional": false
+          },
+          "usage": 36.8,
+          "through": 12,
+          "expires": 19
+        }
+      },
+      "squad": [
+        1,
+        8,
+        31,
+        166,
+        68,
+        79,
+        109,
+        115,
+        124,
+        40,
+        212,
+        279,
+        399,
+        411,
+        112
+      ],
+      "targets": [
+        {
+          "gw": 16,
+          "club": "Bournemouth",
+          "opponent": "Coventry City",
+          "venue": "H",
+          "total": 17.3
+        },
+        {
+          "gw": 14,
+          "club": "Leeds",
+          "opponent": "Ipswich Town",
+          "venue": "H",
+          "total": 15.4
+        },
+        {
+          "gw": 16,
+          "club": "Brighton",
+          "opponent": "Ipswich Town",
+          "venue": "H",
+          "total": 15.4
+        }
+      ],
+      "forecast": "FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES",
+      "data_date": "01 Dec 2026",
+      "sources": [
+        "https://www.premierleague.com/en/news/4679879/whats-happening-with-fpl-chips-in-202627"
+      ]
+    },
+    "publication_date": "2026-12-01"
+  },
+  "generated_at": "2026-12-02T02:21:36.369532+00:00",
+  "publish_at": "2026-12-02T02:21:38.175584+00:00",
+  "data_retrieval_at_et": "2026-12-01T21:21:36.369532-05:00",
+  "graphic_generated_at_et": "2026-12-01T21:21:41.585234-05:00",
+  "deadline": "2026-12-01T23:00:00-05:00",
+  "pre_deadline": true,
+  "qa_passed": true,
+  "generation_owner": "github-actions",
+  "sources": [
+    "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "https://fantasy.premierleague.com/api/fixtures/",
+    "https://www.premierleague.com/en/news/4679879/whats-happening-with-fpl-chips-in-202627"
+  ],
+  "images": [
+    "outbox/assets/2026-12-01-chip-strategy-GW14.png"
+  ]
+}
