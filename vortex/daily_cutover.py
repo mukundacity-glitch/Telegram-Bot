@@ -28,8 +28,10 @@ def day_key(slot, now):
 
 def research_window(slot, now):
     t = now.astimezone(ET)
-    lo, hi = ((0, 13), (1, 31)) if slot.edition == "most-transferred-in" else ((4, 13), (5, 15))
-    return lo <= (t.hour, t.minute) < hi
+    hm = (t.hour, t.minute)
+    if slot.edition == "most-transferred-in":
+        return (0, 13) <= hm < (1, 31)
+    return (1, 43) <= hm < (2, 13) or (4, 13) <= hm < (5, 15)
 
 
 def post_window(slot, now):
@@ -142,16 +144,16 @@ def conflicts(slot, snapshot, now, state, *, research=False):
     # Reserve the other new daily phase, the matrix/radar checks and the
     # existing overnight weekly checks, not merely their post times.
     local = now.astimezone(ET)
-    ranges = [("radar-research",5,58,12)]
+    ranges = [("radar-research",2,13,30),("radar-recovery",5,58,12)]
     for other in slots(now):
         if other.edition != slot.edition:
             other_times.append((other.edition, slot_start(other, now)))
-            h,m,length = (0,13,78) if other.edition == "most-transferred-in" else (4,13,62)
-            ranges.append((other.edition+"-research",h,m,length))
+            windows = [(0,13,78)] if other.edition == "most-transferred-in" else [(1,43,30),(4,13,62)]
+            ranges.extend((other.edition+"-research",h,m,length) for h,m,length in windows)
     if local.weekday() in (4,5):
-        ranges.append(("matrix-research",10,58,15) if local.weekday() == 5 else ("matrix-research",15,28,15))
+        ranges.extend([("matrix-research",3,13,30),("matrix-recovery",15,28,15)])
     if local.weekday() == 0:
-        ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",4,43,15)])
+        ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",3,43,15)])
     if local.weekday() == 1:
         ranges.append(("legacy-wildcard-research",3,13,15))
     at = at.astimezone(timezone.utc)

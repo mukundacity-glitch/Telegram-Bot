@@ -31,7 +31,8 @@ def rotation_due(now):
 
 def rotation_research_due(now):
     local = now.astimezone(ET)
-    return local.weekday() == 4 and (15, 28) <= (local.hour, local.minute) < (17, 0)
+    return local.weekday() == 4 and ((3, 13) <= (local.hour, local.minute) < (3, 43)
+                                      or (15, 28) <= (local.hour, local.minute) < (17, 0))
 
 
 def rotation_research_valid(snapshot, now, state):

@@ -157,6 +157,37 @@ def run(now=None, cron=None, snapshot=None):
             pass
         return {'status': 'no-new-verified-content', 'new_posts': 0}
     if not allowed(now):
+        # Advance research is read-only; run the overnight Radar/weekly matrix
+        # lanes even while regular publishing is closed. A later heartbeat can
+        # recover missing evidence without interfering with press priority.
+        if snapshot is not None:
+            from .autonomous_schedule import (prepare_radar_research, radar_research_due,
+                fdr_phase, fdr_research_valid, SATURDAY_FDR_GRID, FDR_RESEARCH_STATE)
+            from .unified_runner import prepare_rotation_research, rotation_research_due
+            from .research_gap import verified_gap
+            clock = (lambda: now) if injected_time else (lambda: datetime.now(timezone.utc))
+            try:
+                state = read_state(STATE_FILE)
+                if radar_research_due(now) and prepare_radar_research(snapshot, now, state, Evidence(snapshot, now), clock):
+                    write_state(STATE_FILE, state)
+                    return {'status': 'research-verified', 'new_posts': 0, 'edition': 'player-radar-comparison'}
+                if rotation_research_due(now) and prepare_rotation_research(snapshot, now, clock=clock):
+                    return {'status': 'research-verified', 'new_posts': 0, 'edition': 'rotation-planner'}
+                if fdr_phase(now) == 'research':
+                    target = slot_start(SATURDAY_FDR_GRID, now)
+                    if not fdr_research_valid(state, snapshot, target):
+                        from .evening_intelligence import build_evening
+                        build_evening(SATURDAY_FDR_GRID, snapshot, now, Evidence(snapshot, now))
+                        checked = clock()
+                        if verified_gap(checked.isoformat(), target):
+                            state[FDR_RESEARCH_STATE] = {'date': now.astimezone(ET).date().isoformat(),
+                                'gw': snapshot.gameweek(), 'season': season_id(snapshot, now),
+                                'verified': True, 'fetched_at': snapshot.fetched_at.isoformat(),
+                                'checked_at': checked.isoformat()}
+                            write_state(STATE_FILE, state)
+                            return {'status': 'research-verified', 'new_posts': 0, 'edition': 'saturday-fdr-grid'}
+            except (RuntimeError, ValueError, KeyError, TypeError, OSError, AttributeError) as error:
+                print('Overnight advance research: ' + failure_reason(error))
         # Earlier price check is a read-only branch on the existing heartbeat.
         # Never publish outside the approved window.
         if snapshot is not None and getattr(snapshot, 'game_config', None) is not None:

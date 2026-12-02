@@ -75,11 +75,11 @@ SATURDAY_BOARDS = (BONUS_MAGNETS, TOP_100K_OWNERSHIP)
 SLOTS = (
     Slot('task1', 'form-minutes-targets', 8, 30),
     Slot('task2', 'defender-watch', 9, 30),
-    Slot('task2', 'goalkeeper-striker-watch', 15, 30, weekday=0),
     Slot('task1', 'player-radar-comparison', 11, 30),
     SERIES,
     AFTERNOON,
     SCOUTING,
+    Slot('task2', 'goalkeeper-striker-watch', 15, 30, weekday=0),
     VULNERABILITY,
     PASSING_CREATORS,
     BONUS_MAGNETS,
@@ -162,7 +162,7 @@ def fdr_phase(now):
     if local.weekday() != 5:
         return None
     minute = local.hour * 60 + local.minute
-    if 10 * 60 + 58 <= minute < 17 * 60:
+    if 3 * 60 + 13 <= minute < 3 * 60 + 43 or 15 * 60 + 28 <= minute < 17 * 60:
         return 'research'
     if 20 * 60 <= minute < 20 * 60 + 30:
         return 'post'
@@ -304,7 +304,8 @@ RADAR_RESEARCH_STATE = '_settled_radar_research'
 
 def radar_research_due(now):
     local = now.astimezone(ET)
-    return (5, 58) <= (local.hour, local.minute) < (8, 30)
+    return ((2, 13) <= (local.hour, local.minute) < (2, 43)
+            or (5, 58) <= (local.hour, local.minute) < (8, 30))
 
 
 def radar_post_due(now):

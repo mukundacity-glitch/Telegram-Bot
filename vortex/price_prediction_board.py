@@ -203,12 +203,12 @@ def price_schedule(snapshot, now, update, state):
         if local.weekday()==4:
             posts.append(("rotation-planner",local.replace(hour=20,minute=0,second=0,microsecond=0)))
         # Existing documented research starts, never move these workflows.
-        ranges = [("transfer-research",0,13,78),("desk-research",4,13,62),
-                  ("radar-research",5,58,12)]
+        ranges = [("transfer-research",0,13,78),("desk-research",1,43,30),
+                  ("desk-recovery",4,13,62),("radar-research",2,13,30),("radar-recovery",5,58,12)]
         if local.weekday() in (4,5):
-            ranges.append(("matrix-research",10,58,15) if local.weekday() == 5 else ("matrix-research",15,28,15))
+            ranges.extend([("matrix-research",3,13,30),("matrix-recovery",15,28,15)])
         if local.weekday()==0:
-            ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",4,43,15)])
+            ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",3,43,15)])
         if local.weekday()==1:
             ranges.append(("legacy-wildcard-research",3,13,15))
         research.extend((name,local.replace(hour=h,minute=m,second=0,microsecond=0),timedelta(minutes=length))

@@ -23,7 +23,10 @@ def test_research_recovery_windows_keep_real_cutoffs():
     transfer, desk=slots(now)
     assert research_window(transfer,now.replace(hour=0,minute=43))
     assert not research_window(transfer,now.replace(hour=1,minute=31))
+    assert research_window(desk,now.replace(hour=1,minute=43))
     assert research_window(desk,now.replace(hour=4,minute=58))
+    assert radar_research_due(now.replace(hour=2,minute=13))
+    assert rotation_research_due(now.replace(hour=3,minute=13))
     assert radar_research_due(now.replace(hour=7,minute=43))
     assert not radar_research_due(now.replace(hour=8,minute=30))
     assert radar_post_due(now.replace(hour=11,minute=58))
@@ -32,5 +35,6 @@ def test_research_recovery_windows_keep_real_cutoffs():
     assert not rotation_research_due(now.replace(hour=17,minute=0))
     assert rotation_due(now.replace(hour=20,minute=28))
     saturday=now+timedelta(days=1)
-    assert fdr_phase(saturday.replace(hour=11,minute=13))=='research'
+    assert fdr_phase(saturday.replace(hour=3,minute=13))=='research'
+    assert fdr_phase(saturday.replace(hour=15,minute=28))=='research'
     assert fdr_phase(saturday.replace(hour=17,minute=0)) is None
