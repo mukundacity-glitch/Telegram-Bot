@@ -10,7 +10,8 @@ import sys
 ROOT = Path("delivery_queue")
 # Existing Telegram press and breaking news have their own authoritative lanes.
 # The press draft still establishes the original protected release sequence.
-SKIP = {"press"}
+# Existing settled-gameweek Radar owns the 11:30 slot.
+SKIP = {"press", "radar"}
 
 
 def stamp(value):
