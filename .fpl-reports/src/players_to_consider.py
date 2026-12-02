@@ -326,16 +326,16 @@ def fetch_history(player_id):
         raise ValueError(f"Official FPL history unavailable for player {player_id}") from None
 
 
-def caption(gameweek, picks):
+def caption(gameweek, picks, *, source="The Odds API"):
     lines = [f"GW{gameweek} | PLAYERS TO CONSIDER"]
     for category in CATEGORIES:
         row = next((p for p in picks if p["category"] == category), None)
         if row:
             lines.append(f"{category}: {row['name'][:22]} ({row['xpts1']:.1f} xPts)")
-    lines.extend(["Model estimates • Official FPL + market inputs", "#FPL #FPLVORTEX"])
+    lines.extend([f"Model estimates • {source}", "#FPL #FPLVORTEX"])
     text = "\n".join(lines)
     if len(text) > 280:
-        text = f"GW{gameweek} | PLAYERS TO CONSIDER\n{len(picks)} verified candidates across five tiers. Model estimates, not guarantees.\n#FPL #FPLVORTEX"
+        text = f"GW{gameweek} | PLAYERS TO CONSIDER\n{len(picks)} verified candidates across five tiers. {source} estimates, not guarantees.\n#FPL #FPLVORTEX"
     return text
 
 
