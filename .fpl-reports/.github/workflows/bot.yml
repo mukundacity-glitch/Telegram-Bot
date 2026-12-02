@@ -1,0 +1,319 @@
+name: 01 - Official FPL Availability Bot
+
+# Near real-time official FPL player availability monitor.
+# GitHub scheduling is best-effort; Python owns freshness, deduplication and
+# posting limits. Only verified FPL API injury/suspension news can be posted.
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - "src/players_to_consider.py"
+      - "src/rendering/players_to_consider.py"
+      - "tests/test_players_to_consider.py"
+      - ".github/workflows/bot.yml"
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  actions: write  # validated cache persistence
+
+concurrency:
+  group: fpl-vortex-bot
+  cancel-in-progress: false
+jobs:
+  verify-five-picks-odds:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feature/five-fpl-picks-69' || github.head_ref == 'fix/exactly-five-fpl-picks')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_players_to_consider.py
+      - name: Build the official-data #69 dry run
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -m src.players_to_consider --output queue/dryrun/five-fpl-picks.png
+      - name: Validate the draft image
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          with Image.open("queue/dryrun/five-fpl-picks.png") as image:
+              image.verify()
+          with Image.open("queue/dryrun/five-fpl-picks.png") as image:
+              assert image.size == (1920, 1080)
+              assert image.getpixel((10, 400)) == (255, 255, 255)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: five-fpl-picks-dry-run
+          path: queue/dryrun/five-fpl-picks.png
+          retention-days: 2
+
+  run-bot:
+    if: ${{ github.event_name != 'pull_request' && vars.BOT_PAUSED != 'true' }}
+    runs-on: ubuntu-latest
+
+    env:
+      BOT_PAUSED: ${{ vars.BOT_PAUSED }}
+
+    steps:
+      - name: Enable near real-time monitor
+        id: window
+        run: |
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
+          echo "Checking for new official FPL player availability and suspension updates."
+
+      - name: Checkout
+        if: steps.window.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Restore validated V2 verification database
+        id: restore_valid
+        uses: actions/cache/restore@v4
+        with:
+          path: data/verification.sqlite3
+          key: verification-v2-valid-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            verification-v2-valid-${{ github.repository_id }}-
+
+      - name: Recover last known usable historical database
+        id: restore_history
+        if: steps.restore_valid.outputs.cache-matched-key == '' && vars.VERIFICATION_RECOVERY_COMPLETE != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/verification.sqlite3
+          key: verification-v2-1270332010-45966730556
+          fail-on-cache-miss: true
+
+      # Keep the current tracked posting ledger untouched. The historical
+      # cache was created with only the SQLite path; cache versions depend on paths.
+
+      - name: Verify recovered database before any processing
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          path = Path("data/verification.sqlite3")
+          if not path.is_file() or path.stat().st_size == 0:
+              raise SystemExit("::error::Verification history is missing. Live processing blocked.")
+          with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
+              if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
+                  raise SystemExit("::error::Verification database integrity check failed.")
+              if db.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone() != ("1",):
+                  raise SystemExit("::error::Unexpected verification schema version.")
+              for table in ("stories", "decisions", "publications"):
+                  print(f"{table}: {db.execute('SELECT COUNT(*) FROM ' + table).fetchone()[0]}")
+          PY
+
+      # Recovery mode is intentionally read-only with respect to X and the bot.
+      # Do not opt into production until restored history has been reconciled.
+
+      - name: Set up Python
+        if: steps.window.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        if: steps.window.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Mandatory verification test gate
+        if: steps.window.outputs.should_run == 'true'
+        run: python -m pytest -q
+
+      - name: Run bot
+        id: run
+        if: steps.window.outputs.should_run == 'true' && vars.VERIFICATION_RECOVERY_COMPLETE == 'true' && github.ref == 'refs/heads/main'
+        env:
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0_TOKEN: ${{ secrets.X_CT0_TOKEN }}
+          X_POST_AUTH_TOKEN: ${{ secrets.X_POST_AUTH_TOKEN }}
+          X_POST_CT0_TOKEN: ${{ secrets.X_POST_CT0_TOKEN }}
+          ENABLE_AUTOPOST: ${{ vars.ENABLE_AUTOPOST || 'true' }}
+          VERIFICATION_V2_LIVE: ${{ vars.VERIFICATION_V2_LIVE || 'true' }}
+          DRY_RUN: ${{ vars.DRY_RUN || 'false' }}
+          VERIFICATION_V2_ALLOW_DB_REBUILD: ${{ vars.VERIFICATION_V2_ALLOW_DB_REBUILD }}
+          LIVE_EVENT_SCOPE: injury,suspension
+          SAVE_DRAFTS_TO_DISK: false
+          MAX_POSTS_PER_RUN: 2
+          MAX_POSTS_PER_HOUR: 4
+          DAILY_POST_LIMIT: 16
+          POST_JITTER_MIN_S: 90
+          POST_JITTER_MAX_S: 240
+          COOLDOWN_FLAGGED_MIN: 180
+          COOLDOWN_RATELIMIT_MIN: 30
+        run: |
+          set +e
+          python main.py
+          code=$?
+          if [ $code -ne 0 ]; then
+            echo "First attempt failed (exit $code) — retrying once after 30s"
+            sleep 30
+            python main.py
+            code=$?
+          fi
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+
+      - name: Save generated cards for inspection
+        if: always() && steps.window.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cards-${{ github.run_id }}
+          retention-days: 5
+          if-no-files-found: ignore
+          path: |
+            queue/pending/*.png
+            queue/dryrun/*.png
+
+      - name: Save run status for inspection
+        if: always() && steps.window.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-status-${{ github.run_id }}
+          retention-days: 14
+          if-no-files-found: ignore
+          path: data/last_run_status.json
+
+      - name: Verification V2 shadow report
+        if: steps.window.outputs.should_run == 'true' && vars.VERIFICATION_RECOVERY_COMPLETE == 'true' && github.ref == 'refs/heads/main'
+        run: python tools/v2_report.py || true
+
+      - name: Persist state (dedup, daily count, deferred queue)
+        if: steps.window.outputs.should_run == 'true' && vars.VERIFICATION_RECOVERY_COMPLETE == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "fpl-vortex-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/posted_news.json 2>/dev/null || true
+          git add posted_news.json fpl_player_state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "update bot state [skip ci]"
+            pushed=""
+            for i in 1 2 3 4 5; do
+              if git push; then pushed=1; break; fi
+              echo "push rejected (attempt $i) — rebasing on origin/main and retrying"
+              git pull --rebase --autostash -X ours origin main || git rebase --abort || true
+              sleep 3
+            done
+            if [ -z "$pushed" ]; then
+              echo "WARNING: could not push bot state after retries; will re-attempt next run."
+            fi
+          fi
+
+      - name: Validate verification database before saving
+        id: verify_db
+        if: always() && steps.window.outputs.should_run == 'true'
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          path = Path("data/verification.sqlite3")
+          if not path.is_file() or path.stat().st_size == 0:
+              raise SystemExit("::error::Verification database missing; restore historical cache before enabling live posting.")
+          with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as db:
+              if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
+                  raise SystemExit("::error::Verification database integrity check failed.")
+              tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+              if not {"meta", "stories", "decisions", "publications"}.issubset(tables):
+                  raise SystemExit("::error::Verification database schema is incomplete.")
+              if db.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone() != ("1",):
+                  raise SystemExit("::error::Unexpected verification schema version.")
+          print("Verification database is present and passes SQLite and schema checks.")
+          PY
+      - name: Save validated V2 verification database
+        if: always() && steps.verify_db.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: data/verification.sqlite3
+          key: verification-v2-valid-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Recovery status
+        if: steps.verify_db.outcome == 'success' && vars.VERIFICATION_RECOVERY_COMPLETE != 'true'
+        run: echo 'Database validated; recovery mode active. No X posting attempted.'
+
+      # Preview only after the untouched recovered database has been saved.
+      # All preview changes remain in the ephemeral runner, never in production state.
+      - name: Generate fresh verified graphics without X publishing
+        id: graphics_preview
+        if: steps.verify_db.outcome == 'success' && vars.VERIFICATION_RECOVERY_COMPLETE != 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          ENABLE_AUTOPOST: 'false'
+          DRY_RUN: 'true'
+          VERIFICATION_V2_LIVE: 'I_ACCEPT_STRICT_V2'
+          VERIFICATION_V2_ALLOW_DB_REBUILD: ''
+          LIVE_EVENT_SCOPE: injury,suspension
+          SAVE_DRAFTS_TO_DISK: 'true'
+          X_AUTH_TOKEN: ''
+          X_CT0_TOKEN: ''
+          X_POST_AUTH_TOKEN: ''
+          X_POST_CT0_TOKEN: ''
+        run: |
+          rm -f data/fpl_cache.json data/last_run_status.json
+          rm -rf fpl_drafts
+          python main.py --draft-only
+
+      - name: Validate fresh graphics and captions
+        if: always() && steps.graphics_preview.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          from datetime import datetime, timezone
+          status = json.loads(Path("data/last_run_status.json").read_text())
+          if status.get("posted_count") != 0 or status.get("posting_enabled") or status.get("requested_live_posting"):
+              raise SystemExit("::error::Preview unexpectedly requested or enabled publishing.")
+          if status.get("feed_fail_ratio") != 0 or status.get("no_post_reason") == "verification_runtime_unavailable":
+              raise SystemExit("::error::Official FPL data or verification unavailable.")
+          cache = Path("data/fpl_cache.json")
+          if not cache.is_file() or datetime.now(timezone.utc).timestamp() - cache.stat().st_mtime > 2700:
+              raise SystemExit("::error::Fresh official FPL snapshot not found.")
+          cards = sorted(Path("fpl_drafts").rglob("*.png"))
+          for card in cards:
+              with Image.open(card) as image:
+                  if image.format != "PNG" or min(image.size) < 300:
+                      raise SystemExit(f"::error::Invalid graphic: {card}")
+                  image.verify()
+              caption = card.with_suffix(".txt")
+              if not caption.is_file() or not caption.read_text(encoding="utf-8").strip():
+                  raise SystemExit(f"::error::Caption missing: {card}")
+          print(f"Verified fresh graphics: {len(cards)}; drafts: {status.get('draft_count')}; X posts: 0")
+          if len(cards) != status.get("draft_count") or len(cards) != status.get("queue_count"):
+              raise SystemExit("::error::Not all verified candidates produced unique graphics.")
+          if not cards:
+              raise SystemExit("::error::No new eligible graphics generated. Inspect FPL pipeline decisions; do not fabricate news.")
+          PY
+
+      - name: Upload fresh graphic previews and captions
+        if: always() && steps.graphics_preview.outcome != 'skipped' && steps.graphics_preview.outcome != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-graphics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            fpl_drafts/**/*
+            data/last_run_status.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Check X delivery result
+        if: always() && steps.run.outcome == 'success'
+        run: python tools/check_posting_result.py
+
+      - name: List published posts with date and time
+        if: always() && steps.window.outputs.should_run == 'true' && vars.VERIFICATION_RECOVERY_COMPLETE == 'true' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          X_POST_AUTH_TOKEN: ${{ secrets.X_POST_AUTH_TOKEN }}
+          X_POST_CT0_TOKEN: ${{ secrets.X_POST_CT0_TOKEN }}
+        run: python tools/check_x_posting.py
