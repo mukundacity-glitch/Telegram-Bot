@@ -68,7 +68,12 @@ def run(now=None, *, client=None, clock=None):
         return 0
     if os.getenv("GITHUB_REF") != "refs/heads/main" or os.getenv("GITHUB_EVENT_NAME") != "schedule":
         return 0
-    report = load_journal(ROOT / "state" / "scheduled_dispatch_status.json")
+    report_path = ROOT / "state" / "scheduled_dispatch_status.json"
+    if not report_path.is_file():
+        return 0
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if not isinstance(report, dict):
+        raise RuntimeError("Invalid scheduled dispatch report; refusing unsafe delivery")
     if not gap_available(report, now):
         return 0
     prior = load_journal(RECEIPTS)
