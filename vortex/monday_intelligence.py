@@ -11,8 +11,8 @@ from .fpl import latest_completed_gw, upcoming_deadline
 RESEARCH = Path(__file__).resolve().parents[1] / "state" / "monday_intelligence_research.json"
 
 def research_due(now):
-    t=now.astimezone(ET)
-    return t.weekday()==0 and (4,43)<=(t.hour,t.minute)<(4,58)
+    from .legacy_research_gap import research_due as due
+    return due("monday-defence-watch", now)
 
 def publication_due(now):
     t=now.astimezone(ET)
@@ -58,7 +58,11 @@ def prepare_research(snapshot, now, *, clock=None):
     e=Evidence(snapshot,now)
     defence,zones=_historical(snapshot,now,e)
     picks=build_key_players(MONDAY_DEFENCE,snapshot,now,e)
-    write_state(RESEARCH,{"at": (clock() if clock else now).isoformat(),"scope":_scope(snapshot,now),
+    checked = clock() if clock else now
+    if not research_due(checked):
+        print("Weekly research finished after the mandatory advance-research cutoff; not eligible")
+        return False
+    write_state(RESEARCH,{"at": checked.isoformat(),"scope":_scope(snapshot,now),
                           "defence":defence,"zones":zones,"preliminary_picks":[p["id"] for p in picks.players]})
     print("Monday defence, shot origins and elite picks researched; no publication")
     return True

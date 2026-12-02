@@ -1,13 +1,24 @@
 """Three-hour proof for existing weekly legacy boards; not the new Slot 7."""
 from datetime import datetime
 from .autonomous_schedule import ET, season_id
-from .research_gap import verified_gap
+from .research_gap import MIN_RESEARCH_GAP, verified_gap
 
 WINDOWS = {
     "goalkeeper-striker-watch": (0, 3, 13, 10, 30),
     "positional-vulnerability": (1, 3, 13, 15, 30),
     "monday-defence-watch": (0, 4, 43, 20, 0),
 }
+
+
+def research_due(edition, at):
+    """Catch up on delayed Actions heartbeats without weakening the proof gate."""
+    day, rh, rm, ph, pm = WINDOWS[edition]
+    if at.tzinfo is None:
+        return False
+    local = at.astimezone(ET)
+    start = local.replace(hour=rh, minute=rm, second=0, microsecond=0)
+    nominal = local.replace(hour=ph, minute=pm, second=0, microsecond=0)
+    return local.weekday() == day and start <= local <= nominal - MIN_RESEARCH_GAP
 
 
 def proof_valid(edition, proof, season, gw, at):

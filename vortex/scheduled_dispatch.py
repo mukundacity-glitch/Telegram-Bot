@@ -510,6 +510,50 @@ def followup_wait(report, now, started_at, cooldown=None):
     return 0
 
 
+def prepare_weekly_research(snapshot, now, *, clock=None):
+    """Read-only catch-up; isolate failures and never displace a due post."""
+    from . import weekly_position_watch, weekly_wildcard_vulnerability, monday_intelligence
+    clock = clock or (lambda: datetime.now(timezone.utc))
+    failed = False
+    for module in (weekly_position_watch, weekly_wildcard_vulnerability, monday_intelligence):
+        if not module.research_due(now):
+            continue
+        try:
+            if module.prepare_research(snapshot, now, clock=clock):
+                return True, failed
+        except (RuntimeError, ValueError, OSError, KeyError, TypeError) as error:
+            print('Weekly advance research: ' + module.__name__ + ': ' + failure_reason(error))
+            failed = True
+    return False, failed
+
+
+def protected_research_due(now):
+    from .daily_cutover import slots as daily_slots, research_window
+    from .autonomous_schedule import radar_research_due, fdr_phase
+    from .unified_runner import rotation_research_due
+    return (any(research_window(slot, now) for slot in daily_slots(now))
+            or radar_research_due(now) or rotation_research_due(now)
+            or fdr_phase(now) == 'research')
+
+
+def weekly_catchup_safe(report, now):
+    if protected_research_due(now):
+        return False
+    # During an active publishing day, only use an idle pass or an established
+    # cooldown. Never preempt an existing edition or a dedicated research pass.
+    if report.get('status') == 'deferred-telegram-spacing':
+        until = report.get('next_telegram_at')
+        return bool(until and datetime.fromisoformat(until) - now >= timedelta(minutes=30))
+    if report.get('status') not in ('no-new-verified-content', 'published'):
+        return False
+    if not report.get('queue_enumerated') or report.get('source_error'):
+        return False
+    due = report.get('next_due') or {}
+    trigger = due.get('trigger')
+    return bool(trigger and datetime.fromisoformat(trigger) - now >= timedelta(minutes=30)
+                and not report.get('posts_failed') and not report.get('posts_retry_pending'))
+
+
 def main():
     import os
     import sys
@@ -537,19 +581,23 @@ def main():
                     return 1
                 print('Matchday press roundup has publication priority on this pass')
                 return 0
-            # Existing weekly research gets its own overnight heartbeat;
-            # the publication lane is not executed on the same pass.
-            from . import weekly_position_watch, weekly_wildcard_vulnerability, monday_intelligence
-            for module in (weekly_position_watch, weekly_wildcard_vulnerability, monday_intelligence):
-                now = datetime.now(timezone.utc)
-                if module.research_due(now):
+            # Keep overnight advance research independent of publishing.
+            # A matching cached result must not short-circuit the dispatcher.
+            if not allowed(now) and not protected_research_due(now):
+                prepared, failed = prepare_weekly_research(snapshot, now)
+                if prepared:
                     record_price_ownership(snapshot, read_state(STATE_FILE))
-                    module.prepare_research(snapshot, now, clock=lambda: datetime.now(timezone.utc))
-                    return 0
+                    return int(failed)
+                press_error = press_error or failed
         except (RuntimeError, ValueError, OSError) as error:
             print('Matchday press check: ' + failure_reason(error))
             press_error = True
     result = run(cron=os.getenv('SCHEDULED_CRON') or None, snapshot=snapshot)
+    if snapshot is not None and os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'push', 'workflow_dispatch'):
+        now = datetime.now(timezone.utc)
+        if allowed(now) and weekly_catchup_safe(result, now):
+            _, failed = prepare_weekly_research(snapshot, now)
+            press_error = press_error or failed
     return int(bool(press_error or result.get('source_error') or result.get('posts_failed') or
                     result.get('posts_retry_pending')))
 
