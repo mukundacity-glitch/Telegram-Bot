@@ -184,7 +184,7 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           FPL_TELEGRAM_SPACING: 'true'
-          FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'false' }}
+          FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ] && [ "$MANUAL_EDITION" = 'reconcile-telegram' ]; then
@@ -253,6 +253,7 @@ jobs:
             state/telegram_spacing.json
             state/deliveries.json
             state/news_deliveries.json
+            state/migrated_report_deliveries.json
             output/autonomous-audit.json
             output/news/*.png
             output/*.png
