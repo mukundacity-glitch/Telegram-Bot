@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-01T19:40:25.634871+00:00",
-  "eastern_at": "2026-12-01T14:40:25.634871-05:00",
+  "at": "2026-12-02T00:04:56.936656+00:00",
+  "eastern_at": "2026-12-01T19:04:56.936656-05:00",
   "last_news_scan": "2026-12-01T10:31:21.912633+00:00",
   "new_posts": 1,
   "next_due": {
-    "post": "afternoon-rotation",
-    "trigger": "2026-12-01T20:25:34.008293+00:00"
+    "display_name": "FPL Player Performance Comparisons",
+    "post": "scouting-rotation",
+    "trigger": "2026-12-02T00:50:02.230618+00:00"
   },
-  "next_telegram_at": "2026-12-01T20:25:34.008293+00:00",
+  "next_telegram_at": "2026-12-02T00:50:02.230618+00:00",
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -34,7 +35,7 @@
       "trigger": "2026-12-03T06:00:00-05:00"
     }
   ],
-  "posts_due": 4,
+  "posts_due": 7,
   "posts_failed": 0,
   "posts_generated": 1,
   "posts_pending_trigger": 6,
@@ -45,27 +46,27 @@
     "conflicts": [
       [
         "review",
-        "2026-12-01T22:30:00+00:00"
+        "2026-12-02T22:30:00+00:00"
       ],
       [
         "scouting-rotation",
-        "2026-12-01T19:30:00+00:00"
+        "2026-12-02T19:30:00+00:00"
       ],
       [
         "sell",
-        "2026-12-01T23:30:00+00:00"
+        "2026-12-02T23:30:00+00:00"
       ]
     ],
     "post": "price-prediction",
-    "research_at": "2026-12-01T07:43:00+00:00",
-    "source_updated_at": "2026-12-01T19:20:17.299957+00:00",
-    "status": "skipped-schedule-conflict",
-    "trigger": "2026-12-01T15:30:00+00:00",
-    "update_at": "2026-12-02T00:00:00+00:00"
+    "research_at": "2026-12-02T07:43:00+00:00",
+    "source_updated_at": "2026-12-02T00:00:12.664961+00:00",
+    "status": "waiting",
+    "trigger": "2026-12-02T15:30:00+00:00",
+    "update_at": "2026-12-03T00:00:00+00:00"
   },
   "queue_enumerated": true,
-  "queue_items_unprocessed": 3,
-  "scheduled_cron": "45 1,2 * * *",
+  "queue_items_unprocessed": 6,
+  "scheduled_cron": "28 * * * *",
   "source_error": null,
   "status": "published",
   "telegram_messages_sent": 1
