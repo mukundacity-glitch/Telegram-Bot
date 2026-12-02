@@ -184,6 +184,7 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           FPL_TELEGRAM_SPACING: 'true'
+          FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'false' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ] && [ "$MANUAL_EDITION" = 'reconcile-telegram' ]; then
@@ -194,7 +195,15 @@ jobs:
             result=0
             for pass in 1 2 3; do
               started=$(date +%s)
-              timeout --kill-after=30s 35m python -m vortex.scheduled_dispatch || result=$?
+              if timeout --kill-after=30s 35m python -m vortex.scheduled_dispatch; then
+                # Existing scheduled content always runs first. Imported reports
+                # may only use a genuinely spare slot under this same lock.
+                if [ "$FPL_MIGRATED_REPORTS_ENABLED" = 'true' ]; then
+                  python -m vortex.migrated_reports --started-at "$started" || result=$?
+                fi
+              else
+                result=$?
+              fi
               bash .github/scripts/persist-publishing-receipts.sh
               if [ "$pass" -eq 3 ]; then break; fi
               wait_seconds=$(python -m vortex.scheduled_dispatch --followup-wait "$started")
