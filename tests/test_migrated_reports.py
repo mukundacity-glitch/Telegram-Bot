@@ -33,3 +33,75 @@ def test_verified_graphic_and_caption(tmp_path):
 def test_not_enabled_does_not_send(monkeypatch):
     monkeypatch.delenv("FPL_MIGRATED_REPORTS_ENABLED", raising=False)
     assert m.run() == 0
+
+
+@pytest.fixture
+def prepared_delivery(tmp_path, monkeypatch):
+    import json
+    now = datetime(2026, 12, 2, 17, tzinfo=timezone.utc)
+    root = tmp_path
+    queue = root / "queue"
+    folder = queue / "one"
+    folder.mkdir(parents=True)
+    image = folder / "report.png"
+    Image.new("RGB", (1920,1080)).save(image)
+    caption = folder / "caption.txt"
+    caption.write_text("Verified FPL report #FPL")
+    row = {"key": "report:one", "content_key": "facts-one", "due": now.isoformat(),
+           "expires": (now+timedelta(hours=2)).isoformat(),
+           "hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (image,caption)}}
+    (folder/"receipt.json").write_text(json.dumps(row))
+    (root/"state").mkdir()
+    m.save_journal(root/"state"/"scheduled_dispatch_status.json",
+        {"queue_enumerated":True,"posts_due":0,"status":"no-new-verified-content",
+         "at":now.isoformat(),"next_due":{"trigger":(now+timedelta(hours=1)).isoformat()}})
+    monkeypatch.setattr(m,"ROOT",root)
+    monkeypatch.setattr(m,"QUEUE",queue)
+    monkeypatch.setattr(m,"RECEIPTS",root/"state"/"migrated.json")
+    monkeypatch.setattr(m,"blocked_until",lambda now:None)
+    monkeypatch.setattr(m,"checkpoint",lambda *args:None)
+    snapshots=[]
+    monkeypatch.setattr(m,"persist",lambda:snapshots.append(m.load_journal(m.RECEIPTS)))
+    monkeypatch.setenv("FPL_MIGRATED_REPORTS_ENABLED","true")
+    monkeypatch.setenv("GITHUB_REF","refs/heads/main")
+    monkeypatch.setenv("GITHUB_EVENT_NAME","schedule")
+    return now,snapshots
+
+
+def test_confirmed_delivery_has_persisted_fence_and_cannot_replay(prepared_delivery):
+    from unittest.mock import Mock
+    now,snapshots=prepared_delivery
+    client=Mock()
+    client._request.return_value={"result":{"message_id":123}}
+    assert m.run(now,client=client,clock=lambda:now)==1
+    assert snapshots[0]["report:one"]["status"]=="attempted"
+    assert snapshots[-1]["report:one"]["telegram_message_ids"]==[123]
+    assert m.run(now,client=client,clock=lambda:now)==0
+    assert client._request.call_count==1
+
+
+def test_uncertain_delivery_is_fenced(prepared_delivery):
+    from unittest.mock import Mock
+    now,snapshots=prepared_delivery
+    client=Mock()
+    client._request.side_effect=RuntimeError("unknown acceptance")
+    with pytest.raises(RuntimeError):
+        m.run(now,client=client,clock=lambda:now)
+    assert snapshots[-1]["report:one"]["status"]=="attempted"
+    assert m.run(now,client=client,clock=lambda:now)==0
+    assert client._request.call_count==1
+
+
+def test_confirmed_rejection_can_retry(prepared_delivery):
+    from unittest.mock import Mock
+    now,snapshots=prepared_delivery
+    client=Mock()
+    error=RuntimeError("definite rejection")
+    error.confirmed_rejection=True
+    client._request.side_effect=error
+    with pytest.raises(RuntimeError):
+        m.run(now,client=client,clock=lambda:now)
+    assert snapshots[-1]["report:one"]["status"]=="rejected"
+    client._request.side_effect=None
+    client._request.return_value={"result":{"message_id":124}}
+    assert m.run(now,client=client,clock=lambda:now)==1
