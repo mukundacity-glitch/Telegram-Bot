@@ -29,23 +29,6 @@
     "trigger": "2026-11-18T21:45:00-05:00",
     "type": "confirmed-price-changes"
   },
-  "2026-11-18:review": {
-    "attempts": 1,
-    "completed_at": "2026-11-18T22:58:54.506009+00:00",
-    "confirmed_telegram_message_ids": [
-      478
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-18:review",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      478
-    ],
-    "timestamp": "2026-11-18T22:58:48.283368+00:00",
-    "trigger": "2026-11-18T17:30:00-05:00",
-    "type": "review"
-  },
   "2026-11-18:sell": {
     "attempts": 1,
     "completed_at": "2026-11-18T23:45:04.505960+00:00",
@@ -97,29 +80,6 @@
     "timestamp": "2026-11-19T02:01:40.345176+00:00",
     "trigger": "2026-11-18T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-18T22:58:48.283368+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-18T22:58:54.506009+00:00",
-        "confirmed_telegram_message_ids": [
-          478
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-18:review",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          478
-        ],
-        "timestamp": "2026-11-18T22:58:48.283368+00:00",
-        "trigger": "2026-11-18T17:30:00-05:00",
-        "type": "review"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-18T22:58:48.283368+00:00"
   },
   "2026-11-18T23:43:54.312711+00:00": {
     "posts": [
@@ -10377,6 +10337,23 @@
     "trigger": "2026-12-02T06:30:00-05:00",
     "type": "elite"
   },
+  "2026-12-02:review": {
+    "attempts": 1,
+    "completed_at": "2026-12-02T23:19:18.557895+00:00",
+    "confirmed_telegram_message_ids": [
+      717
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-02:review",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      717
+    ],
+    "timestamp": "2026-12-02T23:19:11.030978+00:00",
+    "trigger": "2026-12-02T17:30:00-05:00",
+    "type": "review"
+  },
   "2026-12-02:task1:form-minutes-targets:GW14": {
     "attempts": 1,
     "completed_at": "2026-12-02T16:08:12.250059+00:00",
@@ -10395,15 +10372,15 @@
     "type": "form-minutes-targets"
   },
   "2026-12-02:task2:afternoon-rotation": {
-    "attempts": 2,
-    "completed_at": "2026-12-02T22:33:15.937326+00:00",
+    "attempts": 3,
+    "completed_at": "2026-12-02T23:19:13.351362+00:00",
     "confirmed_telegram_message_ids": [],
     "error": "RequiredInput: No verified bookmaker win probabilities for the market outlook",
     "generated": false,
     "post_id": "2026-12-02:task2:afternoon-rotation",
-    "status": "RETRY",
+    "status": "FAILED",
     "telegram_message_ids": [],
-    "timestamp": "2026-12-02T22:33:13.603802+00:00",
+    "timestamp": "2026-12-02T23:19:11.030978+00:00",
     "trigger": "2026-12-02T13:30:00-05:00",
     "type": "afternoon-rotation"
   },
@@ -10824,6 +10801,42 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-02T22:33:13.603802+00:00"
+  },
+  "2026-12-02T23:19:11.030978+00:00": {
+    "posts": [
+      {
+        "attempts": 3,
+        "completed_at": "2026-12-02T23:19:13.351362+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": "RequiredInput: No verified bookmaker win probabilities for the market outlook",
+        "generated": false,
+        "post_id": "2026-12-02:task2:afternoon-rotation",
+        "status": "FAILED",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-02T23:19:11.030978+00:00",
+        "trigger": "2026-12-02T13:30:00-05:00",
+        "type": "afternoon-rotation"
+      },
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-02T23:19:18.557895+00:00",
+        "confirmed_telegram_message_ids": [
+          717
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-02:review",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          717
+        ],
+        "timestamp": "2026-12-02T23:19:11.030978+00:00",
+        "trigger": "2026-12-02T17:30:00-05:00",
+        "type": "review"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-02T23:19:11.030978+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day5": {
     "attempts": 1,
