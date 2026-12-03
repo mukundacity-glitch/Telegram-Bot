@@ -1,6 +1,6 @@
 """Render and publish one WC-FH player-selection video per FPL gameweek."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -252,7 +252,7 @@ def find_source(folder, gw, deadline, season):
     return None
 
 
-def publish_once():
+def publish_once(publish_before=None):
     import cloudinary
     import cloudinary.api
     import cloudinary.uploader
@@ -284,6 +284,9 @@ def publish_once():
         if render(*source, video, season=season) != gw or upcoming() != event:
             print("The next gameweek changed while rendering. Nothing was submitted.")
             return
+        if publish_before and datetime.now(timezone.utc) >= publish_before - timedelta(minutes=5):
+            print("The posting cutoff is too close to publish Player Selection.", flush=True)
+            return
         cloudinary.config(cloud_name=os.environ["CLOUDINARY_CLOUD_NAME"],
                           api_key=os.environ["CLOUDINARY_API_KEY"],
                           api_secret=os.environ["CLOUDINARY_API_SECRET"], secure=True)
@@ -313,6 +316,8 @@ def publish_once():
                  + ",schedulingType:automatic,mode:shareNow,metadata:{tiktok:{isAiGenerated:true}},assets:[{video:{url:"
                  + json.dumps(url) + ",metadata:{thumbnailOffset:0}}}]})"
                  + "{... on PostActionSuccess{post{id status}} ... on MutationError{message}}}")
+        if publish_before and datetime.now(timezone.utc) >= publish_before - timedelta(minutes=2):
+            raise RuntimeError("Player Selection reached the posting cutoff during upload.")
         result = gql(query)["createPost"]
         if not result.get("post"):
             raise RuntimeError("Buffer did not accept the post. Review Buffer before retrying.")
