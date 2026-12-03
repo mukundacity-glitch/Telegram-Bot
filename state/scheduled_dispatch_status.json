@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-03T02:01:09.807482+00:00",
-  "eastern_at": "2026-12-02T21:01:09.807482-05:00",
+  "at": "2026-12-03T11:00:27.215353+00:00",
+  "eastern_at": "2026-12-03T06:00:27.215353-05:00",
   "last_news_scan": "2026-12-03T00:50:00.906368+00:00",
-  "new_posts": 1,
+  "new_posts": 0,
   "next_due": {
-    "post": "news",
-    "trigger": "2026-12-03T02:46:15.728857+00:00"
+    "post": "elite",
+    "trigger": "2026-12-03T06:30:00-05:00"
   },
-  "next_telegram_at": "2026-12-03T02:46:15.728857+00:00",
+  "next_telegram_at": null,
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -28,19 +28,15 @@
     {
       "post": "market-trends-next-five",
       "trigger": null
-    },
-    {
-      "post": "chance-creators",
-      "trigger": "2026-12-03T06:00:00-05:00"
     }
   ],
-  "posts_due": 2,
+  "posts_due": 1,
   "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_pending_trigger": 6,
+  "posts_generated": 0,
+  "posts_pending_trigger": 5,
   "posts_processed": 1,
   "posts_retried": 0,
-  "posts_retry_pending": 0,
+  "posts_retry_pending": 1,
   "price_prediction": {
     "conflicts": [
       [
@@ -58,15 +54,15 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-03T07:43:00+00:00",
-    "source_updated_at": "2026-12-03T01:50:13.518457+00:00",
-    "status": "waiting",
+    "source_updated_at": "2026-12-03T10:50:12.465158+00:00",
+    "status": "skipped-schedule-conflict",
     "trigger": "2026-12-03T21:30:00+00:00",
     "update_at": "2026-12-04T00:00:00+00:00"
   },
   "queue_enumerated": true,
-  "queue_items_unprocessed": 1,
-  "scheduled_cron": "45 1,2 * * *",
+  "queue_items_unprocessed": 0,
+  "scheduled_cron": "0,30 0-3,9-23 * * *",
   "source_error": null,
-  "status": "published",
-  "telegram_messages_sent": 1
+  "status": "held",
+  "telegram_messages_sent": 0
 }
