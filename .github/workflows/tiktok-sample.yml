@@ -1,0 +1,56 @@
+name: FPL VORTEX Video Sample (no publishing)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tiktok-sample.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e90f12d967173e49516f55201f31c4e2859d4bdb
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install production renderer dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install 'requests>=2.32,<3' 'Pillow>=11,<13' 'edge-tts>=7,<8'
+      - name: Render launch sample from pinned source snapshot (no credentials)
+        run: |
+          python -u - <<'PY'
+          from datetime import datetime
+          import asyncio
+          import hashlib
+          from pathlib import Path
+          from vortex.tiktok_auto import select,render
+          gw,cards=select(datetime.fromisoformat("2026-12-03T03:20:14+00:00"))
+          folder=Path("tiktok-sample").resolve()
+          folder.mkdir(exist_ok=True)
+          hook=f"Before you lock your Gameweek {gw} team, check these {len(cards)} FPL updates"
+          fingerprint=hashlib.sha256("|".join(sorted(x[1].name for x in cards)).encode()).hexdigest()[:12]
+          caption=("FPL VORTEX | One-time launch edition | 2026-12-02\n"+hook+".\n"+"\n".join("• "+x[2]+": "+x[3][1] for x in cards)
+                   +"\nWho is your captain or next transfer? Follow for daily Fantasy Premier League analysis."
+                   +f"\n#FPL #GW{gw} #FantasyPremierLeague #FPLTips #FPLVortex #PremierLeague\nEdition: {fingerprint}")
+          (folder/"caption.txt").write_text(caption,encoding="utf-8")
+          print(caption)
+          asyncio.run(render(folder,gw,cards,hook))
+          PY
+      - name: Archive sample video and caption
+        uses: actions/upload-artifact@v4
+        with:
+          name: fpl-vortex-launch-sample
+          path: |
+            tiktok-sample/fpl-vortex.mp4
+            tiktok-sample/caption.txt
+          if-no-files-found: error
+          retention-days: 7
