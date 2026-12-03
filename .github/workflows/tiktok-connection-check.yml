@@ -1,0 +1,87 @@
+name: FPL VORTEX TikTok Connection Check
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Buffer destination and Cloudinary authentication (read only)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import http.client
+          import json
+          import os
+          import re
+          import sys
+
+          names = ("BUFFER_API_KEY", "BUFFER_CHANNEL_ID", "CLOUDINARY_CLOUD_NAME",
+                   "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET")
+          missing = [name for name in names if not os.environ.get(name, "").strip()]
+          if missing:
+              sys.exit("Missing repository secrets: " + ", ".join(missing))
+
+          def request(host, method, path, headers, body=None):
+              conn = http.client.HTTPSConnection(host, timeout=30)
+              try:
+                  conn.request(method, path, body=body, headers=headers)
+                  response = conn.getresponse()
+                  if response.status != 200:
+                      raise ValueError("HTTP " + str(response.status))
+                  return json.loads(response.read())
+              finally:
+                  conn.close()
+
+          failed = False
+          try:
+              cid = os.environ["BUFFER_CHANNEL_ID"].strip()
+              query = ("query { channel(input: { id: " + json.dumps(cid) +
+                       " }) { id name service isDisconnected isLocked isQueuePaused } }")
+              result = request("api.buffer.com", "POST", "/", {
+                  "Authorization": "Bearer " + os.environ["BUFFER_API_KEY"].strip(),
+                  "Content-Type": "application/json"
+              }, json.dumps({"query": query}))
+              if result.get("errors"):
+                  raise ValueError("GraphQL request rejected")
+              channel = result["data"]["channel"]
+              if (channel["id"] != cid or channel["name"].lower().lstrip("@") != "fpl_vortex"
+                      or channel["service"].lower() != "tiktok"
+                      or channel["isDisconnected"] or channel["isLocked"]):
+                  raise ValueError("Wrong channel, disconnected or locked")
+              if channel["isQueuePaused"]:
+                  raise ValueError("Buffer queue is paused")
+              print("PASS: Buffer destination verified as connected @fpl_vortex TikTok.")
+          except Exception as exc:
+              print("FAIL: Buffer destination check (" + type(exc).__name__ + "). Check the saved API key, channel ID, channel connection and queue.")
+              failed = True
+
+          try:
+              cloud = os.environ["CLOUDINARY_CLOUD_NAME"].strip()
+              if not re.fullmatch(r"[A-Za-z0-9_-]+", cloud):
+                  raise ValueError("Invalid cloud name")
+              credentials = (os.environ["CLOUDINARY_API_KEY"].strip() + ":" +
+                             os.environ["CLOUDINARY_API_SECRET"].strip()).encode()
+              result = request("api.cloudinary.com", "GET", "/v1_1/" + cloud + "/ping",
+                               {"Authorization": "Basic " + base64.b64encode(credentials).decode()})
+              if result.get("status") != "ok":
+                  raise ValueError("Ping failed")
+              print("PASS: Cloudinary authentication verified.")
+          except Exception as exc:
+              print("FAIL: Cloudinary authentication check (" + type(exc).__name__ + "). Check the three Cloudinary secrets.")
+              failed = True
+
+          if failed:
+              sys.exit(1)
+          print("Connection preflight passed. No video uploaded or post created.")
+          PY
