@@ -117,7 +117,10 @@ def render(episode, source, report, output, season):
     folder = output.parent
     title = episode.title.format(gw=gw)
     title_file = folder / f"{episode.key}-title.txt"
-    title_file.write_text(title, encoding="utf-8")
+    title_file.write_text(title.split(": ", 1)[-1] if episode.key == "value" else title, encoding="utf-8")
+    title_y = 93 if episode.key == "value" else 70
+    title_prefix = (f"drawtext=fontfile={FONT}:text='VALUE BOARD':x=(w-tw)/2:y=52:"
+                    "fontsize=28:fontcolor=0xf6e7b2,") if episode.key == "value" else ""
     subs = folder / f"{episode.key}.ass"
     mute_until = anchors[2] + 2.85 if episode.key == "value" else start
     write_subtitles(subs, scenes, anchors, episode, start, end, mute_until)
@@ -146,7 +149,7 @@ def render(episode, source, report, output, season):
         f"[b4][c]overlay=36:570:enable='gte(t,{body_last})'[b5]",
         "[b5]drawbox=x=54:y=41:w=972:h=101:color=0x102634:t=fill,"
         "drawbox=x=70:y=1609:w=940:h=135:color=0x081019@0.92:t=fill,"
-        f"drawtext=fontfile={FONT}:textfile={title_file}:x=(w-tw)/2:y=70:fontsize=37:fontcolor=0xf6e7b2,"
+        f"{title_prefix}drawtext=fontfile={FONT}:textfile={title_file}:x=(w-tw)/2:y={title_y}:fontsize=37:fontcolor=0xf6e7b2,"
         f"drawtext=fontfile={FONT}:text='@fpl_vortex':x=(w-tw)/2:y=1820:fontsize=39:"
         f"fontcolor=0x78efb4,subtitles={subs},setsar=1[out]",
     ]
@@ -316,15 +319,19 @@ def post_history(channel):
     raise RuntimeError("Could not confirm the account's post history.")
 
 
-def check_queued_time(post, cutoff):
+def edit_queued_time(post, due):
     from .tiktok_auto import gql
-    if post["status"]!="scheduled" or not post.get("dueAt") or parse_time(post["dueAt"])<cutoff:
+    if due is None and post["status"]=="draft":
         return
-    result=gql("mutation {editPost(input:{id:"+json.dumps(post["id"])+",saveToDraft:true})"
-               +"{... on PostActionSuccess{post{id status}} ... on MutationError{message}}}")["editPost"]
-    if result.get("post",{}).get("status")!="draft":
+    scheduling = (",saveToDraft:true" if due is None else
+                  ",saveToDraft:false,mode:customScheduled,dueAt:"+json.dumps(due.isoformat()))
+    result=gql("mutation {editPost(input:{id:"+json.dumps(post["id"])+scheduling+"})"
+               +"{... on PostActionSuccess{post{id status dueAt}} ... on MutationError{message}}}")["editPost"]
+    updated=result.get("post") or {}
+    expected="draft" if due is None else "scheduled"
+    if updated.get("status")!=expected:
         raise RuntimeError("A scheduled post needs review after a kickoff change.")
-    print(f"Moved {post['id']} to draft because kickoff moved earlier.",flush=True)
+    print(f"Updated Buffer {post['id']}: {expected} due {updated.get('dueAt')}.",flush=True)
 
 
 def publish():
@@ -345,15 +352,27 @@ def publish():
             known.setdefault(words[-1],post)
     errors=[]
     existing_times=[]
+    needs_retiming=[]
     for ep in EPISODES:
         post=known.get(marker(ep))
         if post:
             print(f"GW{gw} {ep.key}: existing Buffer {post['id']} {post['status']} due {post.get('dueAt')}.",flush=True)
-            check_queued_time(post,cutoff)
-            if post["status"]=="error":
+            if post["status"] in ("error","needs_approval"):
                 errors.append(ep.key)
+            elif post["status"]=="draft":
+                needs_retiming.append(post)
             elif post["status"]=="scheduled" and post.get("dueAt"):
-                existing_times.append(parse_time(post["dueAt"]))
+                due=parse_time(post["dueAt"])
+                if due>=cutoff:
+                    needs_retiming.append(post)
+                else:
+                    existing_times.append(due)
+    if needs_retiming:
+        after=max(existing_times)+timedelta(minutes=5) if existing_times else None
+        adjusted=due_times(cutoff,len(needs_retiming),datetime.now(UTC),after=after)
+        for post,new_due in zip(needs_retiming,adjusted or [None]*len(needs_retiming)):
+            edit_queued_time(post,new_due)
+        existing_times.extend(adjusted)
     if datetime.now(UTC)>=cutoff-timedelta(minutes=10):
         print("Kickoff cutoff reached. Nothing will be submitted.",flush=True)
         return
