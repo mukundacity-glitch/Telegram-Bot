@@ -17,7 +17,7 @@ concurrency:
 jobs:
   player-selection:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +29,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version
           python -m pip install 'Pillow>=11,<13' 'requests>=2.32,<3' 'cloudinary>=1.42,<2'
       - name: Submit the verified player-selection video once per gameweek
         env:
@@ -38,4 +39,4 @@ jobs:
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
-        run: python -m vortex.tiktok_shorts --publish
+        run: python -u -m vortex.tiktok_shorts --publish
