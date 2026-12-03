@@ -20,7 +20,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: ${{ vars.FPL_TIKTOK_ENABLED != 'false' }}
+    # Legacy slideshow superseded by TikTok Shorts; never publish it automatically.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
