@@ -13,7 +13,6 @@ import textwrap
 from urllib.parse import urlparse
 from zipfile import ZipFile
 
-from PIL import Image, ImageDraw, ImageFont
 
 SOURCE = "mukundacity-glitch/FPL-VORTEX-YOUTUBE-POST"
 FPL = "https://fantasy.premierleague.com/api/bootstrap-static/"
@@ -74,18 +73,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                             + r"{\pos(540,1670)}" + r"\N".join(group))
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
-def graphics(folder, gw):
-    frame = Image.new("RGBA", (1080, 1920))
-    draw = ImageDraw.Draw(frame)
-    draw.rounded_rectangle((56, 41, 1024, 142), 27, fill="#102634", outline="#4b8a77", width=2)
-    draw.text((540, 91), f"Player Selection for Gameweek {gw}", font=ImageFont.truetype(FONT, 48),
-              anchor="mm", fill="#f6e7b2")
-    draw.text((540, 1840), "@fpl_vortex", font=ImageFont.truetype(FONT, 39),
-              anchor="mm", fill="#78efb4", stroke_width=1, stroke_fill="#101a25")
-    overlay = folder / "brand.png"
-    frame.save(overlay)
-    return overlay
-
 def render(video, report, output, season=None):
     scene, origin, next_scene = source_details(report)
     gw = int(scene["gameweek"])
@@ -101,7 +88,6 @@ def render(video, report, output, season=None):
     recap_start = origin + deploy["start"]
     audio_stop = recap_start + 3.52
     folder = output.parent
-    brand = graphics(folder, gw)
     ass = folder / "selection.ass"
     subtitles(ass, scene, origin, start, end, audio_stop, speed)
     recap = (origin + deploy["start"] - start - 3.0) / speed
@@ -110,7 +96,7 @@ def render(video, report, output, season=None):
     label_enable = f"lt(t,{initial:.5f})+gte(t,{recap:.5f})"
     last_enable = f"gte(t,{final_slide:.5f})"
     filters = [
-        f"[0:v]setpts=(PTS-STARTPTS)/{speed:.10f},fps=24,tpad=stop_mode=clone:stop_duration=0.5,"
+        f"[0:v]select='lt(floor(n/{speed:.10f}),floor((n+1)/{speed:.10f}))',setpts=N/(24*TB),"
         "scale=1920:1080:flags=fast_bilinear,"
         "drawbox=x=150:y=92:w=470:h=37:color=0x102634:t=fill,"
         f"drawbox=x=1347:y=255:w=465:h=52:color=0x0d2231:t=fill:enable='lt(t,{final_slide:.5f})*({label_enable})',"
@@ -130,21 +116,40 @@ def render(video, report, output, season=None):
         "[b2][rightp]overlay=68:920[b3]",
         "[b3][foot]overlay=45:1758[b4]",
         "[b4]drawbox=x=70:y=1609:w=940:h=135:color=0x081019@0.92:t=fill[b5]",
-        f"[b5][1:v]overlay=0:0,subtitles={ass},setsar=1[out]",
+        f"[b5]drawbox=x=56:y=41:w=968:h=101:color=0x102634:t=fill,"
+        f"drawtext=fontfile={FONT}:text='Player Selection for Gameweek {gw}':x=(w-tw)/2:y=65:"
+        "fontsize=48:fontcolor=0xf6e7b2,"
+        f"drawtext=fontfile={FONT}:text='@fpl_vortex':x=(w-tw)/2:y=1820:fontsize=39:"
+        f"fontcolor=0x78efb4,subtitles={ass},setsar=1[out]",
     ]
     # Two pitch-preserving stages avoid the dropped samples FFmpeg can introduce above 2x.
     audio = (f"afade=t=out:st={audio_stop-start-0.10:.5f}:d=0.10,"
              f"volume=0:enable='gte(t,{audio_stop-start:.5f})',"
              f"atempo=2,atempo={speed/2:.10f},apad,atrim=duration=120")
+    picture = folder / "selection-picture.mp4"
+    soundtrack = folder / "selection-audio.m4a"
+    print(f"Rendering the GW{gw} picture at {speed:.3f}x.", flush=True)
     subprocess.run([
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-xerror", "-filter_complex_threads", "3",
-        "-ss", str(start), "-t", str(end-start), "-threads", "4", "-i", str(video),
-        "-i", str(brand), "-filter_complex", ";".join(filters),
-        "-map", "[out]", "-map", "0:a:0", "-af", audio, "-t", str(DURATION),
-        "-map_metadata", "-1", "-map_chapters", "-1", "-c:v", "libx264", "-threads", "5",
-        "-preset", "ultrafast", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac",
-        "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", "-y", str(output),
-    ], check=True)
+        "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-xerror",
+        "-filter_complex_threads", "2", "-ss", str(start), "-t", str(end-start),
+        "-threads", "2", "-i", str(video), "-filter_complex", ";".join(filters),
+        "-map", "[out]", "-an", "-frames:v", "2880", "-r", "24",
+        "-c:v", "libx264", "-threads", "3", "-preset", "ultrafast", "-crf", "22",
+        "-pix_fmt", "yuv420p", "-y", str(picture),
+    ], check=True, timeout=240)
+    print("Rendering the time-compressed soundtrack.", flush=True)
+    subprocess.run([
+        "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-xerror",
+        "-ss", str(start), "-t", str(end-start), "-i", str(video),
+        "-map", "0:a:0", "-vn", "-af", audio, "-t", str(DURATION),
+        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-y", str(soundtrack),
+    ], check=True, timeout=120)
+    subprocess.run([
+        "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(picture),
+        "-i", str(soundtrack), "-map", "0:v:0", "-map", "1:a:0", "-c", "copy",
+        "-map_metadata", "-1", "-map_chapters", "-1", "-movflags", "+faststart",
+        "-y", str(output),
+    ], check=True, timeout=60)
     validate(output)
     return gw
 
