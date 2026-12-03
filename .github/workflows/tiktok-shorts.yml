@@ -1,0 +1,48 @@
+name: TikTok Shorts
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tiktok-shorts.yml'
+      - 'vortex/tiktok_shorts.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fpl-vortex-tiktok-auto
+  cancel-in-progress: false
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify read-only access to existing WC-FH production outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+          base="https://api.github.com/repos/mukundacity-glitch/FPL-VORTEX-YOUTUBE-POST"
+          response=requests.get(base+"/actions/workflows/wc-fh.yml/runs",headers=headers,params={"status":"success","per_page":5},timeout=30)
+          if response.status_code!=200:
+              response=requests.get(base+"/actions/workflows/wc-fh.yml/runs",params={"status":"success","per_page":5},timeout=30)
+          print("WC-FH runs API:",response.status_code)
+          response.raise_for_status()
+          for run in response.json()["workflow_runs"]:
+              artifacts=requests.get(base+f"/actions/runs/{run['id']}/artifacts",headers=headers,timeout=30)
+              if artifacts.status_code!=200:
+                  artifacts=requests.get(base+f"/actions/runs/{run['id']}/artifacts",timeout=30)
+              artifacts.raise_for_status()
+              for asset in artifacts.json()["artifacts"]:
+                  if asset["name"].startswith("wc-fh-reports-") and not asset["expired"]:
+                      download=requests.get(base+f"/actions/artifacts/{asset['id']}/zip",headers=headers,timeout=30)
+                      print("Report archive:",download.status_code)
+                      download.raise_for_status()
+                      import io, zipfile
+                      with zipfile.ZipFile(io.BytesIO(download.content)) as archive:
+                          print("Production report files:",archive.namelist()[:60])
+                      raise SystemExit(0)
+          raise SystemExit("No verified WC-FH production artifact found.")
+          PY
