@@ -6,51 +6,54 @@ on:
       - '.github/workflows/tiktok-sample.yml'
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: e90f12d967173e49516f55201f31c4e2859d4bdb
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install production renderer dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          python -m pip install 'requests>=2.32,<3' 'Pillow>=11,<13' 'edge-tts>=7,<8'
-      - name: Render launch sample from pinned source snapshot (no credentials)
+      - name: Retrieve the exact uploaded launch video (read only)
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
         run: |
           python -u - <<'PY'
-          from datetime import datetime
-          import asyncio
-          import hashlib
+          import base64
+          import json
+          import os
+          import re
           from pathlib import Path
-          from vortex.tiktok_auto import select,render
-          gw,cards=select(datetime.fromisoformat("2026-12-03T03:20:14+00:00"))
-          folder=Path("tiktok-sample").resolve()
-          folder.mkdir(exist_ok=True)
-          hook=f"Before you lock your Gameweek {gw} team, check these {len(cards)} FPL updates"
-          fingerprint=hashlib.sha256("|".join(sorted(x[1].name for x in cards)).encode()).hexdigest()[:12]
-          caption=("FPL VORTEX | One-time launch edition | 2026-12-02\n"+hook+".\n"+"\n".join("• "+x[2]+": "+x[3][1] for x in cards)
-                   +"\nWho is your captain or next transfer? Follow for daily Fantasy Premier League analysis."
-                   +f"\n#FPL #GW{gw} #FantasyPremierLeague #FPLTips #FPLVortex #PremierLeague\nEdition: {fingerprint}")
-          (folder/"caption.txt").write_text(caption,encoding="utf-8")
-          print(caption)
-          asyncio.run(render(folder,gw,cards,hook))
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlparse
+          cloud=os.environ["CLOUDINARY_CLOUD_NAME"].strip()
+          if not re.fullmatch(r"[A-Za-z0-9_-]+",cloud):
+              raise SystemExit("Invalid cloud name")
+          token=base64.b64encode((os.environ["CLOUDINARY_API_KEY"].strip()+":"+os.environ["CLOUDINARY_API_SECRET"].strip()).encode()).decode()
+          endpoint=f"https://api.cloudinary.com/v1_1/{cloud}/resources/video/upload/fpl-vortex-tiktok/2026-12-02-one-time"
+          try:
+              with urlopen(Request(endpoint,headers={"Authorization":"Basic "+token}),timeout=30) as response:
+                  asset=json.load(response)
+          except Exception:
+              raise SystemExit("Could not read the launch asset")
+          url=asset["secure_url"]
+          parsed=urlparse(url)
+          if parsed.scheme!="https" or parsed.hostname!="res.cloudinary.com":
+              raise SystemExit("Unexpected video host")
+          if asset.get("bytes",0)>18_000_000:
+              raise SystemExit("Video exceeds sample limit")
+          with urlopen(url,timeout=45) as response:
+              video=response.read(18_000_001)
+          if len(video)!=asset["bytes"] or len(video)>18_000_000:
+              raise SystemExit("Video size mismatch")
+          Path("fpl-vortex-exact-launch.mp4").write_bytes(video)
+          print("Retrieved exact original video, not a re-render.")
+          print("Duration:",asset.get("duration"),"seconds")
+          print("Dimensions:",asset.get("width"),"x",asset.get("height"))
           PY
-      - name: Archive sample video and caption
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: fpl-vortex-launch-sample
-          path: |
-            tiktok-sample/fpl-vortex.mp4
-            tiktok-sample/caption.txt
+          name: fpl-vortex-exact-launch
+          path: fpl-vortex-exact-launch.mp4
           if-no-files-found: error
           retention-days: 7
