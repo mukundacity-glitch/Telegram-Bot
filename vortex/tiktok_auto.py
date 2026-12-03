@@ -4,6 +4,9 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import math
+from array import array
+import wave
 import os
 from pathlib import Path
 import re
@@ -35,9 +38,14 @@ def current_slot(now):
 
 
 def keys_for(path, row):
-    image_hash = hashlib.sha256(path.read_bytes()).hexdigest()[:24]
+    with Image.open(path) as im:
+        rgb=im.convert("RGB")
+        image_hash=hashlib.sha256(str(rgb.size).encode()+rgb.tobytes()).hexdigest()[:24]
     facts_hash = hashlib.sha256(json.dumps(row["facts"], sort_keys=True, separators=(",", ":")).encode()).hexdigest()[:24]
-    return {"img-"+image_hash, "facts-"+facts_hash}
+    normalized=re.sub(r"\b\d{1,2} [A-Za-z]{3} 20\d{2}\b", "", row["caption"])
+    normalized=re.sub(r"(?<!\w)#[\w]+", "", normalized)
+    content_hash=hashlib.sha256(" ".join(normalized.lower().split()).encode()).hexdigest()[:24]
+    return {"img-"+image_hash, "facts-"+facts_hash, "copy-"+content_hash}
 
 
 def select(now, used=frozenset()):
@@ -151,6 +159,8 @@ def spoken(text):
     text = re.sub(r"(?<=\d)/90\b", " per ninety", text)
     text = re.sub(r"(?<=\d)\+", " or more", text)
     text = text.replace("•", ". ").replace("·", ". ").replace("&", " and ")
+    text = re.sub(r"\bCHE\s*\(A\)", "Chelsea away", text)
+    text = re.sub(r"\bFPL\b", "F P L", text)
     text = re.sub(r"\bxG\b", "expected goals", text, flags=re.I)
     return " ".join(text.split())
 
@@ -160,12 +170,35 @@ def timestamp(seconds):
     return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}"
 
 
+def make_music(path, seconds):
+    # Original low-volume instrumental pulse; no sampled or third-party music.
+    sr=22050
+    pcm=array("h")
+    beat=60/112
+    notes=(110.0,110.0,130.81,98.0)
+    for i in range(int(sr*seconds)):
+        t=i/sr
+        phase=t%beat
+        note=notes[int(t/beat)%len(notes)]
+        bass=math.sin(2*math.pi*note*t)*math.exp(-5*phase)
+        kick=math.sin(2*math.pi*(52*phase+18*(1-math.exp(-18*phase))/18))*math.exp(-25*phase)
+        envelope=min(1.0,t/0.35,max(0.0,(seconds-t)/0.6))
+        pcm.append(int(1100*envelope*(0.5*bass+0.5*kick)))
+    with wave.open(str(path),"wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+
+
 async def render(folder, gw, cards, hook):
     import edge_tts
     clips=[]
     scenes=[("GAMEWEEK "+str(gw), None, hook, hook)]
     for _, path, title, lines, _, _ in cards:
-        summary = lines[1]
+        summary = re.sub(r"\s*[·•]\s*model version\s+\S+\.?","",lines[1],flags=re.I).strip()
+        if any("not bookmaker odds or guaranteed outcomes" in line.lower() for line in lines):
+            summary += ". Model estimates, not guaranteed outcomes."
         speech = spoken(title)+". "+spoken(summary)
         scenes.append((title,path,summary,speech))
     cta="Who is your captain? Comment below and follow FPL Vortex for daily analysis."
@@ -235,8 +268,14 @@ async def render(folder, gw, cards, hook):
         clips.append(clip)
     concat=folder/"concat.txt"
     concat.write_text("".join(f"file '{p.name}'\n" for p in clips))
+    joined=folder/"joined.mp4"
+    run("ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(joined))
+    music=folder/"original-pulse.wav"
+    make_music(music,duration(joined))
     out=folder/"fpl-vortex.mp4"
-    run("ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(out))
+    run("ffmpeg","-v","error","-y","-i",str(joined),"-i",str(music),
+        "-filter_complex","[0:a][1:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9[a]",
+        "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","96k","-movflags","+faststart",str(out))
     if not 40<=duration(out)<=60 or out.stat().st_size>18_000_000:
         raise ValueError("Video outside 40–60 second duration or size limit")
     print("Rendered",round(duration(out),1),"seconds with timed speech captions.")
@@ -250,6 +289,7 @@ def main():
         print("Outside posting window; no post.")
         return
     day,label=slot
+    print("Checking correct TikTok destination and source history.")
     cid=destination()
     import cloudinary
     import cloudinary.api
@@ -262,7 +302,7 @@ def main():
         if cursor: options["next_cursor"]=cursor
         page=cloudinary.api.resources(**options)
         for asset in page["resources"]:
-            used.update(t for t in asset.get("tags",[]) if t.startswith(("img-","facts-")))
+            used.update(t for t in asset.get("tags",[]) if t.startswith(("img-","facts-","copy-")))
         cursor=page.get("next_cursor")
         if not cursor: break
     picked=select(now,used)
@@ -270,9 +310,11 @@ def main():
         print("Not enough fresh, verified graphics; no post.")
         return
     gw,cards=picked
+    print("Selected",len(cards),"unused verified graphics for Gameweek",gw)
     prefix=f"FPL VORTEX | {label} | {day}"
     fingerprint=hashlib.sha256("|".join(sorted(x[1].name for x in cards)).encode()).hexdigest()[:12]
     marker=f"Edition: {fingerprint}"
+    print("Checking Buffer history for duplicate posts.")
     for post in prior_posts(cid):
         old=post.get("text") or ""
         if old.startswith(prefix) or marker in old:
@@ -289,6 +331,7 @@ def main():
     import cloudinary.uploader
     cloudinary.config(cloud_name=os.environ["CLOUDINARY_CLOUD_NAME"],api_key=os.environ["CLOUDINARY_API_KEY"],
                       api_secret=os.environ["CLOUDINARY_API_SECRET"],secure=True)
+    print("Checking Cloudinary usage headroom.")
     usage=cloudinary.api.usage()
     credits=usage.get("credits") or {}
     used=credits.get("usage")
@@ -306,13 +349,16 @@ def main():
         print("Slot asset already exists; no automatic retry to avoid duplicate posts.")
         return
     with TemporaryDirectory() as tmp:
+        print("Generating narrated slides, timed subtitles and original audio bed.")
         video=asyncio.run(render(Path(tmp),gw,cards,hook))
         if min(x[4] for x in cards)<=datetime.now(timezone.utc)+timedelta(minutes=5):
             raise RuntimeError("Source deadline elapsed during render")
+        print("Uploading approved video.")
         asset=cloudinary.uploader.upload(str(video),resource_type="video",public_id=public_id,overwrite=False,tags=sorted(set().union(*(x[5] for x in cards))))
         if asset.get("existing"):
             raise RuntimeError("Slot already reserved")
         url=asset["secure_url"]
+        print("Submitting one automatic post to Buffer.")
         result=gql("mutation {createPost(input:{channelId:"+json.dumps(cid)+",text:"+json.dumps(caption)+
                    ",schedulingType:automatic,mode:shareNow,metadata:{tiktok:{isAiGenerated:true}},assets:[{video:{url:"+
                    json.dumps(url)+",metadata:{thumbnailOffset:2000}}}]}){... on PostActionSuccess{post{id text status}} ... on MutationError{message}}}")["createPost"]
