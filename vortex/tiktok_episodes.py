@@ -128,6 +128,8 @@ def render(episode, source, report, output, season):
     if episode.rebrand:
         masks = ("drawbox=x=445:y=6:w=1445:h=121:color=0x102634:t=fill,"
                  "drawbox=x=120:y=92:w=325:h=40:color=0x102634:t=fill,")
+    if episode.key == "fixtures":
+        masks += "drawbox=x=472:y=112:w=835:h=65:color=0x142a42:t=fill,"
     if episode.key in {"captain","plan"}:
         body_last = (anchors[-1]-8-start)/episode.speed
     else:
