@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/tiktok-shorts.yml'
+      - 'vortex/tiktok_episodes.py'
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
