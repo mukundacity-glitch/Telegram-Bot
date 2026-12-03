@@ -236,7 +236,8 @@ def get_source(folder, gw, cutoff, season):
                 name=f"{chip}_auto/final/{label} Combined Final GW{gw}.mp4"
                 if name not in archive.namelist():
                     break
-                path=folder/f"{chip}.mp4"
+                path=folder/"masters"/f"{chip}.mp4"
+                path.parent.mkdir(exist_ok=True)
                 with archive.open(name) as source,path.open("wb") as target:
                     shutil.copyfileobj(source,target,1024*1024)
                 files[chip]=path
