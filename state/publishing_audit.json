@@ -10561,6 +10561,23 @@
     "status": "RUN",
     "timestamp": "2026-12-02T23:19:11.030978+00:00"
   },
+  "2026-12-03:elite": {
+    "attempts": 1,
+    "completed_at": "2026-12-03T11:30:12.221533+00:00",
+    "confirmed_telegram_message_ids": [
+      722
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-03:elite",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      722
+    ],
+    "timestamp": "2026-12-03T11:30:03.087858+00:00",
+    "trigger": "2026-12-03T06:30:00-05:00",
+    "type": "elite"
+  },
   "2026-12-03T00:04:20.856802+00:00": {
     "posts": [
       {
@@ -10686,6 +10703,42 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-03T11:00:27.215353+00:00"
+  },
+  "2026-12-03T11:30:03.087858+00:00": {
+    "posts": [
+      {
+        "attempts": 2,
+        "completed_at": "2026-12-03T11:30:06.702314+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": "RequiredInput: Understat did not return structured match data",
+        "generated": false,
+        "post_id": "2026-27:GW14:task1:chance-creators",
+        "status": "RETRY",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-03T11:30:03.087858+00:00",
+        "trigger": "2026-12-03T06:00:00-05:00",
+        "type": "chance-creators"
+      },
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-03T11:30:12.221533+00:00",
+        "confirmed_telegram_message_ids": [
+          722
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-03:elite",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          722
+        ],
+        "timestamp": "2026-12-03T11:30:03.087858+00:00",
+        "trigger": "2026-12-03T06:30:00-05:00",
+        "type": "elite"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-03T11:30:03.087858+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day5": {
     "attempts": 1,
@@ -11169,15 +11222,15 @@
     "type": "value-board"
   },
   "2026-27:GW14:task1:chance-creators": {
-    "attempts": 1,
-    "completed_at": "2026-12-03T11:00:31.087352+00:00",
+    "attempts": 2,
+    "completed_at": "2026-12-03T11:30:06.702314+00:00",
     "confirmed_telegram_message_ids": [],
     "error": "RequiredInput: Understat did not return structured match data",
     "generated": false,
     "post_id": "2026-27:GW14:task1:chance-creators",
     "status": "RETRY",
     "telegram_message_ids": [],
-    "timestamp": "2026-12-03T11:00:27.215353+00:00",
+    "timestamp": "2026-12-03T11:30:03.087858+00:00",
     "trigger": "2026-12-03T06:00:00-05:00",
     "type": "chance-creators"
   },
