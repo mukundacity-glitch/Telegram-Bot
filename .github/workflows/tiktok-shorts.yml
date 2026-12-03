@@ -13,7 +13,7 @@ permissions:
   actions: read
 concurrency:
   group: fpl-vortex-tiktok-auto
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   gameweek-episodes:
     runs-on: ubuntu-latest
