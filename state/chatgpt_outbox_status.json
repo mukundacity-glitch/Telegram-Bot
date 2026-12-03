@@ -1411,6 +1411,11 @@
     "identity": "chatgpt:2026-27:GW14:task2:scouting-rotation:6ce502599badfd608151",
     "status": "delivered"
   },
+  "2026-12-02-vortex-captain.json": {
+    "at": "2026-12-03T02:01:12.842694+00:00",
+    "identity": "chatgpt:2026-27:GW14:three_daily:vortex-captain:4235780473c531c5e9c4",
+    "status": "delivered"
+  },
   "2026-12-02-wednesday-predicted-xg.json": {
     "at": "2026-12-03T01:00:11.161986+00:00",
     "identity": "chatgpt:2026-27:GW14:task2:wednesday-predicted-xg:fa3eee79301b92baae00",
