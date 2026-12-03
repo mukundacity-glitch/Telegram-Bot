@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-02T23:19:58.226208+00:00",
-  "eastern_at": "2026-12-02T18:19:58.226208-05:00",
+  "at": "2026-12-03T00:04:20.856802+00:00",
+  "eastern_at": "2026-12-02T19:04:20.856802-05:00",
   "last_news_scan": "2026-12-02T11:24:50.150432+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "post": "due-queue",
-    "trigger": "2026-12-03T00:04:17.564743+00:00"
+    "post": "news",
+    "trigger": "2026-12-03T00:49:25.173765+00:00"
   },
-  "next_telegram_at": "2026-12-03T00:04:17.564743+00:00",
+  "next_telegram_at": "2026-12-03T00:49:25.173765+00:00",
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -34,39 +34,39 @@
       "trigger": "2026-12-03T06:00:00-05:00"
     }
   ],
-  "posts_due": null,
+  "posts_due": 2,
   "posts_failed": 0,
-  "posts_generated": 0,
+  "posts_generated": 1,
   "posts_pending_trigger": 6,
-  "posts_processed": 0,
+  "posts_processed": 1,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
     "conflicts": [
       [
         "review",
-        "2026-12-02T22:30:00+00:00"
+        "2026-12-03T22:30:00+00:00"
       ],
       [
         "scouting-rotation",
-        "2026-12-02T19:30:00+00:00"
+        "2026-12-03T19:30:00+00:00"
       ],
       [
         "sell",
-        "2026-12-02T23:30:00+00:00"
+        "2026-12-03T23:30:00+00:00"
       ]
     ],
     "post": "price-prediction",
-    "research_at": "2026-12-02T07:43:00+00:00",
-    "source_updated_at": "2026-12-02T23:05:13.933459+00:00",
-    "status": "skipped-schedule-conflict",
-    "trigger": "2026-12-02T15:30:00+00:00",
-    "update_at": "2026-12-03T00:00:00+00:00"
+    "research_at": "2026-12-03T07:43:00+00:00",
+    "source_updated_at": "2026-12-03T00:00:12.309695+00:00",
+    "status": "waiting",
+    "trigger": "2026-12-03T21:30:00+00:00",
+    "update_at": "2026-12-04T00:00:00+00:00"
   },
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 1,
   "scheduled_cron": "43 * * * *",
   "source_error": null,
-  "status": "deferred-telegram-spacing",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }

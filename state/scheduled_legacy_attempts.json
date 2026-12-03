@@ -616,5 +616,11 @@
     "attempts": 1,
     "generated": true,
     "status": "checked"
+  },
+  "2026-12-02:sell": {
+    "at": "2026-12-03T00:04:20.856802+00:00",
+    "attempts": 1,
+    "generated": true,
+    "status": "checked"
   }
 }
