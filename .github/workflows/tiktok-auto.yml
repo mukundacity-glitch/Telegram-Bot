@@ -1,0 +1,57 @@
+name: FPL VORTEX Automatic TikTok
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tiktok-auto.yml'
+      - 'vortex/tiktok_auto.py'
+  schedule:
+    # Eastern 10:30, 16:30, 21:00 plus catch-up; Python enforces DST and the local window.
+    - cron: '30,45 14,15,20,21 * * *'
+    - cron: '0,15,30,45 1,2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: fpl-vortex-tiktok-auto
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ vars.FPL_TIKTOK_ENABLED != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install video rendering dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install 'requests>=2.32,<3' 'Pillow>=11,<13' 'cloudinary>=1.40,<2' 'edge-tts>=7,<8'
+      - name: Verify syntax and Eastern schedule
+        run: |
+          python -m compileall -q vortex/tiktok_auto.py
+          python - <<'PY'
+          from datetime import datetime, timezone
+          from vortex.tiktok_auto import current_slot
+          for month, offset in [(1, 5), (7, 4)]:
+              for h, m in [(10,30),(16,30),(21,0)]:
+                  now = datetime(2026,month,2,(h+offset)%24,m,tzinfo=timezone.utc)
+                  assert current_slot(now) is not None
+          assert current_slot(datetime(2026,1,2,12,0,tzinfo=timezone.utc)) is None
+          print("Eastern schedule checks passed.")
+          PY
+      - name: Generate and publish automatically if due
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: python -m vortex.tiktok_auto
