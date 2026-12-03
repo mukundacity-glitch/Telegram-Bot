@@ -10374,6 +10374,24 @@
     "trigger": "2026-12-02T14:30:00-05:00",
     "type": "scouting-rotation"
   },
+  "2026-12-02:task2:wednesday-predicted-xg": {
+    "attempts": 1,
+    "completed_at": "2026-12-03T01:00:14.795640+00:00",
+    "confirmed_telegram_message_ids": [
+      720
+    ],
+    "display_name": "Predicted Team xG",
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-02:task2:wednesday-predicted-xg",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      720
+    ],
+    "timestamp": "2026-12-03T01:00:00.936004+00:00",
+    "trigger": "2026-12-02T20:00:00-05:00",
+    "type": "wednesday-predicted-xg"
+  },
   "2026-12-02T00:04:56.936656+00:00": {
     "posts": [
       {
@@ -10834,6 +10852,30 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-03T00:50:45.829655+00:00"
+  },
+  "2026-12-03T01:00:00.936004+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-03T01:00:14.795640+00:00",
+        "confirmed_telegram_message_ids": [
+          720
+        ],
+        "display_name": "Predicted Team xG",
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-02:task2:wednesday-predicted-xg",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          720
+        ],
+        "timestamp": "2026-12-03T01:00:00.936004+00:00",
+        "trigger": "2026-12-02T20:00:00-05:00",
+        "type": "wednesday-predicted-xg"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-03T01:00:00.936004+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day5": {
     "attempts": 1,
