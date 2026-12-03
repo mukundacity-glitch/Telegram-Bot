@@ -249,9 +249,53 @@
     }
   },
   "2026:GW14": {
-    "checked": "2026-12-03T14:30:01.515213+00:00",
-    "facts": {},
-    "schedule_checked": "2026-12-03T14:15:54.652049+00:00",
-    "timetable": {}
+    "checked": "2026-12-03T20:33:56.432715+00:00",
+    "facts": {
+      "8": {
+        "club": "Crystal Palace",
+        "news": "\"Tyrick came off,\" he told his pre-match press conference. \"We're still assessing him today, he's a bit sore.",
+        "opponent": 2,
+        "published": "2026-12-03T16:27:38.273000+00:00",
+        "quote": "",
+        "title": "Team news: The latest from Frank ahead of Villa Park trip",
+        "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/"
+      }
+    },
+    "schedule_checked": "2026-12-03T20:33:56.432715+00:00",
+    "timetable": {
+      "2026-12-03": {
+        "slots": [
+          [
+            "12:45",
+            "Le Bris"
+          ],
+          [
+            "13:30",
+            "Lampard"
+          ],
+          [
+            "15:30",
+            "Jakirovic"
+          ],
+          [
+            "16:00",
+            "Farke"
+          ],
+          [
+            "16:00",
+            "Frank"
+          ]
+        ],
+        "summary": [
+          "Bournemouth: Scott should be fine, Kluivert back from ban, Rose on Hill + Silva",
+          "Leeds United: “Late decision” on Gudmundsson, Bogle returns from suspension, James out",
+          "Sunderland: Brobbey + Diarra to return to training, hope over Mukiele",
+          "Crystal Palace: Wharton fine, Mitchell to be assessed, Tomiyasu training",
+          "Coventry City: No new concerns, Yirenkyi could return, four confirmed out",
+          "Hull City: McBurnie banned, Stroud to have scan on calf injury"
+        ],
+        "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-gameweek-14-team-news-thursdays-live-injury-updates"
+      }
+    }
   }
 }

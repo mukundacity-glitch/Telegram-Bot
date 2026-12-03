@@ -59,59 +59,6 @@
     "trigger": "2026-11-19T18:30:00-05:00",
     "type": "sell"
   },
-  "2026-11-19:task1:player-radar-comparison:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-19T18:30:57.211566+00:00",
-    "confirmed_telegram_message_ids": [
-      491
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-19:task1:player-radar-comparison:GW11",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      491
-    ],
-    "timestamp": "2026-11-19T18:30:52.370525+00:00",
-    "trigger": "2026-11-19T11:30:00-05:00",
-    "type": "player-radar-comparison"
-  },
-  "2026-11-19:task2:afternoon-rotation": {
-    "attempts": 1,
-    "completed_at": "2026-11-19T20:01:16.703698+00:00",
-    "confirmed_telegram_message_ids": [
-      493
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-19:task2:afternoon-rotation",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      493
-    ],
-    "timestamp": "2026-11-19T20:01:01.595649+00:00",
-    "trigger": "2026-11-19T13:30:00-05:00",
-    "type": "afternoon-rotation"
-  },
-  "2026-11-19:task2:goalkeeper-striker-watch:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-19T17:45:53.762272+00:00",
-    "confirmed_telegram_message_ids": [
-      489,
-      490
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-19:task2:goalkeeper-striker-watch:GW11",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      489,
-      490
-    ],
-    "timestamp": "2026-11-19T17:45:33.504309+00:00",
-    "trigger": "2026-11-19T10:30:00-05:00",
-    "type": "goalkeeper-striker-watch"
-  },
   "2026-11-19:task2:positional-vulnerability": {
     "attempts": 1,
     "completed_at": "2026-11-19T21:33:02.924994+00:00",
@@ -181,100 +128,6 @@
     "timestamp": "2026-11-20T02:00:13.446129+00:00",
     "trigger": "2026-11-19T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-19T17:45:33.504309+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-19T17:45:53.762272+00:00",
-        "confirmed_telegram_message_ids": [
-          489,
-          490
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-19:task2:goalkeeper-striker-watch:GW11",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          489,
-          490
-        ],
-        "timestamp": "2026-11-19T17:45:33.504309+00:00",
-        "trigger": "2026-11-19T10:30:00-05:00",
-        "type": "goalkeeper-striker-watch"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-19T17:45:33.504309+00:00"
-  },
-  "2026-11-19T18:30:52.370525+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-19T18:30:57.211566+00:00",
-        "confirmed_telegram_message_ids": [
-          491
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-19:task1:player-radar-comparison:GW11",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          491
-        ],
-        "timestamp": "2026-11-19T18:30:52.370525+00:00",
-        "trigger": "2026-11-19T11:30:00-05:00",
-        "type": "player-radar-comparison"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-19T18:30:52.370525+00:00"
-  },
-  "2026-11-19T19:15:57.565799+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-19T19:16:01.778414+00:00",
-        "confirmed_telegram_message_ids": [
-          492
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-27:GW10:task2:weekly-analysis:day5",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          492
-        ],
-        "timestamp": "2026-11-19T19:15:57.565799+00:00",
-        "trigger": "2026-11-19T12:30:00-05:00",
-        "type": "weekly-analysis"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-19T19:15:57.565799+00:00"
-  },
-  "2026-11-19T20:01:01.595649+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-19T20:01:16.703698+00:00",
-        "confirmed_telegram_message_ids": [
-          493
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-19:task2:afternoon-rotation",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          493
-        ],
-        "timestamp": "2026-11-19T20:01:01.595649+00:00",
-        "trigger": "2026-11-19T13:30:00-05:00",
-        "type": "afternoon-rotation"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-19T20:01:01.595649+00:00"
   },
   "2026-11-19T20:46:15.082426+00:00": {
     "posts": [
@@ -10659,22 +10512,28 @@
     "status": "RUN",
     "timestamp": "2026-12-03T14:30:35.742933+00:00"
   },
-  "2026-27:GW10:task2:weekly-analysis:day5": {
-    "attempts": 1,
-    "completed_at": "2026-11-19T19:16:01.778414+00:00",
-    "confirmed_telegram_message_ids": [
-      492
+  "2026-12-03T20:34:41.725207+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-03T20:34:47.209443+00:00",
+        "confirmed_telegram_message_ids": [
+          726
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-27:GW12:task2:weekly-analysis:day4",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          726
+        ],
+        "timestamp": "2026-12-03T20:34:41.725207+00:00",
+        "trigger": "2026-12-03T12:30:00-05:00",
+        "type": "weekly-analysis"
+      }
     ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-27:GW10:task2:weekly-analysis:day5",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      492
-    ],
-    "timestamp": "2026-11-19T19:15:57.565799+00:00",
-    "trigger": "2026-11-19T12:30:00-05:00",
-    "type": "weekly-analysis"
+    "status": "RUN",
+    "timestamp": "2026-12-03T20:34:41.725207+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day6": {
     "attempts": 1,
@@ -11040,6 +10899,23 @@
     ],
     "timestamp": "2026-12-02T17:39:16.594817+00:00",
     "trigger": "2026-12-02T12:30:00-05:00",
+    "type": "weekly-analysis"
+  },
+  "2026-27:GW12:task2:weekly-analysis:day4": {
+    "attempts": 1,
+    "completed_at": "2026-12-03T20:34:47.209443+00:00",
+    "confirmed_telegram_message_ids": [
+      726
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-27:GW12:task2:weekly-analysis:day4",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      726
+    ],
+    "timestamp": "2026-12-03T20:34:41.725207+00:00",
+    "trigger": "2026-12-03T12:30:00-05:00",
     "type": "weekly-analysis"
   },
   "2026-27:GW13:task1:captaincy-comparison": {
