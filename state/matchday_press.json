@@ -249,7 +249,7 @@
     }
   },
   "2026:GW14": {
-    "checked": "2026-12-04T16:56:28.111691+00:00",
+    "checked": "2026-12-04T18:30:01.112391+00:00",
     "facts": {
       "14": {
         "club": "Liverpool",
@@ -270,7 +270,7 @@
         "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/"
       }
     },
-    "schedule_checked": "2026-12-04T17:30:01.528887+00:00",
+    "schedule_checked": "2026-12-04T18:30:01.112391+00:00",
     "timetable": {
       "2026-12-03": {
         "slots": [
