@@ -1,17 +1,4 @@
 {
-  "2026-11-19:press_news:verified-press-availability:GW11:1900": {
-    "attempts": 0,
-    "completed_at": "2026-11-20T00:15:11.629316+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-19:press_news:verified-press-availability:GW11:1900",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-20T00:15:06.114671+00:00",
-    "trigger": "2026-11-19T19:15:00-05:00",
-    "type": "verified-press-availability"
-  },
   "2026-11-19:price_changes:confirmed-price-changes:GW11": {
     "attempts": 3,
     "completed_at": "2026-11-20T03:31:34.090689+00:00",
@@ -297,51 +284,6 @@
     "timestamp": "2026-11-21T02:00:20.512275+00:00",
     "trigger": "2026-11-20T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-20T00:15:06.114671+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-20T00:15:11.629316+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-11-19:press_news:verified-press-availability:GW11:1900",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-20T00:15:06.114671+00:00",
-        "trigger": "2026-11-19T19:15:00-05:00",
-        "type": "verified-press-availability"
-      },
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-20T00:15:13.429808+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-11-20T00:15:06.114671+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-20T00:15:06.114671+00:00",
-        "trigger": "2026-11-20T00:15:06.114671+00:00",
-        "type": "2026-11-20T00:15:06.114671+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-20T00:15:06.114671+00:00"
-  },
-  "2026-11-20T00:15:06.114671+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-20T00:15:13.429808+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-20T00:15:06.114671+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-20T00:15:06.114671+00:00",
-    "trigger": "2026-11-20T00:15:06.114671+00:00",
-    "type": "2026-11-20T00:15:06.114671+00:00:news"
   },
   "2026-11-20T00:30:00.735705+00:00": {
     "posts": [
@@ -10497,6 +10439,38 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-03T23:36:31.281143+00:00"
+  },
+  "2026-12-04T00:21:40.696697+00:00": {
+    "posts": [
+      {
+        "attempts": 0,
+        "completed_at": "2026-12-04T00:21:40.879815+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": null,
+        "generated": false,
+        "post_id": "2026-12-04T00:21:40.696697+00:00:news",
+        "status": "CHECKED",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-04T00:21:40.696697+00:00",
+        "trigger": "2026-12-04T00:21:40.696697+00:00",
+        "type": "2026-12-04T00:21:40.696697+00:00:news"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-04T00:21:40.696697+00:00"
+  },
+  "2026-12-04T00:21:40.696697+00:00:news": {
+    "attempts": 0,
+    "completed_at": "2026-12-04T00:21:40.879815+00:00",
+    "confirmed_telegram_message_ids": [],
+    "error": null,
+    "generated": false,
+    "post_id": "2026-12-04T00:21:40.696697+00:00:news",
+    "status": "CHECKED",
+    "telegram_message_ids": [],
+    "timestamp": "2026-12-04T00:21:40.696697+00:00",
+    "trigger": "2026-12-04T00:21:40.696697+00:00",
+    "type": "2026-12-04T00:21:40.696697+00:00:news"
   },
   "2026-27:GW10:task2:weekly-analysis:day6": {
     "attempts": 1,
