@@ -1,0 +1,404 @@
+{
+  "task": "task2",
+  "edition": "scouting-rotation",
+  "season": "2026-27",
+  "gameweek": 14,
+  "title": "Striker Profiles: Goals vs Aerial Wins",
+  "caption": "Who scores, who wins it in the air, and who does both? | Striker Profiles: Goals vs Aerial Wins · 04 Dec 2026\nGoals: João Pedro. Aerial duels won: Igor Jesus.\nPremier League through GW13 • Per 90 • 350+ minutes.\nOne free transfer. Who makes your GW14 shortlist?\n#FPL #GW14 #PremierLeague #FPLVORTEX",
+  "facts": {
+    "players": [],
+    "edition": "scouting-rotation",
+    "extra": {
+      "day": 6,
+      "edition_date": "2026-12-04",
+      "layout": "scatter",
+      "rows": [
+        {
+          "name": "Awoniyi",
+          "club": "Coventry City",
+          "photo": 210156,
+          "rates": [
+            0.3665987780040733,
+            1.2830957230142566
+          ],
+          "x": 50.0,
+          "y": 16.666666666666668
+        },
+        {
+          "name": "Thomas-Asante",
+          "club": "Coventry City",
+          "photo": 230730,
+          "rates": [
+            0.28391167192429023,
+            1.8454258675078865
+          ],
+          "x": 29.166666666666668,
+          "y": 37.5
+        },
+        {
+          "name": "Kostoulas",
+          "club": "Brighton",
+          "photo": 647850,
+          "rates": [
+            0.32142857142857145,
+            2.25
+          ],
+          "x": 37.5,
+          "y": 50.0
+        },
+        {
+          "name": "Haaland",
+          "club": "Man City",
+          "photo": 223094,
+          "rates": [
+            0.853448275862069,
+            2.4051724137931036
+          ],
+          "x": 95.83333333333333,
+          "y": 62.5
+        },
+        {
+          "name": "Isidor",
+          "club": "Sunderland",
+          "photo": 437505,
+          "rates": [
+            0.3557312252964427,
+            1.9565217391304348
+          ],
+          "x": 45.833333333333336,
+          "y": 41.666666666666664
+        },
+        {
+          "name": "Solanke",
+          "club": "Spurs",
+          "photo": 154566,
+          "rates": [
+            0.2795031055900621,
+            1.5372670807453417
+          ],
+          "x": 25.0,
+          "y": 25.0
+        },
+        {
+          "name": "Calvert-Lewin",
+          "club": "Leeds",
+          "photo": 177815,
+          "rates": [
+            0.40071237756010686,
+            3.8468388245770258
+          ],
+          "x": 62.5,
+          "y": 87.5
+        },
+        {
+          "name": "Thiago",
+          "club": "Brentford",
+          "photo": 502500,
+          "rates": [
+            0.2179176755447942,
+            3.7046004842615012
+          ],
+          "x": 16.666666666666668,
+          "y": 75.0
+        },
+        {
+          "name": "Osula",
+          "club": "Newcastle",
+          "photo": 538207,
+          "rates": [
+            0.1559792027729636,
+            0.4679376083188908
+          ],
+          "x": 12.5,
+          "y": 0.0
+        },
+        {
+          "name": "Igor Jesus",
+          "club": "Nott'm Forest",
+          "photo": 482973,
+          "rates": [
+            0.40089086859688194,
+            5.211581291759465
+          ],
+          "x": 66.66666666666667,
+          "y": 100.0
+        },
+        {
+          "name": "Evanilson",
+          "club": "Bournemouth",
+          "photo": 444102,
+          "rates": [
+            0.4927007299270073,
+            1.7244525547445255
+          ],
+          "x": 79.16666666666667,
+          "y": 33.333333333333336
+        },
+        {
+          "name": "Brobbey",
+          "club": "Sunderland",
+          "photo": 441264,
+          "rates": [
+            0.4333868378812199,
+            3.033707865168539
+          ],
+          "x": 70.83333333333333,
+          "y": 70.83333333333333
+        },
+        {
+          "name": "Strand Larsen",
+          "club": "Crystal Palace",
+          "photo": 247412,
+          "rates": [
+            0.38189533239038187,
+            2.2913719943422914
+          ],
+          "x": 54.166666666666664,
+          "y": 54.166666666666664
+        },
+        {
+          "name": "Wissa",
+          "club": "Newcastle",
+          "photo": 216646,
+          "rates": [
+            0.11795543905635648,
+            2.3591087811271296
+          ],
+          "x": 8.333333333333334,
+          "y": 58.333333333333336
+        },
+        {
+          "name": "Gonzalo",
+          "club": "Fulham",
+          "photo": 551466,
+          "rates": [
+            0.09814612868047982,
+            2.0610687022900764
+          ],
+          "x": 0.0,
+          "y": 45.833333333333336
+        },
+        {
+          "name": "Barry",
+          "club": "Everton",
+          "photo": 586309,
+          "rates": [
+            0.4931506849315068,
+            4.684931506849315
+          ],
+          "x": 83.33333333333333,
+          "y": 95.83333333333333
+        },
+        {
+          "name": "McBurnie",
+          "club": "Hull City",
+          "photo": 169432,
+          "rates": [
+            0.46875,
+            4.375
+          ],
+          "x": 75.0,
+          "y": 91.66666666666667
+        },
+        {
+          "name": "João Pedro",
+          "club": "Chelsea",
+          "photo": 475168,
+          "rates": [
+            0.8637236084452975,
+            3.800383877159309
+          ],
+          "x": 100.0,
+          "y": 83.33333333333333
+        },
+        {
+          "name": "Havertz",
+          "club": "Arsenal",
+          "photo": 219847,
+          "rates": [
+            0.391304347826087,
+            2.4456521739130435
+          ],
+          "x": 58.333333333333336,
+          "y": 66.66666666666667
+        },
+        {
+          "name": "Emersonn",
+          "club": "Ipswich Town",
+          "photo": 543968,
+          "rates": [
+            0.3284671532846715,
+            3.7226277372262775
+          ],
+          "x": 41.666666666666664,
+          "y": 79.16666666666667
+        },
+        {
+          "name": "Isak",
+          "club": "Liverpool",
+          "photo": 219168,
+          "rates": [
+            0.6206896551724138,
+            0.7980295566502463
+          ],
+          "x": 91.66666666666667,
+          "y": 8.333333333333334
+        },
+        {
+          "name": "Marmoush",
+          "club": "Spurs",
+          "photo": 438234,
+          "rates": [
+            0.10714285714285714,
+            0.5357142857142857
+          ],
+          "x": 4.166666666666667,
+          "y": 4.166666666666667
+        },
+        {
+          "name": "Delap",
+          "club": "Nott'm Forest",
+          "photo": 463034,
+          "rates": [
+            0.29540481400437635,
+            1.575492341356674
+          ],
+          "x": 33.333333333333336,
+          "y": 29.166666666666668
+        },
+        {
+          "name": "N.Jackson",
+          "club": "Aston Villa",
+          "photo": 517052,
+          "rates": [
+            0.5642633228840125,
+            1.128526645768025
+          ],
+          "x": 87.5,
+          "y": 12.5
+        },
+        {
+          "name": "Cherif",
+          "club": "Coventry City",
+          "photo": 627221,
+          "rates": [
+            0.2465753424657534,
+            1.4794520547945205
+          ],
+          "x": 20.833333333333332,
+          "y": 20.833333333333332
+        }
+      ],
+      "featured": [
+        {
+          "name": "João Pedro",
+          "club": "Chelsea",
+          "photo": 475168,
+          "rates": [
+            0.8637236084452975,
+            3.800383877159309
+          ],
+          "x": 100.0,
+          "y": 83.33333333333333
+        },
+        {
+          "name": "Igor Jesus",
+          "club": "Nott'm Forest",
+          "photo": 482973,
+          "rates": [
+            0.40089086859688194,
+            5.211581291759465
+          ],
+          "x": 66.66666666666667,
+          "y": 100.0
+        },
+        {
+          "name": "Barry",
+          "club": "Everton",
+          "photo": 586309,
+          "rates": [
+            0.4931506849315068,
+            4.684931506849315
+          ],
+          "x": 83.33333333333333,
+          "y": 95.83333333333333
+        },
+        {
+          "name": "McBurnie",
+          "club": "Hull City",
+          "photo": 169432,
+          "rates": [
+            0.46875,
+            4.375
+          ],
+          "x": 75.0,
+          "y": 91.66666666666667
+        },
+        {
+          "name": "Haaland",
+          "club": "Man City",
+          "photo": 223094,
+          "rates": [
+            0.853448275862069,
+            2.4051724137931036
+          ],
+          "x": 95.83333333333333,
+          "y": 62.5
+        }
+      ],
+      "through": 13,
+      "minimum": 350,
+      "x_name": "Goals",
+      "y_name": "Aerial duels won",
+      "percentiles": true,
+      "sources": [
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/playermatchstats.csv"
+      ],
+      "metric_note": ""
+    },
+    "fixtures": [],
+    "publication_date": "2026-12-04"
+  },
+  "generated_at": "2026-12-04T19:30:01.155113+00:00",
+  "publish_at": "2026-12-04T19:30:31.141299+00:00",
+  "data_retrieval_at_et": "2026-12-04T14:30:01.155113-05:00",
+  "graphic_generated_at_et": "2026-12-04T14:30:32.886380-05:00",
+  "deadline": "2026-12-05T11:00:00+00:00",
+  "pre_deadline": true,
+  "qa_passed": true,
+  "generation_owner": "github-actions",
+  "sources": [
+    "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "https://fantasy.premierleague.com/api/fixtures/",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/playermatchstats.csv"
+  ],
+  "images": [
+    "outbox/assets/2026-12-04-scouting-rotation-GW14.png"
+  ]
+}

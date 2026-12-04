@@ -1481,6 +1481,11 @@
     "identity": "chatgpt:2026-27:GW14:task1:market-trends-next-five:6f48f4c22cee65e396f9",
     "status": "delivered"
   },
+  "2026-12-04-scouting-rotation.json": {
+    "at": "2026-12-04T19:30:32.895349+00:00",
+    "identity": "chatgpt:2026-27:GW14:task2:scouting-rotation:59c5e634c0689012939f",
+    "status": "delivered"
+  },
   "2026-12-04-value-board.json": {
     "at": "2026-12-04T12:16:08.966680+00:00",
     "identity": "chatgpt:2026-27:GW14:task1:value-board:2551937c28914fe11653",

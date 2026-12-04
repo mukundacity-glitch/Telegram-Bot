@@ -1,12 +1,11 @@
 {
-  "at": "2026-12-04T19:16:35.708966+00:00",
-  "eastern_at": "2026-12-04T14:16:35.708966-05:00",
+  "at": "2026-12-04T19:30:31.141299+00:00",
+  "eastern_at": "2026-12-04T14:30:31.141299-05:00",
   "last_news_scan": "2026-12-04T19:16:35.708966+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "display_name": "FPL Player Performance Comparisons",
-    "post": "scouting-rotation",
-    "trigger": "2026-12-04T14:30:00-05:00"
+    "post": "review",
+    "trigger": "2026-12-04T17:30:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [
@@ -19,12 +18,12 @@
       "trigger": "2026-12-05T07:30:00+00:00"
     }
   ],
-  "posts_due": 2,
-  "posts_failed": 1,
+  "posts_due": 1,
+  "posts_failed": 0,
   "posts_generated": 1,
   "posts_pending_trigger": 2,
-  "posts_processed": 2,
-  "posts_retried": 1,
+  "posts_processed": 1,
+  "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
     "conflicts": [
@@ -43,7 +42,7 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-04T07:43:00+00:00",
-    "source_updated_at": "2026-12-04T19:05:13.434291+00:00",
+    "source_updated_at": "2026-12-04T19:20:17.314241+00:00",
     "status": "waiting",
     "trigger": "2026-12-04T21:30:00+00:00",
     "update_at": "2026-12-05T00:00:00+00:00"
@@ -52,6 +51,6 @@
   "queue_items_unprocessed": 0,
   "scheduled_cron": "58 * * * *",
   "source_error": null,
-  "status": "held",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }
