@@ -249,8 +249,17 @@
     }
   },
   "2026:GW14": {
-    "checked": "2026-12-04T10:39:59.177105+00:00",
+    "checked": "2026-12-04T12:15:18.544560+00:00",
     "facts": {
+      "14": {
+        "club": "Liverpool",
+        "news": "On whether he’s confident there is the squad depth to get through this period of the season…",
+        "opponent": 6,
+        "published": "2026-12-04T11:03:00+00:00",
+        "quote": "",
+        "title": "Andoni Iraola press conference: Chelsea clash, 'fighting for every point' and Joe Gomez",
+        "url": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-chelsea-clash-fighting-for-every-point-and-joe-gomez"
+      },
       "8": {
         "club": "Crystal Palace",
         "news": "\"Tyrick came off,\" he told his pre-match press conference. \"We're still assessing him today, he's a bit sore.",
@@ -261,7 +270,7 @@
         "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/"
       }
     },
-    "schedule_checked": "2026-12-04T11:30:01.675534+00:00",
+    "schedule_checked": "2026-12-04T12:15:18.544560+00:00",
     "timetable": {
       "2026-12-03": {
         "slots": [
