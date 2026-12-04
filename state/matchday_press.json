@@ -249,16 +249,16 @@
     }
   },
   "2026:GW14": {
-    "checked": "2026-12-04T15:17:43.006947+00:00",
+    "checked": "2026-12-04T16:56:28.111691+00:00",
     "facts": {
       "14": {
         "club": "Liverpool",
-        "news": "On whether he’s confident there is the squad depth to get through this period of the season…",
+        "news": "Andoni Iraola reported no new injury issues for Liverpool ahead of their trip to face Chelsea in the Premier League on Saturday.",
         "opponent": 6,
-        "published": "2026-12-04T11:03:00+00:00",
-        "quote": "",
-        "title": "Andoni Iraola press conference: Chelsea clash, 'fighting for every point' and Joe Gomez",
-        "url": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-chelsea-clash-fighting-for-every-point-and-joe-gomez"
+        "published": "2026-12-04T15:37:00+00:00",
+        "quote": "Even for Conor, who also is close to having these kinds of minutes. They are in the last part of the rehab.",
+        "title": "Chelsea v Liverpool: Team news",
+        "url": "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3"
       },
       "8": {
         "club": "Crystal Palace",
@@ -270,7 +270,7 @@
         "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/"
       }
     },
-    "schedule_checked": "2026-12-04T15:17:43.006947+00:00",
+    "schedule_checked": "2026-12-04T16:56:28.111691+00:00",
     "timetable": {
       "2026-12-03": {
         "slots": [
@@ -367,7 +367,7 @@
         "summary": [
           "Arsenal: No fresh issues, Arteta on Saliba’s fitness, Zubimendi could return next week",
           "Liverpool: Kerkez fit, Gakpo + Gravenberch seemingly still out, Iraola on Isak + squad workload",
-          "Chelsea: Pedro still out, Gittens to return",
+          "Chelsea: Pedro still out, Gittens to return, Alonso on the form of Rogers + Palmer",
           "Manchester City: Fully fit squad, Anderson + Nunes fine, Maresca on rotation",
           "Brighton and Hove Albion: Wieffer available, Dunk + Mitoma still out, Boscagli back from ban",
           "Manchester United: Maguire returns from suspension, injury situation remains unchanged",
@@ -375,7 +375,7 @@
           "Aston Villa: Wan-Bissaka + Kamara expected to be fit, Ruggeri training but not ready",
           "Brentford: Thiago back from a ban, Wilson out for weeks, no timeline on Hickey or Collins",
           "Nottingham Forest: McAtee out for four weeks, Milenkovic to return after illness, Delap banned",
-          "Newcastle United: Steur + Fernandez-Pardo set to return for derby",
+          "Newcastle United: Steur + Fernandez-Pardo train, Joelinton not ruled out",
           "Everton: Tarkowski completes ban, Norgaard still seeing specialists",
           "Fulham: No fresh injuries + no one expected to return",
           "Ipswich Town: Palacios out for a few weeks, Furlong to be assessed"
