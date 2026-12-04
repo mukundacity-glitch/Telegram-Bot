@@ -1431,6 +1431,11 @@
     "identity": "chatgpt:2026-27:GW14:task2:afternoon-rotation:0ad368c6ace135c0d8e9",
     "status": "delivered"
   },
+  "2026-12-03-captaincy-comparison.json": {
+    "at": "2026-12-04T00:30:03.920479+00:00",
+    "identity": "chatgpt:2026-27:GW14:task1:captaincy-comparison:729e4892216a33111b5e",
+    "status": "delivered"
+  },
   "2026-12-03-defender-watch.json": {
     "at": "2026-12-03T14:30:44.957081+00:00",
     "identity": "chatgpt:2026-27:GW14:task2:defender-watch:c42446bac6eec795ec72",

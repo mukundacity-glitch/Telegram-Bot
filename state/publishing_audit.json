@@ -285,29 +285,6 @@
     "trigger": "2026-11-20T21:00:00-05:00",
     "type": "vortex-captain"
   },
-  "2026-11-20T00:30:00.735705+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-20T00:30:07.767346+00:00",
-        "confirmed_telegram_message_ids": [
-          498
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-27:GW11:task1:captaincy-comparison",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          498
-        ],
-        "timestamp": "2026-11-20T00:30:00.735705+00:00",
-        "trigger": "2026-11-20T00:30:00+00:00",
-        "type": "captaincy-comparison"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-20T00:30:00.735705+00:00"
-  },
   "2026-11-20T01:15:07.254971+00:00": {
     "posts": [
       {
@@ -10472,6 +10449,29 @@
     "trigger": "2026-12-04T00:21:40.696697+00:00",
     "type": "2026-12-04T00:21:40.696697+00:00:news"
   },
+  "2026-12-04T00:30:00.964370+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-04T00:30:07.679033+00:00",
+        "confirmed_telegram_message_ids": [
+          731
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-27:GW14:task1:captaincy-comparison",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          731
+        ],
+        "timestamp": "2026-12-04T00:30:00.964370+00:00",
+        "trigger": "2026-12-04T00:30:00+00:00",
+        "type": "captaincy-comparison"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-04T00:30:00.964370+00:00"
+  },
   "2026-27:GW10:task2:weekly-analysis:day6": {
     "attempts": 1,
     "completed_at": "2026-11-20T18:18:46.053508+00:00",
@@ -10505,23 +10505,6 @@
     "timestamp": "2026-11-21T19:18:12.187349+00:00",
     "trigger": "2026-11-21T12:30:00-05:00",
     "type": "weekly-analysis"
-  },
-  "2026-27:GW11:task1:captaincy-comparison": {
-    "attempts": 1,
-    "completed_at": "2026-11-20T00:30:07.767346+00:00",
-    "confirmed_telegram_message_ids": [
-      498
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-27:GW11:task1:captaincy-comparison",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      498
-    ],
-    "timestamp": "2026-11-20T00:30:00.735705+00:00",
-    "trigger": "2026-11-20T00:30:00+00:00",
-    "type": "captaincy-comparison"
   },
   "2026-27:GW11:task1:chance-creators": {
     "attempts": 3,
@@ -10952,6 +10935,23 @@
     "timestamp": "2026-11-30T21:22:06.798740+00:00",
     "trigger": "2026-11-30T17:00:00+00:00",
     "type": "value-board"
+  },
+  "2026-27:GW14:task1:captaincy-comparison": {
+    "attempts": 1,
+    "completed_at": "2026-12-04T00:30:07.679033+00:00",
+    "confirmed_telegram_message_ids": [
+      731
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-27:GW14:task1:captaincy-comparison",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      731
+    ],
+    "timestamp": "2026-12-04T00:30:00.964370+00:00",
+    "trigger": "2026-12-04T00:30:00+00:00",
+    "type": "captaincy-comparison"
   },
   "2026-27:GW14:task1:chance-creators": {
     "attempts": 3,
