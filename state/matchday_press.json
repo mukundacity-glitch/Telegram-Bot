@@ -249,7 +249,7 @@
     }
   },
   "2026:GW14": {
-    "checked": "2026-12-04T08:27:15.193805+00:00",
+    "checked": "2026-12-04T10:39:59.177105+00:00",
     "facts": {
       "8": {
         "club": "Crystal Palace",
@@ -261,7 +261,7 @@
         "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/"
       }
     },
-    "schedule_checked": "2026-12-04T08:27:15.193805+00:00",
+    "schedule_checked": "2026-12-04T10:39:59.177105+00:00",
     "timetable": {
       "2026-12-03": {
         "slots": [
@@ -295,6 +295,72 @@
           "Hull City: McBurnie banned, Stroud to have scan on calf injury"
         ],
         "url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-gameweek-14-team-news-thursdays-live-injury-updates"
+      },
+      "2026-12-04": {
+        "slots": [
+          [
+            "09:00",
+            "Hurzeler"
+          ],
+          [
+            "09:30",
+            "Iraola"
+          ],
+          [
+            "09:30",
+            "Maresca"
+          ],
+          [
+            "12:00",
+            "Arbeloa"
+          ],
+          [
+            "12:00",
+            "De Zerbi"
+          ],
+          [
+            "13:15",
+            "O’Neil"
+          ],
+          [
+            "13:30",
+            "Alonso"
+          ],
+          [
+            "13:30",
+            "Andrews"
+          ],
+          [
+            "13:30",
+            "Arteta"
+          ],
+          [
+            "13:30",
+            "Glasner"
+          ],
+          [
+            "13:30",
+            "Moyes"
+          ],
+          [
+            "14:00",
+            "Emery"
+          ],
+          [
+            "14:00",
+            "Jaissle"
+          ],
+          [
+            "14:00",
+            "Pochettino"
+          ]
+        ],
+        "summary": [
+          "Liverpool: Kerkez fit, Gakpo + Gravenberch seemingly still out, Iraola on Isak + squad workload",
+          "Manchester City: Fully fit squad, Anderson + Nunes fine after midweek scares",
+          "Brighton and Hove Albion: Wieffer available, Dunk + Mitoma still out, Boscagli back from ban"
+        ],
+        "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
       }
     }
   }
