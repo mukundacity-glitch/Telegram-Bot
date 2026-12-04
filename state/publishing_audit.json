@@ -237,42 +237,6 @@
     "trigger": "2026-11-20T21:00:00-05:00",
     "type": "vortex-captain"
   },
-  "2026-11-20T11:15:17.546535+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "generated": true,
-        "post_id": "rotation:2026-11-20:GW11",
-        "status": "POSTED",
-        "telegram_message_id": 503,
-        "telegram_message_ids": [
-          503
-        ],
-        "timestamp": "2026-11-20T11:15:17.546535+00:00",
-        "trigger": "2026-11-20T11:15:17.546535+00:00",
-        "type": "news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-20T11:15:17.546535+00:00"
-  },
-  "2026-11-20T11:15:17.546535+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-20T11:15:26.421361+00:00",
-    "confirmed_telegram_message_ids": [
-      503
-    ],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-20T11:15:17.546535+00:00:news",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      503
-    ],
-    "timestamp": "2026-11-20T11:15:17.546535+00:00",
-    "trigger": "2026-11-20T11:15:17.546535+00:00",
-    "type": "2026-11-20T11:15:17.546535+00:00:news"
-  },
   "2026-11-20T12:00:26.759833+00:00": {
     "posts": [
       {
@@ -10175,6 +10139,23 @@
     "status": "RUN",
     "timestamp": "2026-12-03T23:36:31.281143+00:00"
   },
+  "2026-12-04:elite": {
+    "attempts": 1,
+    "completed_at": "2026-12-04T11:30:18.846729+00:00",
+    "confirmed_telegram_message_ids": [
+      733
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-04:elite",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      733
+    ],
+    "timestamp": "2026-12-04T11:30:04.234590+00:00",
+    "trigger": "2026-12-04T06:30:00-05:00",
+    "type": "elite"
+  },
   "2026-12-04T00:21:40.696697+00:00": {
     "posts": [
       {
@@ -10303,6 +10284,42 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-04T10:40:47.184469+00:00"
+  },
+  "2026-12-04T11:30:04.234590+00:00": {
+    "posts": [
+      {
+        "attempts": 2,
+        "completed_at": "2026-12-04T11:30:13.655458+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": "RequiredInput: Original Day 3 / FPL Core verified forecast unavailable: RuntimeError",
+        "generated": false,
+        "post_id": "2026-27:GW14:task1:value-board",
+        "status": "RETRY",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-04T11:30:04.234590+00:00",
+        "trigger": "2026-12-04T09:30:00+00:00",
+        "type": "value-board"
+      },
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-04T11:30:18.846729+00:00",
+        "confirmed_telegram_message_ids": [
+          733
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-04:elite",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          733
+        ],
+        "timestamp": "2026-12-04T11:30:04.234590+00:00",
+        "trigger": "2026-12-04T06:30:00-05:00",
+        "type": "elite"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-04T11:30:04.234590+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day6": {
     "attempts": 1,
@@ -10769,30 +10786,17 @@
     "type": "chance-creators"
   },
   "2026-27:GW14:task1:value-board": {
-    "attempts": 1,
-    "completed_at": "2026-12-04T10:40:56.720071+00:00",
+    "attempts": 2,
+    "completed_at": "2026-12-04T11:30:13.655458+00:00",
     "confirmed_telegram_message_ids": [],
     "error": "RequiredInput: Original Day 3 / FPL Core verified forecast unavailable: RuntimeError",
     "generated": false,
     "post_id": "2026-27:GW14:task1:value-board",
     "status": "RETRY",
     "telegram_message_ids": [],
-    "timestamp": "2026-12-04T10:40:47.184469+00:00",
+    "timestamp": "2026-12-04T11:30:04.234590+00:00",
     "trigger": "2026-12-04T09:30:00+00:00",
     "type": "value-board"
-  },
-  "rotation:2026-11-20:GW11": {
-    "attempts": 1,
-    "generated": true,
-    "post_id": "rotation:2026-11-20:GW11",
-    "status": "POSTED",
-    "telegram_message_id": 503,
-    "telegram_message_ids": [
-      503
-    ],
-    "timestamp": "2026-11-20T11:15:17.546535+00:00",
-    "trigger": "2026-11-20T11:15:17.546535+00:00",
-    "type": "news"
   },
   "rotation:2026-11-21:GW12": {
     "attempts": 1,
