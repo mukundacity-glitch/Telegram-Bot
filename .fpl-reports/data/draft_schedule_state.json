@@ -1,10 +1,67 @@
 {
-  "done": {},
+  "done": {
+    "2026-08-21:gw13:manager_review": {
+      "content_key": "dbe7cd19e77f0f170252a299bb16a9f62e6969bef53e4eeb3ef3336dfae111de",
+      "generated_at": "2026-12-04T18:58:50.425148+00:00",
+      "hashes": {
+        "caption.txt": "02413f368a44f77449354928da101a383e5c005307572a74c7ebe94c81a800c9",
+        "gameweek-review.png": "c2bf7cfb1d54b93723fe812d337ff24e2923ac2cab276a946ee58c0548e7dc90"
+      },
+      "release_status": "spacing_conflict",
+      "status": "generated"
+    },
+    "2026-08-21:gw14:availability_28h": {
+      "content_key": "06a7400f9eaaa169e7068a818a5b6b19d12d5777baa124067af127a8303e66fa",
+      "generated_at": "2026-12-04T18:58:49.530562+00:00",
+      "hashes": {
+        "availability.png": "ee7b3e16611e6036059aed8fbae50a8485873dd65a015ea70cc3b327365bc730",
+        "caption.txt": "1926b1b3e304a80dced0b3c9db2121424ea00b4725ec9380357be9db3269969b"
+      },
+      "release_status": "spacing_conflict",
+      "status": "generated"
+    },
+    "2026-08-21:gw14:players": {
+      "content_key": "3c02d74593dd7f714a68bd4e6ed3c6a498d64ecd81421fc93a751427f056529f",
+      "generated_at": "2026-12-04T18:58:48.989149+00:00",
+      "hashes": {
+        "caption.txt": "e83507bc987e6ecbbc463f8b057b8e3661ee3ee11058b974b2b4d2fcbfff508f",
+        "players.png": "660ea6e49bbb05971b416406f891a8240fdb56398d9d08cba209cd2312bc30e5"
+      },
+      "release_status": "reserved",
+      "scheduled_for": "2026-12-04T19:38:40.693348+00:00",
+      "status": "generated"
+    },
+    "2026-08-21:gw14:press": {
+      "content_key": "469887cce921cd024ed8158224d58895e49b7e379302b7428a685ade9896d1df",
+      "generated_at": "2026-12-04T18:58:40.693348+00:00",
+      "hashes": {
+        "team_news.txt": "86daf540f426d6224af2c2c8064b092c624fc898d56f0068934f270ba7c80fc7",
+        "team_news_01.png": "6350378816c6dccc548cfc9d75d7076b87b63a8888ee70fb7063ceed5d20215f",
+        "team_news_02.png": "39d8068026f116327589785501633fa131f92ec2b0c3d3ed960c9339dfa3025f"
+      },
+      "release_status": "reserved",
+      "scheduled_for": "2026-12-04T18:58:40.693348+00:00",
+      "status": "generated",
+      "verified_press_report_at": "2026-12-04T18:58:40.693348+00:00"
+    },
+    "2026-08-21:gw14:projected_pre": {
+      "content_key": "5db24e62604bff203fa7e606176b05b498b24f0d55c8d8ea19fd1430ecbf5ed3",
+      "generated_at": "2026-12-04T18:58:46.113051+00:00",
+      "hashes": {
+        "caption.txt": "83aa06852d61615535e5326a36d1db182b7d76eafff4aac0637c7d148e8174af",
+        "projected.png": "0b935eab272addbc3b2bb3a9a6d139b1a03bf881eccdf9552a150e58a145f7a5"
+      },
+      "release_status": "reserved",
+      "scheduled_for": "2026-12-04T19:18:40.693348+00:00",
+      "status": "generated"
+    }
+  },
   "observed_finished": {
     "2026-08-21:1": "2026-12-03T18:47:18.349323+00:00",
     "2026-08-21:10": "2026-12-03T18:47:18.349323+00:00",
     "2026-08-21:11": "2026-12-03T18:47:18.349323+00:00",
     "2026-08-21:12": "2026-12-03T18:47:18.349323+00:00",
+    "2026-08-21:13": "2026-12-04T18:58:40.008550+00:00",
     "2026-08-21:2": "2026-12-03T18:47:18.349323+00:00",
     "2026-08-21:3": "2026-12-03T18:47:18.349323+00:00",
     "2026-08-21:4": "2026-12-03T18:47:18.349323+00:00",
@@ -17,7 +74,9 @@
   "reviews": {
     "2026-08-21": {
       "first_event": 13,
-      "settled_at": {}
+      "settled_at": {
+        "13": "2026-12-04T18:58:40.008550+00:00"
+      }
     }
   },
   "schema_version": 1
