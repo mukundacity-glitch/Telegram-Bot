@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-04T02:34:39.835372+00:00",
-  "eastern_at": "2026-12-03T21:34:39.835372-05:00",
-  "last_news_scan": "2026-12-04T00:21:40.696697+00:00",
-  "new_posts": 1,
+  "at": "2026-12-04T03:19:48.626853+00:00",
+  "eastern_at": "2026-12-03T22:19:48.626853-05:00",
+  "last_news_scan": "2026-12-04T03:19:48.626853+00:00",
+  "new_posts": 0,
   "next_due": {
-    "post": "news",
-    "trigger": "2026-12-04T03:19:44.984522+00:00"
+    "post": "value-board",
+    "trigger": "2026-12-04T09:30:00+00:00"
   },
-  "next_telegram_at": "2026-12-04T03:19:44.984522+00:00",
+  "next_telegram_at": null,
   "pending_triggers": [
     {
       "post": "value-board",
@@ -26,9 +26,9 @@
       "trigger": null
     }
   ],
-  "posts_due": 2,
+  "posts_due": 1,
   "posts_failed": 0,
-  "posts_generated": 1,
+  "posts_generated": 0,
   "posts_pending_trigger": 4,
   "posts_processed": 1,
   "posts_retried": 0,
@@ -50,15 +50,15 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-04T07:43:00+00:00",
-    "source_updated_at": "2026-12-04T02:20:11.781953+00:00",
+    "source_updated_at": "2026-12-04T03:05:13.520175+00:00",
     "status": "waiting",
     "trigger": "2026-12-04T21:30:00+00:00",
     "update_at": "2026-12-05T00:00:00+00:00"
   },
   "queue_enumerated": true,
-  "queue_items_unprocessed": 1,
+  "queue_items_unprocessed": 0,
   "scheduled_cron": "45 1,2 * * *",
   "source_error": null,
-  "status": "published",
-  "telegram_messages_sent": 1
+  "status": "no-new-verified-content",
+  "telegram_messages_sent": 0
 }
