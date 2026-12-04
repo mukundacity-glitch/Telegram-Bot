@@ -1,7 +1,13 @@
 {
   "2026-08-21:gw14:projected_pre": {
     "content_key": "5db24e62604bff203fa7e606176b05b498b24f0d55c8d8ea19fd1430ecbf5ed3",
-    "status": "attempted",
+    "delivered": true,
+    "status": "confirmed",
+    "telegram_delivered_at": "2026-12-04T20:15:45.703619+00:00",
+    "telegram_message_id": 741,
+    "telegram_message_ids": [
+      741
+    ],
     "timestamp": "2026-12-04T20:15:40.871613+00:00"
   }
 }
