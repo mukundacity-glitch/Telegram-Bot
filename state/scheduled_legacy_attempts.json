@@ -671,6 +671,13 @@
     "generated": true,
     "status": "checked"
   },
+  "2026-12-05:daily_stats": {
+    "at": "2026-12-05T12:30:01.222917+00:00",
+    "attempts": 1,
+    "error": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
+    "generated": true,
+    "status": "held"
+  },
   "2026-12-05:elite": {
     "at": "2026-12-05T11:30:01.687940+00:00",
     "attempts": 1,
