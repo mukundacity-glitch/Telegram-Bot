@@ -2693,6 +2693,19 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-04T23:53:17.466271+00:00"
   },
+  "2026-12-05:elite": {
+    "caption_sha256": "3b0b689411b6c54d671791846b227d7495a3d55a867a3512f9252c6144e74963",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_message_id": "1578735213062914181",
+    "gameweek": 15,
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-05T11:30:05.912589+00:00",
+    "telegram_message_id": 749,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-05T11:30:01.687940+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
