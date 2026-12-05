@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-05T20:15:05.882162+00:00",
-  "eastern_at": "2026-12-05T15:15:05.882162-05:00",
+  "at": "2026-12-05T20:15:50.399590+00:00",
+  "eastern_at": "2026-12-05T15:15:50.399590-05:00",
   "last_news_scan": "2026-12-05T19:22:12.493889+00:00",
   "new_posts": 0,
   "next_due": {
@@ -64,7 +64,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "0,30 0-3,9-23 * * *",
+  "scheduled_cron": "43 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
