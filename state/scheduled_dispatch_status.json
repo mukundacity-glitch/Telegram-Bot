@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-05T19:22:12.493889+00:00",
-  "eastern_at": "2026-12-05T14:22:12.493889-05:00",
+  "at": "2026-12-05T19:22:48.932541+00:00",
+  "eastern_at": "2026-12-05T14:22:48.932541-05:00",
   "last_news_scan": "2026-12-05T19:22:12.493889+00:00",
   "new_posts": 0,
   "next_due": {
@@ -35,11 +35,11 @@
       "trigger": "2026-12-10T06:00:00-05:00"
     }
   ],
-  "posts_due": 1,
+  "posts_due": 0,
   "posts_failed": 0,
   "posts_generated": 0,
   "posts_pending_trigger": 6,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
@@ -64,7 +64,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "13 * * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
