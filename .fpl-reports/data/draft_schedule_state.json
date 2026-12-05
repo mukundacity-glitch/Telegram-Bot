@@ -20,6 +20,17 @@
       "release_status": "spacing_conflict",
       "status": "generated"
     },
+    "2026-08-21:gw14:availability_after": {
+      "content_key": "76509d5378c88d848707aa0dca7e376104c19a84bd8d93a1c3f69d60c3b83b0f",
+      "generated_at": "2026-12-05T01:44:09.820626+00:00",
+      "hashes": {
+        "availability.png": "d155b68fac2f966898d4f6e3deee681fc4f0b18efdb2425be5b5dbea8279c46c",
+        "caption.txt": "1926b1b3e304a80dced0b3c9db2121424ea00b4725ec9380357be9db3269969b"
+      },
+      "release_status": "reserved",
+      "scheduled_for": "2026-12-05T01:44:09.820626+00:00",
+      "status": "generated"
+    },
     "2026-08-21:gw14:players": {
       "content_key": "3c02d74593dd7f714a68bd4e6ed3c6a498d64ecd81421fc93a751427f056529f",
       "generated_at": "2026-12-04T18:58:48.989149+00:00",
@@ -43,6 +54,16 @@
       "scheduled_for": "2026-12-04T18:58:40.693348+00:00",
       "status": "generated",
       "verified_press_report_at": "2026-12-04T18:58:40.693348+00:00"
+    },
+    "2026-08-21:gw14:projected_after": {
+      "content_key": "5db24e62604bff203fa7e606176b05b498b24f0d55c8d8ea19fd1430ecbf5ed3",
+      "generated_at": "2026-12-05T01:44:16.618848+00:00",
+      "hashes": {
+        "caption.txt": "bf40cda2b8226ff58e451f087f95dd0dd886ffea30d4d24fc53e61bc9ba9e4cb",
+        "projected.png": "0b935eab272addbc3b2bb3a9a6d139b1a03bf881eccdf9552a150e58a145f7a5"
+      },
+      "release_status": "duplicate_content",
+      "status": "generated"
     },
     "2026-08-21:gw14:projected_pre": {
       "content_key": "5db24e62604bff203fa7e606176b05b498b24f0d55c8d8ea19fd1430ecbf5ed3",
