@@ -250,7 +250,9 @@
   },
   "2026:GW14": {
     "checked": "2026-12-05T08:47:27.516610+00:00",
-    "discord_sending": true,
+    "discord_message": "1578710061524590684",
+    "discord_sending": false,
+    "discord_version": "02ed37ed949b795a88bb5a32a5a8a6660602eff3d7e5012ceb8af1cd88cf0b1d",
     "facts": {
       "14": {
         "club": "Liverpool",
