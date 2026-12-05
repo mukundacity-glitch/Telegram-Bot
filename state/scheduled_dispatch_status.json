@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-05T19:22:48.932541+00:00",
-  "eastern_at": "2026-12-05T14:22:48.932541-05:00",
+  "at": "2026-12-05T19:30:01.122164+00:00",
+  "eastern_at": "2026-12-05T14:30:01.122164-05:00",
   "last_news_scan": "2026-12-05T19:22:12.493889+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "display_name": "FPL Player Performance Comparisons",
-    "post": "scouting-rotation",
-    "trigger": "2026-12-05T14:30:00-05:00"
+    "display_name": "FPL Bonus Magnets",
+    "post": "bonus-magnets",
+    "trigger": "2026-12-05T16:15:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [
@@ -35,11 +35,11 @@
       "trigger": "2026-12-10T06:00:00-05:00"
     }
   ],
-  "posts_due": 0,
+  "posts_due": 1,
   "posts_failed": 0,
-  "posts_generated": 0,
+  "posts_generated": 1,
   "posts_pending_trigger": 6,
-  "posts_processed": 0,
+  "posts_processed": 1,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
@@ -58,7 +58,7 @@
       ]
     ],
     "post": "price-prediction",
-    "source_updated_at": "2026-12-05T19:05:14.160413+00:00",
+    "source_updated_at": "2026-12-05T19:20:13.378150+00:00",
     "status": "skipped-schedule-conflict",
     "update_at": "2026-12-06T00:00:00+00:00"
   },
@@ -66,6 +66,6 @@
   "queue_items_unprocessed": 0,
   "scheduled_cron": "58 * * * *",
   "source_error": null,
-  "status": "no-new-verified-content",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }

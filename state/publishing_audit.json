@@ -9747,6 +9747,24 @@
     "trigger": "2026-12-05T09:30:00-05:00",
     "type": "defender-watch"
   },
+  "2026-12-05:task2:scouting-rotation": {
+    "attempts": 1,
+    "completed_at": "2026-12-05T19:30:06.014640+00:00",
+    "confirmed_telegram_message_ids": [
+      754
+    ],
+    "display_name": "FPL Player Performance Comparisons",
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-05:task2:scouting-rotation",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      754
+    ],
+    "timestamp": "2026-12-05T19:30:01.122164+00:00",
+    "trigger": "2026-12-05T14:30:00-05:00",
+    "type": "scouting-rotation"
+  },
   "2026-12-05T00:38:25.088123+00:00": {
     "posts": [
       {
@@ -10142,6 +10160,30 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-05T19:22:48.932541+00:00"
+  },
+  "2026-12-05T19:30:01.122164+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-05T19:30:06.014640+00:00",
+        "confirmed_telegram_message_ids": [
+          754
+        ],
+        "display_name": "FPL Player Performance Comparisons",
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-05:task2:scouting-rotation",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          754
+        ],
+        "timestamp": "2026-12-05T19:30:01.122164+00:00",
+        "trigger": "2026-12-05T14:30:00-05:00",
+        "type": "scouting-rotation"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-05T19:30:01.122164+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
