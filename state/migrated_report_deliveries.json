@@ -1,4 +1,9 @@
 {
+  "2026-08-21:gw14:availability_after": {
+    "content_key": "76509d5378c88d848707aa0dca7e376104c19a84bd8d93a1c3f69d60c3b83b0f",
+    "status": "attempted",
+    "timestamp": "2026-12-05T03:12:53.358720+00:00"
+  },
   "2026-08-21:gw14:players": {
     "content_key": "3c02d74593dd7f714a68bd4e6ed3c6a498d64ecd81421fc93a751427f056529f",
     "delivered": true,
