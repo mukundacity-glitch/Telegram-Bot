@@ -250,6 +250,7 @@
   },
   "2026:GW14": {
     "checked": "2026-12-05T08:47:27.516610+00:00",
+    "discord_sending": true,
     "facts": {
       "14": {
         "club": "Liverpool",
@@ -270,8 +271,10 @@
         "url": "https://www.cpfc.co.uk/news/first-team/team-news-frank-updates-ahead-of-villa-park-trip/"
       }
     },
+    "message": 747,
+    "posted_at": "2026-12-05T09:49:59.504068+00:00",
     "schedule_checked": "2026-12-05T09:49:56.491396+00:00",
-    "sending": true,
+    "sending": false,
     "timetable": {
       "2026-12-03": {
         "slots": [
@@ -383,6 +386,8 @@
         ],
         "url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2"
       }
-    }
+    },
+    "version": "02ed37ed949b795a88bb5a32a5a8a6660602eff3d7e5012ceb8af1cd88cf0b1d",
+    "was_update": false
   }
 }
