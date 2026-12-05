@@ -1,21 +1,4 @@
 {
-  "2026-11-21:daily_stats": {
-    "attempts": 1,
-    "completed_at": "2026-11-21T12:46:37.748878+00:00",
-    "confirmed_telegram_message_ids": [
-      526
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-21:daily_stats",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      526
-    ],
-    "timestamp": "2026-11-21T12:46:32.198050+00:00",
-    "trigger": "2026-11-21T07:30:00-05:00",
-    "type": "daily_stats"
-  },
   "2026-11-21:price_changes:confirmed-price-changes:GW12": {
     "attempts": 3,
     "completed_at": "2026-11-22T03:35:03.300950+00:00",
@@ -247,29 +230,6 @@
     "timestamp": "2026-11-22T02:04:02.578711+00:00",
     "trigger": "2026-11-21T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-21T12:46:32.198050+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-21T12:46:37.748878+00:00",
-        "confirmed_telegram_message_ids": [
-          526
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-21:daily_stats",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          526
-        ],
-        "timestamp": "2026-11-21T12:46:32.198050+00:00",
-        "trigger": "2026-11-21T07:30:00-05:00",
-        "type": "daily_stats"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-21T12:46:32.198050+00:00"
   },
   "2026-11-21T16:17:30.789816+00:00": {
     "posts": [
@@ -9894,15 +9854,15 @@
     "timestamp": "2026-12-04T23:53:17.466271+00:00"
   },
   "2026-12-05:daily_stats": {
-    "attempts": 1,
-    "completed_at": "2026-12-05T12:30:07.695578+00:00",
+    "attempts": 2,
+    "completed_at": "2026-12-05T13:15:07.261552+00:00",
     "confirmed_telegram_message_ids": [],
-    "error": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
+    "error": "RuntimeError: Partial delivery; retained successful receipts: telegram-acceptance-uncertain; manual reconciliation required",
     "generated": true,
     "post_id": "2026-12-05:daily_stats",
     "status": "RETRY",
     "telegram_message_ids": [],
-    "timestamp": "2026-12-05T12:30:01.222917+00:00",
+    "timestamp": "2026-12-05T13:15:05.274288+00:00",
     "trigger": "2026-12-05T07:30:00-05:00",
     "type": "daily_stats"
   },
@@ -10131,6 +10091,51 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-05T12:30:01.222917+00:00"
+  },
+  "2026-12-05T13:15:05.274288+00:00": {
+    "posts": [
+      {
+        "attempts": 2,
+        "completed_at": "2026-12-05T13:15:07.261552+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": "RuntimeError: Partial delivery; retained successful receipts: telegram-acceptance-uncertain; manual reconciliation required",
+        "generated": true,
+        "post_id": "2026-12-05:daily_stats",
+        "status": "RETRY",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-05T13:15:05.274288+00:00",
+        "trigger": "2026-12-05T07:30:00-05:00",
+        "type": "daily_stats"
+      },
+      {
+        "attempts": 0,
+        "completed_at": "2026-12-05T13:15:07.340558+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": null,
+        "generated": false,
+        "post_id": "2026-12-05T13:15:05.274288+00:00:news",
+        "status": "CHECKED",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-05T13:15:05.274288+00:00",
+        "trigger": "2026-12-05T13:15:05.274288+00:00",
+        "type": "2026-12-05T13:15:05.274288+00:00:news"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-05T13:15:05.274288+00:00"
+  },
+  "2026-12-05T13:15:05.274288+00:00:news": {
+    "attempts": 0,
+    "completed_at": "2026-12-05T13:15:07.340558+00:00",
+    "confirmed_telegram_message_ids": [],
+    "error": null,
+    "generated": false,
+    "post_id": "2026-12-05T13:15:05.274288+00:00:news",
+    "status": "CHECKED",
+    "telegram_message_ids": [],
+    "timestamp": "2026-12-05T13:15:05.274288+00:00",
+    "trigger": "2026-12-05T13:15:05.274288+00:00",
+    "type": "2026-12-05T13:15:05.274288+00:00:news"
   },
   "2026-27:GW10:task2:weekly-analysis:day7": {
     "attempts": 1,
