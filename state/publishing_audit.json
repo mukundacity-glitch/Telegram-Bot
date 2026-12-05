@@ -46,24 +46,6 @@
     "trigger": "2026-11-21T18:30:00-05:00",
     "type": "sell"
   },
-  "2026-11-21:task2:bonus-magnets": {
-    "attempts": 1,
-    "completed_at": "2026-11-21T22:18:36.939531+00:00",
-    "confirmed_telegram_message_ids": [
-      535
-    ],
-    "display_name": "FPL Bonus Magnets",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-21:task2:bonus-magnets",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      535
-    ],
-    "timestamp": "2026-11-21T22:18:32.532882+00:00",
-    "trigger": "2026-11-21T16:15:00-05:00",
-    "type": "bonus-magnets"
-  },
   "2026-11-21:task2:saturday-fdr-grid": {
     "attempts": 1,
     "completed_at": "2026-11-22T01:19:02.672985+00:00",
@@ -112,30 +94,6 @@
     "timestamp": "2026-11-22T02:04:02.578711+00:00",
     "trigger": "2026-11-21T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-21T22:18:32.532882+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-21T22:18:36.939531+00:00",
-        "confirmed_telegram_message_ids": [
-          535
-        ],
-        "display_name": "FPL Bonus Magnets",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-21:task2:bonus-magnets",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          535
-        ],
-        "timestamp": "2026-11-21T22:18:32.532882+00:00",
-        "trigger": "2026-11-21T16:15:00-05:00",
-        "type": "bonus-magnets"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-21T22:18:32.532882+00:00"
   },
   "2026-11-21T23:03:37.047395+00:00": {
     "posts": [
@@ -9556,6 +9514,23 @@
     "trigger": "2026-12-05T06:30:00-05:00",
     "type": "elite"
   },
+  "2026-12-05:review": {
+    "attempts": 1,
+    "completed_at": "2026-12-05T22:30:08.312358+00:00",
+    "confirmed_telegram_message_ids": [
+      756
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-05:review",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      756
+    ],
+    "timestamp": "2026-12-05T22:30:01.459062+00:00",
+    "trigger": "2026-12-05T17:30:00-05:00",
+    "type": "review"
+  },
   "2026-12-05:task1:form-minutes-targets:GW15": {
     "attempts": 1,
     "completed_at": "2026-12-05T16:21:52.159000+00:00",
@@ -10128,6 +10103,29 @@
     "timestamp": "2026-12-05T22:00:07.553223+00:00",
     "trigger": "2026-12-05T22:00:07.553223+00:00",
     "type": "2026-12-05T22:00:07.553223+00:00:news"
+  },
+  "2026-12-05T22:30:01.459062+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-05T22:30:08.312358+00:00",
+        "confirmed_telegram_message_ids": [
+          756
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-05:review",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          756
+        ],
+        "timestamp": "2026-12-05T22:30:01.459062+00:00",
+        "trigger": "2026-12-05T17:30:00-05:00",
+        "type": "review"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-05T22:30:01.459062+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
