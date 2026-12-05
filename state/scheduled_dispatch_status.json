@@ -1,14 +1,13 @@
 {
-  "at": "2026-12-05T20:15:50.399590+00:00",
-  "eastern_at": "2026-12-05T15:15:50.399590-05:00",
+  "at": "2026-12-05T21:15:01.587051+00:00",
+  "eastern_at": "2026-12-05T16:15:01.587051-05:00",
   "last_news_scan": "2026-12-05T19:22:12.493889+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "display_name": "FPL Bonus Magnets",
-    "post": "bonus-magnets",
-    "trigger": "2026-12-05T16:15:00-05:00"
+    "post": "news",
+    "trigger": "2026-12-05T22:00:06.052696+00:00"
   },
-  "next_telegram_at": null,
+  "next_telegram_at": "2026-12-05T22:00:06.052696+00:00",
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -35,11 +34,11 @@
       "trigger": "2026-12-10T06:00:00-05:00"
     }
   ],
-  "posts_due": 0,
+  "posts_due": 2,
   "posts_failed": 0,
-  "posts_generated": 0,
+  "posts_generated": 1,
   "posts_pending_trigger": 6,
-  "posts_processed": 0,
+  "posts_processed": 1,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
@@ -58,14 +57,14 @@
       ]
     ],
     "post": "price-prediction",
-    "source_updated_at": "2026-12-05T20:05:13.666031+00:00",
+    "source_updated_at": "2026-12-05T21:05:14.330503+00:00",
     "status": "skipped-schedule-conflict",
     "update_at": "2026-12-06T00:00:00+00:00"
   },
   "queue_enumerated": true,
-  "queue_items_unprocessed": 0,
+  "queue_items_unprocessed": 1,
   "scheduled_cron": "43 * * * *",
   "source_error": null,
-  "status": "no-new-verified-content",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }

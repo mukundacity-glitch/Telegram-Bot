@@ -112,24 +112,6 @@
     "trigger": "2026-11-21T20:00:00-05:00",
     "type": "saturday-fdr-grid"
   },
-  "2026-11-21:task2:scouting-rotation": {
-    "attempts": 1,
-    "completed_at": "2026-11-21T20:48:26.891413+00:00",
-    "confirmed_telegram_message_ids": [
-      533
-    ],
-    "display_name": "FPL Player Performance Comparisons",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-21:task2:scouting-rotation",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      533
-    ],
-    "timestamp": "2026-11-21T20:48:20.459660+00:00",
-    "trigger": "2026-11-21T14:30:00-05:00",
-    "type": "scouting-rotation"
-  },
   "2026-11-21:task2:top-100k-ownership": {
     "attempts": 3,
     "completed_at": "2026-11-22T03:35:54.230441+00:00",
@@ -160,43 +142,6 @@
     "timestamp": "2026-11-22T02:04:02.578711+00:00",
     "trigger": "2026-11-21T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-21T20:48:20.459660+00:00": {
-    "posts": [
-      {
-        "attempts": 2,
-        "completed_at": "2026-11-21T20:48:20.532329+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": "RuntimeError: Telegram acceptance uncertain; reconcile the original upload",
-        "generated": true,
-        "post_id": "2026-11-21:task2:afternoon-rotation",
-        "status": "RETRY",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-21T20:48:20.459660+00:00",
-        "trigger": "2026-11-21T13:30:00-05:00",
-        "type": "afternoon-rotation"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-21T20:48:26.891413+00:00",
-        "confirmed_telegram_message_ids": [
-          533
-        ],
-        "display_name": "FPL Player Performance Comparisons",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-21:task2:scouting-rotation",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          533
-        ],
-        "timestamp": "2026-11-21T20:48:20.459660+00:00",
-        "trigger": "2026-11-21T14:30:00-05:00",
-        "type": "scouting-rotation"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-21T20:48:20.459660+00:00"
   },
   "2026-11-21T21:33:27.370785+00:00": {
     "posts": [
@@ -9711,6 +9656,24 @@
     "trigger": "2026-12-05T13:30:00-05:00",
     "type": "afternoon-rotation"
   },
+  "2026-12-05:task2:bonus-magnets": {
+    "attempts": 1,
+    "completed_at": "2026-12-05T21:15:07.422732+00:00",
+    "confirmed_telegram_message_ids": [
+      755
+    ],
+    "display_name": "FPL Bonus Magnets",
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-05:task2:bonus-magnets",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      755
+    ],
+    "timestamp": "2026-12-05T21:15:01.587051+00:00",
+    "trigger": "2026-12-05T16:15:00-05:00",
+    "type": "bonus-magnets"
+  },
   "2026-12-05:task2:defender-watch:GW15": {
     "attempts": 1,
     "completed_at": "2026-12-05T17:07:03.173967+00:00",
@@ -10175,6 +10138,30 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-05T20:15:50.399590+00:00"
+  },
+  "2026-12-05T21:15:01.587051+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-05T21:15:07.422732+00:00",
+        "confirmed_telegram_message_ids": [
+          755
+        ],
+        "display_name": "FPL Bonus Magnets",
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-05:task2:bonus-magnets",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          755
+        ],
+        "timestamp": "2026-12-05T21:15:01.587051+00:00",
+        "trigger": "2026-12-05T16:15:00-05:00",
+        "type": "bonus-magnets"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-05T21:15:01.587051+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
