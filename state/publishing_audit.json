@@ -12,41 +12,6 @@
     "trigger": "2026-11-20T21:45:00-05:00",
     "type": "confirmed-price-changes"
   },
-  "2026-11-20:task2:friday-rotation-planner": {
-    "attempts": 1,
-    "completed_at": "2026-11-21T01:00:12.439799+00:00",
-    "confirmed_telegram_message_ids": [
-      518
-    ],
-    "display_name": "Two-Club Rotation Planner",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-20:task2:friday-rotation-planner",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      518
-    ],
-    "timestamp": "2026-11-21T01:00:01.576859+00:00",
-    "trigger": "2026-11-20T20:00:00-05:00",
-    "type": "friday-rotation-planner"
-  },
-  "2026-11-20:three_daily:vortex-captain:GW11": {
-    "attempts": 1,
-    "completed_at": "2026-11-21T02:00:27.964469+00:00",
-    "confirmed_telegram_message_ids": [
-      519
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-20:three_daily:vortex-captain:GW11",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      519
-    ],
-    "timestamp": "2026-11-21T02:00:20.512275+00:00",
-    "trigger": "2026-11-20T21:00:00-05:00",
-    "type": "vortex-captain"
-  },
   "2026-11-21:daily_stats": {
     "attempts": 1,
     "completed_at": "2026-11-21T12:46:37.748878+00:00",
@@ -312,85 +277,6 @@
     "timestamp": "2026-11-22T02:04:02.578711+00:00",
     "trigger": "2026-11-21T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-21T00:54:10.498848+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-21T00:54:16.303295+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-11-21T00:54:10.498848+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-21T00:54:10.498848+00:00",
-        "trigger": "2026-11-21T00:54:10.498848+00:00",
-        "type": "2026-11-21T00:54:10.498848+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-21T00:54:10.498848+00:00"
-  },
-  "2026-11-21T00:54:10.498848+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-21T00:54:16.303295+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-21T00:54:10.498848+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-21T00:54:10.498848+00:00",
-    "trigger": "2026-11-21T00:54:10.498848+00:00",
-    "type": "2026-11-21T00:54:10.498848+00:00:news"
-  },
-  "2026-11-21T01:00:01.576859+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-21T01:00:12.439799+00:00",
-        "confirmed_telegram_message_ids": [
-          518
-        ],
-        "display_name": "Two-Club Rotation Planner",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-20:task2:friday-rotation-planner",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          518
-        ],
-        "timestamp": "2026-11-21T01:00:01.576859+00:00",
-        "trigger": "2026-11-20T20:00:00-05:00",
-        "type": "friday-rotation-planner"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-21T01:00:01.576859+00:00"
-  },
-  "2026-11-21T02:00:20.512275+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-21T02:00:27.964469+00:00",
-        "confirmed_telegram_message_ids": [
-          519
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-20:three_daily:vortex-captain:GW11",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          519
-        ],
-        "timestamp": "2026-11-21T02:00:20.512275+00:00",
-        "trigger": "2026-11-20T21:00:00-05:00",
-        "type": "vortex-captain"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-21T02:00:20.512275+00:00"
   },
   "2026-11-21T02:45:49.646877+00:00": {
     "posts": [
@@ -9702,6 +9588,23 @@
     "trigger": "2026-12-04T14:30:00-05:00",
     "type": "scouting-rotation"
   },
+  "2026-12-04:three_daily:vortex-captain:GW14": {
+    "attempts": 1,
+    "completed_at": "2026-12-05T02:27:48.569588+00:00",
+    "confirmed_telegram_message_ids": [
+      745
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-04:three_daily:vortex-captain:GW14",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      745
+    ],
+    "timestamp": "2026-12-05T02:27:42.943879+00:00",
+    "trigger": "2026-12-04T21:00:00-05:00",
+    "type": "vortex-captain"
+  },
   "2026-12-04T00:21:40.696697+00:00": {
     "posts": [
       {
@@ -10240,6 +10143,29 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-05T00:40:03.059947+00:00"
+  },
+  "2026-12-05T02:27:42.943879+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-05T02:27:48.569588+00:00",
+        "confirmed_telegram_message_ids": [
+          745
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-04:three_daily:vortex-captain:GW14",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          745
+        ],
+        "timestamp": "2026-12-05T02:27:42.943879+00:00",
+        "trigger": "2026-12-04T21:00:00-05:00",
+        "type": "vortex-captain"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-05T02:27:42.943879+00:00"
   },
   "2026-27:GW10:task2:weekly-analysis:day7": {
     "attempts": 1,
