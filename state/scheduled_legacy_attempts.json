@@ -672,8 +672,8 @@
     "status": "checked"
   },
   "2026-12-05:daily_stats": {
-    "at": "2026-12-05T13:15:05.274288+00:00",
-    "attempts": 2,
+    "at": "2026-12-05T16:21:39.572606+00:00",
+    "attempts": 3,
     "error": "RuntimeError: Partial delivery; retained successful receipts: telegram-acceptance-uncertain; manual reconciliation required",
     "generated": true,
     "status": "held"
