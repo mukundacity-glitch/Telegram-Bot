@@ -9415,8 +9415,8 @@
     "type": "scouting-rotation"
   },
   "2026-12-05:task2:top-100k-ownership": {
-    "attempts": 1,
-    "completed_at": "2026-12-06T03:30:03.292491+00:00",
+    "attempts": 2,
+    "completed_at": "2026-12-06T03:30:46.958376+00:00",
     "confirmed_telegram_message_ids": [],
     "display_name": "Top 100k Ownership",
     "error": "HTTPError: 403 Client Error: Forbidden for url: [URL]",
@@ -9424,7 +9424,7 @@
     "post_id": "2026-12-05:task2:top-100k-ownership",
     "status": "RETRY",
     "telegram_message_ids": [],
-    "timestamp": "2026-12-06T03:30:01.054989+00:00",
+    "timestamp": "2026-12-06T03:30:44.623623+00:00",
     "trigger": "2026-12-05T22:30:00-05:00",
     "type": "top-100k-ownership"
   },
@@ -10098,6 +10098,26 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-06T03:30:01.054989+00:00"
+  },
+  "2026-12-06T03:30:44.623623+00:00": {
+    "posts": [
+      {
+        "attempts": 2,
+        "completed_at": "2026-12-06T03:30:46.958376+00:00",
+        "confirmed_telegram_message_ids": [],
+        "display_name": "Top 100k Ownership",
+        "error": "HTTPError: 403 Client Error: Forbidden for url: [URL]",
+        "generated": false,
+        "post_id": "2026-12-05:task2:top-100k-ownership",
+        "status": "RETRY",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-06T03:30:44.623623+00:00",
+        "trigger": "2026-12-05T22:30:00-05:00",
+        "type": "top-100k-ownership"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-06T03:30:44.623623+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
