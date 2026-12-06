@@ -64,42 +64,6 @@
     "trigger": "2026-11-22T21:00:00-05:00",
     "type": "vortex-captain"
   },
-  "2026-11-22T23:16:47.814378+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "generated": true,
-        "post_id": "rss:5f805c9669b464ca016affde",
-        "status": "POSTED",
-        "telegram_message_id": 559,
-        "telegram_message_ids": [
-          559
-        ],
-        "timestamp": "2026-11-22T23:16:47.814378+00:00",
-        "trigger": "2026-11-22T23:16:47.814378+00:00",
-        "type": "news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-22T23:16:47.814378+00:00"
-  },
-  "2026-11-22T23:16:47.814378+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-22T23:16:57.475326+00:00",
-    "confirmed_telegram_message_ids": [
-      559
-    ],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-22T23:16:47.814378+00:00:news",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      559
-    ],
-    "timestamp": "2026-11-22T23:16:47.814378+00:00",
-    "trigger": "2026-11-22T23:16:47.814378+00:00",
-    "type": "2026-11-22T23:16:47.814378+00:00:news"
-  },
   "2026-11-23:daily_stats": {
     "attempts": 1,
     "completed_at": "2026-11-23T12:30:09.050184+00:00",
@@ -9231,6 +9195,23 @@
     "trigger": "2026-12-06T17:30:00-05:00",
     "type": "review"
   },
+  "2026-12-06:sell": {
+    "attempts": 1,
+    "completed_at": "2026-12-06T23:30:09.143319+00:00",
+    "confirmed_telegram_message_ids": [
+      768
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-12-06:sell",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      768
+    ],
+    "timestamp": "2026-12-06T23:30:01.166337+00:00",
+    "trigger": "2026-12-06T18:30:00-05:00",
+    "type": "sell"
+  },
   "2026-12-06:task1:form-minutes-targets:GW15": {
     "attempts": 1,
     "completed_at": "2026-12-06T13:30:13.272876+00:00",
@@ -9847,6 +9828,29 @@
     "trigger": "2026-12-06T23:15:07.813014+00:00",
     "type": "2026-12-06T23:15:07.813014+00:00:news"
   },
+  "2026-12-06T23:30:01.166337+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-06T23:30:09.143319+00:00",
+        "confirmed_telegram_message_ids": [
+          768
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-06:sell",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          768
+        ],
+        "timestamp": "2026-12-06T23:30:01.166337+00:00",
+        "trigger": "2026-12-06T18:30:00-05:00",
+        "type": "sell"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-06T23:30:01.166337+00:00"
+  },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
     "completed_at": "2026-11-24T20:34:10.811773+00:00",
@@ -10452,19 +10456,6 @@
     ],
     "timestamp": "2026-11-26T00:32:49.307087+00:00",
     "trigger": "2026-11-26T00:32:49.307087+00:00",
-    "type": "news"
-  },
-  "rss:5f805c9669b464ca016affde": {
-    "attempts": 1,
-    "generated": true,
-    "post_id": "rss:5f805c9669b464ca016affde",
-    "status": "POSTED",
-    "telegram_message_id": 559,
-    "telegram_message_ids": [
-      559
-    ],
-    "timestamp": "2026-11-22T23:16:47.814378+00:00",
-    "trigger": "2026-11-22T23:16:47.814378+00:00",
     "type": "news"
   },
   "rss:688db51a98a1e51ae2a74939": {
