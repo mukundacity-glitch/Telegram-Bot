@@ -255,42 +255,6 @@
     "trigger": "2026-11-22T21:00:00-05:00",
     "type": "vortex-captain"
   },
-  "2026-11-22T12:15:06.587619+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "generated": true,
-        "post_id": "rss:8cd0507e70e40b271cec13d1",
-        "status": "POSTED",
-        "telegram_message_id": 544,
-        "telegram_message_ids": [
-          544
-        ],
-        "timestamp": "2026-11-22T12:15:06.587619+00:00",
-        "trigger": "2026-11-22T10:30:00.845934+00:00",
-        "type": "news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-22T12:15:06.587619+00:00"
-  },
-  "2026-11-22T12:15:06.587619+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-22T12:15:16.749261+00:00",
-    "confirmed_telegram_message_ids": [
-      544
-    ],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-22T12:15:06.587619+00:00:news",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      544
-    ],
-    "timestamp": "2026-11-22T12:15:06.587619+00:00",
-    "trigger": "2026-11-22T10:30:00.845934+00:00",
-    "type": "2026-11-22T12:15:06.587619+00:00:news"
-  },
   "2026-11-22T13:00:16.882591+00:00": {
     "posts": [
       {
@@ -9980,6 +9944,11 @@
     "status": "RUN",
     "timestamp": "2026-12-06T11:30:00.853667+00:00"
   },
+  "2026-12-06T12:16:40.210138+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-06T12:16:40.210138+00:00"
+  },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
     "completed_at": "2026-11-24T20:34:10.811773+00:00",
@@ -10607,19 +10576,6 @@
     ],
     "timestamp": "2026-11-22T20:15:10.715678+00:00",
     "trigger": "2026-11-22T20:15:10.715678+00:00",
-    "type": "news"
-  },
-  "rss:8cd0507e70e40b271cec13d1": {
-    "attempts": 1,
-    "generated": true,
-    "post_id": "rss:8cd0507e70e40b271cec13d1",
-    "status": "POSTED",
-    "telegram_message_id": 544,
-    "telegram_message_ids": [
-      544
-    ],
-    "timestamp": "2026-11-22T12:15:06.587619+00:00",
-    "trigger": "2026-11-22T10:30:00.845934+00:00",
     "type": "news"
   },
   "rss:8fd912c9d7dc1d14393605e8": {
