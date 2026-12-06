@@ -1558,6 +1558,11 @@
     "identity": "chatgpt:2026-27:GW15:task1:form-minutes-targets:a167e22ca47480327bd4",
     "status": "delivered"
   },
+  "2026-12-06-scouting-rotation.json": {
+    "at": "2026-12-06T19:30:04.236527+00:00",
+    "identity": "chatgpt:2026-27:GW15:task2:scouting-rotation:bdaf3b9ed858b6bf346c",
+    "status": "delivered"
+  },
   "2026-12-06-weekly-analysis.json": {
     "at": "2026-12-06T17:40:01.103701+00:00",
     "identity": "chatgpt:2026-27:GW15:task2:weekly-analysis:81379b924de66130ee79",
