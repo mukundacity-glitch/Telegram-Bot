@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-06T14:15:13.698806+00:00",
-  "eastern_at": "2026-12-06T09:15:13.698806-05:00",
+  "at": "2026-12-06T14:30:01.691908+00:00",
+  "eastern_at": "2026-12-06T09:30:01.691908-05:00",
   "last_news_scan": "2026-12-06T03:56:42.988499+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "post": "defender-watch",
-    "trigger": "2026-12-06T09:30:00-05:00"
+    "post": "player-radar-comparison",
+    "trigger": "2026-12-06T11:30:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [
@@ -34,11 +34,11 @@
       "trigger": "2026-12-10T06:00:00-05:00"
     }
   ],
-  "posts_due": 0,
+  "posts_due": 1,
   "posts_failed": 0,
-  "posts_generated": 0,
+  "posts_generated": 1,
   "posts_pending_trigger": 6,
-  "posts_processed": 0,
+  "posts_processed": 1,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
@@ -58,8 +58,8 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-06T07:43:00+00:00",
-    "source_updated_at": "2026-12-06T14:05:12.562208+00:00",
-    "status": "research-verified",
+    "source_updated_at": "2026-12-06T14:20:13.216362+00:00",
+    "status": "skipped-schedule-conflict",
     "trigger": "2026-12-06T20:30:00+00:00",
     "update_at": "2026-12-07T00:00:00+00:00"
   },
@@ -67,6 +67,6 @@
   "queue_items_unprocessed": 0,
   "scheduled_cron": "13 * * * *",
   "source_error": null,
-  "status": "no-new-verified-content",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }
