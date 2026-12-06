@@ -1,12 +1,11 @@
 {
-  "at": "2026-12-06T02:45:07.727197+00:00",
-  "eastern_at": "2026-12-05T21:45:07.727197-05:00",
+  "at": "2026-12-06T03:30:01.054989+00:00",
+  "eastern_at": "2026-12-05T22:30:01.054989-05:00",
   "last_news_scan": "2026-12-06T02:45:07.727197+00:00",
   "new_posts": 0,
   "next_due": {
-    "display_name": "Top 100k Ownership",
-    "post": "top-100k-ownership",
-    "trigger": "2026-12-05T22:30:00-05:00"
+    "post": "chance-creators",
+    "trigger": "2026-12-10T06:00:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [
@@ -41,7 +40,7 @@
   "posts_pending_trigger": 6,
   "posts_processed": 1,
   "posts_retried": 0,
-  "posts_retry_pending": 0,
+  "posts_retry_pending": 1,
   "price_prediction": {
     "conflicts": [
       [
@@ -59,7 +58,7 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-06T07:43:00+00:00",
-    "source_updated_at": "2026-12-06T02:35:11.488952+00:00",
+    "source_updated_at": "2026-12-06T03:20:11.859822+00:00",
     "status": "waiting",
     "trigger": "2026-12-06T20:30:00+00:00",
     "update_at": "2026-12-07T00:00:00+00:00"
@@ -68,6 +67,6 @@
   "queue_items_unprocessed": 0,
   "scheduled_cron": "43 * * * *",
   "source_error": null,
-  "status": "no-new-verified-content",
+  "status": "held",
   "telegram_messages_sent": 0
 }
