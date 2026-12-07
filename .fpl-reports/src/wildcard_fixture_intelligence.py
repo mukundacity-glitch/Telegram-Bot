@@ -14,9 +14,9 @@ SOURCE_REVISION = "ecb350834cabb593ef134288659590aec6837160"
 
 
 def generate(snapshot, gameweek, directory):
-    from wc_fh.broadcast import graphic, scene_copy
-    from wc_fh.controls import request_controls
-    from wc_fh.model import MODEL, build_pool, make_catalog, make_plan
+    from src.wc_fh_static.broadcast import graphic, scene_copy
+    from src.wc_fh_static.controls import request_controls
+    from src.wc_fh_static.model import MODEL, build_pool, make_catalog, make_plan
 
     fetched = _utc(snapshot["fetched_at"])
     now = datetime.now(timezone.utc)

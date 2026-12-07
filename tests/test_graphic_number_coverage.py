@@ -1,7 +1,7 @@
 """Numbering coverage for 50 active and one reserved historical graphic ID."""
 from PIL import Image
 import pytest
-from vortex.graphic_numbers import CATALOG, ACTIVE_CATALOG, RESERVED_CATALOG, PRESS_REPORT_KEY, graphic_key, stamp
+from vortex.graphic_numbers import CATALOG, ACTIVE_CATALOG, RESERVED_CATALOG, PRESS_REPORT_KEY, graphic_key, stamp, graphic_label, NUMBERED_CATALOG, NUMBERED_ACTIVE_CATALOG, MIGRATED_REPORT_KEYS, CUTOVER_CATALOG
 from vortex.autonomous_schedule import SLOTS, SPECIAL_EDITIONS
 from vortex.schedule import SLOT_HOURS
 
@@ -22,14 +22,14 @@ def test_active_scheduled_editions_cover_catalog_except_reserved_legacy_number()
     assert keys | RESERVED_CATALOG == set(CATALOG)
     assert graphic_key('friday-rotation-planner', 4) is None
     assert graphic_key('striker-watch', 0) is None
-    assert graphic_key('goalkeeper-striker-watch', 0, page=1) is None
+    assert graphic_key('goalkeeper-striker-watch', 0, page=1) == 'goalkeeper-striker-watch'
     assert CATALOG[12] == PRESS_REPORT_KEY
     assert CATALOG[15] == "price-prediction"
     assert CATALOG[47] == 'friday-rotation-planner' and CATALOG[50] == 'news-rotation-planner'
     assert graphic_key('gw-key-players', 0) is None
     assert graphic_key('thursday-attacking-zones', 3) is None
 
-@pytest.mark.parametrize("key", ACTIVE_CATALOG)
+@pytest.mark.parametrize("key", sorted(NUMBERED_ACTIVE_CATALOG))
 def test_every_catalog_number_is_visible_and_idempotent(key, tmp_path):
     source = tmp_path / "source.png"
     target = tmp_path / "stamped-copy.png"
@@ -37,7 +37,7 @@ def test_every_catalog_number_is_visible_and_idempotent(key, tmp_path):
     stamp(source, key, required=True)
     with Image.open(source) as im:
         assert im.size == (640, 360)
-        assert im.info["vortex_graphic_number"] == f"{CATALOG.index(key)+1}/51"
+        assert im.info["vortex_graphic_number"] == graphic_label(key)
         # Bright cyan number occupies the reserved header, not the content.
         assert any(g > 200 and b > 200 for r,g,b in im.crop((460, 0, 640, 32)).getdata())
     before = source.read_bytes()
@@ -68,7 +68,7 @@ def test_legacy_number_migration_replaces_header_without_rescaling(tmp_path):
         stamp(path, 'news-rotation-planner', target, required=True)
         assert path.read_bytes() == before
         with Image.open(target) as new:
-            assert new.info['vortex_graphic_number'] == '51/51'
+            assert new.info['vortex_graphic_number'] == '51/62'
             assert new.size == size
             assert ImageChops.difference(new.crop((0, band, *size)), original.crop((0, band, *size))).getbbox() is None
 
@@ -79,3 +79,15 @@ def test_retired_friday_graphic_cannot_be_stamped_for_publication(tmp_path):
     with pytest.raises(ValueError, match="No permanent graphic number"):
         stamp(source, "friday-rotation-planner", required=True)
     assert CATALOG.index("friday-rotation-planner") == 47
+
+def test_active_delivery_routes_use_unique_fixed_labels():
+    from vortex.daily_cutover import KINDS
+    assert set(KINDS) == set(CUTOVER_CATALOG)
+    assert len(NUMBERED_CATALOG) == len(set(NUMBERED_CATALOG)) == 62
+    assert len(NUMBERED_ACTIVE_CATALOG) == 61
+    assert NUMBERED_CATALOG[:51] == CATALOG
+    assert [graphic_label(k) for k in (
+        'elite', 'friday-rotation-planner', 'news-rotation-planner',
+        'most-transferred-in', 'team-decision-desk', MIGRATED_REPORT_KEYS['six_differentials']
+    )] == ['1/62', '48/62', '51/62', '52/62', '53/62', '62/62']
+    assert graphic_key('team-decision-desk', 0) == graphic_key('team-decision-desk', 5)

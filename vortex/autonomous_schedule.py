@@ -276,7 +276,7 @@ def schedule_catalogue():
     dynamic = set(SPECIAL_EDITIONS) | {PRESS_REPORT_KEY, 'price-prediction'}
     if (None in regular or regular & dynamic or regular | dynamic != set(ACTIVE_CATALOG)
             or len(regular) != 42 or len(dynamic) != 8):
-        raise ValueError('Scheduled catalogue must cover 43 regular and 8 dynamic identities')
+        raise ValueError('Scheduled catalogue must cover 42 regular and 8 dynamic identities')
     return tuple(key for key in CATALOG if key in regular), tuple(key for key in CATALOG if key in dynamic)
 
 

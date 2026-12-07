@@ -34,30 +34,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
-      - uses: actions/checkout@v4
-        with:
-          repository: mukundacity-glitch/Telegram-Bot
-          ref: f5a3223b5326c5af9e98c1846169c8b61fea2e52
-          path: .telegram-report-source
-          persist-credentials: false
-          sparse-checkout: |
-            vortex
-            assets
-            requirements.txt
-      - uses: actions/checkout@v4
-        with:
-          repository: mukundacity-glitch/FPL-VORTEX-YOUTUBE-POST
-          ref: ecb350834cabb593ef134288659590aec6837160
-          path: .wc-fh-source
-          persist-credentials: false
-          sparse-checkout: |
-            day3
-            vortex
-            wc_fh
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements.txt -r .fpl-reports/requirements.txt -r .telegram-report-source/requirements.txt 'numpy>=2,<3' 'scipy>=1.14,<2'
+      - run: python -m pip install -r requirements.txt -r .fpl-reports/requirements.txt 'numpy>=2,<3' 'scipy>=1.14,<2'
       - name: Run archived report and supplemental queue regression tests
         if: github.event_name != 'schedule'
         run: |
@@ -73,8 +53,7 @@ jobs:
         working-directory: .fpl-reports
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY || secrets.THE_ODDS_API_KEY }}
-          PYTHONPATH: ${{ github.workspace }}/.telegram-report-source
-          WC_FH_SOURCE: ${{ github.workspace }}/.wc-fh-source
+          PYTHONPATH: ${{ github.workspace }}
           FPL_EDITORIAL_MODEL_URL: ${{ vars.FPL_EDITORIAL_MODEL_URL || '' }}
           FPL_MANAGER_ID: ${{ vars.FPL_MANAGER_ID || '145784' }}
           FPL_TELEGRAM_HANDLE: '@FPLVortexDailyBot'
