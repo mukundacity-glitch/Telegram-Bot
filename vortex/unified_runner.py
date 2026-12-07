@@ -24,6 +24,7 @@ READY = BASE / "rotation_initialized.json"
 RECEIPTS = BASE / "news_deliveries.json"
 NEWS_OUTPUT = BASE.parent / "outbox" / "assets"
 ROTATION_IMAGES = BASE / "rotation_images.json"
+DEADLINE_RESERVATIONS = BASE / "deadline_reservations.json"
 ET = ZoneInfo('America/New_York')
 
 
@@ -33,9 +34,24 @@ def rotation_target(now):
 
 
 def rotation_due(now):
-    """Wednesday's single four-club rotation target (no old Friday replay)."""
+    """Keep Wednesday's slot; only a confirmed deadline collision can move it."""
     target = rotation_target(now)
-    return bool(target and target <= now < target + timedelta(minutes=30))
+    if target is None or now < target:
+        return False
+    finish = target + timedelta(minutes=30)
+    if now < finish:
+        return True
+    from .publishing_window import allowed
+    if not allowed(now):
+        return False
+    for row in _read(DEADLINE_RESERVATIONS).get(target.date().isoformat(), []):
+        try:
+            reserved_at, reserved_until = (datetime.fromisoformat(row[k]) for k in ("start", "end"))
+            if target < reserved_until and reserved_at < finish and reserved_at <= now:
+                return True
+        except (ValueError, KeyError, TypeError):
+            continue
+    return False
 
 
 def rotation_research_due(now):
@@ -50,6 +66,11 @@ def rotation_research_valid(snapshot, now, state):
     post = rotation_target(now)
     if post is None:
         return False
+    if now >= post + timedelta(minutes=30):
+        from .fpl import upcoming_deadline
+        deadline = upcoming_deadline(snapshot)
+        if deadline is None or now >= deadline:
+            return False
     row = state.get('research', {})
     return (row.get('date') == local.date().isoformat()
             and row.get('gw') == snapshot.gameweek()

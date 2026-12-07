@@ -35,3 +35,19 @@ class RotationU8(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"crest"):
                 render_rotation_8k(self.plan(),path,session=object())
             self.assertFalse(path.exists())
+
+
+def test_wednesday_rotation_rebooks_only_for_observed_protected_collision(monkeypatch, tmp_path):
+    import json
+    from datetime import datetime, timedelta
+    from vortex import unified_runner
+    p=tmp_path/"deadline_reservations.json"
+    monkeypatch.setattr(unified_runner, "DEADLINE_RESERVATIONS", p)
+    target=datetime(2026,12,9,13,tzinfo=unified_runner.ET)
+    assert unified_runner.rotation_due(target)
+    assert not unified_runner.rotation_due(target+timedelta(minutes=40))
+    p.write_text(json.dumps({"2026-12-09":[{"start":(target-timedelta(minutes=5)).isoformat(),
+                                           "end":(target+timedelta(minutes=64)).isoformat()}]}))
+    assert unified_runner.rotation_due(target+timedelta(minutes=65))
+    assert not unified_runner.rotation_due(target+timedelta(days=1))
+    assert not unified_runner.rotation_due(target-timedelta(minutes=1))
