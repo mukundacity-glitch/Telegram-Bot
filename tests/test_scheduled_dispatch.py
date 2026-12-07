@@ -252,7 +252,7 @@ def test_fixed_times_leave_telegram_spacing_on_each_weekday():
                   for name,(hour,minute) in legacy_slots(now).items()]
         slots = sorted(editorial + legacy)
         overlaps = [(left,right) for (a,left),(b,right) in zip(slots, slots[1:]) if b-a<GAP]
-        assert overlaps == ([("most-transferred-in","elite"), ("daily_stats","form-minutes-targets")] if now.weekday()==6 else [])
+        assert overlaps == ([("daily_stats","form-minutes-targets")] if now.weekday()==6 else [])
 
 
 def test_weekly_stats_uses_existing_receipt_and_bounded_known_partial_retries():
