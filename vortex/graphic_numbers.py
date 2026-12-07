@@ -54,6 +54,19 @@ def graphic_label(key):
     return f"{NUMBERED_CATALOG.index(key) + 1}/{len(NUMBERED_CATALOG)}"
 
 
+# The refreshed series is numbered independently of the existing catalogue.
+# IDs and legacy labels remain stable for receipts, archives and other posts.
+UPDATED_POSTS = (
+    "elite", "daily_stats", "form-minutes-targets",
+    *(slot.key for slot in NOTEBOOK_EDITIONS),
+    "wildcard-pitch", "free-hit-pitch", "migrated-confirmed-price", "price-prediction",
+)
+
+
+def updated_label(key):
+    return f"#{UPDATED_POSTS.index(key) + 1}"
+
+
 def graphic_key(edition, weekday, series_day=None, page=0):
     if edition in ('afternoon-rotation', 'scouting-rotation') and weekday:
         return f'{edition}-{weekday + 1}'

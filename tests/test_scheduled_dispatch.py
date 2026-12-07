@@ -12,7 +12,7 @@ CLOSED = datetime(2026, 11, 10, 9, 5, tzinfo=timezone.utc)  # 04:05 EST
 def test_heartbeat_covers_all_utc_hours_with_eastern_runtime_guard():
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
-    assert workflow.count('- cron:') == 10
+    assert workflow.count('- cron:') == 11
     assert f"cron: '{CLOCK_CRON}'" in workflow
     assert 'timezone:' not in workflow
     assert "cron: '43 * * * *'" in workflow
@@ -225,7 +225,9 @@ def test_exact_check_is_configured_for_all_fixed_slots_across_dst():
         for hour, minute in configured:
             trigger = datetime(day.year, day.month, day.day, hour, minute,
                                tzinfo=dispatcher.ET).astimezone(timezone.utc)
-            assert (trigger.hour, trigger.minute) in exact_checks
+            weekday_check = ("45 22,23 * * 1,2" in workflow and trigger.weekday() in (0,1)
+                             and (trigger.hour, trigger.minute) in {(22,45),(23,45)})
+            assert (trigger.hour, trigger.minute) in exact_checks or weekday_check
 
 
 def test_followup_wait_obeys_cooldown_and_publishing_window():
@@ -261,12 +263,12 @@ def test_fixed_times_leave_telegram_spacing_on_each_weekday():
 
 
 def test_weekly_stats_uses_existing_receipt_and_bounded_known_partial_retries():
-    sunday = datetime(2026, 11, 23, 19, tzinfo=dispatcher.ET)
+    sunday = datetime(2026, 11, 23, 19, 30, tzinfo=dispatcher.ET)
     key = '2026-11-23:daily_stats'
     def stats_jobs(now, ledger, checks):
         return [job for job in dispatcher.legacy_jobs(now, ledger, checks) if job[2]=='daily_stats']
-    assert not stats_jobs(sunday.replace(hour=18,minute=59), {}, {})
-    assert stats_jobs(sunday, {}, {}) == [(sunday,key,'daily_stats','0 19 * * 1')]
+    assert not stats_jobs(sunday.replace(hour=19,minute=29), {}, {})
+    assert stats_jobs(sunday, {}, {}) == [(sunday,key,'daily_stats','30 19 * * 1')]
     assert not stats_jobs(sunday.replace(day=24), {}, {})
     held = {key: {'status':'held','attempts':1}}
     assert stats_jobs(sunday,{key:{'delivered':True}},held)

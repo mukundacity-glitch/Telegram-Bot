@@ -7,7 +7,7 @@ from unittest.mock import patch
 from PIL import Image
 from vortex.daily_price_graphic import render, SOURCE
 from vortex.editorial_inputs import RequiredInput
-from vortex.graphic_numbers import graphic_label
+from vortex.graphic_numbers import updated_label
 
 
 class DailyPriceGraphic(unittest.TestCase):
@@ -33,7 +33,7 @@ class DailyPriceGraphic(unittest.TestCase):
                         self.assertEqual(result.size,(7680,4320))
                         self.assertEqual(result.format,"PNG")
                         key = "migrated-confirmed-price" if edition.endswith("confirmed") else "price-prediction"
-                        self.assertEqual(result.info["vortex_graphic_number"],graphic_label(key))
+                        self.assertEqual(result.info["vortex_graphic_number"],updated_label(key))
                         result.verify()
 
     def test_missing_crest_holds(self):

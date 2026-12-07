@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
-from .graphic_numbers import graphic_label
+from .graphic_numbers import updated_label
 from .chip_pitch_slots import CHIP_SLOTS
 from .publishing_window import assert_allowed
 from .schedule import TIMEZONE, weekly_board_due
@@ -40,8 +40,8 @@ def _number_png(original, target, label):
 
 def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
             preview=False, audit=None, generator=None, prepare_only=False, clock=None, snapshot=None):
-    slug, title, _, _ = CHIP_SLOTS[slot]
-    label = graphic_label(slot)
+    slug, title, _, _, _ = CHIP_SLOTS[slot]
+    label = updated_label(slot)
     when = now.astimezone(TIMEZONE).date()
     identity = f"{when}:{slot}"
     if not preview and not prepare_only:
@@ -135,8 +135,8 @@ def prep_key(now, *, price_enabled=False):
     london = ZoneInfo("Europe/London")
     cutoff = datetime.combine(local.date() + timedelta(days=1), datetime.min.time(), london)
     warning = cutoff.astimezone(TIMEZONE) - timedelta(hours=1)
-    for key, (_, _, weekday, hour) in CHIP_SLOTS.items():
-        target = local.replace(hour=hour, minute=0, second=0, microsecond=0)
+    for key, (_, _, weekday, hour, minute) in CHIP_SLOTS.items():
+        target = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if price_enabled and abs(target-warning) < timedelta(minutes=45):
             target = max(target, warning+timedelta(minutes=45))
         if weekday == local.weekday() and timedelta(minutes=25) <= target-local <= timedelta(minutes=58):

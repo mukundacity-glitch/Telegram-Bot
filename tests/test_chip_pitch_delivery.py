@@ -5,27 +5,27 @@ import pytest
 from PIL import Image
 
 from vortex.chip_pitch_delivery import NATIVE_SIZE, publish
-from vortex.graphic_numbers import graphic_label
+from vortex.graphic_numbers import updated_label
 from vortex.schedule import TIMEZONE, resolve_slot
 from vortex.syndication import load_journal
 
 
-@pytest.mark.parametrize("key,hour,number", [
-    ("wildcard-pitch", 18, "9/62"), ("free-hit-pitch", 21, "10/62"),
+@pytest.mark.parametrize("key,hour,minute,number", [
+    ("wildcard-pitch", 18, 45, "#9"), ("free-hit-pitch", 21, 0, "#10"),
 ])
-def test_fixed_keys_and_monday_only(key, hour, number):
-    now = datetime(2026, 12, 7, hour, tzinfo=TIMEZONE)
-    assert graphic_label(key) == number
-    assert resolve_slot("auto", f"0 {hour} * * 1", now) == key
+def test_fixed_keys_and_monday_only(key, hour, minute, number):
+    now = datetime(2026, 12, 7, hour, minute, tzinfo=TIMEZONE)
+    assert updated_label(key) == number
+    assert resolve_slot("auto", f"{minute} {hour} * * 1", now) == key
     for invalid in (now-timedelta(seconds=1), now+timedelta(days=1)):
         with pytest.raises(ValueError, match="Monday"):
-            resolve_slot("auto", f"0 {hour} * * 1", invalid)
+            resolve_slot("auto", f"{minute} {hour} * * 1", invalid)
     with pytest.raises(ValueError, match="due queue only"):
         resolve_slot(key, None, now)
 
 
 def test_wrong_gameweek_never_calls_any_transport(tmp_path):
-    now = datetime(2026, 12, 7, 18, tzinfo=TIMEZONE)
+    now = datetime(2026, 12, 7, 18, 45, tzinfo=TIMEZONE)
     with pytest.raises(ValueError, match="wrong chip or gameweek"):
         publish("wildcard-pitch", now, journal=tmp_path/"deliveries.json", assets=tmp_path/"art",
                 telegram=object(), discord=object(), expected_gameweek=15,
@@ -45,8 +45,8 @@ def test_valid_original_pitch_is_stamped_in_metadata_only_and_delivered_once(tmp
     def telegram(path, caption, title, gw):
         with Image.open(path) as check:
             assert check.size == NATIVE_SIZE and check.getpixel((0,0)) == (54,80,53)
-            assert check.info["vortex_graphic_number"] == "10/62"
-        assert caption.startswith("10/62") and gw == 15
+            assert check.info["vortex_graphic_number"] == "#10"
+        assert caption.startswith("#10") and gw == 15
         calls.append(("telegram", path.read_bytes()))
         return 901
 
@@ -67,10 +67,9 @@ def test_valid_original_pitch_is_stamped_in_metadata_only_and_delivered_once(tmp
 def test_dst_and_price_warning_choose_the_correct_early_build(tmp_path):
     from vortex.chip_pitch_delivery import prep_key, prepared_for
     from vortex.syndication import save_journal
-    monday = datetime(2026, 12, 7, 18, tzinfo=TIMEZONE)
+    monday = datetime(2026, 12, 7, 18, 45, tzinfo=TIMEZONE)
     assert prep_key(monday-timedelta(minutes=55)) == "wildcard-pitch"
-    assert not prep_key(monday-timedelta(minutes=55), price_enabled=True)
-    assert prep_key(monday-timedelta(minutes=10), price_enabled=True) == "wildcard-pitch"
+    assert prep_key(monday-timedelta(minutes=55), price_enabled=True) == "wildcard-pitch"
     assert prep_key(monday.replace(hour=20, minute=5)) == "free-hit-pitch"
     assert not prep_key(monday+timedelta(days=1))
     assert not prepared_for("wildcard-pitch", monday, tmp_path)
@@ -80,7 +79,7 @@ def test_dst_and_price_warning_choose_the_correct_early_build(tmp_path):
 
 def test_warmed_pitch_validates_real_official_facts_before_send():
     from vortex.chip_pitch_delivery import _verify_current_facts
-    now = datetime(2026, 12, 7, 18, tzinfo=TIMEZONE)
+    now = datetime(2026, 12, 7, 18, 45, tzinfo=TIMEZONE)
     later = now+timedelta(days=5)
     roster = [dict(id=p, code=p+100, team=(p%7)+1, now_cost=50, element_type=2,
                    status="a", chance_of_playing_next_round=None) for p in range(1,16)]

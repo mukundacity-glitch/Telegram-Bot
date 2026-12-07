@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from .daily_price_data import _clock
-from .graphic_numbers import graphic_label
+from .graphic_numbers import updated_label
 from .price_prediction_board import RequiredInput, SOURCE, UK, select_rows
 from .syndication import NewsPost, publish_shared, load_journal, save_journal
 
@@ -27,12 +27,22 @@ def _dt(stamp):
 
 def window(kind, snapshot, now):
     """Return (official update, scheduled dispatch) as UTC-aware datetimes."""
-    upcoming, _ = _clock(snapshot, now)
-    upcoming = upcoming.astimezone(UTC)
     if kind == "warning":
+        upcoming, _ = _clock(snapshot, now)
+        upcoming = upcoming.astimezone(UTC)
         return upcoming, upcoming - timedelta(hours=1)
     if kind != "confirmed":
         raise ValueError("Unknown daily price edition")
+    try:
+        if (now.tzinfo is None or snapshot.fetched_at.tzinfo is None
+                or not timedelta(0) <= now-snapshot.fetched_at <= timedelta(minutes=15)):
+            raise ValueError("stale official prices")
+        deadlines = snapshot.game_config["settings"]["price_change_deadlines"]
+        upcoming = _dt(deadlines[0])
+        if not now < upcoming <= now+timedelta(hours=26):
+            raise ValueError("invalid next cutoff")
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+        raise RequiredInput("Current official price snapshot unavailable") from exc
     day = now.astimezone(ET).date()
     # Observer's actual cutoff is authoritative; this date selects its edition.
     target = datetime.combine(day,time(5),ET).astimezone(UTC)
@@ -73,7 +83,7 @@ def _caption(kind,p):
             if kind=="warning" else
             f"Overnight price check ({when}): {n} rises and {m} falls confirmed from official FPL prices. "
             "Check the old and new prices before making your transfer.")
-    return f"{graphic_label(KEYS[kind])} | {text}{checked}\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague"
+    return f"{updated_label(KEYS[kind])} | {text}{checked}\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague"
 
 
 def _asset(root, m):
@@ -179,7 +189,7 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
     if not target <= at < end:
         return dict(status="skipped",reason="dispatch window expired")
     try:
-        _clock(snapshot,at)
+        window(kind,snapshot,at)
         if kind=="warning" and at-_dt(m["payload"]["source_updated_at"]) > timedelta(minutes=45):
             raise RequiredInput("Prepared prediction timestamp expired")
     except RequiredInput as exc:

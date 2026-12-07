@@ -90,3 +90,14 @@ def test_active_delivery_routes_use_unique_fixed_labels():
         'most-transferred-in', 'team-decision-desk', MIGRATED_REPORT_KEYS['six_differentials']
     )] == ['1/62', '48/62', '51/62', '52/62', '53/62', '62/62']
     assert graphic_key('team-decision-desk', 0) == graphic_key('team-decision-desk', 5)
+
+
+def test_refreshed_labels_have_no_total_and_do_not_renumber_old_catalogue():
+    from vortex.graphic_numbers import UPDATED_POSTS, updated_label
+    assert [updated_label(key) for key in UPDATED_POSTS] == [f"#{n}" for n in range(1, 13)]
+    assert (updated_label("wildcard-pitch"), updated_label("free-hit-pitch"),
+            updated_label("migrated-confirmed-price"), updated_label("price-prediction")) == (
+        "#9", "#10", "#11", "#12"
+    )
+    assert graphic_label("review") == "11/62"
+    assert graphic_label("price-prediction") == "16/62"

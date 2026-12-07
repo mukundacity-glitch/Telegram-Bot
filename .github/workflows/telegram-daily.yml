@@ -23,6 +23,8 @@ on:
     # Exact 16:15, 19:15 and 21:45 Eastern starts in EST and EDT.
     - cron: '15 0,20,21,23 * * *'
     - cron: '45 1,2 * * *'
+    # Monday and Tuesday 18:45 Eastern across winter and summer offsets.
+    - cron: '45 22,23 * * 1,2'
     # Isolate the two WC-FH preparations from the serialized send jobs.
     - cron: '5,50 21,22 * * 1'
     - cron: '5 0,1 * * 2'

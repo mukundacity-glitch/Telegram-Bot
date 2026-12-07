@@ -1,11 +1,11 @@
 # Daily FPL price boards
 
-- **16/62, Price Change Watch:** target one hour before the first official API
+- **\#12, Price Change Watch:** target one hour before the first official API
   price-change deadline. For the 2026/27 season that deadline is London
   midnight. The clock follows the official UTC timestamp through UK/US
   daylight-saving differences. The chart labels the *official likelihood band*
   and *projected threshold progress*, not the percentage chance of a price move.
-- **61/62, Confirmed Price Changes:** due at 05:00 Eastern, comparing current
+- **\#11, Confirmed Price Changes:** due at 05:00 Eastern, comparing current
   actual costs around the preceding verified cutoff. A genuinely unchanged
   comparison is not treated as missing evidence.
 - Both editions use the approved original 8K brand template and the same

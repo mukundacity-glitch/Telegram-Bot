@@ -25,7 +25,7 @@ def test_monday_fdr_uses_eastern_clock_and_never_enables_other_days(summer):
     day = datetime(2027, 7, 19, 15, tzinfo=eastern) if summer else datetime(2026, 11, 23, 15, tzinfo=eastern)
     assert day.astimezone(timezone.utc).hour == (19 if summer else 20)
     assert legacy_slots(day)["elite"] == (15, 0)
-    assert legacy_slots(day)["daily_stats"] == (19, 0)
+    assert legacy_slots(day)["daily_stats"] == (19, 30)
     assert resolve_slot("auto", None, day) == "elite"
     assert resolve_slot("auto", "15 15 * * 1", day.replace(minute=15)) == "elite"
     with pytest.raises(ValueError, match="Monday from 15:00"):
@@ -56,10 +56,10 @@ def test_dst_zone_is_eastern():
 
 def test_three_extra_slots_use_eastern_and_have_no_conflicts():
     from vortex.schedule import SLOT_HOURS
-    assert SLOT_HOURS["daily_stats"] == (19, 0)
+    assert SLOT_HOURS["daily_stats"] == (19, 30)
     assert "transfer_suggestions" not in SLOT_HOURS
-    assert SLOT_CRONS["0 19 * * 1"] == "daily_stats"
-    assert SLOT_CRONS["15 19 * * 1"] == "daily_stats"
+    assert SLOT_CRONS["30 19 * * 1"] == "daily_stats"
+    assert SLOT_CRONS["45 19 * * 1"] == "daily_stats"
     assert "projections" not in SLOT_CRONS.values()
     assert "transfer_suggestions" not in SLOT_CRONS.values()
     assert "start_bench" not in SLOT_HOURS
@@ -73,10 +73,10 @@ def test_three_extra_slots_use_eastern_and_have_no_conflicts():
 @pytest.mark.parametrize("month,day,utc_hour", [(7, 19, 23), (12, 20, 0)])
 def test_weekly_stats_is_monday_19_eastern_in_both_offsets(month, day, utc_hour):
     from datetime import timedelta
-    now = datetime(2027, month, day, 19, tzinfo=ZoneInfo("America/New_York"))
+    now = datetime(2027, month, day, 19, 30, tzinfo=ZoneInfo("America/New_York"))
     assert now.astimezone(timezone.utc).hour == utc_hour
-    assert resolve_slot("auto", "0 19 * * 1", now) == "daily_stats"
+    assert resolve_slot("auto", "30 19 * * 1", now) == "daily_stats"
     for when in (now - timedelta(minutes=1), now + timedelta(days=1)):
-        with pytest.raises(ValueError, match="Monday from 19:00"):
-            resolve_slot("auto", "0 19 * * 1", when)
+        with pytest.raises(ValueError, match="Monday from 19:30"):
+            resolve_slot("auto", "30 19 * * 1", when)
     assert "daily_stats" not in legacy_slots(now + timedelta(days=1))

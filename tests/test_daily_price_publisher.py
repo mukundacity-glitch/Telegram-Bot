@@ -27,7 +27,7 @@ def render(p,s,path):
 def test_warmup_and_hard_window(tmp_path):
     pre=W-10*M; s=snapshot(pre)
     m=prepare("warning",s,pre,root=tmp_path,renderer=render)["manifest"]
-    assert "16/" in m["caption"] and m["payload"]["falls"][0]["likelihood_band"]==-4
+    assert m["caption"].startswith("#12") and m["payload"]["falls"][0]["likelihood_band"]==-4
     never=lambda *args: (_ for _ in ()).throw(AssertionError())
     for n,t in ((pre,pre),(W,W+M),(W+M,W+M)):
         assert publish("warning",s,n,root=tmp_path,clock=lambda:t,sender=never,renderer=never)["status"]=="skipped"
@@ -71,7 +71,16 @@ def test_confirmed_requires_matching_dated_evidence(tmp_path):
     p=confirmed_preview(before,after)
     save_journal(tmp_path/"state/daily_price_evidence.json",{"confirmed_preview":p})
     m=prepare("confirmed",s,t,root=tmp_path,renderer=render)["manifest"]
-    assert m["caption"].startswith("61/") and not "forecast" in m["caption"]
+    assert m["caption"].startswith("#11") and not "forecast" in m["caption"]
     assert m["payload"]["falls"][0]["to_tenths"]==59
     t+=timedelta(days=1); s=snapshot(t,upcoming+timedelta(days=1))
     assert prepare("confirmed",s,t,root=tmp_path,renderer=render)["status"]=="skipped"
+
+
+def test_morning_clock_is_independent_of_stale_forecast_timestamp():
+    from vortex.daily_price_publisher import window
+    t = D+timedelta(hours=10)
+    upcoming = D+timedelta(days=1)
+    s = snapshot(t,upcoming)
+    s.game_config["status"]["price_change_last_updated"]=(t-timedelta(hours=4)).isoformat()
+    assert window("confirmed",s,t)==(upcoming,t)

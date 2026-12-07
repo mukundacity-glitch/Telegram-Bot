@@ -7,7 +7,7 @@ from PIL import Image
 
 from . import weekly_stats
 from .daily_stats_render import WEEKLY_SIZE, WEEKLY_MAX_BYTES, render_weekly_stats
-from .graphic_numbers import graphic_label
+from .graphic_numbers import updated_label
 from .schedule import TIMEZONE
 from .syndication import NewsPost, _caption_digest, load_journal, publish_shared, save_journal
 
@@ -17,7 +17,7 @@ def _image_digest(path):
         raise ValueError("Weekly Stats 8K PNG exceeds the shared attachment limit")
     with Image.open(path) as image:
         if (image.format != "PNG" or image.size != WEEKLY_SIZE
-                or image.info.get("vortex_graphic_number") != graphic_label("daily_stats")):
+                or image.info.get("vortex_graphic_number") != updated_label("daily_stats")):
             raise ValueError("Weekly stats image is not the verified #2 PNG")
         image.verify()
     return sha256(path.read_bytes()).hexdigest()
