@@ -22,7 +22,7 @@ def test_active_scheduled_editions_cover_catalog_except_reserved_legacy_number()
     assert keys | RESERVED_CATALOG == set(CATALOG)
     assert graphic_key('friday-rotation-planner', 4) is None
     assert graphic_key('striker-watch', 0) is None
-    assert graphic_key('goalkeeper-striker-watch', 0, page=1) == 'goalkeeper-striker-watch'
+    assert graphic_key('goalkeeper-striker-watch', 0, page=1) is None
     assert CATALOG[12] == PRESS_REPORT_KEY
     assert CATALOG[15] == "price-prediction"
     assert CATALOG[47] == 'friday-rotation-planner' and CATALOG[50] == 'news-rotation-planner'

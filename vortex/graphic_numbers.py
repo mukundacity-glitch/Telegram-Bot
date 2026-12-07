@@ -53,6 +53,8 @@ def graphic_label(key):
 
 
 def graphic_key(edition, weekday, series_day=None, page=0):
+    if edition == 'goalkeeper-striker-watch' and page != 0:
+        return None  # Legacy second board is retired, not a live album page.
     if edition in ('afternoon-rotation', 'scouting-rotation') and weekday:
         return f'{edition}-{weekday + 1}'
     if edition == 'weekly-analysis' and series_day in range(2, 8):
