@@ -33,19 +33,13 @@ on:
   workflow_dispatch:
     inputs:
       edition:
-        description: 'Process the due queue or publish one selected edition'
+        description: 'Process the numbered due queue or reconcile a receipt'
         type: choice
         required: true
         default: due-queue
         options:
           - due-queue
           - reconcile-telegram
-          - vortex-captain
-          - value-board
-          - start-bench-board
-          - captaincy-comparison
-          - market-trends-next-five
-          - final-gameweek-news
       reconciliation:
         description: 'Verified Telegram history evidence as JSON. See docs/automatic-publishing.md'
         type: string
@@ -94,6 +88,87 @@ jobs:
           retention-days: 5
       - name: Validate all graphics and scheduling
         run: python -m pytest -q
+      - name: Verify all three live-data Wednesday graphics without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/wednesday-three-boards'
+        timeout-minutes: 4
+        run: |
+          for edition in wed-fixture-guide wed-most-sold wed-team-desk; do
+            python -m vortex.wednesday_delivery --preview "$edition" --output-dir output/wednesday-release
+          done
+      - name: Archive the three 8K Wednesday previews
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/wednesday-three-boards'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wednesday-three-native-8k-boards
+          path: output/wednesday-release/*.png
+          if-no-files-found: error
+          retention-days: 5
+      - name: Verify the five Thursday boards from live data (no posting)
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/thursday-distinct-boards'
+        timeout-minutes: 6
+        run: |
+          for edition in thu-ball-box thu-bonus thu-goalkeepers thu-injuries thu-transfer-decisions; do
+            python -m vortex.wednesday_delivery --preview "$edition" --output-dir output/thursday-release
+          done
+      - name: Archive the five native 8K Thursday previews
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/thursday-distinct-boards'
+        uses: actions/upload-artifact@v4
+        with:
+          name: thursday-five-native-8k-boards
+          path: output/thursday-release/*.png
+          if-no-files-found: error
+          retention-days: 5
+      - name: Verify the Friday season-to-date leaderboard without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-club-against'
+        timeout-minutes: 4
+        run: python -m vortex.wednesday_delivery --preview fri-season-against --output-dir output/friday-release
+      - name: Archive Friday’s season-to-date native 8K board
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-club-against'
+        uses: actions/upload-artifact@v4
+        with:
+          name: friday-club-against-native-8k
+          path: output/friday-release/*.png
+          if-no-files-found: error
+          retention-days: 5
+      - name: Verify the approved Friday FH15 reference before its deadline (no posting)
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-fh15-spotlight'
+        timeout-minutes: 3
+        run: python -m vortex.wednesday_delivery --preview fri-fh-spotlight --output-dir output/friday-fh15
+      - name: Archive the exact-caption Friday FH15 reference preview
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-fh15-spotlight'
+        uses: actions/upload-artifact@v4
+        with:
+          name: friday-fh15-spotlight-native-8k
+          path: output/friday-fh15/*.png
+          if-no-files-found: error
+          retention-days: 5
+      - name: Verify Friday goalkeeper spotlight without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-keeper-spotlight'
+        timeout-minutes: 3
+        run: python -m vortex.wednesday_delivery --preview fri-keeper-spotlight --output-dir output/friday-keepers
+      - name: Archive Friday goalkeeper spotlight preview
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-keeper-spotlight'
+        uses: actions/upload-artifact@v4
+        with:
+          name: friday-keeper-spotlight-native-8k
+          path: output/friday-keepers/*.png
+          if-no-files-found: error
+          retention-days: 5
+      - name: Verify Sunday boards without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/sunday-three-boards'
+        timeout-minutes: 4
+        run: |
+          for edition in sun-defcon-attack sun-suspension-watch sun-rank-climb; do
+            python -m vortex.wednesday_delivery --preview "$edition" --output-dir output/sunday-boards
+          done
+      - name: Archive Sunday native 8K previews
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/sunday-three-boards'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sunday-three-native-8k-boards
+          path: output/sunday-boards/*.png
+          if-no-files-found: error
+          retention-days: 5
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:
@@ -232,7 +307,7 @@ jobs:
         if: steps.pitch.outputs.key != ''
         run: bash .github/scripts/persist-publishing-receipts.sh
   publish:
-    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '5,50 21,22 * * 1' && github.event.schedule != '5 0,1 * * 2') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[FPL-AUTONOMOUS]') || contains(github.event.head_commit.message, '[FPL-OUTBOX]') || contains(github.event.head_commit.message, '[FPL-COMBINE-MIDS]') || contains(github.event.head_commit.message, '[FPL-MANUAL-PUBLISH]') || contains(github.event.head_commit.message, '[FPL-AUTO-REPAIR]'))) }}
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '5,50 21,22 * * 1' && github.event.schedule != '5 0,1 * * 2') || github.event_name == 'workflow_dispatch' }}
     permissions:
       contents: write
     concurrency:
@@ -264,12 +339,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          # Preserve manual selection, not a quiet-hour delivery bypass.
           # Every Telegram send/edit observes the 04:00–05:00 ET quiet hour.
-          FPL_MANUAL_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && inputs.edition != 'due-queue' && inputs.edition != 'reconcile-telegram') || contains(github.event.head_commit.message, '[FPL-MANUAL-PUBLISH]') }}
           FPL_PUBLISH_WINDOW_ENFORCED: 'true'
           TELEGRAM_RECONCILIATION: ${{ inputs.reconciliation }}
-          MANUAL_EDITION: ${{ inputs.edition || 'vortex-captain' }}
+          MANUAL_EDITION: ${{ inputs.edition || 'due-queue' }}
+          FPL_REFRESHED_ONLY: 'true'
           FPL_ENRICHED_VISUALS_ENABLED: 'true'
           DUAL_PUBLISH_ENABLED: 'true'
           FPL_PORTED_TASKS_ENABLED: 'false'
@@ -287,13 +361,14 @@ jobs:
           FPL_FDR_SCHEDULE_URL: ${{ vars.FPL_FDR_SCHEDULE_URL }}
           FPL_TELEGRAM_SPACING: 'true'
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
-          FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
+          FPL_WEDNESDAY_REFRESHED: 'true'
+          FPL_THURSDAY_REFRESHED: 'true'
+          FPL_FRIDAY_REFRESHED: 'true'
+          FPL_SUNDAY_REFRESHED: 'true'
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = 'workflow_dispatch' ] && [ "$MANUAL_EDITION" = 'reconcile-telegram' ]; then
             python -m vortex.reconcile_telegram
-          elif [ "$FPL_MANUAL_PUBLISH" = 'true' ]; then
-            python -m vortex.autonomous_runner --manual --edition "$MANUAL_EDITION"
           elif [ "$GITHUB_EVENT_NAME" = 'schedule' ]; then
             result=0
             fdr_setup_attempted=0
@@ -305,15 +380,7 @@ jobs:
                 fi
               fi
               started=$(date +%s)
-              if timeout --kill-after=30s 35m python -m vortex.scheduled_dispatch; then
-                # Existing scheduled content always runs first. Imported reports
-                # may only use a genuinely spare slot under this same lock.
-                if [ "$FPL_MIGRATED_REPORTS_ENABLED" = 'true' ]; then
-                  python -m vortex.migrated_reports --started-at "$started" || result=$?
-                fi
-              else
-                result=$?
-              fi
+              timeout --kill-after=30s 35m python -m vortex.scheduled_dispatch || result=$?
               bash .github/scripts/persist-publishing-receipts.sh
               if [ "$pass" -eq 3 ]; then break; fi
               wait_seconds=$(python -m vortex.scheduled_dispatch --followup-wait "$started")

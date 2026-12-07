@@ -11,7 +11,7 @@ from vortex.syndication import load_journal
 
 
 @pytest.mark.parametrize("key,hour,minute,number", [
-    ("wildcard-pitch", 18, 45, "#9"), ("free-hit-pitch", 21, 0, "#10"),
+    ("wildcard-pitch", 18, 45, "9/32"), ("free-hit-pitch", 21, 0, "10/32"),
 ])
 def test_fixed_keys_and_monday_only(key, hour, minute, number):
     now = datetime(2026, 12, 7, hour, minute, tzinfo=TIMEZONE)
@@ -45,8 +45,8 @@ def test_valid_original_pitch_is_stamped_in_metadata_only_and_delivered_once(tmp
     def telegram(path, caption, title, gw):
         with Image.open(path) as check:
             assert check.size == NATIVE_SIZE and check.getpixel((0,0)) == (54,80,53)
-            assert check.info["vortex_graphic_number"] == "#10"
-        assert caption.startswith("#10") and gw == 15
+            assert check.info["vortex_graphic_number"] == "10/32"
+        assert caption.startswith("10/32") and gw == 15
         calls.append(("telegram", path.read_bytes()))
         return 901
 

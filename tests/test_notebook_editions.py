@@ -63,7 +63,7 @@ def test_dual_retry_reuses_the_same_verified_png_and_never_sends_telegram_twice(
     calls = []
     def build(report, target, label):
         calls.append(report)
-        assert label == "#4"
+        assert label == "4/32"
         png = target / "source.png"
         tags = PngInfo()
         tags.add_text("vortex_graphic_number", label)
@@ -82,7 +82,7 @@ def test_dual_retry_reuses_the_same_verified_png_and_never_sends_telegram_twice(
 
     def send_document(path, caption, title, gw):
         calls.append(path.read_bytes()[:64])
-        assert caption.startswith("#4") and gw == 15
+        assert caption.startswith("4/32") and gw == 15
         return 555
 
     journal = tmp_path / "deliveries.json"

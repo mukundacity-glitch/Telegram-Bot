@@ -15,7 +15,7 @@ from PIL import Image
 
 from .graphic_numbers import graphic_key, stamp
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
-from .chip_pitch_slots import CHIP_SLOTS
+from .mini_league_model import KEY as MINI_LEAGUE
 from .autonomous_schedule import ET, RETIRED_EDITIONS
 from .schedule import POSITION_WATCH, RETIRED_POSITION_WATCHES
 from .bot import ROOT, STATE, read_state, write_state
@@ -32,7 +32,7 @@ TASKS = {'task1', 'task2', 'three_daily', 'press_news', 'price_changes'}
 
 def replaced_notebook_record(record):
     edition = record.get('edition')
-    if edition in NOTEBOOK_SLOTS or edition in CHIP_SLOTS or edition in {'player-radar-comparison', 'positional-vulnerability'}:
+    if edition in NOTEBOOK_SLOTS or edition in {'player-radar-comparison', 'positional-vulnerability', MINI_LEAGUE}:
         return True
     extra = (record.get('facts') or {}).get('extra') or {}
     if edition == 'weekly-analysis' and extra.get('day') not in range(2, 8):
@@ -195,6 +195,9 @@ def queued_files(now):
 
 
 def run(now=None, telegram=None, discord=None, *, manual=False, target_file=None, telegram_primary=False):
+    from .graphic_numbers import refreshed_only
+    if refreshed_only():
+        raise ValueError("Static queued posts are retired; use the live refreshed dispatchers")
     now = now or datetime.now(timezone.utc)
     if manual and target_file is None:
         raise ValueError('Manual delivery must target one generated outbox file')

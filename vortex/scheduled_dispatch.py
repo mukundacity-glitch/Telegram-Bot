@@ -11,6 +11,7 @@ from .autonomous_schedule import (
     ET, SLOTS, catchup_slots, eligible_on, publication_key, retryable, season_id, slot_start,
     special_triggers, SERIES, EVENING_WATCH_SLOTS, weekly_analysis_slot, schedule_catalogue,
 )
+from .graphic_numbers import UPDATED_POSTS, refreshed_only
 from .bot import STATE, read_state, write_state, run as run_legacy
 from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
@@ -31,6 +32,8 @@ LEGACY_RECEIPTS = STATE / 'deliveries.json'
 def legacy_jobs(now, ledger, checks):
     local = now.astimezone(ET)
     for name, (hour, minute) in legacy_slots(local).items():
+        if refreshed_only() and name not in UPDATED_POSTS:
+            continue
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         key = f'{local.date()}:{name}'
         check = checks.get(key, {})
@@ -135,12 +138,11 @@ def exclusive_cutover_jobs(jobs, now, research_due=False):
 
 def dispatch_priority(job, now):
     from .price_prediction_board import PRICE_GRACE
-    from .unified_runner import rotation_due
+    from .unified_runner import rotation_due, rotation_target
     trigger, lane, key, payload = job
     if expiring_job(job, now):
         if lane == 'news' and rotation_due(now):
-            target = now.astimezone(ET).replace(hour=20, minute=0, second=0, microsecond=0)
-            expiry = target + timedelta(minutes=30)
+            expiry = rotation_target(now) + timedelta(minutes=30)
         else:
             expiry = trigger + (PRICE_GRACE if payload.edition == 'price-prediction' else timedelta(minutes=30))
         return (0, expiry, trigger, lane, key)
@@ -342,12 +344,31 @@ def run(now=None, cron=None, snapshot=None):
             jobs.append((min(retry_times, default=now), 'news', f'{run_key}:news', check_news))
 
     owned_files = {row.get('file') for row in editorial.values()}
-    for trigger, file in queued_files(now):
+    for trigger, file in (() if refreshed_only() else queued_files(now)):
         prior = outbox_state.get(file.name, {})
         if prior.get('status') == 'delivered' or prior.get('attempts', 0) >= ATTEMPTS:
             continue
         if f'outbox/{file.name}' not in owned_files:
             jobs.append((trigger, 'outbox', file.name, file))
+    from .wednesday_slots import active as refreshed_wed
+    from .thursday_slots import active as refreshed_thu, replaced_legacy_edition
+    from .friday_slots import active as refreshed_fri
+    jobs = [job for job in jobs if job[1] != 'editorial' or not replaced_legacy_edition(job[3], now)]
+    if refreshed_thu(now) or refreshed_fri(now):
+        jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board')]
+        pending = []
+    if refreshed_wed(now):
+        from .unified_runner import rotation_due
+        # A finished Wednesday has five regular posts, not legacy extras.
+        # Press/Value and both price jobs are handled by the priority dispatcher.
+        jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board') or (job[1] == 'news' and rotation_due(now))]
+        pending = []
+    if refreshed_only():
+        # All regular refreshed jobs have named, live generators. The sole
+        # news lane is the independently verified #13 rotation board.
+        jobs = [job for job in jobs if job[1] == 'legacy' or
+                (job[1] == 'news' and rotation_due(now))]
+        pending = []
     # Research occupies its own heartbeat, never a competing publication run.
     from .unified_runner import rotation_research_due
     research_window = (candidate_price_research is not None
@@ -517,6 +538,8 @@ def run(now=None, cron=None, snapshot=None):
     upcoming = [upcoming_editorial(slot, slot_start(slot, now))
                 for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
                 and eligible_on(slot, now)]
+    if refreshed_wed(now) or refreshed_thu(now) or refreshed_fri(now):
+        upcoming = []
     for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if trigger > now:
@@ -530,10 +553,10 @@ def run(now=None, cron=None, snapshot=None):
     if price_status.get('status') in ('waiting', 'research-verified') and price_status.get('trigger'):
         if datetime.fromisoformat(price_status['trigger']) > now:
             upcoming.append({'post':'price-prediction','trigger':price_status['trigger']})
-    if local.weekday() == 4:
-        rotation_at = local.replace(hour=20, minute=0, second=0, microsecond=0)
-        if rotation_at > now:
-            upcoming.append({'post':'rotation-planner','trigger':rotation_at.isoformat()})
+    from .unified_runner import rotation_target
+    rotation_at = rotation_target(now)
+    if rotation_at and rotation_at > now:
+        upcoming.append({'post': 'rotation-planner', 'trigger': rotation_at.isoformat()})
     if not upcoming:
         tomorrow = local + timedelta(days=1)
         upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
@@ -631,6 +654,18 @@ def weekly_catchup_safe(report, now):
                 and not report.get('posts_failed') and not report.get('posts_retry_pending'))
 
 
+def market_edition(snapshot, now, telegram, discord):
+    from .deadline_market import tick
+    return tick(snapshot, now, STATE.parent, read_state(STATE_FILE),
+                telegram, discord, clock=lambda: datetime.now(timezone.utc))
+
+
+def transfer_edition(snapshot, now, telegram, discord):
+    from .winter_transfers import tick
+    return tick(snapshot, now, STATE.parent, telegram, discord,
+                clock=lambda: datetime.now(timezone.utc))
+
+
 def main():
     import os
     import sys
@@ -655,7 +690,7 @@ def main():
                 observe_daily_prices(snapshot, now, STATE / "daily_price_evidence.json")
             except (OSError, ValueError, TypeError, KeyError) as error:
                 print("Daily price evidence: " + failure_reason(error))
-            if press_run(snapshot, now, read_state, write_state, TelegramClient,
+            if not refreshed_only() and press_run(snapshot, now, read_state, write_state, TelegramClient,
                          live_clock=lambda: datetime.now(timezone.utc),
                          discord_factory=DiscordWebhookClient if os.getenv('DISCORD_WEBHOOK_URL') else None):
                 try:
@@ -674,6 +709,16 @@ def main():
                     write_state(REPORT, outcome)
                     print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
                     return 0
+            if refreshed_only() and os.getenv("GITHUB_REF") == "refs/heads/main":
+                for name, tick in (("Market forecast", market_edition), ("Confirmed transfer", transfer_edition)):
+                    try:
+                        outcome = tick(snapshot, datetime.now(timezone.utc), TelegramClient, DiscordWebhookClient)
+                    except (RuntimeError, ValueError, OSError, KeyError, TypeError, DeliveryDeferred) as error:
+                        print(name + " held: " + failure_reason(error))
+                        continue
+                    if outcome is not None:
+                        write_state(REPORT, outcome)
+                        return 0
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
             if not allowed(now) and not protected_research_due(now):

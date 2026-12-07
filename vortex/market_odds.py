@@ -215,7 +215,7 @@ def verified_match_odds(snapshot: FplSnapshot,
     prices, devigged per bookmaker, fitted by bounded Poisson L-BFGS-B.
     A rate from market odds is a model output, never an official FPL metric.
     """
-    from .odds_model import market_consensus, model_from_consensus
+    from .odds_model import market_consensus, model_from_consensus, most_likely_score
 
     # Only secrets already injected into THIS repository's runner are usable.
     # A secret name in another repository does not expose its value here.
@@ -283,6 +283,7 @@ def verified_match_odds(snapshot: FplSnapshot,
                 hm, am = _projection(quotes.get(home, [])), _projection(quotes.get(away, []))
                 if hm and am:
                     verified[f["id"]] = {
+                        **most_likely_score(-log(hm["p_zero"]),-log(am["p_zero"])),
                         "home_goals": hm["goals"], "away_goals": am["goals"],
                         "home_cs": round(am["p_zero"]*100),
                         "away_cs": round(hm["p_zero"]*100),

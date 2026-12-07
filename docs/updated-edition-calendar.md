@@ -1,22 +1,25 @@
-# Updated-edition schedule (America/New_York)
+# Telegram and Discord: numbered series only
 
-Open positions have no sender until an approved design and content are available.
-The refreshed series uses plain numbers (#1, #2, and so on), not the archived
-catalogue totals. Legacy publishing identities and historical receipts stay put.
+The registry in `vortex/graphic_numbers.py` is authoritative: every edition
+has a permanent label from `1/32` through `32/32`. Different send times,
+missed posts, retries, and the Early/Final editions of #29 never renumber it.
 
-| Day | Five regular edition targets, Eastern |
-| --- | --- |
-| Monday | 15:00 #1 · 16:30 open · 18:45 #9 · 19:30 #2 · 21:00 #10 |
-| Tuesday | 07:00 #3 · 10:00 #4 · 14:00 #5 · 18:45 #6 · 20:00 #7 |
-| Wednesday | 08:00 #8 · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
-| Thursday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
+- Monday: #14 07:00, #1 15:00, #9 18:45, #2 19:30, #10 21:00.
+- Tuesday: #3 07:00, #4 10:00, #5 14:00, #6 18:45, #7 20:00.
+- Wednesday: #8 08:00, #15 11:00, #13 13:00, #16 17:00, #17 21:00.
+- Thursday: #18 08:00, #19 11:00, #20 13:00, #21 17:00, #22 21:00.
+- Friday: #23 08:00, #24 11:00 (approved GW15 one-off only);
+  #25 13:00 reserved pending publishable forecasts;
+  #26 17:00; #27 21:00.
+- Saturday: no numbered regular editions.
+- Sunday: #30 08:00, #31 11:00, #32 13:00.
+- Daily: #11 at 05:00, #12 at the official price warning clock.
+- Event-driven: #28 confirmed transfers and #29 Early/Final Market Odds.
 
-Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
-the official cutoff (18:00 Eastern under the usual offset). When UK/US offsets
-briefly differ, the price deadline moves relative to Eastern time. The confirmed
-45-minute spacing still applies to neighbouring posts; an expired warning is
-never presented as current.
-
-Published delivery window: 05:00 to 04:00 Eastern the next day, with 04:00–05:00
-quiet. Press Roundup and Value Board have no fixed time; use the existing
-verified gameweek rules and fit them into regular slots before the deadline.
+All fixed times are Eastern. Guards for evidence, quiet hours, shared spacing
+and platform receipts still apply. There are no standalone unnumbered Press
+Roundup or Value Board sends in this lineup. #31 separates confirmed
+suspensions from players one booking away. Old /62 static drafts and exported
+art are removed from the active tree. Git history, send receipts and shared
+rendering code/assets are retained; no live message is deleted or replayed
+by this change.

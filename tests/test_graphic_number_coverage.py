@@ -1,4 +1,4 @@
-"""Numbering coverage for 50 active and one reserved historical graphic IDs."""
+"""Numbering coverage for 48 active and three reserved historical graphic IDs."""
 from PIL import Image
 import pytest
 from vortex.graphic_numbers import CATALOG, ACTIVE_CATALOG, RESERVED_CATALOG, PRESS_REPORT_KEY, graphic_key, stamp, graphic_label, NUMBERED_CATALOG, NUMBERED_ACTIVE_CATALOG, MIGRATED_REPORT_KEYS, CUTOVER_CATALOG
@@ -36,7 +36,8 @@ def test_every_catalog_number_is_visible_and_idempotent(key, tmp_path):
     stamp(source, key, required=True)
     with Image.open(source) as im:
         assert im.size == (640, 360)
-        assert im.info["vortex_graphic_number"] == graphic_label(key)
+        from vortex.graphic_numbers import UPDATED_POSTS, updated_label
+        assert im.info["vortex_graphic_number"] == (updated_label(key) if key in UPDATED_POSTS else graphic_label(key))
         # Bright cyan number occupies the reserved header, not the content.
         assert any(g > 200 and b > 200 for r,g,b in im.crop((460, 0, 640, 32)).getdata())
     before = source.read_bytes()
@@ -67,7 +68,7 @@ def test_legacy_number_migration_replaces_header_without_rescaling(tmp_path):
         stamp(path, 'news-rotation-planner', target, required=True)
         assert path.read_bytes() == before
         with Image.open(target) as new:
-            assert new.info['vortex_graphic_number'] == '51/62'
+            assert new.info['vortex_graphic_number'] == '13/32'
             assert new.size == size
             assert ImageChops.difference(new.crop((0, band, *size)), original.crop((0, band, *size))).getbbox() is None
 
@@ -92,12 +93,13 @@ def test_active_delivery_routes_use_unique_fixed_labels():
     assert graphic_key('team-decision-desk', 0) == graphic_key('team-decision-desk', 5)
 
 
-def test_refreshed_labels_have_no_total_and_do_not_renumber_old_catalogue():
+def test_refreshed_labels_use_32_and_do_not_renumber_old_catalogue():
     from vortex.graphic_numbers import UPDATED_POSTS, updated_label
-    assert [updated_label(key) for key in UPDATED_POSTS] == [f"#{n}" for n in range(1, 13)]
+    assert [updated_label(key) for key in UPDATED_POSTS] == [f"{n}/32" for n in range(1, 33)]
+    assert updated_label("fri-keeper-spotlight") == "27/32"
     assert (updated_label("wildcard-pitch"), updated_label("free-hit-pitch"),
             updated_label("migrated-confirmed-price"), updated_label("price-prediction")) == (
-        "#9", "#10", "#11", "#12"
+        "9/32", "10/32", "11/32", "12/32"
     )
     assert graphic_label("review") == "11/62"
     assert graphic_label("price-prediction") == "16/62"
