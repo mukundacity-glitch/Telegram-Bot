@@ -77,14 +77,14 @@ def render(board, snapshot, path, *, session=None):
     d.rounded_rectangle((150,410,4170,7350),80,fill='#10213D',outline='#47708C',width=9)
     txt(2160,575,'BALL WINNING vs BOX INVOLVEMENT',210,anchor='mm',maxw=3750)
     txt(2160,805,f"#18  •  THROUGH GW{f['through']}  •  {len(rows)} MIDFIELDERS  •  220+ MINUTES",113,cyan,'mm')
-    txt(L,1020,'OPPOSITION BOX TOUCHES PERCENTILE ↑',96,gold)
+    txt(L,1020,'OPPOSITION BOX TOUCHES PERCENTILE',96,gold)
     d.rectangle((L,T,R,B),fill='#1A2F4D')
     d.rectangle(((L+R)//2,T,R,(T+B)//2),fill='#164449')
     for i in range(0,101,20):
         x=L+(R-L)*i/100; y=B-(B-T)*i/100
         d.line((x,T,x,B),fill='#56748D',width=6);d.line((L,y,R,y),fill='#56748D',width=6)
         txt(x,B+75,i,85,muted,'mm');txt(L-34,y,i,85,muted,'rm')
-    txt(2160,4850,'BALL WINNING PERCENTILE →',110,cyan,'mm')
+    txt(2160,4850,'BALL WINNING PERCENTILE',110,cyan,'mm')
     loc=lambda r:(round(L+(R-L)*r['x']/100),round(B-(B-T)*r['y']/100))
     for r in rows:
         x,y=loc(r);d.ellipse((x-15,y-15,x+15,y+15),fill=muted)
