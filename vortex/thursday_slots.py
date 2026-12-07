@@ -1,4 +1,4 @@
-"""Three distinct Thursday editions. Remaining regular slots are unassigned."""
+"""Five distinct Thursday editions on the regular Eastern clock."""
 import os
 from zoneinfo import ZoneInfo
 
@@ -7,11 +7,15 @@ THURSDAY_SLOTS = {
     "thu-ball-box": (3, 8, 0),
     "thu-bonus": (3, 11, 0),
     "thu-goalkeepers": (3, 13, 0),
+    "thu-injuries": (3, 17, 0),
+    "thu-transfer-decisions": (3, 21, 0),
 }
 THURSDAY_MODULES = {
     "thu-ball-box": "thu_ball_box",
     "thu-bonus": "thu_bonus",
     "thu-goalkeepers": "thu_goalkeepers",
+    "thu-injuries": "thu_injuries",
+    "thu-transfer-decisions": "thu_transfer_decisions",
 }
 
 

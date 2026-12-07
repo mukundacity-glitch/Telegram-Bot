@@ -9,7 +9,7 @@ catalogue totals. Legacy publishing identities and historical receipts stay put.
 | Monday | 07:00 #14 Buy vs Hold · 15:00 #1 · 18:45 #9 · 19:30 #2 · 21:00 #10 |
 | Tuesday | 07:00 #3 · 10:00 #4 · 14:00 #5 · 18:45 #6 · 20:00 #7 |
 | Wednesday | 08:00 #8 · 11:00 #15 Fixture Guide · 13:00 #13 Rotation Planner · 17:00 #16 Most Sold · 21:00 #17 Team Decision Desk |
-| Thursday | 08:00 #18 Ball Winning vs Box Involvement · 11:00 #19 Bonus Magnets · 13:00 #20 Goalkeeper Fixture Difficulty · 17:00 open · 21:00 open |
+| Thursday | 08:00 #18 Ball Winning vs Box Involvement · 11:00 #19 Bonus Magnets · 13:00 #20 Goalkeeper Fixture Difficulty · 17:00 #21 Injury & Availability · 21:00 #22 Availability & Transfer Decisions |
 | Friday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
 
 Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
@@ -38,3 +38,11 @@ lineup without duplicate automatic sends. Four Sells and Four to Monitor
 remain references only: #16 Most Sold and #3 Form & Minutes Targets already
 cover those transfer decisions. Goalkeeper Fixture Difficulty specifically
 compares starting keepers; #1 and #15 remain distinct team-wide boards.
+
+
+Thursday #21 is strictly the official FPL injury, suspension, chance and
+recent minutes snapshot, never a manager-quote duplicate or confirmed XI.
+Thursday #22 is a five-week transfer shortlist by tier, not the one-gameweek
+Value Board XI. Projections are labeled by source; missing verified
+five-week xPts are not invented. The two daily price slots and the
+deadline-triggered Press Roundup/Value Board keep their existing priority.

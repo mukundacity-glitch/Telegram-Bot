@@ -106,18 +106,18 @@ jobs:
           path: output/wednesday-release/*.png
           if-no-files-found: error
           retention-days: 5
-      - name: Verify the three Thursday boards from live data (no posting)
+      - name: Verify the five Thursday boards from live data (no posting)
         if: github.event_name == 'pull_request' && github.head_ref == 'feature/thursday-distinct-boards'
         timeout-minutes: 6
         run: |
-          for edition in thu-ball-box thu-bonus thu-goalkeepers; do
+          for edition in thu-ball-box thu-bonus thu-goalkeepers thu-injuries thu-transfer-decisions; do
             python -m vortex.wednesday_delivery --preview "$edition" --output-dir output/thursday-release
           done
-      - name: Archive the three native 8K Thursday previews
+      - name: Archive the five native 8K Thursday previews
         if: github.event_name == 'pull_request' && github.head_ref == 'feature/thursday-distinct-boards'
         uses: actions/upload-artifact@v4
         with:
-          name: thursday-three-native-8k-boards
+          name: thursday-five-native-8k-boards
           path: output/thursday-release/*.png
           if-no-files-found: error
           retention-days: 5
