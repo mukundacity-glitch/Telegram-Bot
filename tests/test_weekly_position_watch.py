@@ -6,13 +6,13 @@ from vortex.graphic_numbers import CATALOG, ACTIVE_CATALOG, graphic_key
 
 def test_monday_research_and_publication_windows():
     monday=datetime(2026,11,30,3,13,tzinfo=ET)
-    post=monday.replace(hour=10,minute=30)
+    post=monday.replace(hour=15,minute=30)
     slot=next(s for s in SLOTS if s.edition=="goalkeeper-striker-watch")
     assert research_due(monday) and not publication_due(monday)
     assert not research_due(monday-timedelta(minutes=1))
     assert research_due(monday+timedelta(minutes=15))
-    assert research_due(monday.replace(hour=7,minute=30))
-    assert not research_due(monday.replace(hour=7,minute=31))
+    assert research_due(monday.replace(hour=12,minute=30))
+    assert not research_due(monday.replace(hour=12,minute=31))
     assert publication_due(post)
     assert slot not in catchup_slots(monday,{},12,limit=None)
     assert slot in catchup_slots(post,{},12,limit=None)

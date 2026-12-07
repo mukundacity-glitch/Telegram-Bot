@@ -64,9 +64,9 @@ EVENING_INTELLIGENCE_SLOTS = (
 )
 EVENING_WATCH_SLOTS = (SUNDAY_CHANCES, MONDAY_DEFENCE, *EVENING_INTELLIGENCE_SLOTS)
 
-PASSING_CREATORS = Slot('task2', 'passing-creators', 16, 15, weekday=2,
+PASSING_CREATORS = Slot('task2', 'passing-creators', 16, 30, weekday=2,
                         display_name='Completed Passes vs Chances Created')
-BONUS_MAGNETS = Slot('task2', 'bonus-magnets', 16, 15, weekday=5,
+BONUS_MAGNETS = Slot('task2', 'bonus-magnets', 16, 30, weekday=5,
                      display_name='FPL Bonus Magnets')
 TOP_100K_OWNERSHIP = Slot('task2', 'top-100k-ownership', 22, 30, weekday=5,
                           display_name='Top 100k Ownership')
@@ -75,11 +75,11 @@ SATURDAY_BOARDS = (BONUS_MAGNETS, TOP_100K_OWNERSHIP)
 SLOTS = (
     Slot('task1', 'form-minutes-targets', 8, 30),
     Slot('task2', 'defender-watch', 9, 30),
-    Slot('task2', 'goalkeeper-striker-watch', 10, 30, weekday=0),
     Slot('task1', 'player-radar-comparison', 11, 30),
     SERIES,
     AFTERNOON,
     SCOUTING,
+    Slot('task2', 'goalkeeper-striker-watch', 15, 30, weekday=0),
     VULNERABILITY,
     PASSING_CREATORS,
     BONUS_MAGNETS,
@@ -162,9 +162,9 @@ def fdr_phase(now):
     if local.weekday() != 5:
         return None
     minute = local.hour * 60 + local.minute
-    if 15 * 60 + 28 <= minute < 15 * 60 + 40:
+    if 3 * 60 + 13 <= minute < 3 * 60 + 43 or 15 * 60 + 28 <= minute < 17 * 60:
         return 'research'
-    if 20 * 60 <= minute < 20 * 60 + 15:
+    if 20 * 60 <= minute < 20 * 60 + 30:
         return 'post'
     return None
 
@@ -304,12 +304,13 @@ RADAR_RESEARCH_STATE = '_settled_radar_research'
 
 def radar_research_due(now):
     local = now.astimezone(ET)
-    return (5, 58) <= (local.hour, local.minute) < (6, 10)
+    return ((2, 13) <= (local.hour, local.minute) < (2, 43)
+            or (5, 58) <= (local.hour, local.minute) < (8, 30))
 
 
 def radar_post_due(now):
     local = now.astimezone(ET)
-    return (11, 30) <= (local.hour, local.minute) < (11, 45)
+    return (11, 30) <= (local.hour, local.minute) < (12, 0)
 
 
 def radar_research_valid(state, slot, snapshot, now):
@@ -331,9 +332,13 @@ def prepare_radar_research(snapshot, now, state, evidence, clock):
         return False
     from .radar_comparison import build_radar
     plan = build_radar(slot, snapshot, now, evidence)
+    checked = clock()
+    from .research_gap import verified_gap
+    if not verified_gap(checked.isoformat(), post):
+        return False
     state[RADAR_RESEARCH_STATE] = {
         'date': now.astimezone(ET).date().isoformat(), 'season': season_id(snapshot, now),
-        'completed_gw': slot.series_gw, 'checked_at': clock().isoformat(),
+        'completed_gw': slot.series_gw, 'checked_at': checked.isoformat(),
         'player_ids': [p['id'] for p in plan.players],
     }
     return True

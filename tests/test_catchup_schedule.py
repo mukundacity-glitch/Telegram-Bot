@@ -33,13 +33,13 @@ def test_nothing_due_before_first_slot_and_oldest_first_after():
 
 
 def test_closed_and_exhausted_slots_are_skipped_but_held_ones_retry():
-    first, second, third = sorted(SLOTS, key=lambda s: (s.hour, s.minute))[:3]
+    first, second, third = sorted((s for s in SLOTS if s.edition not in ('player-radar-comparison', 'weekly-analysis')), key=lambda s: (s.hour, s.minute))[:3]
     state = {
         publication_key(first, DAY_NOON, 10, '2026-27'): {'status': 'delivered'},
         publication_key(second, DAY_NOON, 10, '2026-27'): {'status': 'held', 'attempts': MAX_ATTEMPTS},
         publication_key(third, DAY_NOON, 10, '2026-27'): {'status': 'held', 'attempts': 1},
     }
-    due = catchup_slots(DAY_NOON, state, 10, '2026-27', limit=99)
+    due = catchup_slots(DAY_LATE, state, 10, '2026-27', limit=99)
     assert first not in due and second not in due and third in due
 
 
