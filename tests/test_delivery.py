@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -26,7 +26,10 @@ def delivery_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> lis
             return 23
 
     class TestSnapshot:
-        events: list[dict] = []
+        events = [{"id": 7, "deadline_time": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()}]
+
+        def gameweek(self):
+            return 7
 
     content = Content(kind='comparison', title='THE FPL DECISION ROOM', kicker='8 AM',
                       cards=(Card('Example', 'ABC', 'TEST', ('Verified',)),),
