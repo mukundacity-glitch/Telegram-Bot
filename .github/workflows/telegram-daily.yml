@@ -94,6 +94,18 @@ jobs:
           retention-days: 5
       - name: Validate all graphics and scheduling
         run: python -m pytest -q
+      - name: Verify the transfer desk on official archived announcements
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/winter-transfer-desk'
+        timeout-minutes: 3
+        run: python -m vortex.winter_transfers --archive-preview output/transfer-desk/verified-archive.png
+      - name: Archive the private transfer desk preview
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/winter-transfer-desk'
+        uses: actions/upload-artifact@v4
+        with:
+          name: winter-transfer-desk-native-8k-preview
+          path: output/transfer-desk/
+          if-no-files-found: error
+          retention-days: 5
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:
@@ -287,6 +299,7 @@ jobs:
           FPL_FDR_SCHEDULE_URL: ${{ vars.FPL_FDR_SCHEDULE_URL }}
           FPL_TELEGRAM_SPACING: 'true'
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
+          FPL_PL_WINTER_TRACKER_URL: ${{ vars.FPL_PL_WINTER_TRACKER_URL || '' }}
           FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |

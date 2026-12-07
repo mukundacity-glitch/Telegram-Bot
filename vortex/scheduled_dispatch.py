@@ -674,6 +674,19 @@ def main():
                     write_state(REPORT, outcome)
                     print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
                     return 0
+            if (os.getenv("GITHUB_EVENT_NAME") == "schedule"
+                    and os.getenv("GITHUB_REF") == "refs/heads/main"):
+                from .winter_transfers import tick as transfer_tick
+                from .telegram_spacing import DeliveryDeferred
+                try:
+                    transfer = transfer_tick(snapshot, now, STATE.parent, TelegramClient,
+                                             DiscordWebhookClient, clock=lambda: datetime.now(timezone.utc))
+                except (RuntimeError, ValueError, OSError, KeyError, TypeError, DeliveryDeferred) as error:
+                    print("Confirmed transfer desk held: " + failure_reason(error))
+                else:
+                    if transfer is not None:
+                        write_state(REPORT, transfer)
+                        return 0
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
             if not allowed(now) and not protected_research_due(now):
