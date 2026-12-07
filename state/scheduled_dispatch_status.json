@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-07T01:45:06.327229+00:00",
-  "eastern_at": "2026-12-06T20:45:06.327229-05:00",
+  "at": "2026-12-07T02:00:01.214201+00:00",
+  "eastern_at": "2026-12-06T21:00:01.214201-05:00",
   "last_news_scan": "2026-12-07T01:45:06.327229+00:00",
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "post": "vortex-captain",
-    "trigger": "2026-12-06T21:00:00-05:00"
+    "post": "team-decision-desk",
+    "trigger": "2026-12-06T22:00:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [
@@ -36,7 +36,7 @@
   ],
   "posts_due": 1,
   "posts_failed": 0,
-  "posts_generated": 0,
+  "posts_generated": 1,
   "posts_pending_trigger": 6,
   "posts_processed": 1,
   "posts_retried": 0,
@@ -58,7 +58,7 @@
     ],
     "post": "price-prediction",
     "research_at": "2026-12-07T07:43:00+00:00",
-    "source_updated_at": "2026-12-07T01:35:11.955616+00:00",
+    "source_updated_at": "2026-12-07T01:50:11.119091+00:00",
     "status": "waiting",
     "trigger": "2026-12-07T21:30:00+00:00",
     "update_at": "2026-12-08T00:00:00+00:00"
@@ -67,6 +67,6 @@
   "queue_items_unprocessed": 0,
   "scheduled_cron": "43 * * * *",
   "source_error": null,
-  "status": "no-new-verified-content",
-  "telegram_messages_sent": 0
+  "status": "published",
+  "telegram_messages_sent": 1
 }
