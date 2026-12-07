@@ -16,7 +16,7 @@ from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
 from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
-from .schedule import SLOT_HOURS, SLOT_CRONS
+from .schedule import SLOT_CRONS, legacy_slots
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
 from .unified_runner import PENDING as NEWS_PENDING, RECEIPTS as NEWS_RECEIPTS, run as run_news
 
@@ -29,14 +29,21 @@ LEGACY_RECEIPTS = STATE / 'deliveries.json'
 
 def legacy_jobs(now, ledger, checks):
     local = now.astimezone(ET)
-    for name, (hour, minute) in SLOT_HOURS.items():
+    for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         key = f'{local.date()}:{name}'
-        if trigger > now or not retryable(checks.get(key, {})):
+        check = checks.get(key, {})
+        if trigger > now or not retryable(check):
             continue
         related = [v for k, v in ledger.items() if k == key or k.startswith(key + ':GW')]
         if any(v.get('delivered') for v in related):
-            continue
+            original = ledger.get(key, {})
+            # Only a *known* partial #1 attempt can finish Discord. Pending
+            # acceptance still requires reconciliation; never resend Telegram.
+            if not (name == 'elite' and check.get('status') == 'held'
+                    and original.get('delivered') and not original.get('discord_delivered')
+                    and not original.get('discord_send_pending')):
+                continue
         cron = next((cron for cron, slot in SLOT_CRONS.items() if slot == name), None)
         if cron:
             yield trigger, key, name, cron
@@ -352,7 +359,10 @@ def run(now=None, cron=None, snapshot=None):
     research_allowed = snapshot is not None and (not real_jobs or safe_read_only)
     # The cooldown prevents a second send, not an isolated read-only check.
     if dedicated_research and blocked_until(now):
-        jobs = []
+        # Keep Sunday's due #1 visible to the common cooldown barrier. Otherwise
+        # the concurrent Radar research window drops it from the report and
+        # the workflow can't wake at its first safe time after the 05:30 post.
+        jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] == 'elite']
     if candidate_price_research is not None:
         if research_allowed:
             from .price_prediction_board import RESEARCH_KEY
@@ -504,7 +514,7 @@ def run(now=None, cron=None, snapshot=None):
     upcoming = [upcoming_editorial(slot, slot_start(slot, now))
                 for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
                 and eligible_on(slot, now)]
-    for name, (hour, minute) in SLOT_HOURS.items():
+    for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if trigger > now:
             upcoming.append({'post': name, 'trigger': trigger.isoformat()})
@@ -526,6 +536,9 @@ def run(now=None, cron=None, snapshot=None):
         upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
                     for slot in SLOTS if slot_start(slot, tomorrow) > now
                     and eligible_on(slot, tomorrow)]
+        upcoming.extend({'post': name, 'trigger': tomorrow.replace(
+            hour=hour, minute=minute, second=0, microsecond=0).isoformat()}
+            for name, (hour, minute) in legacy_slots(tomorrow).items())
     audit[run_key] = {'status': 'RUN', 'timestamp': run_key, 'posts': rows}
     write_state(AUDIT, audit)
     counts = Counter(row['status'] for row in rows)

@@ -43,11 +43,6 @@ def validate_article(article: Any, snapshot: Any) -> None:
         if article != build(snapshot, day.replace(tzinfo=TIMEZONE)):
             raise RuntimeError("Daily stats board does not match the official FPL snapshot")
         return
-    if article.kind == "fixture_guide":
-        from .fixture_guide import build
-        if article != build(snapshot):
-            raise RuntimeError("Fixture guide does not match the official FPL snapshot")
-        return
     if hasattr(article, "cards"):
         player_cards = [card for card in article.cards if card.team_code is not None]
         if not player_cards:
@@ -138,7 +133,7 @@ def render_checked(article: Any, snapshot: Any, output: Path,
     if not enriched_mode():
         return render(article, output, session=session)
     validate_article(article, snapshot)
-    if article.kind in ("fixture_guide", "daily_stats", "sell", "review"):
+    if article.kind in ("daily_stats", "sell", "review"):
         result = render(article, output, session=session)
     elif hasattr(article, "cards") and len(article.cards) == 1:
         from .player_profile import render_player_profile
