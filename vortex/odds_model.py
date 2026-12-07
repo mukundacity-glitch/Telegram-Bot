@@ -107,6 +107,14 @@ def _poisson_pmf(rate: float) -> list[float]:
     return probabilities
 
 
+def most_likely_score(home_rate, away_rate):
+    """Exact score from the same independent-Poisson rates, not a new model."""
+    hp,ap=_poisson_pmf(home_rate),_poisson_pmf(away_rate)
+    hi=max(range(len(hp)),key=hp.__getitem__)
+    ai=max(range(len(ap)),key=ap.__getitem__)
+    return {"model_score":[hi,ai],"model_score_pct":round(100*hp[hi]*ap[ai],1)}
+
+
 def predicted_probabilities(home_rate: float, away_rate: float, *, goal_offset: int = 0) -> tuple[float, float, float, float]:
     hp, ap = _poisson_pmf(home_rate), _poisson_pmf(away_rate)
     home = draw = away = 0.0
@@ -147,7 +155,7 @@ def model_from_consensus(market: dict[str, Any]) -> dict[str, Any] | None:
     rmse = sqrt(sum((a-b)**2 for a, b in zip(fitted, target))/4)
     if not isfinite(rmse) or rmse > 0.08:
         return None
-    return {"home_goals": round(lh, 2), "away_goals": round(la, 2),
+    return {**most_likely_score(lh,la), "home_goals": round(lh, 2), "away_goals": round(la, 2),
             "home_cs": round(100*exp(-la)), "away_cs": round(100*exp(-lh)),
             "fit_rmse": round(rmse, 4),
             "home_win_model_pct": round(100*fitted[0], 1),

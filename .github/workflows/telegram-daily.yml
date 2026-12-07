@@ -90,6 +90,9 @@ jobs:
           retention-days: 5
       - name: Validate all graphics and scheduling
         run: python -m pytest -q
+      - name: Verify the two deadline market editions without publishing
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/deadline-market-forecast'
+        run: python -m pytest -q tests/test_deadline_market.py tests/test_deadline_priority.py tests/test_task2_odds_midfield.py
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:

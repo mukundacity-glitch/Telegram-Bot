@@ -744,6 +744,14 @@ def main():
                     return 1
                 print("Matchday press roundup has publication priority on this pass")
                 return 0
+            if (priority.enabled() and os.getenv("GITHUB_EVENT_NAME") == "schedule"
+                    and os.getenv("GITHUB_REF") == "refs/heads/main"):
+                from .deadline_market import tick as market_tick
+                market = market_tick(snapshot, live_clock(), STATE.parent, read_state(STATE_FILE),
+                                     TelegramClient, DiscordWebhookClient, clock=live_clock)
+                if market is not None:
+                    write_state(REPORT, market)
+                    return 0
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
             if not allowed(now) and not protected_research_due(now):
