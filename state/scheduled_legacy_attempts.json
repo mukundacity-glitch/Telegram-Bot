@@ -731,5 +731,11 @@
     "attempts": 1,
     "generated": true,
     "status": "checked"
+  },
+  "2026-12-07:mini-league-buy-hold": {
+    "at": "2026-12-07T23:45:06.627733+00:00",
+    "attempts": 1,
+    "generated": true,
+    "status": "checked"
   }
 }

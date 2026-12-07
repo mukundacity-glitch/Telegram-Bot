@@ -2822,6 +2822,20 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-07T11:30:01.100359+00:00"
   },
+  "2026-12-07:mini-league-buy-hold": {
+    "caption_sha256": "6170d106e216f7c357723c9907ada379e0abbde333d3c83e22dd70c9b7fcb874",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-07T23:45:16.673559+00:00",
+    "discord_message_id": "1579644996603351091",
+    "gameweek": 15,
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-07T23:45:12.786844+00:00",
+    "telegram_message_id": 779,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-07T23:45:06.627733+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
