@@ -1,13 +1,14 @@
 {
-  "at": "2026-12-06T23:56:25.721683+00:00",
-  "eastern_at": "2026-12-06T18:56:25.721683-05:00",
+  "at": "2026-12-07T00:15:07.017838+00:00",
+  "eastern_at": "2026-12-06T19:15:07.017838-05:00",
   "last_news_scan": "2026-12-06T23:15:07.813014+00:00",
   "new_posts": 0,
   "next_due": {
-    "post": "due-queue",
-    "trigger": "2026-12-07T00:15:05.571195+00:00"
+    "display_name": "Sunday Chance Watch",
+    "post": "sunday-chance-watch",
+    "trigger": "2026-12-06T20:00:00-05:00"
   },
-  "next_telegram_at": "2026-12-07T00:15:05.571195+00:00",
+  "next_telegram_at": null,
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -34,7 +35,7 @@
       "trigger": "2026-12-10T06:00:00-05:00"
     }
   ],
-  "posts_due": null,
+  "posts_due": 0,
   "posts_failed": 0,
   "posts_generated": 0,
   "posts_pending_trigger": 6,
@@ -45,28 +46,28 @@
     "conflicts": [
       [
         "review",
-        "2026-12-06T22:30:00+00:00"
+        "2026-12-07T22:30:00+00:00"
       ],
       [
         "scouting-rotation",
-        "2026-12-06T19:30:00+00:00"
+        "2026-12-07T19:30:00+00:00"
       ],
       [
         "sell",
-        "2026-12-06T23:30:00+00:00"
+        "2026-12-07T23:30:00+00:00"
       ]
     ],
     "post": "price-prediction",
-    "research_at": "2026-12-06T07:43:00+00:00",
-    "source_updated_at": "2026-12-06T23:20:12.865768+00:00",
-    "status": "skipped-schedule-conflict",
-    "trigger": "2026-12-06T20:30:00+00:00",
-    "update_at": "2026-12-07T00:00:00+00:00"
+    "research_at": "2026-12-07T07:43:00+00:00",
+    "source_updated_at": "2026-12-07T00:05:25.498883+00:00",
+    "status": "waiting",
+    "trigger": "2026-12-07T21:30:00+00:00",
+    "update_at": "2026-12-08T00:00:00+00:00"
   },
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 0,
   "scheduled_cron": "0,30 0-3,9-23 * * *",
   "source_error": null,
-  "status": "deferred-telegram-spacing",
+  "status": "no-new-verified-content",
   "telegram_messages_sent": 0
 }
