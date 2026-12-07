@@ -84,3 +84,48 @@ def test_no_value_transport_without_deadline_context(monkeypatch, tmp_path):
     file.write_text('{"edition":"value-board","publish_at":"2026-12-12T10:00:00Z"}')
     assert list(outbox.queued_files(C)) == []
     assert outbox.run(now=C, target_file=file) == 0
+
+
+@pytest.mark.parametrize("shift", [0, 2, 4, 6, 10])
+def test_press_value_follow_official_deadline_on_any_weekday(shift):
+    from copy import deepcopy
+    snap = deepcopy(fixture())
+    deadline = D + timedelta(days=shift)
+    current = deadline - priority.PRESS_FALLBACK_LEAD
+    snap.events[0]["deadline_time"] = deadline.isoformat()
+    snap.fixtures[0]["kickoff_time"] = (deadline + timedelta(minutes=90)).isoformat()
+    day, = press.matchdays(snap,current)
+    focus = priority.focus(snap,current,{},{})
+    assert focus[0] == "press-roundup" and focus[2] == deadline - timedelta(minutes=90)
+    assert priority.focus(snap,current,{day["key"]:{"message":10,"discord_message":"21"}},{})[0] == "value-board"
+
+
+def test_value_completion_returns_same_regular_queue_after_cooldown(monkeypatch):
+    now = C-timedelta(hours=2)
+    day, = press.matchdays(fixture(),now)
+    monkeypatch.setattr(dispatch,"read_state",lambda path: (
+        {day["key"]:{"message":10,"discord_message":"21"}} if path == priority.PRESS_STATE else {}))
+    deadlines=iter([None, now+timedelta(minutes=45)])
+    monkeypatch.setattr(dispatch,"blocked_until",lambda _:next(deadlines))
+    monkeypatch.setattr(dispatch,"run_editions",lambda **_:{"editions":[{"status":"delivered"}]})
+    result=dispatch.process_gameweek_priority(fixture(),now,clock=lambda:now,
+              run_press=lambda:pytest.fail("Value Board already had both press receipts"))
+    assert result["next_due"]=={"post":"due-queue","trigger":(now+timedelta(minutes=45)).isoformat()}
+    assert not result["queue_enumerated"] and result["new_posts"]==1
+    assert dispatch.followup_wait(result,now,now)==2701
+
+
+def test_only_actual_reserved_intervals_are_saved_and_do_not_merge_gap():
+    now=C-timedelta(hours=2)
+    state={}
+    def write(_path,value): state.update(value)
+    def read(_path): return state
+    end=now+timedelta(minutes=45)
+    priority.reserve_regular_window(now,priority.report(now,("press-roundup",end,C)),read,write,None)
+    date=now.astimezone(priority.ZONE).date().isoformat()
+    assert state[date]==[{"start":now.isoformat(),"end":end.isoformat()}]
+    later=end+timedelta(minutes=20)
+    priority.reserve_regular_window(later,priority.report(later,("value-board",later,C)),read,write,None)
+    assert len(state[date])==2 and state[date][1]["start"]==later.isoformat()
+    priority.reserve_regular_window(now+timedelta(minutes=1),{},read,write,None)
+    assert len(state[date])==2

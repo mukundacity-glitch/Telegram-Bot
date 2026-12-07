@@ -6,7 +6,7 @@ from .autonomous_schedule import Slot, publication_key, retryable, season_id
 from .matchday_press import STATE as PRESS_STATE, matchdays, report_target
 from .press_schedule import conference_times
 from .telegram_spacing import GAP, IN_FLIGHT
-from .publishing_window import ZONE
+from .publishing_window import ZONE, allowed
 
 VALUE_BOARD = Slot("task1", "value-board", 0)
 LEAD = timedelta(minutes=90)
@@ -88,3 +88,26 @@ def report(now, focus, *, status="deadline-reserved", delivered=False, reason=No
     if reason:
         result["deadline_protection"]["reason"] = reason
     return result
+
+
+def reserve_regular_window(now, outcome, read, write, path):
+    """Journal actual reservations, not a projected weekday or a missed run."""
+    from datetime import datetime
+    row = outcome.get("deadline_protection")
+    trigger = (outcome.get("next_due") or {}).get("trigger")
+    if not row or not trigger or not allowed(now):
+        return
+    until = min(max(datetime.fromisoformat(trigger), now + HEARTBEAT), now + timedelta(hours=2))
+    if until <= now:
+        return
+    date = now.astimezone(ZONE).date().isoformat()
+    keep_from = (now.astimezone(ZONE).date()-timedelta(days=3)).isoformat()
+    state = {key:value for key,value in read(path).items() if key >= keep_from}
+    windows = state.setdefault(date, [])
+    # Contiguous same-day heartbeats extend one actual reservation; distinct
+    # windows must not be merged over an open regular slot.
+    if windows and datetime.fromisoformat(windows[-1]["end"]) >= now:
+        windows[-1]["end"] = max(datetime.fromisoformat(windows[-1]["end"]), until).isoformat()
+    else:
+        windows.append({"start": now.isoformat(), "end": until.isoformat()})
+    write(path, state)

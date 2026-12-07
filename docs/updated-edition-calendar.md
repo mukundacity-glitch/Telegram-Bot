@@ -40,7 +40,12 @@ Roundup receipts and the shared cooldown. When a trusted one-week xPts
 feed cannot cover a legal squad, the entire board switches to clearly
 labeled official FPL projected points (never a mixture). Dates and players
 from the screenshot are not hardcoded.
-Routine editions wait while these sends are reserved. Initial sends and
+Neither edition has a fixed weekday. Routine editions wait while these
+sends have priority and resume at the first allowed opening after cooldown,
+without resetting the original post number or delivery identity. The
+observed reservation is saved so a colliding Wednesday Rotation Planner
+can use a later safe Wednesday slot after its updated workflow is deployed.
+Existing hard source/freshness cutoffs are never bypassed. Initial sends and
 edits are not replayed after the 90-minute cutoff. Missing evidence, a
 conference published too late, or an unavailable delivery service can
 prevent a post; the bot does not invent reports or send after the cutoff.

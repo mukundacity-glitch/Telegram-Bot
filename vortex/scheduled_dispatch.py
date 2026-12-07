@@ -650,8 +650,15 @@ def process_gameweek_priority(snapshot, now, *, clock, run_press):
             except DeliveryDeferred as error:
                 return priority.report(now, (plan[0], min(error.until, cutoff), cutoff), reason="shared send cooldown")
         row = (outcome.get("editions") or [{}])[0]
-        return priority.report(now, (plan[0], min(now + priority.HEARTBEAT, cutoff), cutoff),
-                               status="deadline-value-checked",
+        completed = row.get("status") in ("delivered", "already-delivered")
+        live = clock()
+        if completed:
+            # Resume the unchanged regular queue at the first actual safe slot.
+            resume = blocked_until(live) or live + timedelta(seconds=5)
+            following = ("due-queue", resume, cutoff)
+        else:
+            following = (plan[0], min(live + priority.HEARTBEAT, cutoff), cutoff)
+        return priority.report(live, following, status="deadline-value-checked",
                                delivered=row.get("status") == "delivered",
                                reason=row.get("reason") or row.get("status"))
 
@@ -721,8 +728,11 @@ def main():
                     print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
                     return 0
             if priority.enabled():
-                outcome = process_gameweek_priority(snapshot, live_clock(), clock=live_clock, run_press=run_press)
+                priority_pass_at = live_clock()
+                outcome = process_gameweek_priority(snapshot, priority_pass_at, clock=live_clock, run_press=run_press)
                 if outcome is not None:
+                    priority.reserve_regular_window(priority_pass_at, outcome, read_state, write_state,
+                                                    STATE / 'deadline_reservations.json')
                     write_state(REPORT, outcome)
                     print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
                     return 0
@@ -750,7 +760,10 @@ def main():
                 current = datetime.now(timezone.utc)
                 reservation = priority.focus(snapshot, current, read_state(priority.PRESS_STATE), read_state(STATE_FILE))
                 if reservation:
-                    write_state(REPORT, priority.report(current, reservation, reason=failure_reason(error)))
+                    outcome = priority.report(current, reservation, reason=failure_reason(error))
+                    priority.reserve_regular_window(current, outcome, read_state, write_state,
+                                                    STATE / 'deadline_reservations.json')
+                    write_state(REPORT, outcome)
                     return 1
     from contextlib import nullcontext
     from . import deadline_priority as priority
