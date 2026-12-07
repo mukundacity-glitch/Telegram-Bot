@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
+from .chip_pitch_slots import CHIP_SLOTS
 
 TIMEZONE = ZoneInfo("America/New_York")
 POSITION_WATCH = "form-minutes-targets"
@@ -13,6 +14,7 @@ RETIRED_POSITION_WATCHES = frozenset({"defender-watch", "goalkeeper-striker-watc
 PRIMARY_BOARDS = {"elite": (0, 15), "daily_stats": (0, 19), POSITION_WATCH: (1, 7)}
 WEEKLY_TIMES = {
     **PRIMARY_BOARDS,
+    **{key: (day, hour) for key, (_, _, day, hour) in CHIP_SLOTS.items()},
     **{slot.key: (slot.weekday, slot.hour) for slot in NOTEBOOK_SLOTS.values()},
 }
 WEEKLY_DUAL_BOARDS = tuple(WEEKLY_TIMES)
@@ -54,9 +56,9 @@ def _check_weekly_window(slot: str, current: datetime) -> str:
 
 def resolve_slot(requested: str, scheduled_cron: str | None, current: datetime) -> str:
     if requested != "auto":
-        if requested == POSITION_WATCH or requested in NOTEBOOK_SLOTS:
+        if requested == POSITION_WATCH or requested in NOTEBOOK_SLOTS or requested in CHIP_SLOTS:
             raise ValueError("Position Watch is available through the scheduled due queue only"
-                             if requested == POSITION_WATCH else "Notebook boards use the due queue only")
+                             if requested == POSITION_WATCH else "Weekly boards use the due queue only")
         permitted = set(SLOT_HOURS) | {"preview-midfielders", "preview-team_analysis", "preview-prices", "buy", "preview-buy", "comparison", "preview-comparison", "start_bench", "preview-start_bench", "test", "discover", "preview", "projections", "preview-projections"} | {f"preview-{slot}" for slot in SLOT_HOURS}
         if requested not in permitted:
             raise ValueError(f"Unknown requested slot: {requested}")

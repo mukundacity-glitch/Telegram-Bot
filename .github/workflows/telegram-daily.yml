@@ -146,6 +146,42 @@ jobs:
           path: output/sunday-fdr-preview.png
           if-no-files-found: error
           retention-days: 5
+  validate-pitch:
+    if: github.event_name == 'pull_request' && github.head_ref == 'fix/monday-chip-pitches'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        chip: [wildcard, free_hit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r vortex/chip_source/requirements.txt
+      - run: bash .github/scripts/setup-chip-pitch-browser.sh python
+      - name: Render the original pitch from verified live inputs without sending
+        env:
+          PITCH_CHIP: ${{ matrix.chip }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/verified-pitch"
+          python -m vortex.chip_pitch "$PITCH_CHIP" "$RUNNER_TEMP/verified-pitch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-pitch-${{ matrix.chip }}
+          path: |
+            ${{ runner.temp }}/verified-pitch/pitch.png
+            ${{ runner.temp }}/verified-pitch/pitch.json
+          if-no-files-found: error
+          retention-days: 3
   publish:
     if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[FPL-AUTONOMOUS]') || contains(github.event.head_commit.message, '[FPL-OUTBOX]') || contains(github.event.head_commit.message, '[FPL-COMBINE-MIDS]') || contains(github.event.head_commit.message, '[FPL-MANUAL-PUBLISH]') || contains(github.event.head_commit.message, '[FPL-AUTO-REPAIR]'))) }}
     permissions:
@@ -169,6 +205,28 @@ jobs:
           cache: pip
       - name: Install renderer dependencies
         run: python -m pip install -r requirements.txt
+      - name: Check whether a Monday WC-FH pitch needs rendering
+        id: chip-runtime
+        if: github.event_name == 'schedule'
+        run: |
+          if python -m vortex.chip_pitch_delivery --needs-runtime; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up the original WC-FH illustration runtime
+        id: chip-node
+        continue-on-error: true
+        if: steps.chip-runtime.outputs.required == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the chip renderer in its own Python environment
+        if: steps.chip-node.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python -m venv "$RUNNER_TEMP/chip-venv"
+          "$RUNNER_TEMP/chip-venv/bin/python" -m pip install -r vortex/chip_source/requirements.txt
+          bash .github/scripts/setup-chip-pitch-browser.sh "$RUNNER_TEMP/chip-venv/bin/python"
+          echo "FPL_CHIP_PYTHON=$RUNNER_TEMP/chip-venv/bin/python" >> "$GITHUB_ENV"
       - name: Verify publishing and duplicate contracts
         if: ${{ github.event_name != 'schedule' }}
         run: python -m pytest -q

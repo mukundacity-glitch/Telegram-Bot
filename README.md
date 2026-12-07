@@ -31,7 +31,9 @@ The existing GitHub Actions heartbeat uses Eastern-time publication windows (DST
 | Eastern day | Time | Updated edition |
 |---|---|---|
 | Monday | 3:00 p.m. | 1/62 All Competitions FDR |
+| Monday | 6:00 p.m. | 9/62 Wildcard Draft |
 | Monday | 7:00 p.m. | 2/62 10 FPL Stats of the Week |
+| Monday | 9:00 p.m. | 10/62 Free Hit Draft |
 | Tuesday | 7:00 a.m. | 3/62 Position Watch |
 | Tuesday | 10:00 a.m. | 4/62 Expected Goals |
 | Tuesday | 2:00 p.m. | 5/62 Defensive Contributions (DEFCON) |
@@ -143,10 +145,14 @@ The five slots render independently using the approved `FINAL_XG-5_POST` noteboo
 
 These are due times, not guaranteed send times. The regular 45-minute cooldown, GitHub delays, and protected press windows still apply. The current receipts are preserved if the same edition was already sent earlier on the cutover day. If current data cannot be verified, the slot holds; old artwork is never substituted.
 
-The old contents and publication routes for former slots 6–10 are removed. Slots 9 and 10 are reserved; 11 onward retain their numbers. Historical receipts and messages already published to either channel are retained.
+The old contents and publication routes for former slots 6–10 are removed. Slots 9 and 10 now contain the WC-FH drafts; 11 onward retain their numbers. Historical receipts and messages already published to either channel are retained.
 
 ### Monday FPL Intelligence (14/51)
 Monday 19:00 Eastern: research verified defence rates, 20-club shot origins and five preliminary recommendations. Monday 20:00 Eastern: refresh official FPL forecast and availability, revalidate the archive cutoff, generate and deliver one 1080×1920 branded board (subject to shared cooldown and future deadline). Retire the separate Thursday shot-origin and gameweek elite-picks publication routes. The former standalone shot-origin and elite-picks editions are merged into 14/51; the catalogue contains no vacant numbers. Historical receipts are retained. The approved SELL masthead and footer are reused. No public data is fabricated when a source is missing.
 
 ### Active catalogue numbering
-There are 59 active editorial editions across 62 stable numbers. The three retired placeholders (9, 10 and 48) are not dispatched. Previously stamped queued artwork has its numbering band replaced without resizing the underlying graphic. Existing historical channel messages are not bulk edited.
+There are 61 active editorial editions across 62 stable numbers. Retired placeholder 48 is not dispatched. Previously stamped queued artwork has its numbering band replaced without resizing the underlying graphic. Existing historical channel messages are not bulk edited.
+
+### Forthcoming daily price graphics
+
+The existing heartbeat collects comparable official prices on both sides of the daily price cutoff. The warning target is one hour before the official London-midnight deadline, not a fixed US time; it moves automatically across differing DST offsets. Forecast bands are the official FPL labels, not guaranteed changes or invented probabilities. Morning confirmed changes use observed costs on both sides of the cutoff, never forecast values. No new price publishing is enabled without the approved graphics.

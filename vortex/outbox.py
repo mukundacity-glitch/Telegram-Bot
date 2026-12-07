@@ -15,6 +15,7 @@ from PIL import Image
 
 from .graphic_numbers import graphic_key, stamp
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
+from .chip_pitch_slots import CHIP_SLOTS
 from .autonomous_schedule import ET, RETIRED_EDITIONS
 from .schedule import POSITION_WATCH, RETIRED_POSITION_WATCHES
 from .bot import ROOT, STATE, read_state, write_state
@@ -31,7 +32,7 @@ TASKS = {'task1', 'task2', 'three_daily', 'press_news', 'price_changes'}
 
 def replaced_notebook_record(record):
     edition = record.get('edition')
-    if edition in NOTEBOOK_SLOTS or edition in {'player-radar-comparison', 'positional-vulnerability'}:
+    if edition in NOTEBOOK_SLOTS or edition in CHIP_SLOTS or edition in {'player-radar-comparison', 'positional-vulnerability'}:
         return True
     extra = (record.get('facts') or {}).get('extra') or {}
     if edition == 'weekly-analysis' and extra.get('day') not in range(2, 8):
