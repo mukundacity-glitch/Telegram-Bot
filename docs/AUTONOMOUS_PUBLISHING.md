@@ -202,3 +202,15 @@ The shared scheduler uses `zoneinfo` at execution time and keeps the existing
 record of confirmed deliveries. See the [live schedule and recovery
 rules](automatic-publishing.md). The historical table that was previously
 listed here is superseded by the active schedule definitions.
+
+### Friday 5 p.m. ET: Fixture Watch player cards
+
+The club comparison uses official FPL FDR. The player cards independently require
+the reviewed `FPL_EDITORIAL_MODEL_URL` feed to provide publishable player xPts and
+`expected_minutes` (or `xmins`) per official fixture for the upcoming five gameweeks.
+The board holds if the required model data is absent, stale, research-only or
+unmatched. It never substitutes official `ep_next` or form. Regular starters must
+have started and played at least 75 minutes in three of their club's last five
+finished league matches and project for at least 75 minutes in each fixture of the
+upcoming gameweek. Eligible players rank by cumulative five-GW xPts; official
+GW transfer-ins break ties and appear as their own club-level count and rank.

@@ -1,16 +1,19 @@
-"""Friday fixture watch: current official FDR, not a points projection."""
+"""Friday Fixture Watch: official FDR and separately verified VORTEX picks."""
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from math import isfinite
 from pathlib import Path
+import os
 
 from PIL import Image, ImageDraw
 from PIL.PngImagePlugin import PngInfo
 
 from .brand_footer import MASTER, approved_social_footer, verify_exact_master
 from .comparison_board import contain
+from .editorial_inputs import RequiredInput, verified_feed
 from .fpl import upcoming_deadline
+from .fri_season_against import _official
 from .graphic_numbers import updated_label
 from .wed_most_sold import FDR, _asset, _font
 
@@ -59,33 +62,82 @@ def rank_clubs(snapshot, weeks):
     return [r for _, r in clubs]
 
 
-def shortlist(snapshot, club):
-    picks = []
-    for pos, name in enumerate(("GK", "DEF", "MID", "FWD"), 1):
-        pool = [p for p in snapshot.players
-                if p.get("team") == club["id"] and p.get("element_type") == pos
-                and p.get("status") == "a" and p.get("chance_of_playing_next_round") in (None, 100)
-                and type(p.get("minutes")) is int and p["minutes"] >= 90
-                and type(p.get("total_points")) is int and type(p.get("now_cost")) is int
-                and p["now_cost"] > 0 and p.get("web_name") and snapshot.photo_code(p)]
-        scored = []
-        for p in pool:
-            form = float(p["form"])
-            if not isfinite(form) or form < 0:
-                raise ValueError("Invalid official player form")
-            scored.append((form, p))
-        if not scored:
+def _minutes_history(payload, recent):
+    rows = [r for r in payload["history"] if r.get("fixture") in recent]
+    if len(rows) != len({r["fixture"] for r in rows}) or any(
+        type(r.get("starts")) is not int or r["starts"] not in (0, 1)
+        or type(r.get("minutes")) is not int or not 0 <= r["minutes"] <= 90
+        for r in rows
+    ):
+        raise RequiredInput("Official start/minutes history cannot be verified")
+    return sum(r["starts"] == 1 and r["minutes"] >= 75 for r in rows)
+
+
+def _projection_rows(feed, player_id, expected, gw):
+    player = feed.get("players", {}).get(str(player_id), {})
+    if player.get("research_only") is True or player.get("publishable") is False:
+        raise RequiredInput("Fixture Watch player projections are marked research-only")
+    rows = {}
+    for row in player.get("fixtures", ()):
+        fid = row.get("fixture_id")
+        if fid not in expected:
             continue
-        _, p = min(scored, key=lambda entry: (-entry[0], -entry[1]["total_points"],
-                                             -entry[1]["minutes"], entry[1]["id"]))
-        picks.append(dict(name=p["web_name"], cost=snapshot.price(p), role=name,
-                          photo=snapshot.photo_code(p), points=p["total_points"]))
+        points, minutes = row.get("xpts"), row.get("expected_minutes", row.get("xmins"))
+        if (fid in rows or row.get("gw") != expected[fid]
+                or type(points) not in (int, float) or not isfinite(points) or not 0 <= points <= 40
+                or type(minutes) not in (int, float) or not isfinite(minutes) or not 0 <= minutes <= 90):
+            raise RequiredInput("Fixture Watch model fixture, xPts or xMin cannot be verified")
+        rows[fid] = (points, minutes)
+    if rows.keys() != expected.keys():
+        raise RequiredInput("Incomplete five-gameweek VORTEX projections for a regular starter")
+    next_minutes = [rows[fid][1] for fid, week in expected.items() if week == gw]
+    return (sum(r[0] for r in rows.values()),
+            min(next_minutes) if next_minutes else 0,
+            sum(rows[fid][0] for fid, week in expected.items() if week == gw))
+
+
+def shortlist(snapshot, club, feed, load_history):
+    recent = sorted((f for f in snapshot.fixtures if f.get("finished") is True
+                     and club["id"] in (f["team_h"], f["team_a"]) and f.get("kickoff_time")),
+                    key=lambda f: (f["kickoff_time"], f["id"]), reverse=True)[:5]
+    if len(recent) != 5:
+        raise RequiredInput("Fixture Watch needs five completed club matches for starter checks")
+    recent_ids = {f["id"] for f in recent}
+    players = [p for p in snapshot.players if p.get("team") == club["id"]]
+    if not players or any(type(p.get("transfers_in_event")) is not int or p["transfers_in_event"] < 0
+                          for p in players):
+        raise RequiredInput("Official gameweek transfer-in counts are incomplete")
+    transfer_counts = sorted((p["transfers_in_event"] for p in players), reverse=True)
+    positions = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
+    eligible = [p for p in players if p.get("element_type") in positions
+                and p.get("status") == "a" and p.get("chance_of_playing_next_round") in (None, 100)
+                and type(p.get("minutes")) is int and p["minutes"] >= 225]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        histories = list(pool.map(load_history, (p["id"] for p in eligible)))
+    expected = {match[1]: match[0] for match in club["fixtures"]}
+    picks = []
+    for p, history in zip(eligible, histories):
+        starts = _minutes_history(history, recent_ids)
+        if starts < 3:
+            continue
+        xpts, xmins, next_xpts = _projection_rows(feed, p["id"], expected, snapshot.gameweek())
+        if xmins < 75:
+            continue
+        if not (p.get("web_name") and snapshot.photo_code(p)
+                and type(p.get("now_cost")) is int and p["now_cost"] > 0):
+            raise RequiredInput("Verified starter has missing official player-card data")
+        count = p["transfers_in_event"]
+        picks.append(dict(id=p["id"], name=p["web_name"], cost=snapshot.price(p),
+                          role=positions[p["element_type"]], photo=snapshot.photo_code(p),
+                          xpts=xpts, next_xpts=next_xpts, xmins=xmins, starts=starts,
+                          transfers=count, transfer_rank=transfer_counts.index(count)+1))
+    picks.sort(key=lambda p: (-p["xpts"], -p["transfers"], -p["xmins"], p["id"]))
     if len(picks) < 2:
-        raise ValueError("Insufficient verified player data for the leading club")
-    return picks
+        raise RequiredInput("Fewer than two verified 75-minute regular starters for Fixture Watch")
+    return picks[:4]
 
 
-def build(snapshot, now):
+def build(snapshot, now, *, model_payload=None, load_history=None):
     gw = snapshot.gameweek()
     deadline = upcoming_deadline(snapshot)
     if deadline is None or deadline <= now:
@@ -94,20 +146,34 @@ def build(snapshot, now):
     if not set(weeks) <= {e["id"] for e in snapshot.events}:
         raise ValueError("Five official gameweeks are not available")
     clubs = rank_clubs(snapshot, weeks)
-    picks = shortlist(snapshot, clubs[0])
+    if model_payload is None and not os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip():
+        raise RequiredInput("Friday Fixture Watch needs the verified VORTEX player projection feed")
+    feed = verified_feed(snapshot, now, payload=model_payload)
+    if (not feed.get("players") or feed.get("research_only") is True or feed.get("publishable") is False
+            or "research" in str(feed.get("output_mode", "")).lower()
+            or "ep_next" in str(feed["model_version"]).lower()):
+        raise RequiredInput("Friday Fixture Watch needs publishable VORTEX player xPts and expected minutes")
+    picks = shortlist(snapshot, clubs[0], feed, load_history or
+                      (lambda pid: _official(f"element-summary/{pid}/")))
     lead = clubs[0]
     tied = clubs[1]["rank"] == 1
     qualifier = "share the easiest run" if tied else "have the easiest run"
     # Use the official scale and visible cards, never guarantee returns.
-    compare = " or ".join(p["name"] for p in picks[-2:])
+    first, second = picks[:2]
+    transfer_lead = max(picks, key=lambda p: p["transfers"])
+    transfer_note = (f" {transfer_lead['name']} is joint or outright top for club transfer-ins."
+                     if transfer_lead["transfer_rank"] == 1
+                     else f" {transfer_lead['name']} has {transfer_lead['transfers']:,} GW transfer-ins.")
     caption = (
         f"{updated_label(KEY)} • {lead['club']} {qualifier} in GW{gw}–{weeks[-1]} "
         f"by official FPL difficulty ({lead['average']}/5). 👀 "
-        f"Would you start with {compare}, or go for a triple-up? 👊🏻 "
+        f"{first['name']} ({first['xpts']:.1f}) and {second['name']} ({second['xpts']:.1f}) lead our 5-GW xPts picks."
+        f"{transfer_note} Who gets your transfer? 👊🏻 "
         "Follow @FPLVORTEXM for more. #FPL #FPLCommunity #FPLVortex"
     )
     return {"title": TITLE, "caption": caption,
-            "facts": {"weeks": weeks, "clubs": clubs, "picks": picks, "tied": tied}}
+            "facts": {"weeks": weeks, "clubs": clubs, "picks": picks, "tied": tied,
+                      "model_version": feed["model_version"]}}
 
 
 def render(board, snapshot, path):
@@ -148,12 +214,15 @@ def render(board, snapshot, path):
     for i, p in enumerate(picks):
         width = 7460 // len(picks)
         x = 110 + width*i
-        box(x+14, 929, width-28, 1290, panel, 38)
+        box(x+14, 929, width-28, 1315, panel, 38)
         contain(canvas, media["photo", p["photo"]], (x+70, 970, width-140, 850),
                 bottom=True, crop_alpha=True)
         box(x+35, 1787, width-70, 291, "#234168")
         txt(p["name"].upper(), x+width/2, 1919, width-130, 158)
-        txt(p["role"] + "  •  " + p["cost"], x+width/2, 2137, width-130, 101, mint)
+        txt(f"{p['role']}  •  {p['cost']}  •  {p['xpts']:.1f} 5-GW xPts",
+            x+width/2, 2105, width-130, 97, mint)
+        txt(f"{p['xmins']:.0f} next xMin  |  {p['transfers']:,} GW IN (#{p['transfer_rank']} club)",
+            x+width/2, 2190, width-130, 73, cyan)
 
     columns = [1740+1025*i for i in range(5)]
     box(110, 2315, 7460, 199, "#183E59")
@@ -183,7 +252,7 @@ def render(board, snapshot, path):
                 box(x, yy, 970, h-5, bg, min(27, h//4))
                 txt(f"{opp} ({side})  ·  {rating}", x+485, yy+(h-5)/2,
                     930, min(133, int(h*.62)), fg)
-    txt("Official FPL  •  1 easiest, 5 hardest  •  Average per match  •  H home / A away  •  Player cards: FPL form leaders by position",
+    txt("FPL: 1 easiest, 5 hardest  •  H home / A away  •  VORTEX xPts  •  75+ next xMin and 3 of last 5 starts lasting 75+",
         3840, 3888, 7320, 83, cyan)
     approved_social_footer(canvas)
     path = Path(path)

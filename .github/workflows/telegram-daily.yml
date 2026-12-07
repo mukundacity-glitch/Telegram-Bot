@@ -148,6 +148,8 @@ jobs:
       - name: Verify the Friday Fixture Watch without posting
         if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-fixture-watch'
         timeout-minutes: 3
+        env:
+          FPL_EDITORIAL_MODEL_URL: ${{ vars.FPL_EDITORIAL_MODEL_URL || '' }}
         run: python -m vortex.wednesday_delivery --preview fri-fixture-run --output-dir output/friday-fixture-watch
       - name: Archive the native 8K Fixture Watch preview
         if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-fixture-watch'
