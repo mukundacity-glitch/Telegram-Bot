@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from .daily_price_data import _clock
-from .graphic_numbers import graphic_label
+from .graphic_numbers import updated_label
 from .price_prediction_board import RequiredInput, SOURCE, UK, select_rows
 from .syndication import NewsPost, publish_shared, load_journal, save_journal
 
@@ -83,7 +83,7 @@ def _caption(kind,p):
             if kind=="warning" else
             f"Overnight price check ({when}): {n} rises and {m} falls confirmed from official FPL prices. "
             "Check the old and new prices before making your transfer.")
-    return f"{graphic_label(KEYS[kind])} | {text}{checked}\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague"
+    return f"{updated_label(KEYS[kind])} | {text}{checked}\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague"
 
 
 def _asset(root, m):

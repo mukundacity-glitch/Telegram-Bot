@@ -11,7 +11,7 @@ from PIL.PngImagePlugin import PngInfo
 from .brand_footer import MASTER, approved_social_footer, verify_exact_master
 from .comparison_board import contain
 from .editorial_inputs import RequiredInput
-from .graphic_numbers import graphic_label
+from .graphic_numbers import updated_label
 from .matchup import _image_from_url, _media
 from .price_prediction_board import SOURCE
 
@@ -57,7 +57,7 @@ def render(payload, snapshot, output, *, session=None):
     if edition not in ("daily-price-confirmed", "daily-price-warning") or payload.get("source") != SOURCE:
         raise RequiredInput("Unrecognized official price edition")
     confirmed = edition == "daily-price-confirmed"
-    number = graphic_label("migrated-confirmed-price" if confirmed else "price-prediction")
+    number = updated_label("migrated-confirmed-price" if confirmed else "price-prediction")
     update = datetime.fromisoformat(payload["update_at"])
     if update.tzinfo is None:
         raise RequiredInput("Official price update must carry a timezone")

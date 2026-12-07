@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
-from vortex.graphic_numbers import graphic_label, graphic_key
+from vortex.graphic_numbers import graphic_label, graphic_key, updated_label
 from vortex.notebook_delivery import publish
 from vortex.notebook_slots import ET, SLOTS
 from vortex.outbox import retired_record
@@ -22,7 +22,7 @@ def test_slots_match_exact_local_clocks_without_a_second_publisher(start):
     for i, (slot, (day, hour)) in enumerate(zip(SLOTS, expected, strict=True), 4):
         now = (start + timedelta(days=day+1)).replace(hour=hour)
         assert (slot.weekday, slot.hour) == (day, hour)
-        assert graphic_label(slot.key) == f"{i}/62"
+        assert updated_label(slot.key) == f"#{i}"
         key = f"{now.date()}:{slot.key}"
         cron = f"0 {hour} * * {(day+1)%7}"
         assert resolve_slot("auto", cron, now) == slot.key
@@ -63,7 +63,7 @@ def test_dual_retry_reuses_the_same_verified_png_and_never_sends_telegram_twice(
     calls = []
     def build(report, target, label):
         calls.append(report)
-        assert label == "4/62"
+        assert label == "#4"
         png = target / "source.png"
         tags = PngInfo()
         tags.add_text("vortex_graphic_number", label)
@@ -82,7 +82,7 @@ def test_dual_retry_reuses_the_same_verified_png_and_never_sends_telegram_twice(
 
     def send_document(path, caption, title, gw):
         calls.append(path.read_bytes()[:64])
-        assert caption.startswith("4/62") and gw == 15
+        assert caption.startswith("#4") and gw == 15
         return 555
 
     journal = tmp_path / "deliveries.json"

@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image, PngImagePlugin
 
-from .graphic_numbers import graphic_label
+from .graphic_numbers import updated_label
 from .publishing_window import ZONE
 from .fdr_reference import assets, render, views
 from .fdr_reference.config import load
@@ -27,8 +27,8 @@ MAX_BYTES = 19_000_000
 
 
 def number() -> str:
-    # Keep the historical slot identity; the denominator is the shared catalog.
-    return graphic_label("elite")
+    # Keep the historical slot identity and show the new edition label.
+    return updated_label("elite")
 
 
 def caption(weeks: list[int], *, supplemental: bool = True) -> str:
@@ -37,7 +37,7 @@ def caption(weeks: list[int], *, supplemental: bool = True) -> str:
     window = f"GW{weeks[0]}" if len(weeks) == 1 else f"GW{weeks[0]}–{weeks[-1]}"
     scope = "league and listed cup matches" if supplemental else "fixture grid and its coverage note"
     return (
-        f"Planning your next FPL transfer? Check the {scope} for {window} before you commit. "
+        f"{number()} • Planning your next FPL transfer? Check the {scope} for {window} before you commit. "
         "Zoom in for fixture difficulty, projected goals, clean-sheet odds and short turnarounds between listed matches.\n\n"
         f"Follow @FPLVORTEXM on X for the next update: {X_LINK}\n\n{HASHTAGS}"
     )
@@ -45,7 +45,7 @@ def caption(weeks: list[int], *, supplemental: bool = True) -> str:
 
 def _valid_caption(text: str) -> bool:
     return bool(text and len(text) <= 1024 and X_LINK in text
-                and re.findall(r"(?<!\w)#[\w]+", text) == HASHTAGS.split())
+                and re.findall(r"(?<!\w)#[A-Za-z][\w]*", text) == HASHTAGS.split())
 
 
 def caption_from_png(path: Path) -> str:
