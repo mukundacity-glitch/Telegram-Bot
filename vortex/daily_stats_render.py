@@ -111,7 +111,7 @@ def render_weekly_stats(content: Content, output: Path, media) -> Path:
     """Native 8K type and cards; apply approved raster marks without recropping."""
     from functools import lru_cache
     from PIL.PngImagePlugin import PngInfo
-    from .graphic_numbers import graphic_label
+    from .graphic_numbers import updated_label
 
     photos = [(card.photo_code, card.team_code) for card in content.cards]
     if len(photos) != 10 or len({code for code, _ in photos}) != 10 or any(
@@ -150,7 +150,7 @@ def render_weekly_stats(content: Content, output: Path, media) -> Path:
                            y * rgba + (height * rgba - art.height) // 2), art)
 
     white, quiet = "#F3F8FF", "#BDD1E8"
-    label = graphic_label("daily_stats")
+    label = updated_label("daily_stats")
     write(content.title, 960, 39, 1080, 58, 44, white, display=True)
     write(label, 1535, 41, 120, 33, 26, "#83EAF9", display=True)
     draw.rounded_rectangle(xy(655, 101, 1265, 137), radius=14 * rgba,

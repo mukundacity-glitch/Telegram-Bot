@@ -16,6 +16,7 @@ from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
 from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
+from .daily_price_schedule import enabled as new_daily_prices
 from .schedule import NOTEBOOK_SLOTS, SLOT_CRONS, WEEKLY_DUAL_BOARDS, legacy_slots
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
 from .unified_runner import PENDING as NEWS_PENDING, RECEIPTS as NEWS_RECEIPTS, run as run_news
@@ -130,12 +131,11 @@ def exclusive_cutover_jobs(jobs, now, research_due=False):
 
 def dispatch_priority(job, now):
     from .price_prediction_board import PRICE_GRACE
-    from .unified_runner import rotation_due
+    from .unified_runner import rotation_due, rotation_target
     trigger, lane, key, payload = job
     if expiring_job(job, now):
         if lane == 'news' and rotation_due(now):
-            target = now.astimezone(ET).replace(hour=20, minute=0, second=0, microsecond=0)
-            expiry = target + timedelta(minutes=30)
+            expiry = rotation_target(now) + timedelta(minutes=30)
         else:
             expiry = trigger + (PRICE_GRACE if payload.edition == 'price-prediction' else timedelta(minutes=30))
         return (0, expiry, trigger, lane, key)
@@ -198,7 +198,8 @@ def run(now=None, cron=None, snapshot=None):
                 print('Overnight advance research: ' + failure_reason(error))
         # Earlier price check is a read-only branch on the existing heartbeat.
         # Never publish outside the approved window.
-        if snapshot is not None and getattr(snapshot, 'game_config', None) is not None:
+        if (snapshot is not None and getattr(snapshot, 'game_config', None) is not None
+                and not new_daily_prices()):
             from .price_prediction_board import opportunity, RESEARCH_KEY
             from .editorial_inputs import RequiredInput
             state = read_state(STATE_FILE)
@@ -280,7 +281,7 @@ def run(now=None, cron=None, snapshot=None):
     else:
         gw, season = snapshot.gameweek(), season_id(snapshot, now)
         evidence = Evidence(snapshot, now)
-        if getattr(snapshot, 'game_config', None) is not None:
+        if getattr(snapshot, 'game_config', None) is not None and not new_daily_prices():
             from .price_prediction_board import opportunity
             from .editorial_inputs import RequiredInput
             evidence.price_previous = record_price_ownership(snapshot, editorial)
@@ -342,6 +343,13 @@ def run(now=None, cron=None, snapshot=None):
             continue
         if f'outbox/{file.name}' not in owned_files:
             jobs.append((trigger, 'outbox', file.name, file))
+    from .wednesday_slots import active as refreshed_wed
+    if refreshed_wed(now):
+        from .unified_runner import rotation_due
+        # A finished Wednesday has five regular posts, not legacy extras.
+        # Press/Value and both price jobs are handled by the priority dispatcher.
+        jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board') or (job[1] == 'news' and rotation_due(now))]
+        pending = []
     # Research occupies its own heartbeat, never a competing publication run.
     from .unified_runner import rotation_research_due
     research_window = (candidate_price_research is not None
@@ -511,6 +519,8 @@ def run(now=None, cron=None, snapshot=None):
     upcoming = [upcoming_editorial(slot, slot_start(slot, now))
                 for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
                 and eligible_on(slot, now)]
+    if refreshed_wed(now):
+        upcoming = []
     for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if trigger > now:
@@ -524,10 +534,10 @@ def run(now=None, cron=None, snapshot=None):
     if price_status.get('status') in ('waiting', 'research-verified') and price_status.get('trigger'):
         if datetime.fromisoformat(price_status['trigger']) > now:
             upcoming.append({'post':'price-prediction','trigger':price_status['trigger']})
-    if local.weekday() == 4:
-        rotation_at = local.replace(hour=20, minute=0, second=0, microsecond=0)
-        if rotation_at > now:
-            upcoming.append({'post':'rotation-planner','trigger':rotation_at.isoformat()})
+    from .unified_runner import rotation_target
+    rotation_at = rotation_target(now)
+    if rotation_at and rotation_at > now:
+        upcoming.append({'post': 'rotation-planner', 'trigger': rotation_at.isoformat()})
     if not upcoming:
         tomorrow = local + timedelta(days=1)
         upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
@@ -659,6 +669,15 @@ def main():
                     return 1
                 print('Matchday press roundup has publication priority on this pass')
                 return 0
+            if os.getenv("GITHUB_EVENT_NAME") == "schedule" and new_daily_prices():
+                from .daily_price_schedule import tick
+                from .daily_price_publisher import prepare, publish
+                outcome = tick(snapshot, now, root=STATE.parent, clock=lambda: datetime.now(timezone.utc),
+                               prepare=prepare, publish=publish, cooldown=blocked_until)
+                if outcome is not None:
+                    write_state(REPORT, outcome)
+                    print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
+                    return 0
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
             if not allowed(now) and not protected_research_due(now):

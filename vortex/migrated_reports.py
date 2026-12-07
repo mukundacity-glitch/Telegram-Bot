@@ -44,6 +44,9 @@ def verified_files(folder, row):
 
 
 def gap_available(report, now, started_at=None):
+    from .wednesday_slots import active as refreshed_wed
+    if refreshed_wed(now):
+        return False
     if (not allowed(now) or blocked_until(now) or not report.get("queue_enumerated")
             or report.get("posts_due") != report.get("posts_processed", 0)
             or report.get("queue_items_unprocessed", 0) != 0
@@ -88,6 +91,9 @@ def run(now=None, *, client=None, clock=None, started_at=None):
     rows = []
     for path in QUEUE.glob("*/receipt.json"):
         row = json.loads(path.read_text())
+        from .daily_price_schedule import enabled as new_daily_prices
+        if new_daily_prices() and row.get("kind") == "price":
+            continue  # #61 is now the direct confirmed Telegram/Discord board.
         if datetime.fromisoformat(row["due"]) <= now < datetime.fromisoformat(row["expires"]):
             if not any(old.get("status") != "rejected" and
                        (identity == row["key"] or old.get("content_key") == row["content_key"])

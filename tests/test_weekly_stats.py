@@ -8,7 +8,7 @@ import pytest
 from vortex import weekly_stats, weekly_stats_delivery
 from vortex.daily_stats_render import WEEKLY_MAX_BYTES, WEEKLY_SIZE
 from vortex.fpl import FplSnapshot
-from vortex.graphic_numbers import graphic_label
+from vortex.graphic_numbers import updated_label
 from vortex.schedule import TIMEZONE
 from vortex.syndication import DeliveryRejected
 
@@ -119,7 +119,7 @@ def test_verified_weekly_board_renders_local_numbered_image(tmp_path,monkeypatch
     output = tmp_path/"2026-12-13-weekly-stats-preview.png"
     assert output.stat().st_size <= WEEKLY_MAX_BYTES
     with Image.open(output) as image:
-        assert image.size == WEEKLY_SIZE and image.info["vortex_graphic_number"] == graphic_label("daily_stats")
+        assert image.size == WEEKLY_SIZE and image.info["vortex_graphic_number"] == updated_label("daily_stats")
         # Spot-check each of ten cards contains both separately placed media.
         for i in range(10):
             row,col = divmod(i,5)
@@ -138,7 +138,7 @@ def test_successful_channel_is_not_resent_and_changed_image_is_rejected(tmp_path
     _mock_media(monkeypatch)
     def render(article, path, media):
         info = PngImagePlugin.PngInfo()
-        info.add_text("vortex_graphic_number", graphic_label("daily_stats"))
+        info.add_text("vortex_graphic_number", updated_label("daily_stats"))
         Image.new("RGB",WEEKLY_SIZE).save(path,pnginfo=info)
     monkeypatch.setattr(weekly_stats_delivery,"render_weekly_stats",render)
     class Telegram:

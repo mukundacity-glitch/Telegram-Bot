@@ -76,9 +76,7 @@ def confirmed_preview(before, after):
     changes = [{"code": int(code), "name": new[code][1], "from_tenths": old[code][0],
                 "to_tenths": new[code][0]} for code in sorted(overlap, key=int)
                if old[code][0] != new[code][0]]
-    if not changes:
-        return None
     return {"edition": "daily-price-confirmed", "source": SOURCE, "season": after["season"],
-            "update_at": cutoff.isoformat(), "last_before": at.isoformat(), "first_after": later.isoformat(),
+            "update_at": cutoff.isoformat(), "last_before": at.isoformat(), "first_after": later.isoformat(), "compared_players": len(overlap),
             "rises": [r for r in changes if r["to_tenths"] > r["from_tenths"]],
             "falls": [r for r in changes if r["to_tenths"] < r["from_tenths"]]}

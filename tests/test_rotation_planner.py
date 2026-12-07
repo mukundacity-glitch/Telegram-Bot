@@ -118,6 +118,7 @@ class Telegram:
         self.images.append((path.name, caption, title, gw))
         return 12345
     send_shared_png = send_png
+    send_shared_document = send_png
 
 
 class Discord:
@@ -130,13 +131,17 @@ class Discord:
 
 def test_status_cards_retired_then_weekly_rotation_posted_once(monkeypatch, tmp_path):
     snapshot, now = sample()
-    for name in ("READY", "PENDING", "RECEIPTS"):
+    for name in ("READY", "PENDING", "RECEIPTS", "ROTATION_IMAGES"):
         monkeypatch.setattr(unified_runner, name, tmp_path / (name.lower() + ".json"))
     monkeypatch.setattr(unified_runner, "NEWS_OUTPUT", tmp_path / "art")
     def fake_render(plan, path):
         path.parent.mkdir(parents=True, exist_ok=True)
-        Image.new("RGB", (1920, 1080), "white").save(path)
-    monkeypatch.setattr(rotation_planner, "render_rotation_plan", fake_render)
+        from PIL.PngImagePlugin import PngInfo
+        tags = PngInfo()
+        tags.add_text("vortex_graphic_number", "#13")
+        Image.new("RGB", (7680, 4320), "white").save(path, pnginfo=tags)
+    from vortex import rotation_u8
+    monkeypatch.setattr(rotation_u8, "render_rotation_8k", fake_render)
     t, d = Telegram(), Discord()
     # Pre-existing status queue is retired without deleting historical receipts.
     old = NewsPost("availability:old", "STATUS CHANGE", "Old injury card", 11)
@@ -148,25 +153,25 @@ def test_status_cards_retired_then_weekly_rotation_posted_once(monkeypatch, tmp_
     assert warmup["warmup"] == 1 and warmup["sent"] == 0
     # Change official injury status: no STATUS CHANGE card should be sent.
     snapshot.players[0]["status"] = "d"
-    friday = datetime(2026, 11, 14, 1, 0, tzinfo=timezone.utc)  # Friday 20:00 ET
-    # Nov 14 is Saturday UTC; the previous ET date is Friday Nov 13.
-    missing = unified_runner.run(snapshot=snapshot, now=friday, telegram=t, discord=d)
+    wednesday = datetime(2026, 11, 18, 18, 0, tzinfo=timezone.utc)  # Wednesday 13:00 ET
+    missing = unified_runner.run(snapshot=snapshot, now=wednesday, telegram=t, discord=d)
     assert missing["sent"] == 0
-    checked = friday.astimezone(unified_runner.ET).replace(hour=15, minute=28)
+    checked = wednesday.astimezone(unified_runner.ET).replace(hour=9, minute=28)
     assert unified_runner.prepare_rotation_research(snapshot, checked)
-    assert unified_runner.rotation_research_valid(snapshot, friday, unified_runner._read(unified_runner.READY))
-    posted = unified_runner.run(snapshot=snapshot, now=friday,
+    assert unified_runner.rotation_research_valid(snapshot, wednesday, unified_runner._read(unified_runner.READY))
+    posted = unified_runner.run(snapshot=snapshot, now=wednesday,
                                 telegram=t, discord=d)
     assert warmup["retired_status_cards"] == 1 and posted["retired_status_cards"] == 0
     assert posted["sent"] == 1 and posted["rotation_due"]
     assert len(t.images) == len(d.images) == 1
     assert "ROTATION PLANNER" in t.images[0][2]
+    assert t.images[0][1].startswith("#13")
     assert not any(key.startswith("availability:") for key in
                    json.loads(unified_runner.PENDING.read_text()))
     journal = json.loads(unified_runner.RECEIPTS.read_text())
     assert journal["availability:old"]["telegram_message_id"] == 55
     assert len([key for key in journal if key.startswith("rotation:")]) == 1
-    repeat = unified_runner.run(snapshot=snapshot, now=friday + timedelta(minutes=5),
+    repeat = unified_runner.run(snapshot=snapshot, now=wednesday + timedelta(minutes=5),
                                 telegram=t, discord=d)
     assert repeat["sent"] == 0
     assert len(t.images) == 1
