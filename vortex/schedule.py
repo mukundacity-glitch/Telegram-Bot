@@ -11,7 +11,9 @@ from .thursday_slots import THURSDAY_SLOTS, active as refreshed_thu
 
 from .friday_slots import FRIDAY_SLOTS, active as refreshed_fri, eligible as friday_eligible
 
-REFRESHED_WEEKLY = {**WEDNESDAY_SLOTS, **THURSDAY_SLOTS, **FRIDAY_SLOTS}
+from .sunday_slots import SUNDAY_SLOTS, active as refreshed_sun
+
+REFRESHED_WEEKLY = {**WEDNESDAY_SLOTS, **THURSDAY_SLOTS, **FRIDAY_SLOTS, **SUNDAY_SLOTS}
 
 TIMEZONE = ZoneInfo("America/New_York")
 POSITION_WATCH = "form-minutes-targets"
@@ -50,8 +52,11 @@ def legacy_slots(now: datetime) -> dict[str, tuple[int, int]]:
         return {name: SLOT_HOURS[name] for name in THURSDAY_SLOTS}
     if refreshed_fri(now):
         return {name: SLOT_HOURS[name] for name in FRIDAY_SLOTS if friday_eligible(name,now)}
-    return {name: clock for name, clock in SLOT_HOURS.items()
-            if name not in REFRESHED_WEEKLY and (name not in WEEKLY_TIMES or WEEKLY_TIMES[name][0] == weekday)}
+    ordinary = {name: clock for name, clock in SLOT_HOURS.items()
+                if name not in REFRESHED_WEEKLY and (name not in WEEKLY_TIMES or WEEKLY_TIMES[name][0] == weekday)}
+    if refreshed_sun(now):
+        ordinary.update({name: SLOT_HOURS[name] for name in SUNDAY_SLOTS})
+    return ordinary
 
 
 def weekly_board_due(slot: str, now: datetime) -> bool:
@@ -63,7 +68,8 @@ def weekly_board_due(slot: str, now: datetime) -> bool:
 def _check_weekly_window(slot: str, current: datetime) -> str:
     if ((slot in WEDNESDAY_SLOTS and not refreshed_wed(current)) or
             (slot in THURSDAY_SLOTS and not refreshed_thu(current)) or
-            (slot in FRIDAY_SLOTS and not friday_eligible(slot,current))):
+            (slot in FRIDAY_SLOTS and not friday_eligible(slot,current)) or
+            (slot in SUNDAY_SLOTS and not refreshed_sun(current))):
         raise ValueError("This new board is not active outside its refreshed weekday queue")
     if slot in WEEKLY_TIMES and not weekly_board_due(slot, current):
         weekday, hour, minute = WEEKLY_TIMES[slot]

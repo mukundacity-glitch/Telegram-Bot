@@ -65,6 +65,8 @@ UPDATED_POSTS = (
     "thu-ball-box", "thu-bonus", "thu-goalkeepers",
     "thu-injuries", "thu-transfer-decisions", "fri-season-against", "fri-fh-spotlight",
     "fri-transfer-radar", "fri-fixture-run", "fri-keeper-spotlight",
+    "confirmed-transfer-desk", "deadline-market-forecast",  # Event-driven #28 and #29.
+    "sun-defcon-attack", "sun-suspension-watch", "sun-rank-climb",
 )
 
 

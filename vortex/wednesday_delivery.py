@@ -22,7 +22,9 @@ from .thursday_slots import THURSDAY_MODULES, active as thursday_active
 
 from .friday_slots import FRIDAY_MODULES, eligible as friday_eligible
 
-ALL_MODULES = {**MODULES, **THURSDAY_MODULES, **FRIDAY_MODULES}
+from .sunday_slots import SUNDAY_MODULES, active as sunday_active
+
+ALL_MODULES = {**MODULES, **THURSDAY_MODULES, **FRIDAY_MODULES, **SUNDAY_MODULES}
 PORTRAIT_EDITION = "thu-ball-box"
 
 SIZE = (7680, 4320)
@@ -33,6 +35,7 @@ LEGACY = {"wed-most-sold": "sell", "wed-team-desk": "team-decision-desk"}
 
 def check(clock, snapshot, key):
     appropriate_day = (friday_eligible(key,clock) if key in FRIDAY_MODULES
+                       else sunday_active(clock) if key in SUNDAY_MODULES
                        else thursday_active(clock) if key in THURSDAY_MODULES else active(clock))
     if not appropriate_day or not allowed(clock) or not weekly_board_due(key, clock):
         raise ValueError("Board has no eligible Eastern send window")

@@ -11,7 +11,8 @@ catalogue totals. Legacy publishing identities and historical receipts stay put.
 | Wednesday | 08:00 #8 · 11:00 #15 Fixture Guide · 13:00 #13 Rotation Planner · 17:00 #16 Most Sold · 21:00 #17 Team Decision Desk |
 | Thursday | 08:00 #18 Ball Winning vs Box Involvement · 11:00 #19 Bonus Magnets · 13:00 #20 Goalkeeper Fixture Difficulty · 17:00 #21 Injury & Availability · 21:00 #22 Availability & Transfer Decisions |
 | Friday | 08:00 #23 Season to Date: DC Awards & FPL Points Against · 11:00 #24 GW15 Free Hit Picks (Dec 11 only) · 13:00 #25 reserved · 17:00 #26 reserved separately · 21:00 #27 Goalkeeper Spotlight |
-| Saturday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
+| Saturday | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
+| Sunday | 08:00 #30 Defender DEFCON vs Attacking Threat · 11:00 #31 Suspension Watch · 13:00 #32 Six-Gameweek Rank-Climb Plan · 17:00 open · 21:00 open |
 
 Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
 the official cutoff (18:00 Eastern under the usual offset). When UK/US offsets
@@ -71,3 +72,9 @@ from the current season snapshot. Only keepers with 450+ minutes qualify; median
 ticks use the whole eligible group. The chart compares leaders on both measures,
 not predictions or a ranking of ability. The Friday 9 p.m. ET slot is independent
 of any VORTEX projection feed. Shared booking and pre-deadline safeguards remain.
+
+Sunday #30–#32 use the same Telegram/Discord publisher and shared 45-minute
+spacing. The three times are Eastern targets, not guarantees against
+protected event posts or source gaps. Existing Sunday legacy routes are not
+deleted or moved by this change. No price, Press, Value, Odds or transfer-news
+timings are changed. All three boards recalculate from current evidence.

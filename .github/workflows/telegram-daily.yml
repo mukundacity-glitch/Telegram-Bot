@@ -157,6 +157,21 @@ jobs:
           path: output/friday-keepers/*.png
           if-no-files-found: error
           retention-days: 5
+      - name: Verify Sunday boards without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/sunday-three-boards'
+        timeout-minutes: 4
+        run: |
+          for edition in sun-defcon-attack sun-suspension-watch sun-rank-climb; do
+            python -m vortex.wednesday_delivery --preview "$edition" --output-dir output/sunday-boards
+          done
+      - name: Archive Sunday native 8K previews
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/sunday-three-boards'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sunday-three-native-8k-boards
+          path: output/sunday-boards/*.png
+          if-no-files-found: error
+          retention-days: 5
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:
@@ -275,6 +290,7 @@ jobs:
           FPL_WEDNESDAY_REFRESHED: 'true'
           FPL_THURSDAY_REFRESHED: 'true'
           FPL_FRIDAY_REFRESHED: 'true'
+          FPL_SUNDAY_REFRESHED: 'true'
           FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
