@@ -9,7 +9,9 @@ from .mini_league_model import KEY as MINI_LEAGUE
 from .wednesday_slots import WEDNESDAY_SLOTS, WEDNESDAY_EXISTING, active as refreshed_wed
 from .thursday_slots import THURSDAY_SLOTS, active as refreshed_thu
 
-REFRESHED_WEEKLY = {**WEDNESDAY_SLOTS, **THURSDAY_SLOTS}
+from .friday_slots import FRIDAY_SLOTS, active as refreshed_fri
+
+REFRESHED_WEEKLY = {**WEDNESDAY_SLOTS, **THURSDAY_SLOTS, **FRIDAY_SLOTS}
 
 TIMEZONE = ZoneInfo("America/New_York")
 POSITION_WATCH = "form-minutes-targets"
@@ -46,6 +48,8 @@ def legacy_slots(now: datetime) -> dict[str, tuple[int, int]]:
                 if name in WEDNESDAY_SLOTS or name in WEDNESDAY_EXISTING}
     if refreshed_thu(now):
         return {name: SLOT_HOURS[name] for name in THURSDAY_SLOTS}
+    if refreshed_fri(now):
+        return {name: SLOT_HOURS[name] for name in FRIDAY_SLOTS}
     return {name: clock for name, clock in SLOT_HOURS.items()
             if name not in REFRESHED_WEEKLY and (name not in WEEKLY_TIMES or WEEKLY_TIMES[name][0] == weekday)}
 
@@ -58,7 +62,8 @@ def weekly_board_due(slot: str, now: datetime) -> bool:
 
 def _check_weekly_window(slot: str, current: datetime) -> str:
     if ((slot in WEDNESDAY_SLOTS and not refreshed_wed(current)) or
-            (slot in THURSDAY_SLOTS and not refreshed_thu(current))):
+            (slot in THURSDAY_SLOTS and not refreshed_thu(current)) or
+            (slot in FRIDAY_SLOTS and not refreshed_fri(current))):
         raise ValueError("This new board is not active outside its refreshed weekday queue")
     if slot in WEEKLY_TIMES and not weekly_board_due(slot, current):
         weekday, hour, minute = WEEKLY_TIMES[slot]

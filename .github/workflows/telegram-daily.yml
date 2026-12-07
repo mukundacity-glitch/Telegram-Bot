@@ -121,6 +121,18 @@ jobs:
           path: output/thursday-release/*.png
           if-no-files-found: error
           retention-days: 5
+      - name: Verify the Friday season-to-date leaderboard without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-club-against'
+        timeout-minutes: 4
+        run: python -m vortex.wednesday_delivery --preview fri-season-against --output-dir output/friday-release
+      - name: Archive Friday’s season-to-date native 8K board
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-club-against'
+        uses: actions/upload-artifact@v4
+        with:
+          name: friday-club-against-native-8k
+          path: output/friday-release/*.png
+          if-no-files-found: error
+          retention-days: 5
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:
@@ -238,6 +250,7 @@ jobs:
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
           FPL_WEDNESDAY_REFRESHED: 'true'
           FPL_THURSDAY_REFRESHED: 'true'
+          FPL_FRIDAY_REFRESHED: 'true'
           FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |

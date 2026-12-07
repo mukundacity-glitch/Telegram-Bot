@@ -46,7 +46,8 @@ def verified_files(folder, row):
 def gap_available(report, now, started_at=None):
     from .wednesday_slots import active as refreshed_wed
     from .thursday_slots import active as refreshed_thu
-    if refreshed_wed(now) or refreshed_thu(now):
+    from .friday_slots import active as refreshed_fri
+    if refreshed_wed(now) or refreshed_thu(now) or refreshed_fri(now):
         return False
     if (not allowed(now) or blocked_until(now) or not report.get("queue_enumerated")
             or report.get("posts_due") != report.get("posts_processed", 0)

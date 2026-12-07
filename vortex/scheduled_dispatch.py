@@ -345,8 +345,9 @@ def run(now=None, cron=None, snapshot=None):
             jobs.append((trigger, 'outbox', file.name, file))
     from .wednesday_slots import active as refreshed_wed
     from .thursday_slots import active as refreshed_thu, replaced_legacy_edition
+    from .friday_slots import active as refreshed_fri
     jobs = [job for job in jobs if job[1] != 'editorial' or not replaced_legacy_edition(job[3], now)]
-    if refreshed_thu(now):
+    if refreshed_thu(now) or refreshed_fri(now):
         jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board')]
         pending = []
     if refreshed_wed(now):
@@ -524,7 +525,7 @@ def run(now=None, cron=None, snapshot=None):
     upcoming = [upcoming_editorial(slot, slot_start(slot, now))
                 for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
                 and eligible_on(slot, now)]
-    if refreshed_wed(now) or refreshed_thu(now):
+    if refreshed_wed(now) or refreshed_thu(now) or refreshed_fri(now):
         upcoming = []
     for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)

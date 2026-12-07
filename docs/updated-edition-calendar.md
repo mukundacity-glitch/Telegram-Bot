@@ -10,7 +10,8 @@ catalogue totals. Legacy publishing identities and historical receipts stay put.
 | Tuesday | 07:00 #3 · 10:00 #4 · 14:00 #5 · 18:45 #6 · 20:00 #7 |
 | Wednesday | 08:00 #8 · 11:00 #15 Fixture Guide · 13:00 #13 Rotation Planner · 17:00 #16 Most Sold · 21:00 #17 Team Decision Desk |
 | Thursday | 08:00 #18 Ball Winning vs Box Involvement · 11:00 #19 Bonus Magnets · 13:00 #20 Goalkeeper Fixture Difficulty · 17:00 #21 Injury & Availability · 21:00 #22 Availability & Transfer Decisions |
-| Friday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
+| Friday | 08:00 #23 Season to Date: DC Awards & FPL Points Against · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
+| Saturday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
 
 Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
 the official cutoff (18:00 Eastern under the usual offset). When UK/US offsets
@@ -46,3 +47,11 @@ Thursday #22 is a five-week transfer shortlist by tier, not the one-gameweek
 Value Board XI. Projections are labeled by source; missing verified
 five-week xPts are not invented. The two daily price slots and the
 deadline-triggered Press Roundup/Value Board keep their existing priority.
+
+
+Friday #23 is one 8K landscape graphic with independently ranked tables
+for all 20 current clubs: opposing player-matches earning official
+defensive-contribution awards on the left; actual opposing-player FPL
+points on the right. Both are through the last verified completed
+gameweek. Historical membership is validated against the specific
+fixture so a transfer cannot move past points to the wrong club.

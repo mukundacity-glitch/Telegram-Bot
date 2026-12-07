@@ -20,7 +20,9 @@ from .telegram_spacing import DeliveryDeferred, GAP
 from .wednesday_slots import ET, MODULES, active
 from .thursday_slots import THURSDAY_MODULES, active as thursday_active
 
-ALL_MODULES = {**MODULES, **THURSDAY_MODULES}
+from .friday_slots import FRIDAY_MODULES, active as friday_active
+
+ALL_MODULES = {**MODULES, **THURSDAY_MODULES, **FRIDAY_MODULES}
 PORTRAIT_EDITION = "thu-ball-box"
 
 SIZE = (7680, 4320)
@@ -30,7 +32,8 @@ LEGACY = {"wed-most-sold": "sell", "wed-team-desk": "team-decision-desk"}
 
 
 def check(clock, snapshot, key):
-    appropriate_day = thursday_active(clock) if key in THURSDAY_MODULES else active(clock)
+    appropriate_day = (friday_active(clock) if key in FRIDAY_MODULES
+                       else thursday_active(clock) if key in THURSDAY_MODULES else active(clock))
     if not appropriate_day or not allowed(clock) or not weekly_board_due(key, clock):
         raise ValueError("Board has no eligible Eastern send window")
     deadline = upcoming_deadline(snapshot)
