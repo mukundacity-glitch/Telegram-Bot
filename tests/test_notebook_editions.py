@@ -22,7 +22,7 @@ def test_slots_match_exact_local_clocks_without_a_second_publisher(start):
     for i, (slot, (day, hour, minute)) in enumerate(zip(SLOTS, expected, strict=True), 4):
         now = (start + timedelta(days=day+1)).replace(hour=hour, minute=minute)
         assert (slot.weekday, slot.hour, slot.minute) == (day, hour, minute)
-        assert updated_label(slot.key) == f"#{i}"
+        assert updated_label(slot.key) == f"{i}/32"
         key = f"{now.date()}:{slot.key}"
         cron = f"{minute} {hour} * * {(day+1)%7}"
         assert resolve_slot("auto", cron, now) == slot.key

@@ -12,13 +12,13 @@ CLOSED = datetime(2026, 11, 10, 9, 5, tzinfo=timezone.utc)  # 04:05 EST
 def test_heartbeat_covers_all_utc_hours_with_eastern_runtime_guard():
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
-    assert workflow.count('- cron:') == 9
+    assert workflow.count('- cron:') == 11
     assert f"cron: '{CLOCK_CRON}'" in workflow
     assert 'timezone:' not in workflow
     assert "cron: '43 * * * *'" in workflow
     assert "cron: '13 * * * *'" in workflow
     assert 'python -m vortex.scheduled_dispatch' in workflow
-    assert 'python -m vortex.autonomous_runner --manual --edition "$MANUAL_EDITION"' in workflow
+    assert "python -m vortex.autonomous_runner --manual" not in workflow
 
 
 def _eastern_ticks(local_day):

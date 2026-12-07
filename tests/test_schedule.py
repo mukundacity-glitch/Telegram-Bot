@@ -8,10 +8,10 @@ from vortex.schedule import SLOT_CRONS, captaincy_due, legacy_slots, resolve_slo
 
 def test_remaining_legacy_slots_have_distinct_times_and_backup_checks():
     from vortex.notebook_slots import BY_KEY
-    from vortex.schedule import MINI_LEAGUE, REFRESHED_WEEKLY
+    from vortex.schedule import CHIP_SLOTS, MINI_LEAGUE, REFRESHED_WEEKLY
     from vortex.schedule import WEEKLY_TIMES
     assert len(SLOT_CRONS) == 4 + 2 * len(WEEKLY_TIMES)
-    assert set(SLOT_CRONS.values()) == {'elite', 'daily_stats', 'form-minutes-targets', 'review', 'sell', *BY_KEY, MINI_LEAGUE, *REFRESHED_WEEKLY}
+    assert set(SLOT_CRONS.values()) == {'elite', 'daily_stats', 'form-minutes-targets', 'review', 'sell', *BY_KEY, *CHIP_SLOTS, MINI_LEAGUE, *REFRESHED_WEEKLY}
     assert {"transfer", "captaincy", "comparison", "buy", "news", "midfielders", "team_analysis", "prices"}.isdisjoint(SLOT_CRONS.values())
 
 

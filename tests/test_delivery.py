@@ -154,11 +154,11 @@ def test_scheduled_prices_skip_a_card_without_confirmed_moves(delivery_environme
 
 
 def test_workflow_defaults_to_direct_post_without_test_or_preview_ui():
-    """Manual dispatch selects a real edition; scheduled dispatch stays separate."""
+    """Manual dispatch processes the same numbered queue as scheduled runs."""
     path = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "telegram-daily.yml"
     workflow = path.read_text(encoding="utf-8")
     assert "  workflow_dispatch:\n    inputs:\n      edition:" in workflow
-    assert 'python -m vortex.autonomous_runner --manual --edition "$MANUAL_EDITION"' in workflow
+    assert "python -m vortex.autonomous_runner --manual" not in workflow
     assert "python -m vortex.scheduled_dispatch" in workflow
     assert "python -m vortex.bot" not in workflow
     assert "timezone: America/New_York" not in workflow
