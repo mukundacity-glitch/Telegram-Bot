@@ -144,7 +144,7 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
     if edition in RETIRED_EDITIONS:
         raise ValueError('This edition has been retired')
     if edition == POSITION_WATCH:
-        raise ValueError('Position Watch is available through the Sunday due queue only')
+        raise ValueError('Position Watch is available through the scheduled due queue only')
     if manual and edition in ('afternoon-rotation', 'scouting-rotation'):
         raise ValueError('Scheduled rotations are available through the due queue only')
     if manual and not edition:

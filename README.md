@@ -28,28 +28,18 @@ metrics display N/A, never FDR substituted as a goal forecast.
 
 The existing GitHub Actions heartbeat uses Eastern-time publication windows (DST-aware). No separate publisher is created:
 
-| ET | Content | Frequency |
+| Eastern day | Time | Updated edition |
 |---|---|---|
-| 6:00 AM | 1/62 All Competitions Intelligence (fresh FPL-FDR) | Sunday; first safe send after the shared cooldown |
-| 7:00 AM | 6/62 FPL Game State | Monday |
-| 8:00 AM | 2/62 10 FPL Stats of the Week | Sunday; fresh official settled statistics only |
-| 9:00 AM | Four next-GW buy candidates (firm or conditional) | Daily |
-| 10:00 AM | 3/62 Position Watch (GK · DEF · MID · FWD) | Sunday; first safe send after the shared cooldown |
-| Dynamic pre-deadline | Premium Press Conference Round-Up (one per gameweek) | Every gameweek |
-| 11:00 AM | 7/62 Opponent Exploit Matrix | Monday |
-| 12:00 PM | Confirmed official FPL price snapshot differences | Daily |
-| 2:00 PM | Transfer comparison/decision | Daily |
-| 3:00 PM | 8/62 FPL Chip Strategy | Monday |
-| 4:00 PM | Captaincy showdown | Daily |
-| 5:00 PM | 4/62 FPL Expected Goals | Sunday |
-| 5:30 PM | Four players to monitor (11/62) | Daily |
-| 6:30 PM | Four next-GW sell candidates (firm or conditional) | Daily |
-| 8:00 PM | 5/62 FPL Defensive Contributions | Sunday |
-| 8:00 PM | Sunday Chance Watch (midfielders and forwards) | Sunday; after shared cooldown |
-| 8:00 PM | Monday Defence Watch (goalkeepers and defenders) | Monday |
-| 8:00 PM | Open editorial slots | Tuesday–Saturday |
+| Monday | 3:00 p.m. | 1/62 All Competitions FDR |
+| Monday | 7:00 p.m. | 2/62 10 FPL Stats of the Week |
+| Tuesday | 7:00 a.m. | 3/62 Position Watch |
+| Tuesday | 10:00 a.m. | 4/62 Expected Goals |
+| Tuesday | 2:00 p.m. | 5/62 Defensive Contributions (DEFCON) |
+| Tuesday | 6:00 p.m. | 6/62 Game State |
+| Tuesday | 8:00 p.m. | 7/62 Opponent Exploit Matrix |
+| Wednesday | 8:00 a.m. | 8/62 Chip Strategy |
 
-Each successful delivery sends a 1536×864 branded PNG to Telegram with five short X-copy lines. The **existing ten posts** retain their exact existing hashtags (`#FPL #GW<number> #FPLVortex`); **the three new editions** use four hashtags (`#FPL #GW<number> #FPLVortex #PremierLeague`). The graphic contains sourced official FPL details. Telegram does **not** automatically publish on X.
+This table tracks the updated editions only; unrelated edition clocks are unchanged. Wednesday's 11 a.m., 1 p.m., 5 p.m. and 9 p.m. slots remain open for new editions. No edition is duplicated to fill empty slots. The shared publishing cooldown can delay a send.
 
 ## Next-GW recommendations and metric periods
 
@@ -144,14 +134,14 @@ To preview any new template on demand without affecting the once-per-day ledger,
 
 **Manual normal runs:** explicitly selecting `comparison`, `news`, etc. sends a new post even if one already went out today. **Automatic scheduled runs:** deduplicated by the Eastern calendar date and slot. This avoids silently ignoring the user's manual tests while preventing routine duplicate scheduled posts.
 
-### Sunday Position Watch (3/62)
-The combined GK, DEF, MID, and FWD report is due Sundays at 10:00 America/New_York. The existing serialized dispatcher honors the 45-minute Telegram cooldown and may post later if another edition recently sent. The former daily Midfielder and Defender watches and Monday Goalkeeper & Striker watch are no longer scheduled. Historical receipts and messages are unchanged.
+### Tuesday Position Watch (3/62)
+The combined GK, DEF, MID, and FWD report is due Tuesdays at 07:00 America/New_York. The existing serialized dispatcher honors the 45-minute Telegram cooldown and may post later if another edition recently sent. The former daily Midfielder and Defender watches and Monday Goalkeeper & Striker watch are no longer scheduled. Historical receipts and messages are unchanged.
 
 ### Five portrait analytics boards (4/62 through 8/62)
 
 The five slots render independently using the approved `FINAL_XG-5_POST` notebook logic and its embedded FPL VORTEX and Premier League branding. GitHub uses original 4320×7680 artwork; Drive is not mounted or modified. Telegram receives the PNG as a document and Discord receives the same PNG. There are no test posts or sends to YouTube or X.
 
-These are due times, not guaranteed send times. The regular 45-minute cooldown, GitHub delays, and protected press windows still apply. When Sunday's 4:30 p.m. board sends, 4/62 can send no earlier than 5:15 p.m.; 5/62 takes the first available 8 p.m. send before ordinary Sunday Chance Watch. If current data cannot be verified, the slot holds; old artwork is never substituted.
+These are due times, not guaranteed send times. The regular 45-minute cooldown, GitHub delays, and protected press windows still apply. The current receipts are preserved if the same edition was already sent earlier on the cutover day. If current data cannot be verified, the slot holds; old artwork is never substituted.
 
 The old contents and publication routes for former slots 6–10 are removed. Slots 9 and 10 are reserved; 11 onward retain their numbers. Historical receipts and messages already published to either channel are retained.
 

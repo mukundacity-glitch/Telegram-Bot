@@ -18,9 +18,9 @@ SUNDAY = datetime(2026, 12, 13, tzinfo=ET)
 
 @pytest.mark.parametrize("start", [SUNDAY, datetime(2027, 7, 18, tzinfo=ET)])
 def test_slots_match_exact_local_clocks_without_a_second_publisher(start):
-    expected = [(6, 17), (6, 20), (0, 7), (0, 11), (0, 15)]
+    expected = [(1, 10), (1, 14), (1, 18), (1, 20), (2, 8)]
     for i, (slot, (day, hour)) in enumerate(zip(SLOTS, expected, strict=True), 4):
-        now = (start if day == 6 else start + timedelta(days=1)).replace(hour=hour)
+        now = (start + timedelta(days=day+1)).replace(hour=hour)
         assert (slot.weekday, slot.hour) == (day, hour)
         assert graphic_label(slot.key) == f"{i}/62"
         key = f"{now.date()}:{slot.key}"
@@ -87,7 +87,7 @@ def test_dual_retry_reuses_the_same_verified_png_and_never_sends_telegram_twice(
 
     journal = tmp_path / "deliveries.json"
     assets = tmp_path / "assets"
-    when = SUNDAY.replace(hour=17)
+    when = (SUNDAY + timedelta(days=2)).replace(hour=10)
     kwargs = dict(journal=journal, assets=assets,
                   telegram=SimpleNamespace(send_shared_document=send_document),
                   discord=Discord(), generator=build)
@@ -105,7 +105,7 @@ def test_missing_data_never_contacts_destinations_or_writes_receipts(tmp_path):
     def bad(*args):
         raise ValueError("Unverified fixture coverage")
     with pytest.raises(ValueError, match="Unverified"):
-        publish("notebook-xg", SUNDAY.replace(hour=17), journal=tmp_path/"receipts.json",
+        publish("notebook-xg", (SUNDAY + timedelta(days=2)).replace(hour=10), journal=tmp_path/"receipts.json",
                 assets=tmp_path/"assets", telegram=object(), discord=object(), generator=bad)
     assert not list(tmp_path.glob("*.json"))
     assert not list((tmp_path/"assets").glob("*.png"))
