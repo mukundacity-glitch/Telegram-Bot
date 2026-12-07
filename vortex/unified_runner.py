@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
+from tempfile import TemporaryDirectory
+from PIL import Image
 import json
 import os
 from dataclasses import asdict, replace
@@ -19,27 +22,34 @@ BASE = Path(__file__).resolve().parents[1] / "state"
 PENDING = BASE / "news_pending.json"
 READY = BASE / "rotation_initialized.json"
 RECEIPTS = BASE / "news_deliveries.json"
-NEWS_OUTPUT = BASE.parent / "output" / "news"
+NEWS_OUTPUT = BASE.parent / "outbox" / "assets"
+ROTATION_IMAGES = BASE / "rotation_images.json"
 ET = ZoneInfo('America/New_York')
 
 
-def rotation_due(now):
-    """Friday 20:00 ET, using the existing Friday rotation publication slot."""
+def rotation_target(now):
     local = now.astimezone(ET)
-    return local.weekday() == 4 and (20, 0) <= (local.hour, local.minute) < (20, 30)
+    return local.replace(hour=13, minute=0, second=0, microsecond=0) if local.weekday() == 2 else None
+
+
+def rotation_due(now):
+    """Wednesday's single four-club rotation target (no old Friday replay)."""
+    target = rotation_target(now)
+    return bool(target and target <= now < target + timedelta(minutes=30))
 
 
 def rotation_research_due(now):
     local = now.astimezone(ET)
-    return local.weekday() == 4 and ((3, 13) <= (local.hour, local.minute) < (3, 43)
-                                      or (15, 28) <= (local.hour, local.minute) < (17, 0))
+    return local.weekday() == 2 and (9, 13) <= (local.hour, local.minute) < (10, 0)
 
 
 def rotation_research_valid(snapshot, now, state):
     from .autonomous_schedule import season_id
     from .research_gap import verified_gap
     local = now.astimezone(ET)
-    post = local.replace(hour=20, minute=0, second=0, microsecond=0)
+    post = rotation_target(now)
+    if post is None:
+        return False
     row = state.get('research', {})
     return (row.get('date') == local.date().isoformat()
             and row.get('gw') == snapshot.gameweek()
@@ -54,7 +64,7 @@ def prepare_rotation_research(snapshot, now, *, clock=None):
     from .rotation_planner import build_rotation_plan
     from .autonomous_schedule import season_id
     state = _read(READY)
-    post = now.astimezone(ET).replace(hour=20, minute=0, second=0, microsecond=0)
+    post = rotation_target(now)
     if rotation_research_valid(snapshot, post, state):
         return False
     plan = build_rotation_plan(snapshot, now)
@@ -165,19 +175,14 @@ def run(dry_run: bool = False, *, snapshot=None,
         eligible.sort(key=lambda item: item[1].get("queued_at", ""))
     if not eligible or (cap == 0 and not drain):
         return summary
-    if drain:
-        telegram = telegram or TelegramClient()
-        if discord is None:
-            try:
-                discord = DiscordWebhookClient()
-            except ValueError:
-                print("Discord credential unavailable; continuing Telegram delivery")
-    elif telegram is None or discord is None:
+    if telegram is None or discord is None:
+        from .delivery_preflight import assert_dual_destinations
+        assert_dual_destinations()
         telegram, discord = _create_clients()
     failures: list[str] = []
     from .telegram_spacing import blocked_until
     for identity, data in (eligible if drain else eligible[:cap]):
-        if blocked_until(datetime.now(timezone.utc)):
+        if blocked_until(clock()):
             break
         generated = False
         try:
@@ -190,18 +195,45 @@ def run(dry_run: bool = False, *, snapshot=None,
                 record = replace(record, caption=verified_caption(record.title, record.caption))
             if rotation is None or rotation.identity != record.identity:
                 raise RuntimeError("Stale rotation board must not publish")
+            from .graphic_numbers import updated_label
+            from .rotation_u8 import render_rotation_8k
+            label = updated_label("news-rotation-planner")
+            numbered_caption = f"{label} • {record.caption}"
             image_path = NEWS_OUTPUT / f"{record.identity.replace(':', '_')}.png"
-            from .rotation_planner import render_rotation_plan
-            from .graphic_numbers import stamp
-            render_rotation_plan(rotation, image_path)
-            stamp(image_path, 'news-rotation-planner')
-            record = replace(record, image=image_path)
-            generated = True
+            saved = _read(ROTATION_IMAGES)
+            frozen = saved.get(identity)
+            if frozen:
+                if not image_path.is_file() or sha256(image_path.read_bytes()).hexdigest() != frozen["image_sha"]:
+                    raise ValueError("Verified rotation image missing or changed; refuse unsafe replay")
+                numbered_caption = frozen["caption"]
+            else:
+                prior = load_journal(RECEIPTS).get(identity, {})
+                if any(prior.get(flag) for flag in (
+                    "delivered", "discord_delivered", "telegram_send_pending", "discord_send_pending"
+                )):
+                    raise ValueError("The original prepared rotation file is required for a retry")
+                NEWS_OUTPUT.mkdir(parents=True, exist_ok=True)
+                with TemporaryDirectory(dir=NEWS_OUTPUT) as work:
+                    target = Path(work) / image_path.name
+                    render_rotation_8k(rotation, target)
+                    with Image.open(target) as im:
+                        if (im.format != "PNG" or im.size != (7680, 4320)
+                                or im.info.get("vortex_graphic_number") != label):
+                            raise ValueError("Verified #13 must be an original 8K PNG")
+                        im.verify()
+                    if target.stat().st_size > 10_000_000 or len(numbered_caption) > 1024:
+                        raise ValueError("The rotation document exceeds the shared delivery limits")
+                    target.replace(image_path)
+                saved[identity] = {"image_sha": sha256(image_path.read_bytes()).hexdigest(),
+                                   "caption": numbered_caption}
+                save_journal(ROTATION_IMAGES, saved)
+                generated = True
+            record = replace(record, caption=numbered_caption, image=image_path, telegram_document=True)
             delivered_at = clock()
             if not rotation_due(delivered_at) or not rotation_research_valid(snapshot, delivered_at, _read(READY)):
                 break  # The window elapsed while rendering; never send late.
             result = publish_shared(record, RECEIPTS, telegram, discord,
-                                    send_discord=discord is not None, now_iso=delivered_at.isoformat())
+                                    send_discord=True, now_iso=delivered_at.isoformat())
         except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
             reason = failure_reason(exc)
             failures.append(f"{identity}: {reason}")
@@ -226,11 +258,11 @@ def run(dry_run: bool = False, *, snapshot=None,
         if audit_rows is not None:
             audit_rows.append({"post_id": identity, "type": "news",
                                "trigger": data.get("queued_at", current_time.isoformat()),
-                               "status": "POSTED" if result.get("delivered") else "RETRY",
+                               "status": "POSTED" if result.get("delivered") and result.get("discord_delivered") else "RETRY",
                                "generated": generated, "attempts": data.get("attempts", 0) + 1,
                                "telegram_message_id": result.get("telegram_message_id"),
                                "timestamp": current_time.isoformat()})
-        if result.get("delivered") and (result.get("discord_delivered") or drain):
+        if result.get("delivered") and result.get("discord_delivered"):
             pending.pop(identity, None)
             save_journal(PENDING, pending)
             summary["sent"] += 1

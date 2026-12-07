@@ -5,12 +5,13 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
+from .mini_league_model import KEY as MINI_LEAGUE
 
 TIMEZONE = ZoneInfo("America/New_York")
 POSITION_WATCH = "form-minutes-targets"
 RETIRED_POSITION_WATCHES = frozenset({"defender-watch", "goalkeeper-striker-watch"})
 # Python weekdays in America/New_York. Keep the established receipt keys.
-PRIMARY_BOARDS = {"elite": (0, 15, 0), "daily_stats": (0, 19, 30), POSITION_WATCH: (1, 7, 0)}
+PRIMARY_BOARDS = {MINI_LEAGUE: (0, 7, 0), "elite": (0, 15, 0), "daily_stats": (0, 19, 30), POSITION_WATCH: (1, 7, 0)}
 WEEKLY_TIMES = {
     **PRIMARY_BOARDS,
     **{slot.key: (slot.weekday, slot.hour, slot.minute) for slot in NOTEBOOK_SLOTS.values()},
@@ -55,7 +56,7 @@ def _check_weekly_window(slot: str, current: datetime) -> str:
 
 def resolve_slot(requested: str, scheduled_cron: str | None, current: datetime) -> str:
     if requested != "auto":
-        if requested == POSITION_WATCH or requested in NOTEBOOK_SLOTS:
+        if requested in (POSITION_WATCH, MINI_LEAGUE) or requested in NOTEBOOK_SLOTS:
             raise ValueError("Position Watch is available through the scheduled due queue only"
                              if requested == POSITION_WATCH else "Notebook boards use the due queue only")
         permitted = set(SLOT_HOURS) | {"preview-midfielders", "preview-team_analysis", "preview-prices", "buy", "preview-buy", "comparison", "preview-comparison", "start_bench", "preview-start_bench", "test", "discover", "preview", "projections", "preview-projections"} | {f"preview-{slot}" for slot in SLOT_HOURS}

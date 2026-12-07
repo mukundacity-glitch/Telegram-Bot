@@ -9,8 +9,8 @@ def test_entire_fixed_week_has_sixty_minute_nominal_spacing_and_recovery_slot():
         now=datetime(2026,11,day,12,tzinfo=ET)
         times=[(slot_start(s,now),s.edition) for s in (*SLOTS,*slots(now)) if eligible_on(s,now)]
         times += [(now.replace(hour=h,minute=m),name) for name,(h,m) in legacy_slots(now).items()]
-        if now.weekday()==4:
-            times.append((now.replace(hour=20,minute=0),'rotation-planner'))
+        if now.weekday()==2:
+            times.append((now.replace(hour=13,minute=0),'rotation-planner'))
         times.sort()
         from vortex.schedule import WEEKLY_TIMES
         weekly = [(t,k) for t,k in times if k in WEEKLY_TIMES]
@@ -30,10 +30,12 @@ def test_research_recovery_windows_keep_real_cutoffs():
     assert not research_window(transfer,now.replace(hour=1,minute=31))
     assert research_window(desk,now.replace(hour=1,minute=43))
     assert research_window(desk,now.replace(hour=4,minute=58))
-    assert rotation_research_due(now.replace(hour=3,minute=13))
-    assert rotation_research_due(now.replace(hour=16,minute=43))
-    assert not rotation_research_due(now.replace(hour=17,minute=0))
-    assert rotation_due(now.replace(hour=20,minute=28))
+    wednesday = now-timedelta(days=2)
+    assert rotation_research_due(wednesday.replace(hour=9,minute=13))
+    assert rotation_research_due(wednesday.replace(hour=9,minute=43))
+    assert not rotation_research_due(wednesday.replace(hour=10,minute=0))
+    assert rotation_due(wednesday.replace(hour=13,minute=28))
+    assert not rotation_due(now.replace(hour=20,minute=28))
     saturday=now+timedelta(days=1)
     assert fdr_phase(saturday.replace(hour=3,minute=13))=='research'
     assert fdr_phase(saturday.replace(hour=15,minute=28))=='research'

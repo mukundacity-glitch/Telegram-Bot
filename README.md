@@ -30,6 +30,7 @@ The existing GitHub Actions heartbeat uses Eastern-time publication windows (DST
 
 | Eastern day | Time | Updated edition |
 |---|---|---|
+| Monday | 7:00 a.m. | #14 Mini-League Edge: Buy vs Hold |
 | Monday | 3:00 p.m. | #1 All Competitions FDR |
 | Monday | 7:30 p.m. | #2 10 FPL Stats of the Week |
 | Tuesday | 7:00 a.m. | #3 Position Watch |
@@ -38,8 +39,9 @@ The existing GitHub Actions heartbeat uses Eastern-time publication windows (DST
 | Tuesday | 6:45 p.m. | #6 Game State |
 | Tuesday | 8:00 p.m. | #7 Opponent Exploit Matrix |
 | Wednesday | 8:00 a.m. | #8 Chip Strategy |
+| Wednesday | 1:00 p.m. | #13 Rotation Planner |
 
-This table tracks the updated editions only; unrelated edition clocks are unchanged. Wednesday's 11 a.m., 1 p.m., 5 p.m. and 9 p.m. slots remain open for new editions. No edition is duplicated to fill empty slots. The shared publishing cooldown can delay a send.
+This table tracks the updated editions only; unrelated edition clocks are unchanged. Wednesday’s 11 a.m., 5 p.m. and 9 p.m. slots remain open for new editions. No edition is duplicated to fill empty slots. The shared publishing cooldown can delay a send.
 
 ## Next-GW recommendations and metric periods
 

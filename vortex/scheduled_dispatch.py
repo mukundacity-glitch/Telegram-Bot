@@ -131,12 +131,11 @@ def exclusive_cutover_jobs(jobs, now, research_due=False):
 
 def dispatch_priority(job, now):
     from .price_prediction_board import PRICE_GRACE
-    from .unified_runner import rotation_due
+    from .unified_runner import rotation_due, rotation_target
     trigger, lane, key, payload = job
     if expiring_job(job, now):
         if lane == 'news' and rotation_due(now):
-            target = now.astimezone(ET).replace(hour=20, minute=0, second=0, microsecond=0)
-            expiry = target + timedelta(minutes=30)
+            expiry = rotation_target(now) + timedelta(minutes=30)
         else:
             expiry = trigger + (PRICE_GRACE if payload.edition == 'price-prediction' else timedelta(minutes=30))
         return (0, expiry, trigger, lane, key)
@@ -526,10 +525,10 @@ def run(now=None, cron=None, snapshot=None):
     if price_status.get('status') in ('waiting', 'research-verified') and price_status.get('trigger'):
         if datetime.fromisoformat(price_status['trigger']) > now:
             upcoming.append({'post':'price-prediction','trigger':price_status['trigger']})
-    if local.weekday() == 4:
-        rotation_at = local.replace(hour=20, minute=0, second=0, microsecond=0)
-        if rotation_at > now:
-            upcoming.append({'post':'rotation-planner','trigger':rotation_at.isoformat()})
+    from .unified_runner import rotation_target
+    rotation_at = rotation_target(now)
+    if rotation_at and rotation_at > now:
+        upcoming.append({'post': 'rotation-planner', 'trigger': rotation_at.isoformat()})
     if not upcoming:
         tomorrow = local + timedelta(days=1)
         upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))

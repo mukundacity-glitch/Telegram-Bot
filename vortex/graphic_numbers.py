@@ -60,6 +60,7 @@ UPDATED_POSTS = (
     "elite", "daily_stats", "form-minutes-targets",
     *(slot.key for slot in NOTEBOOK_EDITIONS),
     "wildcard-pitch", "free-hit-pitch", "migrated-confirmed-price", "price-prediction",
+    "news-rotation-planner", "mini-league-buy-hold",
 )
 
 

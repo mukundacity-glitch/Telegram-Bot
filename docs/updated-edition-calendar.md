@@ -6,9 +6,9 @@ catalogue totals. Legacy publishing identities and historical receipts stay put.
 
 | Day | Five regular edition targets, Eastern |
 | --- | --- |
-| Monday | 15:00 #1 · 16:30 open · 18:45 #9 · 19:30 #2 · 21:00 #10 |
+| Monday | 07:00 #14 Buy vs Hold · 15:00 #1 · 18:45 #9 · 19:30 #2 · 21:00 #10 |
 | Tuesday | 07:00 #3 · 10:00 #4 · 14:00 #5 · 18:45 #6 · 20:00 #7 |
-| Wednesday | 08:00 #8 · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
+| Wednesday | 08:00 #8 · 11:00 open · 13:00 #13 Rotation Planner · 17:00 open · 21:00 open |
 | Thursday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
 
 Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
