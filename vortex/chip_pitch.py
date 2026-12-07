@@ -92,10 +92,19 @@ def work(chip, target, expected=None):
     seconds=selected["end"]-0.12
     visual=ns["vx_visual_from_manifest"](scene,contract,3840,2160)
     try:
-        if chip=="wildcard":
-            image=Image.fromarray(visual.frame(seconds))
-        else:
-            image=visual.draw(seconds,timeline[-1]["end"])
+        # Retain the original production scene, hero preparation and composition; only
+        # transport the paused frame via Remotion Player instead of hosting a video server.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("vortex_original_pitch_still", SOURCE / "still.py")
+        still = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(still)
+        duration = timeline[-1]["end"]
+        props = visual.prepare(None,duration,dict(width=3840,height=2160,fps=24))
+        captured = root / "original-pitch.png"
+        still.capture(visual.project,chip,seconds,props,captured)
+        with Image.open(captured) as frame:
+            frame.load()
+            image=frame.convert("RGB")
         if image.size!=(3840,2160) or image.convert("L").getextrema()[1]-image.convert("L").getextrema()[0]<60:
             raise ValueError("Original pitch image validation failed")
         plan=contract["slide3_plan"]
