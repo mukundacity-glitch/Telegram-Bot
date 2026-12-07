@@ -7,14 +7,14 @@ from vortex.autonomous_schedule import (SLOTS, CATCHUP_CRONS, Slot, catchup_slot
                                         publication_key, slot_start, eligible_on, MAX_ATTEMPTS)
 from test_autonomous_engine import world  # noqa: F401  (shared synthetic FPL snapshot)
 
-EARLY_AFTERNOON = datetime(2026, 11, 9, 18, 40, tzinfo=timezone.utc)   # 13:40 EST
-DAY_LATE = datetime(2026, 11, 10, 2, 10, tzinfo=timezone.utc)   # 21:10 EST
+EARLY_AFTERNOON = datetime(2026, 11, 8, 18, 40, tzinfo=timezone.utc)   # 13:40 EST
+DAY_LATE = datetime(2026, 11, 9, 2, 10, tzinfo=timezone.utc)   # 21:10 EST
 
 
 def test_every_slot_is_inside_the_window_and_unique():
     times = [(s.hour, s.minute) for s in SLOTS]
     assert times == sorted(times)
-    assert times[0] == (11, 30) and times[-1] < (23, 0)
+    assert times[0] == (12, 30) and times[-1] < (23, 0)
     keys = {publication_key(s, EARLY_AFTERNOON, 10, '2026-27') for s in SLOTS}
     assert len(keys) == len(SLOTS)
 
@@ -87,7 +87,7 @@ def test_runner_posts_the_oldest_due_edition_and_keeps_price_baseline(monkeypatc
 
 
 def test_first_catchup_run_posts_the_1330_slot(monkeypatch, world):
-    first_run = datetime(2026, 11, 9, 18, 40, tzinfo=timezone.utc)  # 13:40 EST
+    first_run = datetime(2026, 11, 8, 18, 40, tzinfo=timezone.utc)  # 13:40 EST
     result, _ = _drive(monkeypatch, world, {}, first_run)
     assert result['editions'][0]['edition'] == 'afternoon-rotation'
 
@@ -118,7 +118,7 @@ def test_a_dropped_heartbeat_day_is_not_capped_to_two_posts(monkeypatch, world):
     its own receipt, so no cross-run cap may refuse a due slot.
     """
     s, now, e, feed = world
-    late = datetime(2026, 11, 11, 2, 10, tzinfo=timezone.utc)   # Tuesday 21:10 EST
+    late = datetime(2026, 11, 12, 2, 10, tzinfo=timezone.utc)   # Wednesday 21:10 EST
     due = catchup_slots(late, {}, 10, '2026-27', limit=20)
     assert len(due) > 2, 'fixture must expose more than two due slots'
 

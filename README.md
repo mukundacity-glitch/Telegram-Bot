@@ -26,24 +26,26 @@ metrics display N/A, never FDR substituted as a goal forecast.
 
 ## The schedule
 
-One **existing** GitHub Actions workflow, thirteen Eastern-time publication slots plus thirteen 15-minute-later catch-up checks (DST-aware). No new task or separate automation is created:
+The existing GitHub Actions heartbeat uses Eastern-time publication windows (DST-aware). No separate publisher is created:
 
 | ET | Content | Frequency |
 |---|---|---|
 | 6:00 AM | 1/62 All Competitions Intelligence (fresh FPL-FDR) | Sunday; first safe send after the shared cooldown |
-| **7:00 AM** | **NEW — All 20 teams projected goals & clean-sheet board** | Daily |
+| 7:00 AM | 6/62 FPL Game State | Monday |
 | 8:00 AM | 2/62 10 FPL Stats of the Week | Sunday; fresh official settled statistics only |
 | 9:00 AM | Four next-GW buy candidates (firm or conditional) | Daily |
 | 10:00 AM | 3/62 Position Watch (GK · DEF · MID · FWD) | Sunday; first safe send after the shared cooldown |
 | Dynamic pre-deadline | Premium Press Conference Round-Up (one per gameweek) | Every gameweek |
-| **11:00 AM** | **NEW — Single-team attack, defence & FPL decision desk** | Daily |
+| 11:00 AM | 7/62 Opponent Exploit Matrix | Monday |
 | 12:00 PM | Confirmed official FPL price snapshot differences | Daily |
 | 2:00 PM | Transfer comparison/decision | Daily |
-| **3:00 PM** | **NEW — Positional GK/DEF/MID/FWD transfer suggestions** | Daily |
+| 3:00 PM | 8/62 FPL Chip Strategy | Monday |
 | 4:00 PM | Captaincy showdown | Daily |
-| 5:30 PM | Four players to monitor (11/51) | Daily |
+| 5:00 PM | 4/62 FPL Expected Goals | Sunday |
+| 5:30 PM | Four players to monitor (11/62) | Daily |
 | 6:30 PM | Four next-GW sell candidates (firm or conditional) | Daily |
-| 8:00 PM | Sunday Chance Watch (midfielders and forwards) | Sunday |
+| 8:00 PM | 5/62 FPL Defensive Contributions | Sunday |
+| 8:00 PM | Sunday Chance Watch (midfielders and forwards) | Sunday; after shared cooldown |
 | 8:00 PM | Monday Defence Watch (goalkeepers and defenders) | Monday |
 | 8:00 PM | Open editorial slots | Tuesday–Saturday |
 
@@ -143,13 +145,18 @@ To preview any new template on demand without affecting the once-per-day ledger,
 **Manual normal runs:** explicitly selecting `comparison`, `news`, etc. sends a new post even if one already went out today. **Automatic scheduled runs:** deduplicated by the Eastern calendar date and slot. This avoids silently ignoring the user's manual tests while preventing routine duplicate scheduled posts.
 
 ### Sunday Position Watch (3/62)
-The combined GK, DEF, MID, and FWD report is due Sundays at 10:00 America/New_York. The existing serialized dispatcher honors the 45-minute Telegram cooldown and may post later if another edition recently sent. The former daily Midfielder and Defender watches and Monday Goalkeeper & Striker watch are no longer scheduled. Numbers #4 and #5 are reserved; historical receipts and messages are unchanged.
+The combined GK, DEF, MID, and FWD report is due Sundays at 10:00 America/New_York. The existing serialized dispatcher honors the 45-minute Telegram cooldown and may post later if another edition recently sent. The former daily Midfielder and Defender watches and Monday Goalkeeper & Striker watch are no longer scheduled. Historical receipts and messages are unchanged.
 
-### Weekly Wildcard and Positional Vulnerability (10/51)
-Tuesday 14:30 Eastern: research completed match data and a preliminary Wildcard without publishing. Tuesday 15:30 Eastern: refresh official prices, fixtures and availability, recompute the legal £100m wildcard, and publish one combined landscape board with the full 15-player five-GW fixture matrix and matchup scatterplot. No standalone Wildcard or off-day positional chart. Old records are blocked. The two merged slots are removed from the numbering: 51 active graphics, 1/51–51/51.
+### Five portrait analytics boards (4/62 through 8/62)
+
+The five slots render independently using the approved `FINAL_XG-5_POST` notebook logic and its embedded FPL VORTEX and Premier League branding. GitHub uses original 4320×7680 artwork; Drive is not mounted or modified. Telegram receives the PNG as a document and Discord receives the same PNG. There are no test posts or sends to YouTube or X.
+
+These are due times, not guaranteed send times. The regular 45-minute cooldown, GitHub delays, and protected press windows still apply. When Sunday's 4:30 p.m. board sends, 4/62 can send no earlier than 5:15 p.m.; 5/62 takes the first available 8 p.m. send before ordinary Sunday Chance Watch. If current data cannot be verified, the slot holds; old artwork is never substituted.
+
+The old contents and publication routes for former slots 6–10 are removed. Slots 9 and 10 are reserved; 11 onward retain their numbers. Historical receipts and messages already published to either channel are retained.
 
 ### Monday FPL Intelligence (14/51)
 Monday 19:00 Eastern: research verified defence rates, 20-club shot origins and five preliminary recommendations. Monday 20:00 Eastern: refresh official FPL forecast and availability, revalidate the archive cutoff, generate and deliver one 1080×1920 branded board (subject to shared cooldown and future deadline). Retire the separate Thursday shot-origin and gameweek elite-picks publication routes. The former standalone shot-origin and elite-picks editions are merged into 14/51; the catalogue contains no vacant numbers. Historical receipts are retained. The approved SELL masthead and footer are reused. No public data is fabricated when a source is missing.
 
 ### Active catalogue numbering
-All 51 active editorial editions are numbered 1/51–51/51. The two retired placeholders are removed; stable edition identities, historical receipts and scheduling rules are unchanged. Previously stamped queued artwork has its numbering band replaced without resizing the underlying graphic. Existing historical channel messages are not bulk edited.
+There are 59 active editorial editions across 62 stable numbers. The three retired placeholders (9, 10 and 48) are not dispatched. Previously stamped queued artwork has its numbering band replaced without resizing the underlying graphic. Existing historical channel messages are not bulk edited.

@@ -139,6 +139,8 @@ def build_scouting(slot, snapshot, now, session):
     if not gw:
         raise RequiredInput('No upcoming Fantasy Premier League gameweek')
     local = now.astimezone(ET)
+    if local.weekday() == 0:
+        raise RequiredInput('The former Monday scouting edition has been retired')
     day = (local.weekday() + 1) % 7
     tags = f'#FPL #GW{gw} #PremierLeague #FPLVORTEX'
     extra = {'day': day + 1, 'edition_date': local.date().isoformat(),

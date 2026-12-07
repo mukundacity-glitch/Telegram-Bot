@@ -15,16 +15,10 @@ from vortex.schedule import SLOT_CRONS
 DUE = datetime(2026, 11, 17, 15, 30, tzinfo=ET)
 
 
-def test_standalone_wildcard_is_retired_but_combined_keeps_tuesday_identity():
-    from vortex.autonomous_schedule import VULNERABILITY
-    assert 'wildcard-draft' in RETIRED_EDITIONS
+def test_old_tuesday_wildcard_editions_are_not_scheduled():
+    assert {'wildcard-draft','positional-vulnerability'} <= RETIRED_EDITIONS
     assert 'transfer_suggestions' not in SLOT_CRONS.values()
-    assert WILDCARD not in catchup_slots(DUE, {}, 11, limit=None)
-    assert VULNERABILITY in catchup_slots(DUE, {}, 11, limit=None)
-    key = publication_key(VULNERABILITY, DUE, 11)
-    assert key == publication_key(VULNERABILITY, DUE + timedelta(hours=1), 12)
-    assert VULNERABILITY not in catchup_slots(DUE, {key: {'status': 'delivered'}}, 12, limit=None)
-    assert VULNERABILITY in catchup_slots(DUE+timedelta(weeks=1), {}, 12, limit=None)
+    assert not {'wildcard-draft','positional-vulnerability'} & {s.edition for s in catchup_slots(DUE, {}, 11, limit=None)}
 
 
 def test_wildcard_draft_and_five_gameweek_art(world, tmp_path, monkeypatch):

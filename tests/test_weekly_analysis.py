@@ -5,7 +5,7 @@ from vortex.autonomous_schedule import SERIES, catchup_slots, publication_key, w
 from vortex.odds_model import predicted_probabilities
 
 
-def test_weekday_series_uses_latest_completed_gw_without_changing_receipt_keys():
+def test_weekday_series_retires_day_one_without_changing_other_receipt_keys():
     from vortex.autonomous_schedule import ET, retryable
     state = {}
     start = datetime(2026, 11, 16, 12, 30, tzinfo=ET)  # Monday
@@ -13,18 +13,12 @@ def test_weekday_series_uses_latest_completed_gw_without_changing_receipt_keys()
                            fixtures=[])
     assert weekly_analysis_slot(snap, start-timedelta(seconds=1), state) is None
     assert SERIES not in catchup_slots(start, {}, 11, limit=None)
-    slots = [weekly_analysis_slot(snap, start+timedelta(days=i), state) for i in range(7)]
-    assert [slot.series_day for slot in slots] == list(range(1, 8))
-    keys = [publication_key(slot, start, 11, '2026-27') for slot in slots]
-    assert len(set(keys)) == 7
-    state[keys[0]] = {'status': 'delivered'}
-    next_week = start+timedelta(days=7)
-    repeat = weekly_analysis_slot(snap, next_week, state)
-    assert not retryable(state[publication_key(repeat, next_week, 11, '2026-27')])
-    snap.events.append({'id': 11, 'finished': True, 'deadline_time': '2026-11-21T00:00:00Z'})
-    next_slot = weekly_analysis_slot(snap, next_week, state)
-    assert (next_slot.series_day, next_slot.series_gw) == (1, 11)
-    assert publication_key(next_slot, next_week, 12, '2026-27') not in state
+    assert weekly_analysis_slot(snap, start, state) is None
+    slots = [weekly_analysis_slot(snap, start+timedelta(days=i), state) for i in range(1, 7)]
+    assert [s.series_day for s in slots] == list(range(2, 8))
+    assert [publication_key(s, start, 11, "2026-27") for s in slots] == [
+        f"2026-27:GW10:task2:weekly-analysis:day{i}" for i in range(2, 8)
+    ]
 
 
 def test_migration_finishes_existing_series_before_using_weekdays():
@@ -34,7 +28,8 @@ def test_migration_finishes_existing_series_before_using_weekdays():
     snap = SimpleNamespace(events=[
         {'id': 10, 'finished': True, 'deadline_time': '2026-11-11T00:00:00Z'},
         {'id': 11, 'finished': True, 'deadline_time': '2026-11-21T00:00:00Z'}], fixtures=[])
-    for i in range(7):
+    assert weekly_analysis_slot(snap, start, state) is None
+    for i in range(1, 7):
         now = start + timedelta(days=i)
         slot = weekly_analysis_slot(snap, now, state)
         assert (slot.series_day, slot.series_gw) == (i+1, 10)
@@ -52,7 +47,8 @@ def test_regular_and_dynamic_catalogue_are_disjoint_and_complete():
     assert not set(regular) & set(dynamic)
     assert set(regular) | set(dynamic) == set(ACTIVE_CATALOG)
     assert not (set(regular) | set(dynamic)) & RESERVED_CATALOG
-    assert all(('weekly-analysis' if day == 1 else f'weekly-analysis-{day}') in regular for day in range(1, 8))
+    assert 'weekly-analysis' not in regular
+    assert all(f'weekly-analysis-{day}' in regular for day in range(2, 8))
 
 
 def test_goal_at_final_whistle_turns_a_draw_into_a_win():

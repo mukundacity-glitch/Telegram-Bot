@@ -2,21 +2,16 @@
 from PIL import Image
 import pytest
 from vortex.graphic_numbers import CATALOG, ACTIVE_CATALOG, RESERVED_CATALOG, PRESS_REPORT_KEY, graphic_key, stamp, graphic_label, NUMBERED_CATALOG, NUMBERED_ACTIVE_CATALOG, MIGRATED_REPORT_KEYS, CUTOVER_CATALOG
-from vortex.autonomous_schedule import SLOTS, SPECIAL_EDITIONS
+from vortex.autonomous_schedule import schedule_catalogue
 from vortex.schedule import SLOT_HOURS
 
 def test_active_scheduled_editions_cover_catalog_except_reserved_legacy_number():
-    keys = set(SLOT_HOURS)
-    for slot in SLOTS:
-        for weekday in range(7):
-            for day in range(1, 8) if slot.edition == "weekly-analysis" else (None,):
-                keys.add(graphic_key(slot.edition, weekday, day))
-    keys.update(graphic_key(edition, 0) for edition in SPECIAL_EDITIONS)
-    keys.update((PRESS_REPORT_KEY, "news-rotation-planner", "price-prediction"))
+    regular, dynamic = schedule_catalogue()
+    keys = set((*regular, *dynamic))
     assert None not in keys
     assert len(CATALOG) == len(set(CATALOG)) == 51
     assert len(ACTIVE_CATALOG) == 48
-    assert RESERVED_CATALOG == {'friday-rotation-planner', 'defender-watch', 'goalkeeper-striker-watch'}
+    assert RESERVED_CATALOG == {'friday-rotation-planner', 'scouting-rotation', 'positional-vulnerability'}
     assert keys == set(ACTIVE_CATALOG)
     assert keys.isdisjoint(RESERVED_CATALOG)
     assert keys | RESERVED_CATALOG == set(CATALOG)
@@ -25,8 +20,8 @@ def test_active_scheduled_editions_cover_catalog_except_reserved_legacy_number()
     assert graphic_key('goalkeeper-striker-watch', 0) is None
     assert graphic_key('defender-watch', 0) is None
     assert graphic_label('form-minutes-targets') == '3/62'
-    assert graphic_label('defender-watch') == '4/62'
-    assert graphic_label('goalkeeper-striker-watch') == '5/62'
+    assert graphic_label('notebook-xg') == '4/62'
+    assert graphic_label('notebook-defcon') == '5/62'
     assert CATALOG[12] == PRESS_REPORT_KEY
     assert CATALOG[15] == "price-prediction"
     assert CATALOG[47] == 'friday-rotation-planner' and CATALOG[50] == 'news-rotation-planner'

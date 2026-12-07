@@ -93,11 +93,8 @@ def build_rotation(slot, snapshot, now, evidence, model=None):
     local = now.astimezone(ET)
     day = local.weekday()
     if day == 0:
-        plan = build(replace(slot, edition='availability-transfer-decisions'), snapshot, now, evidence)
-        lines = (f'{len(plan.players)} FPL players assessed across five transfer tiers.',
-                 'See availability, price and five-gameweek fixture runs.',
-                 'Prioritize secure minutes and the next matchup before using a free transfer.')
-    elif day == 1:
+        raise RequiredInput('The former Monday afternoon edition has been retired')
+    if day == 1:
         plan = build(replace(slot, edition='rank-booster'), snapshot, now, evidence)
         lines = tuple(plan.caption.splitlines()[1:4])
     elif day in (2, 5):

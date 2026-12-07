@@ -29,6 +29,7 @@ RETIRED_EDITIONS = {
     "availability-transfer-decisions", "rank-booster", "fixture-targets",
     "confirmed-price-changes", "friday-rotation-planner",
     "start_bench", "squad-surgery", "transfer-market-team-news", "four-midfielders", "captain-differential",
+    "player-radar-comparison", "positional-vulnerability",
     *RETIRED_POSITION_WATCHES,
 }
 
@@ -36,7 +37,6 @@ SERIES = Slot('task2', 'weekly-analysis', 12, 30)
 SERIES_STATE = '_weekly_analysis'
 AFTERNOON = Slot('task2', 'afternoon-rotation', 13, 30)
 SCOUTING = Slot('task2', 'scouting-rotation', 14, 30, display_name='FPL Player Performance Comparisons')
-VULNERABILITY = Slot('task2', 'positional-vulnerability', 15, 30, weekday=1)
 CLOCK_CRON = '0,30 0-3,9-23 * * *'
 WILDCARD = Slot('task2', 'wildcard-draft', 15, 30, weekday=1)
 CHIP_STRATEGY = Slot('task2', 'chip-strategy', 16, 30, weekday=1,
@@ -76,11 +76,9 @@ TOP_100K_OWNERSHIP = Slot('task2', 'top-100k-ownership', 22, 30, weekday=5,
 SATURDAY_BOARDS = (BONUS_MAGNETS, TOP_100K_OWNERSHIP)
 
 SLOTS = (
-    Slot('task1', 'player-radar-comparison', 11, 30),
     SERIES,
     AFTERNOON,
     SCOUTING,
-    VULNERABILITY,
     PASSING_CREATORS,
     BONUS_MAGNETS,
     SHOT_QUALITY,
@@ -116,13 +114,11 @@ def season_id(snapshot, now):
 
 
 def publication_key(slot, now, gw, season=None):
-    if slot.edition == 'player-radar-comparison' and slot.series_gw is not None:
-        return f'{season}:GW{slot.series_gw}:task1:player-radar-comparison'
     if slot.edition == 'price-prediction':
         if not slot.price_update_at:
             raise ValueError('Verified price update timestamp required')
         return f'{season}:GW{gw}:price_changes:price-prediction'
-    if slot.weekday is not None or slot in (AFTERNOON, SCOUTING, VULNERABILITY):
+    if slot.weekday is not None or slot in (AFTERNOON, SCOUTING):
         return f'{now.astimezone(ET).date()}:{slot.task}:{slot.edition}'
     if slot.series_day is not None:
         return f'{season}:GW{slot.series_gw}:{slot.task}:{slot.edition}:day{slot.series_day}'
@@ -142,7 +138,12 @@ def slot_start(slot, now):
 
 
 def eligible_on(slot, now):
-    weekday = now.astimezone(ET).weekday()
+    return valid_weekday(slot, now.astimezone(ET).weekday())
+
+
+def valid_weekday(slot, weekday):
+    if weekday == 0 and slot in (AFTERNOON, SCOUTING):
+        return False  # Only their Monday identities (#8 and #9) were removed.
     return slot.weekday is None or slot.weekday == weekday
 
 
@@ -182,7 +183,7 @@ def catchup_slots(now, state, gw, season=None, limit=3):
     """Slots already due today with remaining attempts, oldest first."""
     return [
         slot for slot in sorted(SLOTS, key=lambda s: (s.hour, s.minute))
-        if slot != SERIES and slot.edition != 'player-radar-comparison' and eligible_on(slot, now) and now >= slot_start(slot, now)
+        if slot != SERIES and eligible_on(slot, now) and now >= slot_start(slot, now)
         and (slot != SATURDAY_FDR_GRID or (fdr_phase(now) == 'post'
              and not state.get(publication_key(slot, now, gw, season), {}).get('identity')))
         and retryable(state.get(publication_key(slot, now, gw, season), {}))
@@ -251,8 +252,9 @@ def weekly_analysis_slot(snapshot, now, state):
     if tracker.get('season') == season:
         elapsed = (today - datetime.fromisoformat(tracker['start']).date()).days
         if 0 <= elapsed < 7:
-            return replace(SERIES, series_gw=tracker['gw'], series_day=elapsed+1)
-    return replace(SERIES, series_gw=latest, series_day=today.weekday()+1)
+            return (replace(SERIES, series_gw=tracker['gw'], series_day=elapsed+1)
+                    if elapsed else None)
+    return replace(SERIES, series_gw=latest, series_day=today.weekday()+1) if today.weekday() else None
 
 
 def schedule_catalogue():
@@ -263,7 +265,7 @@ def schedule_catalogue():
     regular = set(SLOT_HOURS)
     for slot in SLOTS:
         for weekday in range(7):
-            if slot.weekday is not None and weekday != slot.weekday:
+            if not valid_weekday(slot, weekday) or (slot == SERIES and weekday == 0):
                 continue
             day = weekday + 1 if slot == SERIES else None
             regular.add(graphic_key(slot.edition, weekday, day))
@@ -275,67 +277,3 @@ def schedule_catalogue():
             or len(regular) != 40 or len(dynamic) != 8):
         raise ValueError('Scheduled catalogue must cover 40 regular and 8 dynamic identities')
     return tuple(key for key in CATALOG if key in regular), tuple(key for key in CATALOG if key in dynamic)
-
-
-def finalized_radar_slot(snapshot, now, state):
-    """Only the latest officially settled GW, using the existing 11:30 slot."""
-    from dataclasses import replace
-    events = getattr(snapshot, 'events', ())
-    fixtures = getattr(snapshot, 'fixtures', ())
-    finalized = [e['id'] for e in events if type(e.get('id')) is int
-                 and e.get('finished') is True and e.get('data_checked') is True
-                 and any(f.get('event') == e['id'] for f in fixtures)
-                 and all(f.get('finished') is True for f in fixtures if f.get('event') == e['id'])]
-    if not finalized:
-        return None
-    slot = next((s for s in SLOTS if s.edition == 'player-radar-comparison'), None)
-    if slot is None or now < slot_start(slot, now):
-        return None
-    slot = replace(slot, series_gw=max(finalized))
-    key = publication_key(slot, now, snapshot.gameweek(), season_id(snapshot, now))
-    return slot if retryable(state.get(key, {})) else None
-
-
-RADAR_RESEARCH_STATE = '_settled_radar_research'
-
-
-def radar_research_due(now):
-    local = now.astimezone(ET)
-    return ((2, 13) <= (local.hour, local.minute) < (2, 43)
-            or (5, 58) <= (local.hour, local.minute) < (8, 30))
-
-
-def radar_post_due(now):
-    local = now.astimezone(ET)
-    return (11, 30) <= (local.hour, local.minute) < (12, 0)
-
-
-def radar_research_valid(state, slot, snapshot, now):
-    from .research_gap import verified_gap
-    row = state.get(RADAR_RESEARCH_STATE, {})
-    return (radar_post_due(now) and slot.series_gw is not None and row.get('completed_gw') == slot.series_gw
-            and row.get('season') == season_id(snapshot, now)
-            and row.get('date') == now.astimezone(ET).date().isoformat()
-            and verified_gap(row.get('checked_at'), slot_start(slot, now))
-            and verified_gap(row.get('checked_at'), now))
-
-
-def prepare_radar_research(snapshot, now, state, evidence, clock):
-    if not radar_research_due(now):
-        return False
-    post = now.astimezone(ET).replace(hour=11, minute=30, second=0, microsecond=0)
-    slot = finalized_radar_slot(snapshot, post, state)
-    if slot is None or radar_research_valid(state, slot, snapshot, post):
-        return False
-    from .radar_comparison import build_radar
-    plan = build_radar(slot, snapshot, now, evidence)
-    checked = clock()
-    from .research_gap import verified_gap
-    if not verified_gap(checked.isoformat(), post):
-        return False
-    state[RADAR_RESEARCH_STATE] = {
-        'date': now.astimezone(ET).date().isoformat(), 'season': season_id(snapshot, now),
-        'completed_gw': slot.series_gw, 'checked_at': checked.isoformat(),
-        'player_ids': [p['id'] for p in plan.players],
-    }
-    return True

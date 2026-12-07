@@ -3,7 +3,6 @@
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from csv import DictReader
-from dataclasses import replace
 from io import StringIO
 from itertools import groupby
 from math import isfinite
@@ -13,7 +12,7 @@ from .autonomous_schedule import season_id
 from .editorial_inputs import RequiredInput
 from .fpl import latest_completed_gw
 from .odds_model import predicted_probabilities
-from .team_points import ARCHIVE, build_team_points, integral, kickoff
+from .team_points import ARCHIVE, integral, kickoff
 
 
 def archive_url(year, name, gw=None):
@@ -196,13 +195,12 @@ def build_weekly_analysis(slot, snapshot, now, session):
     from .autonomous_content import Plan
 
     through = slot.series_gw or latest_completed_gw(snapshot)
-    day = slot.series_day or 1
+    day = slot.series_day
+    if type(day) is not int or day not in range(2, 8):
+        raise RequiredInput('The former first weekly report has been retired')
     if through is None:
         raise RequiredInput('No completed official gameweek for the analysis series')
     year = int(season_id(snapshot, now).split('-')[0])
-    if day == 1:
-        plan = build_team_points(slot, snapshot, now, session, through=through)
-        return replace(plan, extra={**plan.extra, 'day': day})
     extra = {'through': through, 'day': day, 'layout': 'rank'}
     sources = []
     if day == 5:

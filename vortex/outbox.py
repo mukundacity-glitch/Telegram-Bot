@@ -14,6 +14,7 @@ import re
 from PIL import Image
 
 from .graphic_numbers import graphic_key, stamp
+from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
 from .autonomous_schedule import ET, RETIRED_EDITIONS
 from .schedule import POSITION_WATCH, RETIRED_POSITION_WATCHES
 from .bot import ROOT, STATE, read_state, write_state
@@ -28,26 +29,40 @@ STATUS = STATE / 'chatgpt_outbox_status.json'
 TASKS = {'task1', 'task2', 'three_daily', 'press_news', 'price_changes'}
 
 
+def replaced_notebook_record(record):
+    edition = record.get('edition')
+    if edition in NOTEBOOK_SLOTS or edition in {'player-radar-comparison', 'positional-vulnerability'}:
+        return True
+    extra = (record.get('facts') or {}).get('extra') or {}
+    if edition == 'weekly-analysis' and extra.get('day') not in range(2, 8):
+        return True
+    if edition in ('afternoon-rotation', 'scouting-rotation'):
+        try:
+            when = datetime.fromisoformat(record["publish_at"].replace("Z", "+00:00"))
+            return when.tzinfo is None or when.astimezone(ET).weekday() == 0
+        except (KeyError, ValueError, TypeError, AttributeError):
+            return True
+    return False
+
+
 def retired_record(record):
-    # Reject legacy/custom submissions from the former price_changes task,
-    # regardless of which edition slug an external generator supplied.
-    # Position Watch #3 is delivered only by the frozen Sunday publisher.
-    return (record.get('edition') in {POSITION_WATCH, 'striker-watch'}
-            or (record.get('edition') == 'positional-vulnerability' and
-                not (record.get('facts') or {}).get('extra', {}).get('combined_wildcard'))
-            or (record.get('edition') == 'monday-defence-watch' and
-                not (record.get('facts') or {}).get('extra', {}).get('combined_monday'))
-            or record.get('edition') in RETIRED_EDITIONS
-            or (record.get('task') == 'price_changes' and record.get('edition') != 'price-prediction'))
+    edition = record.get('edition')
+    extra = (record.get('facts') or {}).get('extra') or {}
+    return (
+        replaced_notebook_record(record) or edition in RETIRED_EDITIONS
+        or edition in {POSITION_WATCH, 'striker-watch'}
+        or (edition == 'monday-defence-watch' and not extra.get('combined_monday'))
+        or (record.get('task') == 'price_changes' and edition != 'price-prediction')
+    )
 
 
 def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview=False):
     now = now or datetime.now(timezone.utc)
     if record.get('task') not in TASKS or not re.fullmatch(r'[a-z0-9-]+', str(record.get('edition', ''))):
         raise ValueError('Unrecognized task or edition')
-    if (record.get('edition') in {POSITION_WATCH, 'confirmed-price-changes'} | RETIRED_POSITION_WATCHES
+    if (replaced_notebook_record(record) or record.get('edition') in {POSITION_WATCH, 'confirmed-price-changes'} | RETIRED_POSITION_WATCHES
             or (record.get('task') == 'price_changes' and record.get('edition') != 'price-prediction')):
-        raise ValueError('Retired edition cannot publish')
+        raise ValueError('Retired edition cannot publish through the outbox')
     destination = record.get('delivery')
     if destination is not None and (destination != 'discord-only' or record.get('task') != 'press_news'):
         raise ValueError('Discord-only delivery is scoped to explicitly reviewed press news')
@@ -107,7 +122,7 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
         if allow_outside_window or record.get('task') != 'task2':
             raise ValueError('Daily cutover cannot bypass the scheduled window')
         daily_identity = validate_daily(record, now, publish_at)
-    if record.get('edition') in ('player-radar-comparison', 'saturday-fdr-grid') and not preview:
+    if record.get('edition') == 'saturday-fdr-grid' and not preview:
         from .research_gap import verify_settled_or_weekly_record
         if allow_outside_window:
             raise ValueError('Research-gated edition cannot bypass publication window')
@@ -128,13 +143,6 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
         raise ValueError('Discord-only press news requires one graphic and five caption lines with four hashtags')
     if record.get('edition') == 'four-midfielders' and len(images) != 1:
         raise ValueError('Four midfielders require ONE combined graphic and ONE caption')
-    if record.get('edition') == 'positional-vulnerability':
-        from .weekly_wildcard_vulnerability import publication_due
-        if (len(images) != 1 or not (record.get('facts') or {}).get('extra', {}).get('combined_wildcard')
-                or (not preview and (allow_outside_window or not publication_due(now)
-                or not publication_due(publish_at)
-                or publish_at.astimezone(ET).date() != now.astimezone(ET).date()))):
-            raise ValueError('Combined Wildcard requires one Tuesday graphic at or after 15:30 ET')
     if record.get('edition') == 'monday-defence-watch':
         from .monday_intelligence import publication_due
         if (len(images) != 1 or not (record.get('facts') or {}).get('extra', {}).get('combined_monday')
@@ -176,7 +184,7 @@ def queued_files(now):
         try:
             row = json.loads(file.read_text())
             from .daily_cutover import KINDS
-            if retired_record(row) or row.get('edition') in ('price-prediction', 'player-radar-comparison', 'saturday-fdr-grid') or row.get('edition') in KINDS:
+            if retired_record(row) or row.get('edition') in ('price-prediction', 'saturday-fdr-grid') or row.get('edition') in KINDS:
                 continue
             due = datetime.fromisoformat(row['publish_at'].replace('Z', '+00:00'))
             if due.tzinfo and due <= now:

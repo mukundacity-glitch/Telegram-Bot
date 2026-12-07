@@ -4,14 +4,14 @@ from shutil import copyfile
 from PIL import Image, ImageDraw, ImageFont
 from PIL.PngImagePlugin import PngInfo
 
-from .schedule import RETIRED_POSITION_WATCHES
+from .notebook_slots import SLOTS as NOTEBOOK_EDITIONS
 
 PRESS_REPORT_KEY = 'verified-press-availability'  # stable edition identity
 
 CATALOG = (
-    'elite', 'daily_stats', 'form-minutes-targets', 'defender-watch',
-    'goalkeeper-striker-watch', 'player-radar-comparison', 'weekly-analysis',
-    'afternoon-rotation', 'scouting-rotation', 'positional-vulnerability',
+    'elite', 'daily_stats', 'form-minutes-targets',
+    *(slot.key for slot in NOTEBOOK_EDITIONS),
+    'scouting-rotation', 'positional-vulnerability',
     'review', 'sell', PRESS_REPORT_KEY, 'monday-defence-watch',
     'vortex-captain', 'price-prediction', 'chip-strategy',
     'passing-creators', 'bonus-magnets', 'top-100k-ownership', 'assists-vs-shot-quality',
@@ -26,9 +26,9 @@ CATALOG = (
 )
 
 
-# Preserve historical numbers. #4 and #5 were consolidated into #3; #48
-# was replaced by the weekly four-club news route. None are dispatched.
-RESERVED_CATALOG = RETIRED_POSITION_WATCHES | {'friday-rotation-planner'}
+# #4 and #5 now start the five notebook boards. Old #9 and #10 are
+# retired without moving any number from #11 onward.
+RESERVED_CATALOG = frozenset({'scouting-rotation', 'positional-vulnerability', 'friday-rotation-planner'})
 ACTIVE_CATALOG = tuple(key for key in CATALOG if key not in RESERVED_CATALOG)
 
 # Keep all historical positions (including the retired #48) immutable.

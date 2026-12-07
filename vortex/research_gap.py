@@ -16,18 +16,13 @@ def verified_gap(checked_at, post_at):
 
 def verify_settled_or_weekly_record(record, now, publish_at):
     """Final outbox gate: no direct/manual/late replay of research-gated slots."""
-    from .autonomous_schedule import ET, radar_post_due, fdr_phase, slot_start, SATURDAY_FDR_GRID
+    from .autonomous_schedule import ET, fdr_phase, slot_start, SATURDAY_FDR_GRID
     edition = record["edition"]
     facts = record.get("facts") or {}
     proof = facts.get("research") or {}
     local = publish_at.astimezone(ET)
     same_day = now.astimezone(ET).date() == local.date()
-    if edition == "player-radar-comparison":
-        target = local.replace(hour=11, minute=30, second=0, microsecond=0)
-        completed = (facts.get("extra") or {}).get("completed_gw")
-        valid = radar_post_due(now) and radar_post_due(publish_at) and type(completed) is int and completed == proof.get("completed_gw")
-        identity = f"chatgpt:{record['season']}:GW{completed}:task1:player-radar-comparison"
-    elif edition == "saturday-fdr-grid":
+    if edition == "saturday-fdr-grid":
         target = slot_start(SATURDAY_FDR_GRID, publish_at)
         valid = (fdr_phase(now) == "post" and fdr_phase(publish_at) == "post"
                  and proof.get("verified") is True and proof.get("gw") == record["gameweek"])

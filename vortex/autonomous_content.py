@@ -157,9 +157,6 @@ def build(slot, snapshot, now, evidence=None, model=None, prices=None, research=
     if name == 'chance-creators':
         from .chance_creators import build_chance_creators
         return build_chance_creators(slot, snapshot, now, e.session)
-    if name == 'positional-vulnerability':
-        from .weekly_wildcard_vulnerability import build_combined
-        return build_combined(slot, snapshot, now, e)
     if name == 'chip-strategy':
         from .chip_strategy import build_chip_strategy
         return build_chip_strategy(slot, snapshot, now, e.session)
@@ -187,9 +184,6 @@ def build(slot, snapshot, now, evidence=None, model=None, prices=None, research=
     if name == 'weekly-analysis':
         from .weekly_analysis import build_weekly_analysis
         return build_weekly_analysis(slot, snapshot, now, e.session)
-    if name == 'player-radar-comparison':
-        from .radar_comparison import build_radar
-        return build_radar(slot, snapshot, now, e)
     if name == 'availability-transfer-decisions':
         from .availability_board import select, TIERS, ACTIONS
         selected, tiers, meta = select(snapshot, now, e, session=e.session)
