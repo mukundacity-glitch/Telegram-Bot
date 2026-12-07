@@ -64,6 +64,7 @@ UPDATED_POSTS = (
     "wed-fixture-guide", "wed-most-sold", "wed-team-desk",
     "thu-ball-box", "thu-bonus", "thu-goalkeepers",
     "thu-injuries", "thu-transfer-decisions", "fri-season-against", "fri-fh-spotlight",
+    "fri-transfer-radar", "fri-fixture-run",  # #25 reserved; #26 Fixture Watch
 )
 
 

@@ -4,8 +4,8 @@ from datetime import date
 from zoneinfo import ZoneInfo
 
 ET=ZoneInfo("America/New_York")
-FRIDAY_SLOTS={"fri-season-against":(4,8,0),"fri-fh-spotlight":(4,11,0)}
-FRIDAY_MODULES={"fri-season-against":"fri_season_against","fri-fh-spotlight":"fri_fh15"}
+FRIDAY_SLOTS={"fri-season-against":(4,8,0),"fri-fh-spotlight":(4,11,0),"fri-fixture-run":(4,17,0)}
+FRIDAY_MODULES={"fri-season-against":"fri_season_against","fri-fh-spotlight":"fri_fh15","fri-fixture-run":"fri_fixture_run"}
 GW15_SPOTLIGHT_DATE=date(2026,12,11)
 
 
