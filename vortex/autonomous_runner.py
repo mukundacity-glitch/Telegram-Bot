@@ -11,12 +11,12 @@ import json,os
 from PIL import Image
 from .bot import ROOT,STATE,read_state,write_state
 from .fpl import collect_snapshot,price_snapshot,upcoming_deadline
-from .autonomous_schedule import CHIP_STRATEGY, PASSING_CREATORS, SATURDAY_BOARDS, EVENING_WATCH_SLOTS, VULNERABILITY, SHOT_QUALITY, WILDCARD, SERIES, WINDOW_CLOSE, RETIRED_EDITIONS,SLOTS,NEWS_CRONS,SPECIAL_CRONS,CATCHUP_CRONS,SPECIAL_EDITIONS,Slot,due_specials,catchup_slots,slot_for,publication_key,season_id,ET
+from .autonomous_schedule import CHIP_STRATEGY, PASSING_CREATORS, SATURDAY_BOARDS, EVENING_WATCH_SLOTS, VULNERABILITY, SHOT_QUALITY, WILDCARD, SERIES, RETIRED_EDITIONS,SLOTS,NEWS_CRONS,SPECIAL_CRONS,CATCHUP_CRONS,SPECIAL_EDITIONS,Slot,due_specials,catchup_slots,slot_for,publication_key,season_id,ET
 from .autonomous_content import build,Evidence
 from .autonomous_render import render
 from .graphic_numbers import CUTOVER_CATALOG, graphic_key, stamp
 from .editorial_inputs import RequiredInput,NoUpdate
-from .publishing_window import OPEN_MINUTE, allowed
+from .publishing_window import OPEN_MINUTE, allowed, window_end
 from .outbox import validate,run as publish_outbox,RECEIPTS,STATUS
 from .telegram_spacing import DeliveryDeferred
 from .queue_retry import dated_caption, failure_reason, retry_source, verified_caption
@@ -78,11 +78,9 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
             image.verify()
     weekly = slot.edition == 'weekly-analysis'
     editorial_after_deadline = weekly or slot in SATURDAY_BOARDS or slot in EVENING_WATCH_SLOTS
-    deadline = ((now.astimezone(ET) + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-                if editorial_after_deadline else upcoming_deadline(snapshot))
+    deadline = window_end(now) if editorial_after_deadline else upcoming_deadline(snapshot)
     if (slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS) and deadline is not None:
-        close = datetime.combine(day, datetime.min.time(), tzinfo=ET)
-        deadline = min(deadline, close.replace(hour=WINDOW_CLOSE[0], minute=WINDOW_CLOSE[1]))
+        deadline = min(deadline, window_end(now))
     if plan.kind == 'monday_intelligence':
         deadline = min(deadline, upcoming_deadline(snapshot)) if upcoming_deadline(snapshot) else None
     if plan.kind == 'price_prediction':

@@ -8,7 +8,7 @@ from test_extra_posts import sample
 def test_daily_exact_windows_and_four_hour_research():
     post = datetime(2026,11,27,5,30,tzinfo=ET)
     slot, desk = slots(post)
-    assert post_window(slot, post) and not post_window(slot, post+timedelta(minutes=15))
+    assert post_window(slot, post) and not post_window(slot, post+timedelta(minutes=30))
     assert research_window(slot, post-timedelta(hours=4,minutes=1))
     row = {"edition":slot.edition,"season":"2026-27","gw":12,"date":post.date().isoformat(),
            "checked_at":(post-timedelta(hours=4,minutes=1)).isoformat(),
@@ -19,7 +19,7 @@ def test_daily_exact_windows_and_four_hour_research():
     assert not proof_valid(slot,row,"2026-27",12,post)
     assert (desk.hour,desk.minute)==(22,0)
     saturday = slots(post+timedelta(days=1))[1]
-    assert (saturday.hour,saturday.minute)==(10,30)
+    assert (saturday.hour,saturday.minute)==(15,30)
     assert day_key(slot,post)==day_key(slot,post+timedelta(minutes=5))
 
 def test_dedup_reserves_pending_and_confirmed_facts(tmp_path):
@@ -48,7 +48,7 @@ def test_final_outbox_weekly_and_radar_gate_rejects_short_gap_and_late_delivery(
     item = {"edition":"saturday-fdr-grid","season":"2026-27","gameweek":12,"facts":{"research":row}}
     assert "2026-W48" in verify_settled_or_weekly_record(item,post,post)
     with pytest.raises(ValueError, match="three-hour"):
-        verify_settled_or_weekly_record(item,post+timedelta(minutes=15),post)
+        verify_settled_or_weekly_record(item,post+timedelta(minutes=30),post)
     row["checked_at"]=(post-timedelta(minutes=179)).isoformat()
     with pytest.raises(ValueError, match="three-hour"):
         verify_settled_or_weekly_record(item,post,post)

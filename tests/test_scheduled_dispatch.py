@@ -7,7 +7,7 @@ from vortex import scheduled_dispatch as dispatcher
 from vortex.autonomous_schedule import CLOCK_CRON
 
 OPEN = datetime(2026, 11, 10, 18, 0, tzinfo=timezone.utc)   # 13:00 EST
-CLOSED = datetime(2026, 11, 10, 8, 0, tzinfo=timezone.utc) # 03:00 EST
+CLOSED = datetime(2026, 11, 10, 9, 5, tzinfo=timezone.utc)  # 04:05 EST
 
 def test_heartbeat_covers_all_utc_hours_with_eastern_runtime_guard():
     workflow = (Path(__file__).resolve().parents[1] /
@@ -32,45 +32,38 @@ def _eastern_ticks(local_day):
     first = datetime.combine(local_day, datetime.min.time(), dispatcher.ET).astimezone(timezone.utc)
     ticks = ((first + timedelta(hours=hour, minutes=minute)).astimezone(dispatcher.ET)
              for hour in range(25) for minute in minutes)
-    return sorted(tick for tick in ticks if tick.date() == local_day)
+    return sorted((tick for tick in ticks if tick.date() == local_day), key=lambda t: t.astimezone(timezone.utc))
 
 
 def test_heartbeat_covers_every_eastern_editorial_day_including_dst_days():
-    """Both DST regimes must reach 05:30-23:00 with no long blackout."""
+    """Every real quarter-hour tick is accepted except in the quiet hour."""
     from datetime import date, timedelta
-    # 2026-03-08 spring forward, 2026-11-01 fall back, plus plain summer/winter days.
-    for local_day in (date(2026, 3, 8), date(2026, 11, 1),
-                      date(2026, 7, 15), date(2026, 11, 11)):
-        ticks = [t for t in _eastern_ticks(local_day)
-                 if (5, 30) <= (t.hour, t.minute) < (23, 0)]
-        assert (ticks[0].hour, ticks[0].minute) == (5, 43)
-        assert (ticks[-1].hour, ticks[-1].minute) == (22, 58)
-        # The Eastern guard admits exactly 70 polls at quarter-hour intervals.
-        assert len(ticks) == 70
-        assert all((right - left) == timedelta(minutes=15)
-                   for left, right in zip(ticks, ticks[1:]))
-        # Each tick is inside the publishing window the dispatcher enforces.
-        assert all(dispatcher.allowed(tick) for tick in ticks)
-        # The dispatcher must actually accept the first and last tick.
-        assert dispatcher.allowed(ticks[0])
-        assert dispatcher.allowed(ticks[-1])
+    for local_day, count in ((date(2026, 3, 8), 88), (date(2026, 11, 1), 96),
+                             (date(2026, 7, 15), 92), (date(2026, 11, 11), 92)):
+        ticks = _eastern_ticks(local_day)
+        accepted = [t for t in ticks if dispatcher.allowed(t)]
+        rejected = [(t.hour, t.minute) for t in ticks if not dispatcher.allowed(t)]
+        assert rejected == [(4, 13), (4, 28), (4, 43), (4, 58)]
+        assert len(accepted) == count
+        assert (accepted[0].hour, accepted[0].minute) == (0, 13)
+        assert (accepted[-1].hour, accepted[-1].minute) == (23, 58)
+        utc = [t.astimezone(timezone.utc) for t in accepted]
+        assert all((right - left) in (timedelta(minutes=15), timedelta(minutes=75))
+                   for left, right in zip(utc, utc[1:]))
 
 
-def test_posting_window_is_0530_to_2300_new_york_across_dst():
-    from zoneinfo import ZoneInfo
-    eastern = ZoneInfo("America/New_York")
-
-    def at(month, day, hour, minute):
-        return datetime(2026, month, day, hour, minute, tzinfo=eastern)
-
-    for when in (at(11, 12, 5, 29), at(11, 12, 23, 0), at(7, 15, 4, 59)):
-        assert not dispatcher.allowed(when)
-    for when in (at(11, 12, 5, 30), at(11, 12, 22, 59), at(7, 15, 5, 30),
-                 at(3, 8, 6, 0), at(11, 1, 22, 59)):
-        assert dispatcher.allowed(when)
-    # 21:30 EDT and 21:30 EST are different UTC instants but both must publish.
-    assert dispatcher.allowed(datetime(2026, 7, 15, 1, 30, tzinfo=timezone.utc))
-    assert dispatcher.allowed(datetime(2026, 11, 12, 2, 30, tzinfo=timezone.utc))
+def test_posting_window_overnight_across_dst():
+    from vortex.publishing_window import publishing_date, window_end
+    for month, day in ((11, 12), (7, 15), (3, 8), (11, 1)):
+        close = datetime(2026, month, day, 4, tzinfo=dispatcher.ET)
+        assert dispatcher.allowed(close.replace(hour=3, minute=59))
+        assert not dispatcher.allowed(close)
+        assert not dispatcher.allowed(close.replace(minute=59))
+        assert dispatcher.allowed(close.replace(hour=5))
+        assert dispatcher.allowed(close.replace(hour=23, minute=59))
+        assert window_end(close.replace(hour=3)) == close
+        assert publishing_date(close.replace(hour=3)) != close.date()
+        assert publishing_date(close.replace(hour=5)) == close.date()
 
 def test_off_hours_does_not_attempt_any_delivery(monkeypatch):
     monkeypatch.setattr(dispatcher, 'collect_snapshot',
@@ -200,9 +193,9 @@ def test_followup_wait_obeys_cooldown_and_publishing_window():
     cooldown = datetime(2026, 11, 17, 3, 15, tzinfo=timezone.utc)
     assert dispatcher.followup_wait(latest, now, now, cooldown) == 2701
     assert dispatcher.followup_wait(latest, now, cooldown) == 0
-    closed = datetime(2026, 11, 17, 4, 0, tzinfo=timezone.utc)
+    closed = datetime(2026, 11, 17, 9, 0, tzinfo=timezone.utc)
     assert dispatcher.followup_wait(latest, now, now, closed) == 0
-    assert dispatcher.followup_wait({}, datetime(2026, 11, 17, 10, tzinfo=timezone.utc), now) == 1801
+    assert dispatcher.followup_wait({}, datetime(2026, 11, 17, 9, 30, tzinfo=timezone.utc), now) == 1801
 
 
 def test_fixed_times_leave_telegram_spacing_on_each_weekday():
@@ -270,3 +263,29 @@ def test_press_priority_survives_ownership_journal_failure(monkeypatch):
     monkeypatch.setattr(dispatcher, 'read_state', unavailable)
     monkeypatch.setattr(dispatcher, 'run', lambda **kwargs: pytest.fail('Press already claimed this pass'))
     assert dispatcher.main() == 1
+
+def test_followup_continues_past_midnight_but_not_past_four():
+    now = datetime(2026, 11, 17, 23, 45, tzinfo=dispatcher.ET)
+    target = datetime(2026, 11, 18, 0, 15, tzinfo=dispatcher.ET)
+    report = {"at": now.isoformat(), "next_due": {"trigger": target.isoformat()}}
+    assert dispatcher.followup_wait(report, now, now) == 1801
+    closing = target.replace(hour=3, minute=50)
+    report = {"at": closing.isoformat(), "next_due": {"trigger": closing.replace(hour=4, minute=0).isoformat()}}
+    assert dispatcher.followup_wait(report, closing, closing) == 0
+
+def test_transport_rechecks_window_after_rate_limit_sleep(monkeypatch):
+    from types import SimpleNamespace
+    from vortex import telegram, publishing_window
+    calls = []
+    checks = iter([True, False])
+    monkeypatch.setenv("FPL_PUBLISH_WINDOW_ENFORCED", "true")
+    monkeypatch.setattr(publishing_window, "allowed", lambda *_: next(checks))
+    monkeypatch.setattr(telegram.time, "sleep", lambda *_: None)
+    def rate_limit(*args, **kwargs):
+        calls.append("attempt")
+        return SimpleNamespace(status_code=429, json=lambda:{"parameters":{"retry_after":1}})
+    monkeypatch.setattr(telegram.requests, "post", rate_limit)
+    with pytest.raises(publishing_window.QuietHour) as reject:
+        telegram.TelegramClient(token="offline-stub", chat_id="offline-stub")._request("sendPhoto", {})
+    assert reject.value.confirmed_rejection
+    assert calls == ["attempt"]

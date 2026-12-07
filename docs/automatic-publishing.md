@@ -2,31 +2,19 @@
 
 ## Automatic schedule
 
-The GitHub Actions workflow `.github/workflows/telegram-daily.yml` publishes with no
-human intervention. The heartbeat is scheduled **in Eastern time**, not in a
-hand-converted UTC offset:
+The Telegram workflow has a 24-hour heartbeat at :13, :28, :43, and :58
+plus exact checks for fixed editions. Its runtime guard uses
+`America/New_York` and allows delivery from **05:00 through 03:59 the next
+morning**. No Telegram send or press edit is started during 04:00–05:00 ET.
+Advance research may continue during the quiet hour.
 
-```yaml
-schedule:
-  - cron: '43 5-22 * * *'
-    timezone: "America/New_York"
-  - cron: '13 6-22 * * *'
-    timezone: "America/New_York"
-```
+Monday Goalkeeper/Striker Watch and Saturday Team Decision Desk now run at
+15:30 ET. Wednesday Passing Creators and Saturday Bonus Magnets run at 16:30 ET.
+The nominal standing schedule leaves at least 60 minutes between slots,
+with an enforced 45-minute Telegram cooldown between new sends. The numbered
+editions keep their permanent IDs. Weekly, gameweek, price and press criteria
+and source deadlines still apply.
 
-`timezone` is an IANA zone, so GitHub's scheduler applies EST/EDT through the tz
-database. The cron fields are therefore plain Eastern wall-clock hours: 18 `:43`
-ticks (05:43–22:43) plus 17 `:13` ticks (06:13–22:13) = 35 ticks/day with a
-30-minute maximum gap. No tick fires below the 05:30 opening or after 23:00.
-
-A previous revision declared the heartbeat list in UTC
-(`43 9-23,0-2 * * *` / `13 10-23,0-2 * * *`). Because a fixed UTC pair cannot
-track DST, that schedule drifted by an hour at each transition and left the
-first and last parts of the Eastern day uncovered.
-
-The publisher enforces 05:30–23:00 America/New_York at **actual execution time**
-via `zoneinfo` in `vortex/publishing_window.py`, so a late or delayed run can
-never post outside the approved day.
 GitHub scheduled runs are best-effort and may arrive late or be dropped. Missing a
 specific cron occurrence is recovered at the next run using the current local time,
 eligible edition slots, confirmed FPL evidence, and existing delivery receipts.
@@ -80,7 +68,7 @@ reconciled by an operator. Do not manually clear this flag just to turn a run
 green; first verify whether Telegram accepted the original photo. A deliberate
 repost must use fresh verified evidence and a new identity.
 
-The `schedule` triggers, 05:30–23:00 ET guard, active graphics, and
+The `schedule` triggers, 05:00–04:00 next-day ET guard, active graphics, and
 Telegram/Discord destinations are unchanged. Run pull-request tests for a
 zero-publish dry check before merging.
 

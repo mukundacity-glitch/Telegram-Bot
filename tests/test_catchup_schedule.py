@@ -1,4 +1,4 @@
-"""05:30–23:00 ET time-based catch-up: a late, cancelled or dropped run loses nothing."""
+"""05:00–04:00 ET time-based catch-up: a late, cancelled or dropped run loses nothing."""
 from datetime import datetime, timezone
 import pytest
 
@@ -20,7 +20,7 @@ def test_every_slot_is_inside_the_window_and_unique():
 
 
 def test_catchup_crons_cover_the_window_without_leaving_it():
-    assert '40 5 * * *' in CATCHUP_CRONS and '10 5 * * *' not in CATCHUP_CRONS
+    assert '40 5 * * *' in CATCHUP_CRONS and '10 5 * * *' in CATCHUP_CRONS
     assert '40 22 * * *' in CATCHUP_CRONS and '10 23 * * *' not in CATCHUP_CRONS
 
 
@@ -33,13 +33,13 @@ def test_nothing_due_before_first_slot_and_oldest_first_after():
 
 
 def test_closed_and_exhausted_slots_are_skipped_but_held_ones_retry():
-    first, second, third = sorted(SLOTS, key=lambda s: (s.hour, s.minute))[:3]
+    first, second, third = sorted((s for s in SLOTS if s.edition not in ('player-radar-comparison', 'weekly-analysis')), key=lambda s: (s.hour, s.minute))[:3]
     state = {
         publication_key(first, DAY_NOON, 10, '2026-27'): {'status': 'delivered'},
         publication_key(second, DAY_NOON, 10, '2026-27'): {'status': 'held', 'attempts': MAX_ATTEMPTS},
         publication_key(third, DAY_NOON, 10, '2026-27'): {'status': 'held', 'attempts': 1},
     }
-    due = catchup_slots(DAY_NOON, state, 10, '2026-27', limit=99)
+    due = catchup_slots(DAY_LATE, state, 10, '2026-27', limit=99)
     assert first not in due and second not in due and third in due
 
 
@@ -101,9 +101,9 @@ def test_manual_run_posts_only_an_already_due_edition(monkeypatch, world):
     assert result['editions'][0]['edition'] == 'form-minutes-targets'
 
 
-def test_runs_outside_0530_2300_are_deferred_with_the_real_window():
-    for when in (datetime(2026, 11, 9, 10, 29, tzinfo=timezone.utc),   # 05:29 EST
-                 datetime(2026, 11, 10, 4, 0, tzinfo=timezone.utc)):   # 23:00 EST
+def test_runs_in_quiet_hour_are_deferred_with_the_real_window():
+    for when in (datetime(2026, 11, 9, 9, 59, tzinfo=timezone.utc),    # 04:59 EST
+                 datetime(2026, 11, 10, 9, 0, tzinfo=timezone.utc)):   # 04:00 EST
         assert runner.run(cron='10 12 * * *', now=when)['status'] == 'deferred-outside-window'
 
 

@@ -2,9 +2,9 @@
 
 The window is always resolved in America/New_York through ``zoneinfo`` so that
 EST/EDT transitions are handled by the tz database rather than by a fixed UTC
-offset. The approved publishing day is 05:30 inclusive to 23:00 exclusive.
+offset. A publishing day starts at 05:00 and ends at 04:00 the next morning.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 import os
 from contextvars import ContextVar
@@ -25,16 +25,33 @@ def is_press_delivery():
 
 
 ZONE = ZoneInfo('America/New_York')
-OPEN_MINUTE = 5 * 60 + 30   # 05:30 ET inclusive
-CLOSE_MINUTE = 23 * 60      # 23:00 ET exclusive
-WINDOW_LABEL = '05:30–23:00 America/New_York'
+OPEN_MINUTE = 5 * 60      # 05:00 ET inclusive
+CLOSE_MINUTE = 4 * 60     # 04:00 ET exclusive
+WINDOW_LABEL = '05:00–04:00 next day America/New_York'
 
 
 def allowed(now=None):
     local = (now or datetime.now(timezone.utc)).astimezone(ZONE)
-    return OPEN_MINUTE <= local.hour * 60 + local.minute < CLOSE_MINUTE
+    minute = local.hour * 60 + local.minute
+    return minute >= OPEN_MINUTE or minute < CLOSE_MINUTE
+
+
+def publishing_date(now):
+    """The publishing day started yesterday if it is before 05:00 ET."""
+    local = now.astimezone(ZONE)
+    return local.date() - timedelta(days=local.hour * 60 + local.minute < OPEN_MINUTE)
+
+
+def window_end(now):
+    day = publishing_date(now) + timedelta(days=1)
+    return datetime(day.year, day.month, day.day, 4, tzinfo=ZONE)
+
+
+class QuietHour(RuntimeError):
+    # Known unsent: do not strand a pre-send receipt in an uncertain state.
+    confirmed_rejection = True
 
 
 def assert_allowed(now=None):
-    if os.getenv('FPL_PUBLISH_WINDOW_ENFORCED', 'false').lower() == 'true' and not allowed(now) and not is_press_delivery():
-        raise RuntimeError(f'Outside {WINDOW_LABEL}; retain pending edition for next window')
+    if os.getenv('FPL_PUBLISH_WINDOW_ENFORCED', 'false').lower() == 'true' and not allowed(now):
+        raise QuietHour(f'Outside {WINDOW_LABEL}; retain pending edition for next window')

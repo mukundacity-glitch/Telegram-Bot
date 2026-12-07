@@ -5,6 +5,7 @@ on:
       - fix/weekly-research-catchup
       - fix/price-research-schedule-recovery
       - fix/migrated-report-activation
+      - fix/nonpress-schedule-spacing
   pull_request:
     branches: [main]
     paths:

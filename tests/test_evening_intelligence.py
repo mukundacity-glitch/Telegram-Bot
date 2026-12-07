@@ -172,7 +172,7 @@ def test_fdr_weekly_phase_and_existing_receipt_guard():
     post = research.replace(hour=20, minute=0)
     assert fdr_phase(research) == 'research'
     assert fdr_phase(post) == 'post'
-    assert fdr_phase(post + timedelta(minutes=15)) is None
+    assert fdr_phase(post + timedelta(minutes=30)) is None
     assert fdr_phase(post + timedelta(days=1)) is None
     assert not fdr_research_valid({}, snap, post)
     state = {FDR_RESEARCH_STATE: {'date': post.date().isoformat(),
@@ -185,7 +185,7 @@ def test_fdr_weekly_phase_and_existing_receipt_guard():
     key = publication_key(SATURDAY_FDR_GRID, post, snap.gameweek())
     state[key] = {'status': 'generated', 'identity': 'pending-acceptance'}
     assert SATURDAY_FDR_GRID not in catchup_slots(post, state, snap.gameweek(), limit=None)
-    assert SATURDAY_FDR_GRID not in catchup_slots(post + timedelta(minutes=15), {}, snap.gameweek(), limit=None)
+    assert SATURDAY_FDR_GRID not in catchup_slots(post + timedelta(minutes=30), {}, snap.gameweek(), limit=None)
 
 
 def test_fdr_double_counts_each_fixture_and_blank_is_not_zero():

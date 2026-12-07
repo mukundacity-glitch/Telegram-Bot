@@ -38,11 +38,13 @@ def test_exclusive_publication_preserves_other_due_jobs():
     legacy = (post, 'legacy', 'legacy', ('elite', 'cron'))
     idle_news = (post, 'news', 'news', True)
     assert exclusive_cutover_jobs([radar, idle_news], post) == [radar]
-    assert exclusive_cutover_jobs([radar, legacy], post) == [legacy]
+    assert exclusive_cutover_jobs([radar, legacy], post) == [radar, legacy]
+    from vortex.scheduled_dispatch import dispatch_priority
+    assert sorted([legacy, radar], key=lambda job: dispatch_priority(job, post))[0] == radar
     assert exclusive_cutover_jobs([idle_news], post, research_due=True) == []
     from vortex.autonomous_schedule import radar_post_due
     assert radar_post_due(post)
-    assert not radar_post_due(post + timedelta(minutes=15))
+    assert not radar_post_due(post + timedelta(minutes=30))
 
 
 def test_weekly_rotation_cannot_displace_another_due_job():
@@ -52,4 +54,6 @@ def test_weekly_rotation_cannot_displace_another_due_job():
     rotation = (post, 'news', 'rotation', True)
     legacy = (post, 'legacy', 'legacy', ('sell', 'cron'))
     assert exclusive_cutover_jobs([rotation], post) == [rotation]
-    assert exclusive_cutover_jobs([rotation, legacy], post) == [legacy]
+    assert exclusive_cutover_jobs([rotation, legacy], post) == [rotation, legacy]
+    from vortex.scheduled_dispatch import dispatch_priority
+    assert sorted([legacy, rotation], key=lambda job: dispatch_priority(job, post))[0] == rotation

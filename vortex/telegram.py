@@ -56,11 +56,11 @@ class TelegramClient:
         return self._request(method, data, files)
 
     def _request(self, method: str, data: dict[str, Any], files: dict[str, Any] | None = None) -> dict[str, Any]:
-        if method in ('sendPhoto', 'sendMessage', 'sendMediaGroup', 'editMessageMedia'):
-            from .publishing_window import assert_allowed
-            assert_allowed()
+        from .publishing_window import assert_allowed
         try:
             for attempt in range(3):
+                if method in ('sendPhoto', 'sendMessage', 'sendMediaGroup', 'editMessageMedia'):
+                    assert_allowed()  # A rate-limit retry can cross into quiet hour.
                 if files:
                     for part in files.values():
                         stream = part[1] if isinstance(part, tuple) else part
