@@ -1,1 +1,367 @@
-ZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKZnJvbSBQSUwgaW1wb3J0IEltYWdlCgpmcm9tIHNyYy5yZW5kZXJpbmcgaW1wb3J0IGFzc2V0cwpmcm9tIHNyYy52ZXJpZmljYXRpb24uZG9jdW1lbnRzIGltcG9ydCBGZWVkUmVnaXN0cnkKCgpkZWYgdGVzdF9uZXdzX2ZlZWRfY29uZmlndXJhdGlvbl9kaXNhYmxlc19ub25fZnBsX3NvdXJjZXMoKToKICAgIHJlZ2lzdHJ5ID0gRmVlZFJlZ2lzdHJ5LmxvYWQoImNvbmZpZy9mZWVkcy5qc29uIikKICAgIGFzc2VydCByZWdpc3RyeS5mZWVkcyA9PSAoKQogICAgYXNzZXJ0IHJlZ2lzdHJ5LnNvY2lhbF9mZWVkcyA9PSAoKQogICAgYXNzZXJ0IHJlZ2lzdHJ5Lm9mZmljaWFsX2Rpc2NvdmVyeS5nZXQoImVuYWJsZWQiKSBpcyBGYWxzZQoKCmRlZiB0ZXN0X3BsYXllcl9pbWFnZV91c2VzX29ubHlfb2ZmaWNpYWxfZnBsX3BvcnRyYWl0KG1vbmtleXBhdGNoKToKICAgIHBvcnRyYWl0ID0gSW1hZ2UubmV3KCJSR0JBIiwgKDI1MCwgMjUwKSkKICAgIG1vbmtleXBhdGNoLnNldGF0dHIoYXNzZXRzLCAiX2ZwbF9kYXRhIiwgbGFtYmRhIHZhbHVlOiB7InRlYW1zIjogW10sICJlbGVtZW50cyI6IFtdfSkKICAgIG1vbmtleXBhdGNoLnNldGF0dHIoYXNzZXRzLCAiX2ZwbF9wbGF5ZXJfaW1hZ2UiLCBsYW1iZGEgc3ViamVjdCwgZGF0YTogTm9uZSkKICAgICMgVGhlIG9ubHkgcGVybWl0dGVkIGZhbGxiYWNrIGlzIHRoZSBvZmZpY2lhbCBGUEwgY2x1YiBzaGlydCBhc3NldC4KICAgIG1vbmtleXBhdGNoLnNldGF0dHIoYXNzZXRzLCAicmVzb2x2ZV90ZWFtX3NoaXJ0IiwgbGFtYmRhICphcmdzLCAqKmt3YXJnczogTm9uZSkKCiAgICBpbWFnZSwgc291cmNlID0gYXNzZXRzLnJlc29sdmVfcGxheWVyX2ltYWdlKAogICAgICAgICJUZXN0IFBsYXllciIsCiAgICAgICAgeyJwcm92aWRlcl9wbGF5ZXJfaWQiOiAxMjM0NX0sCiAgICAgICAgZnBsX2RhdGE9eyJ0ZWFtcyI6IFtdLCAiZWxlbWVudHMiOiBbXX0sCiAgICApCgogICAgYXNzZXJ0IGltYWdlIGlzIE5vbmUKICAgIGFzc2VydCBzb3VyY2UgPT0gIiIKCiAgICBtb25rZXlwYXRjaC5zZXRhdHRyKGFzc2V0cywgIl9mcGxfcGxheWVyX2ltYWdlIiwgbGFtYmRhIHN1YmplY3QsIGRhdGE6IHBvcnRyYWl0KQogICAgaW1hZ2UsIHNvdXJjZSA9IGFzc2V0cy5yZXNvbHZlX3BsYXllcl9pbWFnZSgKICAgICAgICAiVGVzdCBQbGF5ZXIiLAogICAgICAgIHsicHJvdmlkZXJfcGxheWVyX2lkIjogMTIzNDV9LAogICAgICAgIGZwbF9kYXRhPXsidGVhbXMiOiBbXSwgImVsZW1lbnRzIjogW119LAogICAgKQogICAgYXNzZXJ0IGltYWdlIGlzIHBvcnRyYWl0CiAgICBhc3NlcnQgc291cmNlID09ICJGUEwgQVBJIgoKCgpkZWYgdGVzdF91bmF2YWlsYWJsZV9zdGF0dXNfaXNfbm90X2F1dG9tYXRpY2FsbHlfY2FsbGVkX2FuX2luanVyeShtb25rZXlwYXRjaCk6CiAgICBmcm9tIGRhdGV0aW1lIGltcG9ydCBkYXRldGltZSwgdGltZXpvbmUKICAgIGltcG9ydCBtYWluCgogICAgY2xhc3MgRml4dHVyZUNsb2NrKGRhdGV0aW1lKToKICAgICAgICBAY2xhc3NtZXRob2QKICAgICAgICBkZWYgbm93KGNscywgdHo9Tm9uZSk6CiAgICAgICAgICAgIGZpeGVkID0gY2xzKDIwMjYsIDExLCAzMCwgMTIsIHR6aW5mbz10aW1lem9uZS51dGMpCiAgICAgICAgICAgIHJldHVybiBmaXhlZC5hc3RpbWV6b25lKHR6KSBpZiB0eiBpcyBub3QgTm9uZSBlbHNlIGZpeGVkLnJlcGxhY2UodHppbmZvPU5vbmUpCgogICAgbW9ua2V5cGF0Y2guc2V0YXR0cihtYWluLCAiZGF0ZXRpbWUiLCBGaXh0dXJlQ2xvY2spCgogICAgcGF5bG9hZCA9IHsKICAgICAgICAidGVhbXMiOiBbeyJpZCI6IDEsICJuYW1lIjogIkFyc2VuYWwiLCAic2hvcnRfbmFtZSI6ICJBUlMifV0sCiAgICAgICAgImVsZW1lbnRzIjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAiaWQiOiAxLCAiY29kZSI6IDExMSwgImZpcnN0X25hbWUiOiAiUGxheWVyIiwgInNlY29uZF9uYW1lIjogIk9uZSIsCiAgICAgICAgICAgICAgICAidGVhbSI6IDEsICJzdGF0dXMiOiAidSIsICJuZXdzIjogIk5vdCBzZWxlY3RlZCBmb3IgdGhlIHNxdWFkLiIsCiAgICAgICAgICAgICAgICAibmV3c19hZGRlZCI6ICIyMDI2LTExLTMwVDEwOjAwOjAwWiIsCiAgICAgICAgICAgICAgICAiY2hhbmNlX29mX3BsYXlpbmdfdGhpc19yb3VuZCI6IE5vbmUsCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJpZCI6IDIsICJjb2RlIjogMjIyLCAiZmlyc3RfbmFtZSI6ICJQbGF5ZXIiLCAic2Vjb25kX25hbWUiOiAiVHdvIiwKICAgICAgICAgICAgICAgICJ0ZWFtIjogMSwgInN0YXR1cyI6ICJ1IiwgIm5ld3MiOiAiT3V0IHdpdGggYSBoYW1zdHJpbmcgaW5qdXJ5LiIsCiAgICAgICAgICAgICAgICAibmV3c19hZGRlZCI6ICIyMDI2LTExLTMwVDEwOjAwOjAwWiIsCiAgICAgICAgICAgICAgICAiY2hhbmNlX29mX3BsYXlpbmdfdGhpc19yb3VuZCI6IDAsCiAgICAgICAgICAgIH0sCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJpZCI6IDMsICJjb2RlIjogMzMzLCAiZmlyc3RfbmFtZSI6ICJQbGF5ZXIiLCAic2Vjb25kX25hbWUiOiAiVGhyZWUiLAogICAgICAgICAgICAgICAgInRlYW0iOiAxLCAic3RhdHVzIjogImQiLCAibmV3cyI6ICJDb3VsZCBiZSBhc3Nlc3NlZCBiZWZvcmUgdGhlIG1hdGNoLiIsCiAgICAgICAgICAgICAgICAibmV3c19hZGRlZCI6ICIyMDI2LTExLTMwVDEwOjAwOjAwWiIsCiAgICAgICAgICAgICAgICAiY2hhbmNlX29mX3BsYXlpbmdfdGhpc19yb3VuZCI6IDUwLAogICAgICAgICAgICB9LAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAiaWQiOiA0LCAiY29kZSI6IDQ0NCwgImZpcnN0X25hbWUiOiAiUGxheWVyIiwgInNlY29uZF9uYW1lIjogIkZvdXIiLAogICAgICAgICAgICAgICAgInRlYW0iOiAxLCAic3RhdHVzIjogImQiLCAibmV3cyI6ICJEb3VidCB3aXRoIGEgY2FsZiBpbmp1cnkuIiwKICAgICAgICAgICAgICAgICJuZXdzX2FkZGVkIjogIjIwMjYtMTEtMzBUMTA6MDA6MDBaIiwKICAgICAgICAgICAgICAgICJjaGFuY2Vfb2ZfcGxheWluZ190aGlzX3JvdW5kIjogNTAsCiAgICAgICAgICAgIH0sCiAgICAgICAgXSwKICAgIH0KICAgIHJvd3MgPSBtYWluLmZldGNoX2ZwbF9pbmp1cnlfbmV3cyhwYXlsb2FkKQogICAgYXNzZXJ0IFtyb3dbIl9mcGxfcHJlX2J1aWx0Il1bInBsYXllciJdIGZvciByb3cgaW4gcm93c10gPT0gWwogICAgICAgICJQbGF5ZXIgVHdvIiwgIlBsYXllciBGb3VyIiwKICAgIF0KICAgIGFzc2VydCBhbGwocm93WyJfZnBsX3ByZV9idWlsdCJdWyJldmVudCJdID09ICJpbmp1cnkiIGZvciByb3cgaW4gcm93cykKCgoKZGVmIHRlc3Rfb25seV9zdHJ1Y3R1cmVkX29mZmljaWFsX2ZwbF9jbGFpbXNfY2FuX2VucmljaF9saXZlX2hpc3RvcnkoKToKICAgIGZyb20gdHlwZXMgaW1wb3J0IFNpbXBsZU5hbWVzcGFjZQogICAgZnJvbSBzcmMudmVyaWZpY2F0aW9uLmVuZ2luZSBpbXBvcnQgX2lzX2ZwbF9hcGlfY2xhaW0KCiAgICBhcGlfY2xhaW0gPSBTaW1wbGVOYW1lc3BhY2UoCiAgICAgICAgc291cmNlX2lkPSJvZmZpY2lhbC5mcGwiLAogICAgICAgIGRvY3VtZW50PVNpbXBsZU5hbWVzcGFjZShtZXRhZGF0YT17CiAgICAgICAgICAgICJzdHJ1Y3R1cmVkX29mZmljaWFsIjogVHJ1ZSwKICAgICAgICAgICAgInN0cnVjdHVyZWRfc291cmNlIjogIkZQTF9CT09UU1RSQVAiLAogICAgICAgIH0pLAogICAgKQogICAgcnNzX2NsYWltID0gU2ltcGxlTmFtZXNwYWNlKAogICAgICAgIHNvdXJjZV9pZD0ibWVkaWEuYmJjX3Nwb3J0IiwKICAgICAgICBkb2N1bWVudD1TaW1wbGVOYW1lc3BhY2UobWV0YWRhdGE9eyJzdHJ1Y3R1cmVkX29mZmljaWFsIjogRmFsc2V9KSwKICAgICkKICAgIGxlZ2FjeV9mcGxfY2xhaW0gPSBTaW1wbGVOYW1lc3BhY2UoCiAgICAgICAgc291cmNlX2lkPSJvZmZpY2lhbC5mcGwiLAogICAgICAgIGRvY3VtZW50PVNpbXBsZU5hbWVzcGFjZShtZXRhZGF0YT17InN0cnVjdHVyZWRfc291cmNlIjogIk9USEVSIn0pLAogICAgKQoKICAgIGFzc2VydCBfaXNfZnBsX2FwaV9jbGFpbShhcGlfY2xhaW0pCiAgICBhc3NlcnQgbm90IF9pc19mcGxfYXBpX2NsYWltKHJzc19jbGFpbSkKICAgIGFzc2VydCBub3QgX2lzX2ZwbF9hcGlfY2xhaW0obGVnYWN5X2ZwbF9jbGFpbSkKCgoKZGVmIHRlc3RfbGl2ZV9jYXJkX3JlamVjdHNfbm9uX2ZwbF9hdXRob3JpdHkobW9ua2V5cGF0Y2gsIHRtcF9wYXRoKToKICAgIGZyb20gdHlwZXMgaW1wb3J0IFNpbXBsZU5hbWVzcGFjZQogICAgZnJvbSBzcmMudmVyaWZpY2F0aW9uLmNhcmQgaW1wb3J0IGNyZWF0ZV92ZXJpZmllZF9jYXJkLCBSZW5kZXJpbmdBdXRob3JpemF0aW9uRXJyb3IKICAgIGZyb20gc3JjLnZlcmlmaWNhdGlvbi5tb2RlbHMgaW1wb3J0IEV2ZW50VHlwZQoKICAgIGRlY2lzaW9uID0gU2ltcGxlTmFtZXNwYWNlKAogICAgICAgIG1heV9wdWJsaXNoPVRydWUsCiAgICAgICAgYXV0aG9yaXR5X3NvdXJjZV9pZHM9WyJtZWRpYS5leGFtcGxlIl0sCiAgICAgICAgc291cmNlX2lkcz1bIm1lZGlhLmV4YW1wbGUiXSwKICAgICAgICBldmVudF90eXBlPUV2ZW50VHlwZS5JTkpVUlksCiAgICAgICAgdmVyaWZpZWRfZmFjdHM9eyJzdWJqZWN0X25hbWUiOiAiRXhhbXBsZSBQbGF5ZXIiLCAiY2x1Yl9uYW1lIjogIkFyc2VuYWwifSwKICAgICkKICAgIHRyeToKICAgICAgICBjcmVhdGVfdmVyaWZpZWRfY2FyZChkZWNpc2lvbiwgTm9uZSwgdG1wX3BhdGggLyAiYmxvY2tlZC5wbmciLCByZXF1aXJlX2ZwbF92aXN1YWxzPVRydWUpCiAgICBleGNlcHQgUmVuZGVyaW5nQXV0aG9yaXphdGlvbkVycm9yIGFzIGV4YzoKICAgICAgICBhc3NlcnQgIm9ubHkgb2ZmaWNpYWwgRlBMIEFQSSIgaW4gc3RyKGV4YykKICAgIGVsc2U6CiAgICAgICAgcmFpc2UgQXNzZXJ0aW9uRXJyb3IoIm5vbi1GUEwgYXV0aG9yaXR5IG11c3QgbmV2ZXIgcHJvZHVjZSBhIGxpdmUgY2FyZCIpCgoKZGVmIHRlc3RfbGl2ZV9jYXJkX3JlamVjdHNfZXZlbnRfdHlwZXNfbm90X3N1cHBvcnRlZF9ieV9mcGxfbmV3cyh0bXBfcGF0aCk6CiAgICBmcm9tIHR5cGVzIGltcG9ydCBTaW1wbGVOYW1lc3BhY2UKICAgIGZyb20gc3JjLnZlcmlmaWNhdGlvbi5jYXJkIGltcG9ydCBjcmVhdGVfdmVyaWZpZWRfY2FyZCwgUmVuZGVyaW5nQXV0aG9yaXphdGlvbkVycm9yCiAgICBmcm9tIHNyYy52ZXJpZmljYXRpb24ubW9kZWxzIGltcG9ydCBFdmVudFR5cGUKCiAgICBkZWNpc2lvbiA9IFNpbXBsZU5hbWVzcGFjZSgKICAgICAgICBtYXlfcHVibGlzaD1UcnVlLAogICAgICAgIGF1dGhvcml0eV9zb3VyY2VfaWRzPVsib2ZmaWNpYWwuZnBsIl0sCiAgICAgICAgc291cmNlX2lkcz1bIm9mZmljaWFsLmZwbCJdLAogICAgICAgIGV2ZW50X3R5cGU9RXZlbnRUeXBlLlRSQU5TRkVSLAogICAgICAgIHZlcmlmaWVkX2ZhY3RzPXsic3ViamVjdF9uYW1lIjogIkV4YW1wbGUgUGxheWVyIiwgImNsdWJfbmFtZSI6ICJBcnNlbmFsIn0sCiAgICApCiAgICB0cnk6CiAgICAgICAgY3JlYXRlX3ZlcmlmaWVkX2NhcmQoZGVjaXNpb24sIE5vbmUsIHRtcF9wYXRoIC8gImJsb2NrZWQucG5nIiwgcmVxdWlyZV9mcGxfdmlzdWFscz1UcnVlKQogICAgZXhjZXB0IFJlbmRlcmluZ0F1dGhvcml6YXRpb25FcnJvciBhcyBleGM6CiAgICAgICAgYXNzZXJ0ICJub3Qgc3VwcG9ydGVkIGJ5IEZQTCBBUEkgbmV3cyIgaW4gc3RyKGV4YykKICAgIGVsc2U6CiAgICAgICAgcmFpc2UgQXNzZXJ0aW9uRXJyb3IoIkZQTCBBUEkgbXVzdCBub3QgYmUgdXNlZCB0byBjbGFpbSB0cmFuc2ZlciBuZXdzIikKCgpkZWYgdGVzdF9saXZlX2NhcmRfcmVxdWlyZXNfZnBsX3BvcnRyYWl0X2FuZF9jdXJyZW50X3RlYW1fY3Jlc3QobW9ua2V5cGF0Y2gsIHRtcF9wYXRoKToKICAgIGZyb20gdHlwZXMgaW1wb3J0IFNpbXBsZU5hbWVzcGFjZQogICAgZnJvbSBQSUwgaW1wb3J0IEltYWdlCiAgICBpbXBvcnQgc3JjLnZlcmlmaWNhdGlvbi5jYXJkIGFzIGNhcmQKICAgIGZyb20gc3JjLnZlcmlmaWNhdGlvbi5tb2RlbHMgaW1wb3J0IEV2ZW50VHlwZQoKICAgIGZwbF9kYXRhID0geyJ0ZWFtcyI6IFt7ImlkIjogMSwgImNvZGUiOiAxLCAibmFtZSI6ICJBcnNlbmFsIn1dLAogICAgICAgICAgICAgICAgImVsZW1lbnRzIjogW3siaWQiOiAxMCwgImNvZGUiOiAxMDEwLCAiZmlyc3RfbmFtZSI6ICJFeGFtcGxlIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgInNlY29uZF9uYW1lIjogIlBsYXllciIsICJ0ZWFtIjogMX1dfQogICAgcG9ydHJhaXQgPSBJbWFnZS5uZXcoIlJHQkEiLCAoMjUwLCAyNTApKQogICAgY3Jlc3QgPSBJbWFnZS5uZXcoIlJHQkEiLCAoMTAwLCAxMDApKQogICAgbW9ua2V5cGF0Y2guc2V0YXR0cihjYXJkLCAiX2ZwbF9kYXRhIiwgbGFtYmRhIHZhbHVlOiBmcGxfZGF0YSkKICAgIG1vbmtleXBhdGNoLnNldGF0dHIoY2FyZCwgInJlc29sdmVfcGxheWVyX21ldGFkYXRhIiwgbGFtYmRhIHN1YmplY3QsIGZwbF9kYXRhOiB7CiAgICAgICAgImNsdWJfbmFtZSI6ICJBcnNlbmFsIgogICAgfSkKICAgIG1vbmtleXBhdGNoLnNldGF0dHIoY2FyZCwgInJlc29sdmVfcGxheWVyX2ltYWdlIiwgbGFtYmRhICphLCAqKms6IChwb3J0cmFpdCwgIkZQTCBBUEkiKSkKICAgIG1vbmtleXBhdGNoLnNldGF0dHIoY2FyZCwgInJlc29sdmVfY2x1Yl9sb2dvIiwgbGFtYmRhICphLCAqKms6IGNyZXN0KQoKICAgIGNsYXNzIFJlbmRlcmVyOgogICAgICAgIGRlZiBfX2luaXRfXyhzZWxmLCAqYXJncywgKiprd2FyZ3MpOgogICAgICAgICAgICBwYXNzCiAgICAgICAgZGVmIHJlbmRlcihzZWxmLCBkZWNpc2lvbiwgb3V0cHV0X3BhdGgpOgogICAgICAgICAgICByZXR1cm4gc3RyKG91dHB1dF9wYXRoKQoKICAgIG1vbmtleXBhdGNoLnNldGF0dHIoY2FyZCwgIk1hc3RlckdyYXBoaWNSZW5kZXJlciIsIFJlbmRlcmVyKQogICAgZGVjaXNpb24gPSBTaW1wbGVOYW1lc3BhY2UoCiAgICAgICAgbWF5X3B1Ymxpc2g9VHJ1ZSwKICAgICAgICBhdXRob3JpdHlfc291cmNlX2lkcz1bIm9mZmljaWFsLmZwbCJdLAogICAgICAgIHNvdXJjZV9pZHM9WyJvZmZpY2lhbC5mcGwiXSwKICAgICAgICBldmVudF90eXBlPUV2ZW50VHlwZS5JTkpVUlksCiAgICAgICAgdmVyaWZpZWRfZmFjdHM9eyJzdWJqZWN0X25hbWUiOiAiRXhhbXBsZSBQbGF5ZXIiLCAiY2x1Yl9uYW1lIjogIkFyc2VuYWwifSwKICAgICkKICAgIGFzc2VydCBjYXJkLmNyZWF0ZV92ZXJpZmllZF9jYXJkKGRlY2lzaW9uLCBOb25lLCB0bXBfcGF0aCAvICJhcHByb3ZlZC5wbmciLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZnBsX2RhdGE9ZnBsX2RhdGEsIHJlcXVpcmVfZnBsX3Zpc3VhbHM9VHJ1ZSkuZW5kc3dpdGgoImFwcHJvdmVkLnBuZyIpCgoKZGVmIHRlc3RfbGl2ZV9jYXJkX2ZhaWxzX2Nsb3NlZF93aGVuX3BsYXllcl9wb3J0cmFpdF9pc19taXNzaW5nKG1vbmtleXBhdGNoLCB0bXBfcGF0aCk6CiAgICBmcm9tIHR5cGVzIGltcG9ydCBTaW1wbGVOYW1lc3BhY2UKICAgIGZyb20gUElMIGltcG9ydCBJbWFnZQogICAgaW1wb3J0IHNyYy52ZXJpZmljYXRpb24uY2FyZCBhcyBjYXJkCiAgICBmcm9tIHNyYy52ZXJpZmljYXRpb24uY2FyZCBpbXBvcnQgUmVuZGVyaW5nQXV0aG9yaXphdGlvbkVycm9yCiAgICBmcm9tIHNyYy52ZXJpZmljYXRpb24ubW9kZWxzIGltcG9ydCBFdmVudFR5cGUKCiAgICBmcGxfZGF0YSA9IHsidGVhbXMiOiBbeyJpZCI6IDEsICJjb2RlIjogMSwgIm5hbWUiOiAiQXJzZW5hbCJ9XSwKICAgICAgICAgICAgICAgICJlbGVtZW50cyI6IFt7ImlkIjogMTAsICJjb2RlIjogMTAxMCwgImZpcnN0X25hbWUiOiAiRXhhbXBsZSIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJzZWNvbmRfbmFtZSI6ICJQbGF5ZXIiLCAidGVhbSI6IDF9XX0KICAgIG1vbmtleXBhdGNoLnNldGF0dHIoY2FyZCwgIl9mcGxfZGF0YSIsIGxhbWJkYSB2YWx1ZTogZnBsX2RhdGEpCiAgICBtb25rZXlwYXRjaC5zZXRhdHRyKGNhcmQsICJyZXNvbHZlX3BsYXllcl9tZXRhZGF0YSIsIGxhbWJkYSBzdWJqZWN0LCBmcGxfZGF0YTogewogICAgICAgICJjbHViX25hbWUiOiAiQXJzZW5hbCIKICAgIH0pCiAgICBtb25rZXlwYXRjaC5zZXRhdHRyKGNhcmQsICJyZXNvbHZlX3BsYXllcl9pbWFnZSIsIGxhbWJkYSAqYSwgKiprOiAoTm9uZSwgIiIpKQogICAgbW9ua2V5cGF0Y2guc2V0YXR0cihjYXJkLCAicmVzb2x2ZV9jbHViX2xvZ28iLCBsYW1iZGEgKmEsICoqazogSW1hZ2UubmV3KCJSR0JBIiwgKDEwMCwgMTAwKSkpCiAgICBkZWNpc2lvbiA9IFNpbXBsZU5hbWVzcGFjZSgKICAgICAgICBtYXlfcHVibGlzaD1UcnVlLAogICAgICAgIGF1dGhvcml0eV9zb3VyY2VfaWRzPVsib2ZmaWNpYWwuZnBsIl0sCiAgICAgICAgc291cmNlX2lkcz1bIm9mZmljaWFsLmZwbCJdLAogICAgICAgIGV2ZW50X3R5cGU9RXZlbnRUeXBlLklOSlVSWSwKICAgICAgICB2ZXJpZmllZF9mYWN0cz17InN1YmplY3RfbmFtZSI6ICJFeGFtcGxlIFBsYXllciIsICJjbHViX25hbWUiOiAiQXJzZW5hbCJ9LAogICAgKQogICAgdHJ5OgogICAgICAgIGNhcmQuY3JlYXRlX3ZlcmlmaWVkX2NhcmQoZGVjaXNpb24sIE5vbmUsIHRtcF9wYXRoIC8gImJsb2NrZWQucG5nIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGZwbF9kYXRhPWZwbF9kYXRhLCByZXF1aXJlX2ZwbF92aXN1YWxzPVRydWUpCiAgICBleGNlcHQgUmVuZGVyaW5nQXV0aG9yaXphdGlvbkVycm9yIGFzIGV4YzoKICAgICAgICBhc3NlcnQgInBsYXllciBwb3J0cmFpdCB1bmF2YWlsYWJsZSIgaW4gc3RyKGV4YykKICAgIGVsc2U6CiAgICAgICAgcmFpc2UgQXNzZXJ0aW9uRXJyb3IoIm1pc3NpbmcgcG9ydHJhaXQgbXVzdCBibG9jayBwdWJsaWNhdGlvbiIpCgoKCmRlZiB0ZXN0X2NsdWJfY3Jlc3RfcmVxdWlyZXNfY3VycmVudF9mcGxfdGVhbV9yZWNvcmQobW9ua2V5cGF0Y2gpOgogICAgbW9ua2V5cGF0Y2guc2V0YXR0cihhc3NldHMsICJfZnBsX2RhdGEiLCBsYW1iZGEgdmFsdWU6IHsKICAgICAgICAidGVhbXMiOiBbXSwgImVsZW1lbnRzIjogW3siaWQiOiAxfV0sCiAgICB9KQogICAgbW9ua2V5cGF0Y2guc2V0YXR0cihhc3NldHMsICJfZG93bmxvYWRfaW1hZ2UiLCBsYW1iZGEgKmFyZ3MsICoqa3dhcmdzOiBOb25lKQogICAgYXNzZXJ0IGFzc2V0cy5yZXNvbHZlX2NsdWJfbG9nbygiQXJzZW5hbCIsIGZwbF9kYXRhPXsidGVhbXMiOiBbXSwgImVsZW1lbnRzIjogW119KSBpcyBOb25lCgoKZGVmIHRlc3RfbGVnYWN5X25ld3NfY29sbGVjdG9yX2RvZXNfbm90X3F1ZXJ5X2ZvdG1vYihtb25rZXlwYXRjaCk6CiAgICBmcm9tIHR5cGVzIGltcG9ydCBTaW1wbGVOYW1lc3BhY2UKICAgIGZyb20gc3JjLnZlcmlmaWNhdGlvbiBpbXBvcnQgaW5nZXN0aW9uCiAgICBmcm9tIHNyYy52ZXJpZmljYXRpb24uZG9jdW1lbnRzIGltcG9ydCBGZWVkUmVnaXN0cnkKCiAgICBkZWYgZm9yYmlkZGVuKCphcmdzLCAqKmt3YXJncyk6CiAgICAgICAgcmFpc2UgQXNzZXJ0aW9uRXJyb3IoImV4dGVybmFsIG5ld3MgcmVxdWVzdCBhdHRlbXB0ZWQiKQoKICAgIGFzc2VydCBub3QgaGFzYXR0cihpbmdlc3Rpb24sICJfZmV0Y2hfZm90bW9iX3RyYW5zZmVycyIpCiAgICBtb25rZXlwYXRjaC5zZXRhdHRyKGluZ2VzdGlvbi5yZXF1ZXN0cywgImdldCIsIGZvcmJpZGRlbikKICAgIHJ1bnRpbWUgPSBTaW1wbGVOYW1lc3BhY2UoZmVlZHM9RmVlZFJlZ2lzdHJ5LmxvYWQoImNvbmZpZy9mZWVkcy5qc29uIikpCiAgICByb3dzLCBoZWFsdGggPSBpbmdlc3Rpb24uZmV0Y2hfY29uZmlndXJlZF9uZXdzKHJ1bnRpbWUpCiAgICBhc3NlcnQgcm93cyA9PSBbXQogICAgYXNzZXJ0IGhlYWx0aFsiZmVlZHNfdG90YWwiXSA9PSAwCgoKZGVmIHRlc3Rfb2ZmaWNpYWxfYW5hbHlzaXNfaGVscGVycygpOgogICAgZnJvbSBzcmMuZnBsX2ZlZWQgaW1wb3J0IHZhbGlkYXRlX2xpdmUsIHRlYW1fZm9ybSwgX3NlYXNvbl9zdGFnZV9mcm9tX2NvdW50cwoKICAgIGFzc2VydCBfc2Vhc29uX3N0YWdlX2Zyb21fY291bnRzKDAsIDApID09ICJQUkVTRUFTT04iCiAgICBhc3NlcnQgX3NlYXNvbl9zdGFnZV9mcm9tX2NvdW50cygyLCAyMCkgPT0gIkVBUkxZX1NFQVNPTiIKICAgIGFzc2VydCBfc2Vhc29uX3N0YWdlX2Zyb21fY291bnRzKDI1LCAyNTApID09ICJMQVRFX1NFQVNPTiIKICAgIGRhdGEgPSB7ImV2ZW50cyI6IFt7ImlkIjogMSwgImZpbmlzaGVkIjogVHJ1ZX0sIHsiaWQiOiAyLCAiaXNfbmV4dCI6IFRydWV9XSwKICAgICAgICAgICAgInRlYW1zIjogW3t9XSAqIDIwLCAiZWxlbWVudHMiOiBbe31dICogMTAwfQogICAgYXNzZXJ0IHZhbGlkYXRlX2xpdmUoZGF0YSwgW3t9XSAqIDM4MCkgPT0gKDIsIDEpCiAgICBmaXh0dXJlID0geyJ0ZWFtX2giOiAxLCAidGVhbV9hIjogMiwgInRlYW1faF9zY29yZSI6IDIsCiAgICAgICAgICAgICAgICJ0ZWFtX2Ffc2NvcmUiOiAwLCAiZmluaXNoZWQiOiBUcnVlfQogICAgcm93cyA9IHRlYW1fZm9ybSh7MTogIkEiLCAyOiAiQiJ9LCBbZml4dHVyZV0pCiAgICBhc3NlcnQgcm93cyA9PSBbWzEsICJBIiwgMSwgMSwgMCwgMCwgMiwgMCwgMywgMV0sCiAgICAgICAgICAgICAgICAgICAgWzIsICJCIiwgMSwgMCwgMCwgMSwgMCwgMiwgMCwgMF1dCgoKZGVmIHRlc3RfbWFya2V0X2RldmlnX2FuZF9zb2xpb19mYWlsX2Nsb3NlZCgpOgogICAgaW1wb3J0IHB5dGVzdAogICAgZnJvbSBzcmMubWFya2V0X29kZHMgaW1wb3J0IG5vX3ZpZ19wcm9iLCBjaGVja19zb2xpb190ZWFtX3Byb2plY3Rpb25zCgogICAgYXNzZXJ0IG5vX3ZpZ19wcm9iKFsyLCAyXSkgPT0gWzAuNSwgMC41XQogICAgYXNzZXJ0IG5vX3ZpZ19wcm9iKFsxLCAyXSkgaXMgTm9uZQogICAgYXNzZXJ0IG5vX3ZpZ19wcm9iKFtmbG9hdCgibmFuIiksIDJdKSBpcyBOb25lCiAgICByZWZlcmVuY2UgPSB7InRleHQiOiAiIiIjIyBCZXN0IGNsZWFuIHNoZWV0IG9kZHMgZm9yIEdhbWV3ZWVrIDE0CnwgMSB8IE1hbiBVdGQgfCB2cyBDT1YgfCAxLjA1IHwgMzUlIHwKIyMgQmVzdCBhdHRhY2tpbmcgZml4dHVyZXMgZm9yIEdhbWV3ZWVrIDE0CnwgMSB8IE1hbiBVdGQgfCB2cyBDT1YgfCAyLjI5IHwgMS4wNSB8CiIiIn0KICAgIHJvdyA9IHsidGVhbSI6ICJNYW5jaGVzdGVyIFVuaXRlZCIsICJwcm9qZWN0ZWRfZ29hbHMiOiAyLjMsCiAgICAgICAgICAgImNsZWFuX3NoZWV0X3Byb2JhYmlsaXR5IjogMC4zNX0KICAgIGFzc2VydCBjaGVja19zb2xpb190ZWFtX3Byb2plY3Rpb25zKHJlZmVyZW5jZSwgW3Jvd10pCiAgICB3aXRoIHB5dGVzdC5yYWlzZXMoVmFsdWVFcnJvciwgbWF0Y2g9ImRpc2NyZXBhbmN5Iik6CiAgICAgICAgY2hlY2tfc29saW9fdGVhbV9wcm9qZWN0aW9ucyhyZWZlcmVuY2UsIFt7Kipyb3csICJwcm9qZWN0ZWRfZ29hbHMiOiA0fV0pCiAgICB3aXRoIHB5dGVzdC5yYWlzZXMoVmFsdWVFcnJvciwgbWF0Y2g9ImluY29tcGxldGUiKToKICAgICAgICBjaGVja19zb2xpb190ZWFtX3Byb2plY3Rpb25zKHJlZmVyZW5jZSwgW3sqKnJvdywgInRlYW0iOiAiQXJzZW5hbCJ9XSkKCgpkZWYgdGVzdF9sb2NhbF9tYXRjaF9oaXN0b3J5X2lzX2lkZW1wb3RlbnRfYW5kX3ByZXNlcnZlc19oaXN0b3JpY2FsX3NlZWQodG1wX3BhdGgpOgogICAgaW1wb3J0IGpzb24KICAgIGltcG9ydCBweXRlc3QKICAgIGZyb20gc3JjLmZwbF9mZWVkIGltcG9ydCB1cGRhdGVfbWF0Y2hfaGlzdG9yeQoKICAgIHBhdGggPSB0bXBfcGF0aCAvICJoaXN0b3J5Lmpzb24iCiAgICBzZWVkID0geyIyMDI1LTI2IjogeyJtYXRjaGVzIjogW1siMjAyNS0wOC0xNSIsICJBIiwgIkIiLCAyLCAxXV19fQogICAgcGF0aC53cml0ZV90ZXh0KGpzb24uZHVtcHMoeyJzY2hlbWFfdmVyc2lvbiI6IDEsICJoaXN0b3JpY2FsX3NlYXNvbnMiOiBzZWVkLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJvZmZpY2lhbF9mcGxfc2Vhc29ucyI6IHt9fSkpCiAgICB0ZWFtcyA9IFt7ImlkIjogaSwgImNvZGUiOiAxMDAraSwgIm5hbWUiOiBmIlRlYW0ge2l9In0gZm9yIGkgaW4gcmFuZ2UoMSwgMjEpXQogICAgYm9vdHN0cmFwID0geyJ0ZWFtcyI6IHRlYW1zLCAiZWxlbWVudHMiOiBbeyJpZCI6IDF9XSwKICAgICAgICAgICAgICAgICAiZXZlbnRzIjogW3siaWQiOiAxLCAiZGVhZGxpbmVfdGltZSI6ICIyMDI2LTA4LTE1VDEwOjAwOjAwWiJ9XX0KICAgIGZpeHR1cmVzID0gW3siaWQiOiBpKzEsICJ0ZWFtX2giOiAxLCAidGVhbV9hIjogMiwgImZpbmlzaGVkIjogRmFsc2V9CiAgICAgICAgICAgICAgICBmb3IgaSBpbiByYW5nZSgzODApXQogICAgZml4dHVyZXNbMF0udXBkYXRlKGZpbmlzaGVkPVRydWUsIGV2ZW50PTEsIHRlYW1faF9zY29yZT0wLCB0ZWFtX2Ffc2NvcmU9MCwKICAgICAgICAgICAgICAgICAgICAgICBraWNrb2ZmX3RpbWU9IjIwMjYtMDgtMTVUMTI6MDA6MDBaIikKICAgIGFzc2VydCB1cGRhdGVfbWF0Y2hfaGlzdG9yeShib290c3RyYXAsIGZpeHR1cmVzLCBwYXRoKVsiZmluaXNoZWQiXSA9PSAxCiAgICBzYXZlZCA9IHBhdGgucmVhZF9ieXRlcygpCiAgICBkYXRhID0ganNvbi5sb2FkcyhzYXZlZCkKICAgIGFzc2VydCBkYXRhWyJoaXN0b3JpY2FsX3NlYXNvbnMiXSA9PSBzZWVkCiAgICBhc3NlcnQgZGF0YVsib2ZmaWNpYWxfZnBsX3NlYXNvbnMiXVsiMjAyNi0yNyJdWyJtYXRjaGVzIl1bIjEiXVsiaG9tZV9nb2FscyJdID09IDAKICAgIGFzc2VydCBub3QgdXBkYXRlX21hdGNoX2hpc3RvcnkoYm9vdHN0cmFwLCBmaXh0dXJlcywgcGF0aClbImNoYW5nZWQiXQogICAgYXNzZXJ0IHBhdGgucmVhZF9ieXRlcygpID09IHNhdmVkCiAgICBmaXh0dXJlc1swXVsidGVhbV9oX3Njb3JlIl0gPSAyCiAgICBhc3NlcnQgdXBkYXRlX21hdGNoX2hpc3RvcnkoYm9vdHN0cmFwLCBmaXh0dXJlcywgcGF0aClbImNoYW5nZWQiXQogICAgc2F2ZWQgPSBwYXRoLnJlYWRfYnl0ZXMoKQogICAgZml4dHVyZXNbMF1bImZpbmlzaGVkIl0gPSBGYWxzZQogICAgd2l0aCBweXRlc3QucmFpc2VzKFZhbHVlRXJyb3IsIG1hdGNoPSJvbWl0cyIpOgogICAgICAgIHVwZGF0ZV9tYXRjaF9oaXN0b3J5KGJvb3RzdHJhcCwgZml4dHVyZXMsIHBhdGgpCiAgICBhc3NlcnQgcGF0aC5yZWFkX2J5dGVzKCkgPT0gc2F2ZWQKCgpkZWYgdGVzdF9tYXJrZXRfaW5wdXRfbG9hZGVyX2pvaW5zX29mZmljaWFsX2ZpeHR1cmVzX3dpdGhvdXRfc29saW8obW9ua2V5cGF0Y2gpOgogICAgZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWVkZWx0YSwgdGltZXpvbmUKICAgIGltcG9ydCBweXRlc3QKICAgIGZyb20gc3JjIGltcG9ydCBmcGxfZmVlZCwgbWFya2V0X29kZHMKCiAgICBub3cgPSBkYXRldGltZS5ub3codGltZXpvbmUudXRjKQogICAga2lja29mZiA9IChub3cgKyB0aW1lZGVsdGEoZGF5cz0yKSkuaXNvZm9ybWF0KCkKICAgIHN0YW1wID0gKG5vdyAtIHRpbWVkZWx0YShtaW51dGVzPTUpKS5pc29mb3JtYXQoKQogICAgc25hcHNob3QgPSB7CiAgICAgICAgIm5leHRfZ2FtZXdlZWsiOiAxNCwKICAgICAgICAiYm9vdHN0cmFwIjogeyJ0ZWFtcyI6IFt7ImlkIjogMSwgIm5hbWUiOiAiTWFuIFV0ZCJ9LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHsiaWQiOiAyLCAibmFtZSI6ICJDb3ZlbnRyeSJ9XX0sCiAgICAgICAgImZpeHR1cmVzIjogW3siaWQiOiAxMjMsICJldmVudCI6IDE0LCAidGVhbV9oIjogMSwgInRlYW1fYSI6IDIsCiAgICAgICAgICAgICAgICAgICAgICAia2lja29mZl90aW1lIjoga2lja29mZiwgInN0YXJ0ZWQiOiBGYWxzZX1dLAogICAgfQogICAgcXVvdGVzID0gW3sKICAgICAgICAiaG9tZV90ZWFtIjogIk1hbmNoZXN0ZXIgVW5pdGVkIiwgImF3YXlfdGVhbSI6ICJDb3ZlbnRyeSBDaXR5IiwKICAgICAgICAiY29tbWVuY2VfdGltZSI6IGtpY2tvZmYsICJib29rbWFrZXJzIjogW3sibWFya2V0cyI6IFsKICAgICAgICAgICAgeyJrZXkiOiAiaDJoIiwgImxhc3RfdXBkYXRlIjogc3RhbXAsICJvdXRjb21lcyI6IFsKICAgICAgICAgICAgICAgIHsibmFtZSI6ICJNYW5jaGVzdGVyIFVuaXRlZCIsICJwcmljZSI6IDEuOH0sCiAgICAgICAgICAgICAgICB7Im5hbWUiOiAiRHJhdyIsICJwcmljZSI6IDQuMH0sCiAgICAgICAgICAgICAgICB7Im5hbWUiOiAiQ292ZW50cnkgQ2l0eSIsICJwcmljZSI6IDUuMH1dfSwKICAgICAgICAgICAgeyJrZXkiOiAidG90YWxzIiwgImxhc3RfdXBkYXRlIjogc3RhbXAsICJvdXRjb21lcyI6IFsKICAgICAgICAgICAgICAgIHsibmFtZSI6ICJPdmVyIiwgInBvaW50IjogMi41LCAicHJpY2UiOiAyLjB9LAogICAgICAgICAgICAgICAgeyJuYW1lIjogIlVuZGVyIiwgInBvaW50IjogMi41LCAicHJpY2UiOiAyLjB9XX0sCiAgICAgICAgXX1dLAogICAgfV0KICAgIGZyb20gc3JjIGltcG9ydCBwcm9qZWN0ZWRfZ29hbHMKCiAgICBtb25rZXlwYXRjaC5zZXRhdHRyKGZwbF9mZWVkLCAiZmV0Y2hfYW5hbHlzaXNfc25hcHNob3QiLCBsYW1iZGE6IHNuYXBzaG90KQogICAgbW9ua2V5cGF0Y2guc2V0YXR0cihtYXJrZXRfb2RkcywgImZldGNoX21hcmtldF9vZGRzIiwgbGFtYmRhOiBxdW90ZXMpCgogICAgZGVmIGZvcmJpZGRlbigqYXJncywgKiprd2FyZ3MpOgogICAgICAgIHJhaXNlIEFzc2VydGlvbkVycm9yKCJTb2xpbyB3YXMgcmVxdWVzdGVkIGRlc3BpdGUgY29tcGxldGUgT2RkcyBBUEkgZGF0YSIpCgogICAgbW9ua2V5cGF0Y2guc2V0YXR0cihwcm9qZWN0ZWRfZ29hbHMsICJzb2xpb19yb3dzIiwgZm9yYmlkZGVuKQogICAgcmVzdWx0ID0gbWFya2V0X29kZHMubG9hZF9tYXJrZXRfaW5wdXRzKCkKICAgIGFzc2VydCByZXN1bHRbIm1hcmtldHMiXVswXVsiZml4dHVyZV9pZCJdID09IDEyMwogICAgYXNzZXJ0IHJlc3VsdFsibWFya2V0cyJdWzBdWyJvdmVyX3Byb2JhYmlsaXR5Il0gPT0gMC41CiAgICBhc3NlcnQgcmVzdWx0WyJzb2xpbyJdIGlzIE5vbmUKICAgIGFzc2VydCByZXN1bHRbInNvdXJjZSJdID09ICJUaGUgT2RkcyBBUEkiCiAgICBxdW90ZXNbMF1bImF3YXlfdGVhbSJdID0gIkNoZWxzZWEiCiAgICBtb25rZXlwYXRjaC5zZXRhdHRyKHByb2plY3RlZF9nb2FscywgInNvbGlvX3Jvd3MiLAogICAgICAgICAgICAgICAgICAgICAgICBsYW1iZGEgKmFyZ3M6ICgxNCwgW3siZ29hbHMiOiAxLjV9XSwgbm93KSkKICAgIHJlc3VsdCA9IG1hcmtldF9vZGRzLmxvYWRfbWFya2V0X2lucHV0cygpCiAgICBhc3NlcnQgcmVzdWx0WyJtYXJrZXRzIl0gPT0gW10KICAgIGFzc2VydCByZXN1bHRbInNvdXJjZSJdID09ICJTb2xpbyBBbmFseXRpY3MiCiAgICBhc3NlcnQgcmVzdWx0WyJzb2xpbyJdWyJnYW1ld2VlayJdID09IDE0Cg==
+from __future__ import annotations
+
+from PIL import Image
+
+from src.rendering import assets
+from src.verification.documents import FeedRegistry
+
+
+def test_news_feed_configuration_disables_non_fpl_sources():
+    registry = FeedRegistry.load("config/feeds.json")
+    assert registry.feeds == ()
+    assert registry.social_feeds == ()
+    assert registry.official_discovery.get("enabled") is False
+
+
+def test_player_image_uses_only_official_fpl_portrait(monkeypatch):
+    portrait = Image.new("RGBA", (250, 250))
+    monkeypatch.setattr(assets, "_fpl_data", lambda value: {"teams": [], "elements": []})
+    monkeypatch.setattr(assets, "_fpl_player_image", lambda subject, data: None)
+    # The only permitted fallback is the official FPL club shirt asset.
+    monkeypatch.setattr(assets, "resolve_team_shirt", lambda *args, **kwargs: None)
+
+    image, source = assets.resolve_player_image(
+        "Test Player",
+        {"provider_player_id": 12345},
+        fpl_data={"teams": [], "elements": []},
+    )
+
+    assert image is None
+    assert source == ""
+
+    monkeypatch.setattr(assets, "_fpl_player_image", lambda subject, data: portrait)
+    image, source = assets.resolve_player_image(
+        "Test Player",
+        {"provider_player_id": 12345},
+        fpl_data={"teams": [], "elements": []},
+    )
+    assert image is portrait
+    assert source == "FPL API"
+
+
+
+def test_unavailable_status_is_not_automatically_called_an_injury(monkeypatch):
+    from datetime import datetime, timezone
+    import main
+
+    class FixtureClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = cls(2026, 11, 30, 12, tzinfo=timezone.utc)
+            return fixed.astimezone(tz) if tz is not None else fixed.replace(tzinfo=None)
+
+    monkeypatch.setattr(main, "datetime", FixtureClock)
+
+    payload = {
+        "teams": [{"id": 1, "name": "Arsenal", "short_name": "ARS"}],
+        "elements": [
+            {
+                "id": 1, "code": 111, "first_name": "Player", "second_name": "One",
+                "team": 1, "status": "u", "news": "Not selected for the squad.",
+                "news_added": "2026-11-30T10:00:00Z",
+                "chance_of_playing_this_round": None,
+            },
+            {
+                "id": 2, "code": 222, "first_name": "Player", "second_name": "Two",
+                "team": 1, "status": "u", "news": "Out with a hamstring injury.",
+                "news_added": "2026-11-30T10:00:00Z",
+                "chance_of_playing_this_round": 0,
+            },
+            {
+                "id": 3, "code": 333, "first_name": "Player", "second_name": "Three",
+                "team": 1, "status": "d", "news": "Could be assessed before the match.",
+                "news_added": "2026-11-30T10:00:00Z",
+                "chance_of_playing_this_round": 50,
+            },
+            {
+                "id": 4, "code": 444, "first_name": "Player", "second_name": "Four",
+                "team": 1, "status": "d", "news": "Doubt with a calf injury.",
+                "news_added": "2026-11-30T10:00:00Z",
+                "chance_of_playing_this_round": 50,
+            },
+        ],
+    }
+    rows = main.fetch_fpl_injury_news(payload)
+    assert [row["_fpl_pre_built"]["player"] for row in rows] == [
+        "Player Two", "Player Four",
+    ]
+    assert all(row["_fpl_pre_built"]["event"] == "injury" for row in rows)
+
+
+
+def test_only_structured_official_fpl_claims_can_enrich_live_history():
+    from types import SimpleNamespace
+    from src.verification.engine import _is_fpl_api_claim
+
+    api_claim = SimpleNamespace(
+        source_id="official.fpl",
+        document=SimpleNamespace(metadata={
+            "structured_official": True,
+            "structured_source": "FPL_BOOTSTRAP",
+        }),
+    )
+    rss_claim = SimpleNamespace(
+        source_id="media.bbc_sport",
+        document=SimpleNamespace(metadata={"structured_official": False}),
+    )
+    legacy_fpl_claim = SimpleNamespace(
+        source_id="official.fpl",
+        document=SimpleNamespace(metadata={"structured_source": "OTHER"}),
+    )
+
+    assert _is_fpl_api_claim(api_claim)
+    assert not _is_fpl_api_claim(rss_claim)
+    assert not _is_fpl_api_claim(legacy_fpl_claim)
+
+
+
+def test_live_card_rejects_non_fpl_authority(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from src.verification.card import create_verified_card, RenderingAuthorizationError
+    from src.verification.models import EventType
+
+    decision = SimpleNamespace(
+        may_publish=True,
+        authority_source_ids=["media.example"],
+        source_ids=["media.example"],
+        event_type=EventType.INJURY,
+        verified_facts={"subject_name": "Example Player", "club_name": "Arsenal"},
+    )
+    try:
+        create_verified_card(decision, None, tmp_path / "blocked.png", require_fpl_visuals=True)
+    except RenderingAuthorizationError as exc:
+        assert "only official FPL API" in str(exc)
+    else:
+        raise AssertionError("non-FPL authority must never produce a live card")
+
+
+def test_live_card_rejects_event_types_not_supported_by_fpl_news(tmp_path):
+    from types import SimpleNamespace
+    from src.verification.card import create_verified_card, RenderingAuthorizationError
+    from src.verification.models import EventType
+
+    decision = SimpleNamespace(
+        may_publish=True,
+        authority_source_ids=["official.fpl"],
+        source_ids=["official.fpl"],
+        event_type=EventType.TRANSFER,
+        verified_facts={"subject_name": "Example Player", "club_name": "Arsenal"},
+    )
+    try:
+        create_verified_card(decision, None, tmp_path / "blocked.png", require_fpl_visuals=True)
+    except RenderingAuthorizationError as exc:
+        assert "not supported by FPL API news" in str(exc)
+    else:
+        raise AssertionError("FPL API must not be used to claim transfer news")
+
+
+def test_live_card_requires_fpl_portrait_and_current_team_crest(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from PIL import Image
+    import src.verification.card as card
+    from src.verification.models import EventType
+
+    fpl_data = {"teams": [{"id": 1, "code": 1, "name": "Arsenal"}],
+                "elements": [{"id": 10, "code": 1010, "first_name": "Example",
+                              "second_name": "Player", "team": 1}]}
+    portrait = Image.new("RGBA", (250, 250))
+    crest = Image.new("RGBA", (100, 100))
+    monkeypatch.setattr(card, "_fpl_data", lambda value: fpl_data)
+    monkeypatch.setattr(card, "resolve_player_metadata", lambda subject, fpl_data: {
+        "club_name": "Arsenal"
+    })
+    monkeypatch.setattr(card, "resolve_player_image", lambda *a, **k: (portrait, "FPL API"))
+    monkeypatch.setattr(card, "resolve_club_logo", lambda *a, **k: crest)
+
+    class Renderer:
+        def __init__(self, *args, **kwargs):
+            pass
+        def render(self, decision, output_path):
+            return str(output_path)
+
+    monkeypatch.setattr(card, "MasterGraphicRenderer", Renderer)
+    decision = SimpleNamespace(
+        may_publish=True,
+        authority_source_ids=["official.fpl"],
+        source_ids=["official.fpl"],
+        event_type=EventType.INJURY,
+        verified_facts={"subject_name": "Example Player", "club_name": "Arsenal"},
+    )
+    assert card.create_verified_card(decision, None, tmp_path / "approved.png",
+                                     fpl_data=fpl_data, require_fpl_visuals=True).endswith("approved.png")
+
+
+def test_live_card_fails_closed_when_player_portrait_is_missing(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from PIL import Image
+    import src.verification.card as card
+    from src.verification.card import RenderingAuthorizationError
+    from src.verification.models import EventType
+
+    fpl_data = {"teams": [{"id": 1, "code": 1, "name": "Arsenal"}],
+                "elements": [{"id": 10, "code": 1010, "first_name": "Example",
+                              "second_name": "Player", "team": 1}]}
+    monkeypatch.setattr(card, "_fpl_data", lambda value: fpl_data)
+    monkeypatch.setattr(card, "resolve_player_metadata", lambda subject, fpl_data: {
+        "club_name": "Arsenal"
+    })
+    monkeypatch.setattr(card, "resolve_player_image", lambda *a, **k: (None, ""))
+    monkeypatch.setattr(card, "resolve_club_logo", lambda *a, **k: Image.new("RGBA", (100, 100)))
+    decision = SimpleNamespace(
+        may_publish=True,
+        authority_source_ids=["official.fpl"],
+        source_ids=["official.fpl"],
+        event_type=EventType.INJURY,
+        verified_facts={"subject_name": "Example Player", "club_name": "Arsenal"},
+    )
+    try:
+        card.create_verified_card(decision, None, tmp_path / "blocked.png",
+                                  fpl_data=fpl_data, require_fpl_visuals=True)
+    except RenderingAuthorizationError as exc:
+        assert "player portrait unavailable" in str(exc)
+    else:
+        raise AssertionError("missing portrait must block publication")
+
+
+
+def test_club_crest_requires_current_fpl_team_record(monkeypatch):
+    monkeypatch.setattr(assets, "_fpl_data", lambda value: {
+        "teams": [], "elements": [{"id": 1}],
+    })
+    monkeypatch.setattr(assets, "_download_image", lambda *args, **kwargs: None)
+    assert assets.resolve_club_logo("Arsenal", fpl_data={"teams": [], "elements": []}) is None
+
+
+def test_legacy_news_collector_does_not_query_fotmob(monkeypatch):
+    from types import SimpleNamespace
+    from src.verification import ingestion
+    from src.verification.documents import FeedRegistry
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("external news request attempted")
+
+    assert not hasattr(ingestion, "_fetch_fotmob_transfers")
+    monkeypatch.setattr(ingestion.requests, "get", forbidden)
+    runtime = SimpleNamespace(feeds=FeedRegistry.load("config/feeds.json"))
+    rows, health = ingestion.fetch_configured_news(runtime)
+    assert rows == []
+    assert health["feeds_total"] == 0
+
+
+def test_official_analysis_helpers():
+    from src.fpl_feed import validate_live, team_form, _season_stage_from_counts
+
+    assert _season_stage_from_counts(0, 0) == "PRESEASON"
+    assert _season_stage_from_counts(2, 20) == "EARLY_SEASON"
+    assert _season_stage_from_counts(25, 250) == "LATE_SEASON"
+    data = {"events": [{"id": 1, "finished": True}, {"id": 2, "is_next": True}],
+            "teams": [{}] * 20, "elements": [{}] * 100}
+    assert validate_live(data, [{}] * 380) == (2, 1)
+    fixture = {"team_h": 1, "team_a": 2, "team_h_score": 2,
+               "team_a_score": 0, "finished": True}
+    rows = team_form({1: "A", 2: "B"}, [fixture])
+    assert rows == [[1, "A", 1, 1, 0, 0, 2, 0, 3, 1],
+                    [2, "B", 1, 0, 0, 1, 0, 2, 0, 0]]
+
+
+def test_market_devig_and_solio_fail_closed():
+    import pytest
+    from src.market_odds import no_vig_prob, check_solio_team_projections
+
+    assert no_vig_prob([2, 2]) == [0.5, 0.5]
+    assert no_vig_prob([1, 2]) is None
+    assert no_vig_prob([float("nan"), 2]) is None
+    reference = {"text": """## Best clean sheet odds for Gameweek 14
+| 1 | Man Utd | vs COV | 1.05 | 35% |
+## Best attacking fixtures for Gameweek 14
+| 1 | Man Utd | vs COV | 2.29 | 1.05 |
+"""}
+    row = {"team": "Manchester United", "projected_goals": 2.3,
+           "clean_sheet_probability": 0.35}
+    assert check_solio_team_projections(reference, [row])
+    with pytest.raises(ValueError, match="discrepancy"):
+        check_solio_team_projections(reference, [{**row, "projected_goals": 4}])
+    with pytest.raises(ValueError, match="incomplete"):
+        check_solio_team_projections(reference, [{**row, "team": "Arsenal"}])
+
+
+def test_local_match_history_is_idempotent_and_preserves_historical_seed(tmp_path):
+    import json
+    import pytest
+    from src.fpl_feed import update_match_history
+
+    path = tmp_path / "history.json"
+    seed = {"2025-26": {"matches": [["2025-08-15", "A", "B", 2, 1]]}}
+    path.write_text(json.dumps({"schema_version": 1, "historical_seasons": seed,
+                                "official_fpl_seasons": {}}))
+    teams = [{"id": i, "code": 100+i, "name": f"Team {i}"} for i in range(1, 21)]
+    bootstrap = {"teams": teams, "elements": [{"id": 1}],
+                 "events": [{"id": 1, "deadline_time": "2026-08-15T10:00:00Z"}]}
+    fixtures = [{"id": i+1, "team_h": 1, "team_a": 2, "finished": False}
+                for i in range(380)]
+    fixtures[0].update(finished=True, event=1, team_h_score=0, team_a_score=0,
+                       kickoff_time="2026-08-15T12:00:00Z")
+    assert update_match_history(bootstrap, fixtures, path)["finished"] == 1
+    saved = path.read_bytes()
+    data = json.loads(saved)
+    assert data["historical_seasons"] == seed
+    assert data["official_fpl_seasons"]["2026-27"]["matches"]["1"]["home_goals"] == 0
+    assert not update_match_history(bootstrap, fixtures, path)["changed"]
+    assert path.read_bytes() == saved
+    fixtures[0]["team_h_score"] = 2
+    assert update_match_history(bootstrap, fixtures, path)["changed"]
+    saved = path.read_bytes()
+    fixtures[0]["finished"] = False
+    with pytest.raises(ValueError, match="omits"):
+        update_match_history(bootstrap, fixtures, path)
+    assert path.read_bytes() == saved
+
+
+def test_market_input_loader_joins_official_fixtures_without_solio(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    import pytest
+    from src import fpl_feed, market_odds
+
+    now = datetime.now(timezone.utc)
+    kickoff = (now + timedelta(days=2)).isoformat()
+    stamp = (now - timedelta(minutes=5)).isoformat()
+    snapshot = {
+        "next_gameweek": 14,
+        "bootstrap": {"teams": [{"id": 1, "name": "Man Utd"},
+                                {"id": 2, "name": "Coventry"}]},
+        "fixtures": [{"id": 123, "event": 14, "team_h": 1, "team_a": 2,
+                      "kickoff_time": kickoff, "started": False}],
+    }
+    quotes = [{
+        "home_team": "Manchester United", "away_team": "Coventry City",
+        "commence_time": kickoff, "bookmakers": [{"markets": [
+            {"key": "h2h", "last_update": stamp, "outcomes": [
+                {"name": "Manchester United", "price": 1.8},
+                {"name": "Draw", "price": 4.0},
+                {"name": "Coventry City", "price": 5.0}]},
+            {"key": "totals", "last_update": stamp, "outcomes": [
+                {"name": "Over", "point": 2.5, "price": 2.0},
+                {"name": "Under", "point": 2.5, "price": 2.0}]},
+        ]}],
+    }]
+    from src import projected_goals
+
+    monkeypatch.setattr(fpl_feed, "fetch_analysis_snapshot", lambda: snapshot)
+    monkeypatch.setattr(market_odds, "fetch_market_odds", lambda: quotes)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Solio was requested despite complete Odds API data")
+
+    monkeypatch.setattr(projected_goals, "solio_rows", forbidden)
+    result = market_odds.load_market_inputs()
+    assert result["markets"][0]["fixture_id"] == 123
+    assert result["markets"][0]["over_probability"] == 0.5
+    assert result["solio"] is None
+    assert result["source"] == "The Odds API"
+    quotes[0]["away_team"] = "Chelsea"
+    monkeypatch.setattr(projected_goals, "solio_rows",
+                        lambda *args: (14, [{"goals": 1.5}], now))
+    result = market_odds.load_market_inputs()
+    assert result["markets"] == []
+    assert result["source"] == "Solio Analytics"
+    assert result["solio"]["gameweek"] == 14
