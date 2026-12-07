@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from vortex.schedule import SLOT_CRONS, captaincy_due, resolve_slot
+from vortex.schedule import SLOT_CRONS, captaincy_due, legacy_slots, resolve_slot
 
 
 def test_remaining_legacy_slots_have_distinct_times_and_backup_checks():
@@ -13,8 +13,24 @@ def test_remaining_legacy_slots_have_distinct_times_and_backup_checks():
 
 
 def test_scheduled_cron_wins_over_delayed_execution_time():
-    delayed = datetime(2026, 10, 16, 21, 1, tzinfo=timezone.utc)
-    assert resolve_slot("auto", "30 6 * * *", delayed) == "elite"
+    delayed = datetime(2026, 10, 18, 21, 1, tzinfo=timezone.utc)
+    assert resolve_slot("auto", "0 6 * * 0", delayed) == "elite"
+
+
+@pytest.mark.parametrize("summer", [False, True])
+def test_sunday_fdr_uses_eastern_clock_and_never_enables_other_days(summer):
+    eastern = ZoneInfo("America/New_York")
+    day = datetime(2027, 7, 18, 6, tzinfo=eastern) if summer else datetime(2026, 11, 22, 6, tzinfo=eastern)
+    assert day.astimezone(timezone.utc).hour == (10 if summer else 11)
+    assert legacy_slots(day)["elite"] == (6, 0)
+    assert legacy_slots(day)["daily_stats"] == (7, 30)
+    assert resolve_slot("auto", None, day) == "elite"
+    assert resolve_slot("auto", "15 6 * * 0", day.replace(minute=15)) == "elite"
+    with pytest.raises(ValueError, match="Sunday from 06:00"):
+        resolve_slot("auto", "0 6 * * 0", day.replace(hour=5, minute=59))
+    with pytest.raises(ValueError, match="Sunday from 06:00"):
+        resolve_slot("elite", None, day.replace(day=day.day + 1))
+    assert "elite" not in legacy_slots(day.replace(day=day.day + 1))
 
 
 def test_manual_auto_outside_exact_time_fails_closed():

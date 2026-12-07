@@ -186,7 +186,7 @@ def price_schedule(snapshot, now, update, state):
     editions. No same-day slot is promised when all options are occupied.
     """
     from .autonomous_schedule import ET, SLOTS, eligible_on, slot_start, special_triggers, publication_key, season_id, retryable
-    from .schedule import SLOT_HOURS
+    from .schedule import legacy_slots
     from .daily_cutover import slots as daily_slots
     from .publishing_window import allowed
     from .telegram_spacing import GAP
@@ -199,7 +199,8 @@ def price_schedule(snapshot, now, update, state):
         local = day+timedelta(days=offset)
         posts.extend((s.edition, slot_start(s,local)) for s in SLOTS if eligible_on(s,local))
         posts.extend((s.edition, slot_start(s,local)) for s in daily_slots(local))
-        posts.extend((name,local.replace(hour=h,minute=m,second=0,microsecond=0)) for name,(h,m) in SLOT_HOURS.items())
+        posts.extend((name,local.replace(hour=h,minute=m,second=0,microsecond=0))
+                     for name,(h,m) in legacy_slots(local).items())
         if local.weekday()==4:
             posts.append(("rotation-planner",local.replace(hour=20,minute=0,second=0,microsecond=0)))
         # Existing documented research starts, never move these workflows.

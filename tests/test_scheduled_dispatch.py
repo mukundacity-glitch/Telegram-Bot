@@ -71,10 +71,51 @@ def test_off_hours_does_not_attempt_any_delivery(monkeypatch):
     assert dispatcher.run(now=CLOSED)['status'] == 'deferred-outside-window'
 
 def test_due_legacy_deduplicates_existing_two_platform_receipts():
-    ledger = {'2026-11-10:elite:GW11':
+    sunday = datetime(2026, 11, 15, 13, tzinfo=dispatcher.ET)
+    ledger = {'2026-11-15:elite:GW11':
               {'delivered': True, 'discord_delivered': True}}
-    due = dispatcher.due_legacy(OPEN, ledger, {})
+    due = dispatcher.due_legacy(sunday, ledger, {})
     assert due is not None and due[1] != 'elite'
+
+
+def test_sunday_fdr_is_only_listed_after_6_and_never_uses_a_new_receipt_for_retry():
+    sunday = datetime(2026, 11, 15, 6, tzinfo=dispatcher.ET)
+    key = '2026-11-15:elite'
+    assert list(dispatcher.legacy_jobs(sunday.replace(hour=5, minute=59), {}, {})) == []
+    assert list(dispatcher.legacy_jobs(sunday, {}, {})) == [(sunday,key,'elite','0 6 * * 0')]
+    assert not list(dispatcher.legacy_jobs(sunday.replace(day=16), {}, {}))
+    held = {key: {'status':'held','attempts':1}}
+    known_partial = {key: {'delivered':True}}
+    assert list(dispatcher.legacy_jobs(sunday, known_partial, held)) == [(sunday,key,'elite','0 6 * * 0')]
+    for flag in ('discord_send_pending','discord_delivered'):
+        assert not list(dispatcher.legacy_jobs(sunday, {key: {'delivered':True,flag:True}}, held))
+
+
+def test_sunday_fdr_waits_for_0530_transfer_actual_cooldown(monkeypatch, tmp_path):
+    from datetime import timedelta
+    from types import SimpleNamespace
+    from vortex import telegram_spacing
+
+    sunday = datetime(2026, 11, 15, 6, tzinfo=dispatcher.ET)
+    monkeypatch.setenv('FPL_TELEGRAM_SPACING','true')
+    monkeypatch.setattr(telegram_spacing,'COOLDOWN',tmp_path / 'spacing.json')
+    for name in ('REPORT','AUDIT','LEGACY','LEGACY_RECEIPTS','STATE_FILE','NEWS_PENDING',
+                 'NEWS_RECEIPTS','OUTBOX_STATUS','RECEIPTS'):
+        monkeypatch.setattr(dispatcher,name,tmp_path / name)
+    monkeypatch.setattr(dispatcher,'catchup_slots',lambda *_a, **_k: [])
+    monkeypatch.setattr(dispatcher,'special_triggers',lambda *_a: [])
+    monkeypatch.setattr(dispatcher,'queued_files',lambda *_a: [])
+    monkeypatch.setattr(dispatcher,'run_legacy',lambda *_a, **_k: pytest.fail('still cooling down'))
+    telegram_spacing.checkpoint(sunday - timedelta(minutes=30))
+    snapshot = SimpleNamespace(gameweek=lambda: 15,events=[],fixtures=[])
+    report = dispatcher.run(now=sunday,snapshot=snapshot)
+    next_send = sunday + timedelta(minutes=15)
+    assert report['new_posts'] == 0
+    assert report['next_due']['post'] == 'elite'
+    assert report['next_telegram_at'] == next_send.isoformat()
+    assert dispatcher.followup_wait(report,sunday,sunday) == 901
+    assert telegram_spacing.blocked_until(next_send) is None
+    assert next(dispatcher.legacy_jobs(next_send,{},{}))[2] == 'elite'
 
 def test_dispatch_orders_all_due_lanes_and_continues_after_failure(monkeypatch, tmp_path):
     from datetime import timedelta
@@ -169,7 +210,7 @@ def test_exact_check_is_configured_for_all_fixed_slots_across_dst():
     import re
     from datetime import date
     from vortex.autonomous_schedule import SLOTS
-    from vortex.schedule import SLOT_HOURS
+    from vortex.schedule import legacy_slots
 
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
@@ -178,8 +219,9 @@ def test_exact_check_is_configured_for_all_fixed_slots_across_dst():
                       for hour in hours.split(',')}
     exact_checks = {(hour, minute) for hour in (0, 1, 2, 3, *range(9, 24))
                     for minute in (0, 30)} | evening_checks
-    configured = set(SLOT_HOURS.values()) | {(s.hour, s.minute) for s in SLOTS}
-    for day in (date(2026, 11, 17), date(2027, 7, 20)):
+    for day in (date(2026, 11, 17), date(2027, 7, 20), date(2026, 11, 22), date(2027, 7, 18)):
+        local = datetime(day.year, day.month, day.day, tzinfo=dispatcher.ET)
+        configured = set(legacy_slots(local).values()) | {(s.hour, s.minute) for s in SLOTS}
         for hour, minute in configured:
             trigger = datetime(day.year, day.month, day.day, hour, minute,
                                tzinfo=dispatcher.ET).astimezone(timezone.utc)
@@ -200,13 +242,13 @@ def test_followup_wait_obeys_cooldown_and_publishing_window():
 
 def test_fixed_times_leave_telegram_spacing_on_each_weekday():
     from vortex.autonomous_schedule import SLOTS, eligible_on, slot_start
-    from vortex.schedule import SLOT_HOURS
+    from vortex.schedule import legacy_slots
     from vortex.telegram_spacing import GAP
 
     for day in range(16, 23):
         now = datetime(2026, 11, day, 12, tzinfo=dispatcher.ET)
         editorial = [slot_start(slot, now) for slot in SLOTS if eligible_on(slot, now)]
-        legacy = [now.replace(hour=hour, minute=minute) for hour, minute in SLOT_HOURS.values()]
+        legacy = [now.replace(hour=hour, minute=minute) for hour, minute in legacy_slots(now).values()]
         slots = sorted(editorial + legacy)
         assert all(right - left >= GAP for left, right in zip(slots, slots[1:]))
 

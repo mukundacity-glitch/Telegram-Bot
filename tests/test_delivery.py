@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -26,7 +26,10 @@ def delivery_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> lis
             return 23
 
     class TestSnapshot:
-        events: list[dict] = []
+        events = [{"id": 7, "deadline_time": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()}]
+
+        def gameweek(self):
+            return 7
 
     content = Content(kind='comparison', title='THE FPL DECISION ROOM', kicker='8 AM',
                       cards=(Card('Example', 'ABC', 'TEST', ('Verified',)),),
@@ -134,7 +137,7 @@ def test_default_manual_auto_never_sends_test_or_posts(delivery_environment, mon
 
 def test_existing_cron_still_executes_normal_publish(delivery_environment):
     """The cron dispatcher, unlike manual AUTO, must deliver as before."""
-    assert bot.run("auto", "30 6 * * *") == 0
+    assert bot.run("auto", "30 17 * * *") == 0
     assert delivery_environment == ["THE FPL DECISION ROOM"]
 
 

@@ -119,14 +119,14 @@ def reserve_legacy_article(article, snapshot, now, key, ledger_path):
 
 def conflicts(slot, snapshot, now, state, *, research=False):
     from .autonomous_schedule import SLOTS, eligible_on, special_triggers, publication_key, retryable
-    from .schedule import SLOT_HOURS
+    from .schedule import legacy_slots
     from .telegram_spacing import GAP
     from .price_prediction_board import official_clock, price_schedule
     from .editorial_inputs import RequiredInput
     at = now if research else max(now, slot_start(slot, now))
     other_times = [(s.edition, slot_start(s, now)) for s in SLOTS if eligible_on(s, now)]
     other_times += [(name, now.astimezone(ET).replace(hour=h, minute=m, second=0, microsecond=0))
-                    for name, (h,m) in SLOT_HOURS.items()]
+                    for name, (h,m) in legacy_slots(now).items()]
     if now.astimezone(ET).weekday() == 4:
         other_times.append(("rotation-planner", now.astimezone(ET).replace(hour=20,minute=0,second=0,microsecond=0)))
     other_times += [(s.edition, t) for s,t in special_triggers(snapshot, now) if t is not None and

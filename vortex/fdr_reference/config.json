@@ -1,0 +1,177 @@
+{
+  "model_version": "vortex-fdr-1.0.0",
+  "source": {
+    "fpl_base": "https://fantasy.premierleague.com/api/",
+    "vortex_url": "https://raw.githubusercontent.com/mukundacity-glitch/FPL-VORTEX-AGENT/31e088378736a0f622eb51e7da6b3e2ab18ba55b/models/day3_fixture_forecast.py",
+    "vortex_sha256": "570481e1ec07d5c7c346b905fd58dac9d8f634db319c4bd000ef8a1fded11eef",
+    "ttl_seconds": {
+      "bootstrap": 21600,
+      "fixtures": 1800,
+      "news": 1800,
+      "odds": 900,
+      "history": 21600,
+      "code": 31536000,
+      "schedule": 1800
+    },
+    "max_stale_seconds": 86400,
+    "timeout_seconds": 35,
+    "attempts": 4,
+    "backoff_seconds": 1,
+    "request_interval_seconds": 0.6
+  },
+  "strength": {
+    "half_life_days": 120,
+    "xg_weight": 0.65,
+    "ridge": 12,
+    "venue_ridge": 20,
+    "intercept_prior_matches": 12,
+    "home_goals_prior": 1.55,
+    "away_goals_prior": 1.25,
+    "promoted_attack": 0.82,
+    "promoted_defence_weakness": 1.18,
+    "red_card_weight": 0.35,
+    "max_iterations": 350,
+    "parameter_bound": 1.8,
+    "rho_bound": 0.15,
+    "rho_prior_precision": 25,
+    "completion_buffer_hours": 3
+  },
+  "probability": {
+    "tail_tolerance": 1e-08,
+    "min_grid_goals": 10,
+    "max_grid_goals": 40,
+    "epsilon": 1e-08,
+    "seed": 271828,
+    "ipf_iterations": 150,
+    "ipf_tolerance": 1e-07,
+    "attack_thresholds": [
+      2,
+      1.65,
+      1.3,
+      1
+    ],
+    "defence_thresholds": [
+      0.5,
+      0.38,
+      0.27,
+      0.17
+    ]
+  },
+  "calibration": {
+    "min_observations": 80,
+    "min_class_count": 12,
+    "ridge": 8,
+    "bins": 8
+  },
+  "market": {
+    "url": "https://api.the-odds-api.com/v4/sports/soccer_epl/odds/",
+    "regions": "uk",
+    "markets": "h2h,totals",
+    "max_age_seconds": 900,
+    "kickoff_tolerance_seconds": 300,
+    "max_weight": 0.35,
+    "prior_matches": 8,
+    "fit_prior_precision": 0.02,
+    "min_rate": 0.1,
+    "max_rate": 5.5,
+    "max_fit_loss": 0.03,
+    "total_line": 2.5
+  },
+  "availability": {
+    "position_prior_minutes": 450,
+    "recent_games": 6,
+    "minimum_minutes": 180,
+    "replacement_fraction": 0.5,
+    "max_attack_loss": 0.3,
+    "max_defence_weakening": 0.3,
+    "unknown_chance": {
+      "a": 1,
+      "d": 0.75,
+      "i": 0.25,
+      "s": 0,
+      "u": 0,
+      "n": 0
+    },
+    "defensive_position_weights": {
+      "1": 1.2,
+      "2": 1,
+      "3": 0.35,
+      "4": 0.1
+    }
+  },
+  "backtest": {
+    "bootstrap_samples": 500,
+    "bootstrap_alpha": 0.05,
+    "selection_min_fixtures": 100,
+    "selection_min_relative_gain": 0.01,
+    "goal_rmse_tolerance": 0.02
+  },
+  "presentation": {
+    "detail_gameweeks_per_image": 4,
+    "width": 1920,
+    "height": 1080,
+    "font_family": "Arial, sans-serif",
+    "body_font_px": 18,
+    "hard_band": 4,
+    "background": "#051126",
+    "panel": "#101f32",
+    "cell": "#d8dee9",
+    "hard_cell": "#da265c",
+    "text": "#f3f8ff",
+    "accent": "#60eaff",
+    "violet": "#a64dff",
+    "swing_window": 3,
+    "swing_threshold": 0.75,
+    "caption_limit": 280,
+    "hashtags": "#FPL #FantasyPremierLeague #FPLCommunity #FPLTips #FPLFDR",
+    "socials": {
+      "x": "@FPLVORTEXM",
+      "youtube": "@FPLVORTEX",
+      "instagram": "@fplvortex"
+    },
+    "rolling_gameweeks": 8,
+    "full_season_width": 7680,
+    "full_season_height": 4320,
+    "full_season_page_gameweeks": 10,
+    "team_column_px": 200,
+    "export_version": "vortex-sheets-3.4-8k-rest",
+    "background_template_name": "file_0000000051408212b0e95de50110ab31.png",
+    "background_template_sha256": "221abfdee8a420e010818b7b37461c2d7e3969e4c73cf512ad07dad2b78f3e0d",
+    "background_template_size": [
+      1672,
+      941
+    ]
+  },
+  "schedule": {
+    "feed_url_env": "FPL_FDR_SCHEDULE_URL",
+    "ttl_seconds": 1800,
+    "short_rest_days": 3,
+    "max_feed_age_hours": 24,
+    "allowed_types": [
+      "EUROPE",
+      "FA_CUP",
+      "LEAGUE_CUP",
+      "CHAMPIONSHIP",
+      "INTERNATIONAL",
+      "CLUB_WORLD_CUP",
+      "COMMUNITY_SHIELD",
+      "BREAK"
+    ],
+    "colours": {
+      "PL": "#000000",
+      "EUROPE": "#342262",
+      "FA_CUP": "#14394d",
+      "LEAGUE_CUP": "#42331a",
+      "CHAMPIONSHIP": "#29374a",
+      "INTERNATIONAL": "#243e38",
+      "BREAK": "#33313d",
+      "UNKNOWN": "#27232e"
+    }
+  },
+  "drive": {
+    "root_name": "FPL-FDR",
+    "timezone": "America/New_York",
+    "folder_pattern": "{year}",
+    "replace_current_files": true
+  }
+}

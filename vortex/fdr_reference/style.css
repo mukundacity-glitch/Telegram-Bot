@@ -1,0 +1,402 @@
+/* Reference-inspired light editorial design; one shared theme for all views. */
+:root{--canvas:#f0f7ff;--panel:#d9ebf9;--line:#b6d3e7;--ink:#111923;--muted:#33546b;--accent:#12647d;--green:#4bc850;--cyan:#66d8e8;--grey:#e7e7e7;--red:#a92c65;--plum:#5f1f44;--unknown:#c9d5df;--radius:7px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--canvas);color:var(--ink);font-family:Arial,"Liberation Sans",sans-serif;font-weight:700;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.sheet{padding:18px 22px;min-width:320px;display:flex;flex-direction:column;gap:7px;--team:200px;--summary:64px;--row:39px;--num:18px;--label:14px;--small:11px}
+header{display:grid;grid-template-columns:220px minmax(0,1fr) 120px;align-items:center;gap:16px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(110deg,#fff,#d9ebf9 60%,#fff)}
+header>div{text-align:center}header p{margin:4px 0;color:var(--muted);font-size:13px;letter-spacing:.04em}.eyebrow{font-weight:800;letter-spacing:.15em;color:var(--accent)}
+h1{margin:2px 0;font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;font-size:42px;line-height:1.05;font-weight:900;letter-spacing:-.025em}h1 em{font-style:normal;color:var(--accent);margin-left:10px}
+.vortex-logo,.epl-logo{width:100%;height:72px;object-fit:contain}
+.context{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;padding:2px 4px;line-height:1.2}.context span{white-space:nowrap}
+.scroll{position:relative;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px;min-height:0}
+table{border-spacing:3px;table-layout:auto;width:max-content;min-width:100%;text-align:center}
+thead th{color:var(--ink);background:#c5e0f2;border-radius:5px;min-width:60px;padding:3px 2px;font-size:var(--label);line-height:1.08}thead tr:first-child th{background:#b6d9ee;font-size:calc(var(--label) + 1px);height:25px}thead .current{background:#12647d!important;color:white}
+td,th{vertical-align:middle;padding:0}th.team{width:var(--team);min-width:var(--team);position:sticky;left:0;z-index:2;text-align:left;background:#d9ebf9;padding:0 7px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:var(--label);font-weight:800}
+.team img{width:27px;height:27px;padding:2px;background:#fff;border-radius:50%;object-fit:contain;vertical-align:middle;margin-right:7px}.team span{vertical-align:middle}tbody tr:nth-child(even) th.team{background:#d0e6f6}
+tbody tr{height:var(--row)}.metric{min-width:60px}.metric:has(.fixture){min-width:88px}
+.fixture,.number,.avg,.blank{border-radius:var(--radius);font-weight:800;text-align:center;font-size:var(--num);line-height:1.05;color:#000}
+.fixture{border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;width:100%;min-height:var(--row);background:var(--grey);font-family:inherit;text-transform:uppercase}.fixture b{font-size:var(--label);font-weight:800;white-space:nowrap}.fixture span{font-size:var(--num);font-weight:800}.fixture small{font-size:var(--small);font-weight:700;line-height:1.08}
+.number{min-height:var(--row);display:flex;align-items:center;justify-content:center;background:var(--grey)}.fixture+.fixture,.number+.number{margin-top:2px}
+.avg{width:var(--summary);min-width:var(--summary);background:var(--grey);padding:2px}.avg small{display:block;font-size:var(--small);font-weight:700}
+.green{background:var(--green)!important;color:#000!important}.cyan{background:var(--cyan)!important;color:#000!important}.grey{background:var(--grey)!important;color:#000!important}.red{background:var(--red)!important;color:white!important}.unknown{background:var(--unknown)!important;color:var(--ink)!important}
+.blank{background:#c8d6e1;color:#334c60;font-size:var(--small);padding:3px}.tbc{background:#e5d7f0;color:#5b326e}.group-start{border-left:2px solid #86b6d3;padding-left:3px}.summary-start{border-left:2px solid #12647d}
+.played{outline:1px dotted #486074;outline-offset:-2px}.metric[data-swing=easier]{border-top:2px solid #007d89}.metric[data-swing=harder]{border-top:2px solid #b87921}
+.risk,.rest,.event{border-radius:3px;padding:1px 3px;display:block;max-width:100%;font-size:var(--small)}.risk{background:var(--plum);color:white}.rest{background:#ffffffb0;color:#243b4d}.event{background:#536579;color:white}.event[data-type=EUROPE]{background:#6545a3}.event[data-type=FA_CUP]{background:#146476}.event[data-type=LEAGUE_CUP]{background:#94601e}.event[data-type=CHAMPIONSHIP]{background:#536579}.event[data-type=INTERNATIONAL]{background:#2a7062}.event[data-type=BREAK]{background:#64748b}
+.double{display:block;color:var(--accent);font-size:var(--small);font-weight:800}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:12px;line-height:1.15}.key{border-radius:5px;padding:5px 7px;display:inline-block;font-weight:800;border:1px solid #0000000a}.key.event{color:#fff}
+.definitions{text-align:center;font-size:12px;color:var(--muted);line-height:1.15}footer{display:flex;gap:24px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:13px;color:#243b4d}footer span{display:flex;align-items:center;gap:7px}footer svg{width:19px;height:19px;fill:currentColor}footer small{margin-left:auto;font-size:12px;color:var(--muted)}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav button,input,select,dialog button{font:inherit;padding:9px;border:1px solid #93b9d0;border-radius:6px;background:white;color:var(--ink)}nav button{cursor:pointer;min-height:44px}nav button[aria-pressed=true]{background:var(--accent);color:white}button:focus-visible,input:focus-visible,select:focus-visible,.scroll:focus-visible{outline:3px solid #12647d;outline-offset:2px}
+dialog{max-width:620px;background:white;color:var(--ink);border:2px solid var(--accent);border-radius:12px;line-height:1.5;text-transform:none}dialog::backdrop{background:#0b263c88}[hidden]{display:none!important}.empty{padding:50px;text-align:center}
+.capture .sheet{width:var(--canvas-w);height:var(--canvas-h);overflow:hidden;--row:36px;--team:195px;--summary:60px;--num:17px;--label:13px;--small:10px;flex-shrink:0}
+.capture header{flex-shrink:0;height:94px}.capture .context,.capture .definitions,.capture footer,.capture .legend{flex-shrink:0}.capture .scroll{flex:1;overflow:hidden;padding:4px}
+.capture .scroll>section{height:100%}.capture table{width:100%;min-width:0;table-layout:fixed;height:100%}.capture thead th,.capture .metric,.capture .metric:has(.fixture){min-width:0;width:auto}.capture .fixture,.capture .number{min-height:var(--row)}.capture .fixture b{font-size:var(--label)}
+.capture .season{--team:190px;--summary:56px}.capture .season.full-season{--team:285px;--summary:90px;--row:75px;--num:24px;--label:20px;--small:15px}.capture .full-season header{height:148px;grid-template-columns:340px 1fr 180px}.capture .full-season h1{font-size:64px}.capture .full-season header p,.capture .full-season .context,.capture .full-season .legend,.capture .full-season footer,.capture .full-season .definitions{font-size:20px}.capture .full-season .team img{width:44px;height:44px}.capture .full-season .vortex-logo,.capture .full-season .epl-logo{height:110px}
+.capture .schedule .fixture b,.capture .schedule .fixture span{font-size:var(--label)}.capture .schedule .fixture{gap:1px}
+.capture .wide{--row:43px;--num:20px;--label:16px;--small:12px;--team:235px;--summary:74px}.capture .wide.full-season{--row:75px;--num:24px;--label:20px;--small:15px;--team:285px;--summary:90px}
+@media(max-width:750px){body:not(.capture) .sheet{padding:10px}body:not(.capture) header{grid-template-columns:85px 1fr 62px;gap:5px;padding:5px}body:not(.capture) h1{font-size:22px}body:not(.capture) header p{font-size:10px}body:not(.capture) .vortex-logo,body:not(.capture) .epl-logo{height:45px}body:not(.capture) .context{flex-wrap:wrap}body:not(.capture) .context span{white-space:normal}body:not(.capture) footer{flex-wrap:wrap;gap:10px}body:not(.capture) th.team{min-width:150px}}
+
+/* Fill the entire table row with cards, including enlarged all-club canvases. */
+.capture .metric>.fixture:only-child,.capture .metric>.number:only-child{height:100%;min-height:var(--row)}
+.capture .metric:has(>.fixture:nth-child(2))>.fixture,.capture .metric:has(>.number:nth-child(2))>.number{height:calc((100% - 2px)/2)}
+.capture .metric:has(>.fixture:nth-child(3))>.fixture,.capture .metric:has(>.number:nth-child(3))>.number{height:calc((100% - 4px)/3)}
+.capture .cs .fixture span,.capture .goals .fixture span{font-size:24px}.capture .cs .fixture b,.capture .goals .fixture b{font-size:15px}
+
+/* Locked original cyan artwork. The supplied header and footer are not redrawn. */
+:root{--canvas:#C6F5FD;--panel:#D1E9F2;--ink:#0B1015;--green:#25B74B;--cyan:#46BFD1;--grey:#D0D5D8;--red:#8B2054;--unknown:#C2CED5;--muted:#203E4E}
+.muted-fixture{background:#e4edf1!important;color:#465968!important}
+.approved-template{background-color:var(--canvas)}
+.approved-template header{position:relative;border:0;border-radius:0;box-shadow:none;display:block;padding:0;aspect-ratio:1536/218;background-image:var(--approved-template);background-size:100% auto;background-repeat:no-repeat;background-position:top center}
+.approved-template header>.vortex-logo,.approved-template header>.epl-logo{display:none}
+.approved-template header>div{position:absolute;left:34.8%;right:19.8%;top:8%;text-align:center;overflow:visible}
+.approved-template h1{font-size:clamp(15px,2.1vw,48px);line-height:1.03;letter-spacing:-.035em;color:#0b1015;margin:0}
+.approved-template h1 em{display:block;margin:4px 0 0;font-size:.68em;color:#0b5366}
+.approved-template header p{font-size:clamp(8px,.64vw,15px);margin:4px 0}
+.approved-template footer{display:block;border:0;padding:0;aspect-ratio:1536/75;background-image:var(--approved-template);background-size:100% auto;background-position:center 97%;background-repeat:no-repeat}
+.approved-template footer>*{display:none}
+.capture .approved-template{padding:0 calc(var(--canvas-w)*.014) calc(var(--canvas-h)*.115);gap:5px;background-image:var(--approved-template);background-size:100% 100%;background-position:center;background-repeat:no-repeat;--row:37px;--team:210px;--summary:80px;--num:19px;--label:15px;--small:12px}
+.capture .approved-template header{background:none;height:calc(var(--canvas-h)*.25);min-height:0;aspect-ratio:auto;flex:none}
+.capture .approved-template header>div{top:calc(var(--canvas-h)*.025);left:34.5%;right:19.3%}
+.capture .approved-template h1{font-size:clamp(25px,calc(var(--canvas-w)*.016),66px);white-space:normal}
+.capture .approved-template h1 em{font-size:.7em}
+.capture .approved-template header p{font-size:clamp(12px,calc(var(--canvas-w)*.0056),24px)}
+.capture .approved-template footer{display:none}
+.capture .approved-template .scroll{background:#D1E9F2e8;border:1px solid #84b4cb;border-radius:9px}
+.capture .approved-template .context{white-space:normal;flex-wrap:wrap;gap:3px}
+.capture .approved-template .context span{white-space:normal}
+.capture .approved-template .legend,.capture .approved-template .definitions,.capture .approved-template .context{font-size:clamp(12px,calc(var(--canvas-w)*.0048),20px)}
+.capture .approved-template .legend{gap:3px}
+.capture .approved-template .legend .key{padding:4px 6px}
+.capture .approved-template .fixture,.capture .approved-template .number{height:auto;min-height:var(--row)}
+.capture .approved-template .team img{width:28px;height:28px}
+.capture .approved-template.full-season{--row:42px;--team:245px;--summary:85px;--num:19px;--label:14px;--small:11px}
+.capture .approved-template.full-season .team img{width:30px;height:30px}
+.capture .approved-template .cs .fixture span,.capture .approved-template .goals .fixture span{font-size:var(--num)}
+.capture .approved-template.cs .fixture span,.capture .approved-template.goals .fixture span{font-size:23px}
+.date-grid th:not(.team){min-width:44px;font-size:var(--small);line-height:1.1}
+.date-grid .day{min-width:42px;vertical-align:middle}
+.day-card{display:block;border-radius:4px;line-height:1.15;font-size:var(--label);font-weight:800;padding:3px 1px}
+.day-card+.day-card{margin-top:2px}
+.recovery{font-size:var(--small);font-weight:800;border-radius:3px}
+.rest5{background:#25B74B;color:#000}.rest4{background:#46BFD1;color:#000}.rest3{background:#e6b65d;color:#000}.rest2{background:#8B2054;color:#fff}
+.capture .date-grid th:not(.team),.capture .date-grid .day{min-width:0}
+.capture .timeline .day-card{font-size:var(--small)}
+.capture .timeline .recovery{font-size:var(--small)}
+@media(max-width:750px){body:not(.capture) .approved-template header>div{top:3%;left:35%;right:19%}body:not(.capture) .approved-template h1{font-size:clamp(10px,2.5vw,20px)}body:not(.capture) .approved-template header p{font-size:clamp(5px,1.1vw,9px);margin:1px 0}body:not(.capture) .approved-template h1 em{margin:1px 0}}
+
+/* Final three-board fixture card contract: opponent, FDR, CS%, projected goals. */
+.rolling .fixture{display:grid;grid-template-rows:auto auto auto auto;gap:2px;padding:3px;align-content:center;justify-items:stretch;min-height:76px}
+.rolling .fixture b,.rolling .fixture .fdr-value{text-align:center}
+.rolling .fixture .stack-metric{display:block;border-radius:3px;line-height:1.05;padding:2px 3px;text-align:center;font-size:var(--num);font-weight:800}
+.rolling .metric{min-width:112px}
+.capture .approved-template.rolling{--row:72px;--team:240px;--summary:100px;--num:19px;--label:15px;--small:12px}
+.capture .approved-template.rolling .fixture{min-height:72px;height:auto}
+.capture .rolling .fixture{min-height:72px;height:auto}
+.capture .rolling .metric{min-width:0}
+.capture .rolling .fixture .stack-metric{font-size:var(--num)}
+.calendar .day-card{display:block;text-align:center;white-space:nowrap;padding:4px 1px}
+.calendar .day-card[data-type]{font-weight:800}
+.capture .calendar .day-card{font-size:var(--label)}
+
+.event[data-competition=UCL]{background:#302D89;color:white}.event[data-competition=UEL]{background:#A24B12;color:white}.event[data-competition=ECL]{background:#21604B;color:white}
+
+/* Approved neon VORTEX template and compact 38-week season map. */
+.approved-template{--canvas:#051126;--panel:#101f32;--ink:#f3f8ff;--muted:#e1efff;--line:#355470;--accent:#60eaff;--green:#47df81;--cyan:#61d9f1;--grey:#d8dee9;--red:#da265c;--unknown:#8796a8;color:var(--ink)}
+.approved-template h1,.approved-template h1 em{color:#fff;text-shadow:0 2px 8px #000}
+.approved-template h1 em{color:#59eaff;display:inline;margin-left:.25em}
+.approved-template header p{color:#e2efff}
+.approved-template .context,.approved-template .definitions{color:#e6f4ff;background:#08162bd9;border-radius:3px}
+.approved-template .scroll,.capture .approved-template .scroll{background:#101f32f5;border:1px solid #36546d;border-radius:5px}
+.approved-template thead th,.approved-template thead tr:first-child th{background:#203c58;color:#f5fbff}
+.approved-template th.team,.approved-template tbody tr:nth-child(even) th.team{background:#152d44;color:#f3f8ff}
+.approved-template tbody tr:nth-child(even) th.team{background:#1d3852}
+.approved-template .team img{background:transparent;padding:0;border-radius:0}
+.approved-template .group-start,.approved-template .summary-start{border:0;padding:0}
+.capture .approved-template{padding:0 calc(var(--canvas-w)*.012) calc(var(--canvas-h)*.095);gap:5px}
+.capture .approved-template header{height:calc(var(--canvas-h)*.115)}
+.capture .approved-template header>div{left:28%;right:25%;top:calc(var(--canvas-h)*.012)}
+.capture .approved-template h1{font-size:clamp(25px,calc(var(--canvas-w)*.014),62px)}
+.capture .approved-template header p{font-size:clamp(12px,calc(var(--canvas-w)*.0045),21px);margin:2px 0}
+.approved-template.season table{border-spacing:2px}
+.approved-template.season thead th{border-radius:2px;white-space:nowrap}
+.approved-template.season .fixture{border-radius:3px;display:grid;grid-template-rows:1fr 1fr 1fr;align-items:center;gap:0;padding:1px 0;min-height:0;overflow:hidden}
+.approved-template.season .fixture b,.approved-template.season .fdr-value{line-height:1;text-align:center}
+.approved-template.season .season-metrics{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:1px;align-self:stretch}
+.approved-template.season .season-metrics span{font-size:var(--small);line-height:1.15;display:flex;justify-content:center;align-items:center;white-space:nowrap}
+.approved-template.season .fixture+.fixture{margin-top:2px}
+.approved-template.season .avg small{display:none}
+.approved-template.season .team{border-radius:2px}
+.capture .approved-template.full-season{--team:285px;--summary:82px;--row:65px;--label:21px;--num:25px;--small:18px}
+.capture .approved-template.full-season .scroll{padding:3px}
+.capture .approved-template.full-season th.team{padding:0 7px}
+.capture .approved-template.full-season .team img{width:42px;height:42px;margin-right:9px}
+.capture .approved-template.full-season thead th{padding:3px 0;font-size:19px;line-height:1.05}
+.capture .approved-template.full-season thead tr:first-child th{height:32px;font-size:22px}
+.capture .approved-template.full-season tbody tr{height:auto}
+.capture .approved-template.full-season .fixture{height:auto;min-height:0}
+.capture .approved-template.full-season .metric>.fixture:only-child{height:100%;min-height:0}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture{height:calc((100% - 2px)/2);min-height:0}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture{height:calc((100% - 4px)/3);min-height:0}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2)) .fixture b,.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2)) .fdr-value{font-size:15px}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2)) .season-metrics span{font-size:13px}
+.capture .approved-template.full-season .legend,.capture .approved-template.full-season .definitions,.capture .approved-template.full-season .context{font-size:19px}
+.capture .approved-template.full-season .legend .key{padding:4px 8px}
+
+.capture .approved-template.full-season table{height:auto}
+.capture .approved-template.full-season th.team{width:285px;min-width:285px}
+.capture .approved-template.full-season th.avg{width:82px;min-width:82px}
+.capture .approved-template.full-season thead th{font-size:16px}
+.capture .approved-template.full-season thead tr:first-child th{font-size:21px}
+.capture .approved-template.full-season tbody tr{height:73px}
+.capture .approved-template.full-season .metric>.fixture:only-child{height:71px;min-height:0}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture{height:34px;min-height:0}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture{height:22px;min-height:0}
+.capture .approved-template.full-season .season-metrics span{font-size:16px}
+.capture .approved-template.full-season .fixture b{font-size:20px}
+
+.capture .approved-template.full-season h1{font-size:62px}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2)) .fixture b,.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2)) .fdr-value{font-size:12px}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2)) .season-metrics span{font-size:11px;line-height:1}
+
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture{height:37px;grid-template-rows:11px 11px 11px;padding:1px 0}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture .fdr-value{font-size:12px;line-height:1}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture .season-metrics span{font-size:11px;line-height:1}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture{height:25px;grid-template-rows:7px 7px 8px;padding:0}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture b,.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture .fdr-value,.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture .season-metrics span{font-size:8px}
+
+/* Eight-week broadcast grid: same approved neon canvas and metric palette as season. */
+.rolling-grid{border-spacing:3px;table-layout:fixed;width:100%;min-width:1550px}
+.rolling-grid tbody{counter-reset:club-rank}
+.rolling-grid tbody tr:not([hidden]){counter-increment:club-rank}
+.rolling-grid .rank::before{content:counter(club-rank,decimal-leading-zero)}
+.rolling-grid .rank{display:inline-block;width:2.1em;color:#9fb7d1;font-weight:800}
+.rolling-grid .gw-start{border-left:3px solid #08162b}
+.rolling-grid .gw-head{border-left:3px solid #08162b}
+.rolling-grid th.avg{background:#584b2d!important;color:#fff3c7!important}
+.rolling-grid .rolling-metric{min-width:44px;vertical-align:middle}
+.rolling-grid .fixture,.rolling-grid .number{border-radius:3px;min-height:0;display:flex;justify-content:center;align-items:center;gap:0;padding:2px 0;line-height:1.02}
+.rolling-grid .fixture{flex-direction:column}
+.rolling-grid .fixture b,.rolling-grid .fdr-value{line-height:1.03}
+.rolling-grid .number{font-size:var(--num);font-weight:900}
+.rolling-grid .fixture+.fixture,.rolling-grid .number+.number{margin-top:2px}
+.rolling-grid .avg{border-radius:3px}
+.rolling-grid .team{border-radius:3px}
+.capture .rolling{--team:450px;--summary:116px;--row:72px;--num:32px;--label:26px;--small:19px}
+.capture .approved-template.rolling{--team:450px;--summary:116px;--row:72px;--num:32px;--label:26px;--small:19px}
+.capture .rolling .rolling-grid{height:auto;min-width:0;border-spacing:3px}
+.capture .rolling .rolling-grid th.team{width:var(--team);min-width:var(--team);padding:0 12px}
+.capture .rolling .rolling-grid th.avg{width:var(--summary);min-width:var(--summary)}
+.capture .rolling .rolling-grid thead th{font-size:24px;padding:3px 0;line-height:1.02}
+.capture .rolling .rolling-grid thead tr:first-child th{height:43px;font-size:31px}
+.capture .rolling .rolling-grid thead tr:first-child th.avg{font-size:23px}
+.capture .rolling .rolling-grid tbody tr{height:72px}
+.capture .rolling .rolling-grid .team img{width:45px;height:45px;margin-right:12px}
+.capture .rolling .rolling-grid .fixture,.capture .rolling .rolling-grid .number{height:69px;min-height:0;font-size:32px}
+.capture .rolling .rolling-grid .fixture b{font-size:25px}
+.capture .rolling .rolling-grid .fdr-value{font-size:27px}
+.capture .rolling .rolling-grid [data-count="2"]>.fixture,.capture .rolling .rolling-grid [data-count="2"]>.number{height:33px;font-size:23px}
+.capture .rolling .rolling-grid [data-count="2"] .fixture b,.capture .rolling .rolling-grid [data-count="2"] .fdr-value{font-size:15px;line-height:1}
+.capture .rolling .rolling-grid [data-count="3"]>.fixture,.capture .rolling .rolling-grid [data-count="3"]>.number{height:21px;font-size:17px}
+.capture .rolling .rolling-grid [data-count="3"] .fixture b,.capture .rolling .rolling-grid [data-count="3"] .fdr-value{font-size:9px;line-height:1}
+.capture .rolling .rolling-grid .avg{font-size:32px}
+.capture .approved-template.rolling h1{font-size:60px}
+.capture .approved-template.rolling .legend,.capture .approved-template.rolling .context,.capture .approved-template.rolling .definitions{font-size:19px}
+.capture .approved-template.rolling .legend .key{padding:4px 8px}
+.capture .rolling .rolling-grid tbody tr{height:70px}
+.capture .rolling .rolling-grid .fixture,.capture .rolling .rolling-grid .number{height:67px}
+.capture .rolling .rolling-grid [data-count="2"]>.fixture,.capture .rolling .rolling-grid [data-count="2"]>.number{height:32px}
+.capture .rolling .rolling-grid [data-count="3"]>.fixture,.capture .rolling .rolling-grid [data-count="3"]>.number{height:21px}
+
+/* All competitions: same neon series, chronological verified dates and gold cups. */
+.calendar .date-grid{border-spacing:3px;table-layout:fixed}
+.calendar .rank{display:inline-block;width:2em;color:#a9c2db}
+.calendar .day-card{border-radius:4px;font-weight:800;white-space:nowrap}
+.calendar .pl-card{display:grid;grid-template-rows:auto auto auto;gap:0;padding:2px 0;line-height:1.05}
+.calendar .day-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;font-size:var(--small)}
+.calendar .day-metrics>span{padding:2px 0;white-space:nowrap}
+.capture .approved-template.calendar{--team:360px;--row:70px;--label:23px;--num:24px;--small:16px}
+.capture .calendar .date-grid{height:auto;min-width:0}
+.capture .calendar .date-grid th.team{width:var(--team);min-width:var(--team);padding:0 7px}
+.capture .calendar .date-grid thead th{font-size:20px;line-height:1.08;padding:4px 0}
+.capture .calendar .date-grid tbody tr{height:70px}
+.capture .calendar .date-grid .team img{width:40px;height:40px;margin-right:8px}
+.capture .calendar .day-card{font-size:clamp(12px,1.25vw,23px);line-height:1.05;padding:2px 0}
+.capture .calendar .day-metrics{font-size:15px}
+.capture .approved-template.calendar h1{font-size:56px}
+.capture .approved-template.calendar .context,.capture .approved-template.calendar .legend,.capture .approved-template.calendar .definitions{font-size:18px}
+
+
+/* The approved raster contains both marks and the footer. Keep these artwork
+   bands clear; the 8K table fills the rest of the canvas. */
+.approved-template header{aspect-ratio: 1600 / 96}
+.approved-template header>div{inset:8% 18% auto}
+.approved-template footer{aspect-ratio:1600 / 72;background-position:center bottom}
+.approved-template .season-sub{font-weight:800;letter-spacing:.04em;color:#e6f7ff}
+.approved-template h1 em{margin:0}
+.capture .approved-template{
+  padding:0 calc(var(--canvas-w)*.004) calc(var(--canvas-h)*.081);
+  gap:5px;
+}
+.capture .approved-template header{height:calc(var(--canvas-h)*.102)}
+.capture .sheet.approved-template header>div{inset:calc(var(--canvas-h)*.023) 18% auto}
+.capture .sheet.approved-template header h1{font-size:clamp(36px,calc(var(--canvas-w)*.023),176px);line-height:1;white-space:nowrap}
+.capture .sheet.approved-template header .season-sub{margin:8px 0 0;font-size:clamp(18px,calc(var(--canvas-w)*.008),60px)}
+.capture .approved-template .scroll{padding:3px}
+.capture .approved-template .scroll table{height:100%;min-width:0}
+/* One pale-yellow treatment keeps all verified non-league fixtures recognizable. */
+.calendar .event,.calendar .key.event{
+  background:#fff4b5!important;color:#261b08!important;border:1px solid #b99337
+}
+.calendar .cup-badge{
+  display:flex;align-items:center;justify-content:center;gap:.3em;
+  width:100%;background:#ffe38a;color:#493207;font-weight:900;line-height:1
+}
+.calendar .cup-icon{display:block;width:1.08em;height:1.08em;flex:none}
+.calendar .cup-matchup,.calendar .cup-label{line-height:1;white-space:nowrap}
+.calendar .day-card.event{overflow:hidden;padding:0}
+.calendar .cup-matchup{display:block;padding:.24em 0}
+.calendar .cup-badge{padding:.14em 0}
+.calendar .break-label{padding:.25em .1em!important}
+
+/* Set the text to the available tracks, rather than merely scaling the canvas. */
+.capture .approved-template:is(.full-season,.rolling,.calendar) :is(.context,.legend,.definitions){font-size:33px}
+.capture .approved-template table{line-height:1.06}
+.capture .approved-template:is(.full-season,.rolling,.calendar) tbody th.team img{width:57px;height:57px;margin-right:12px}
+.capture .approved-template tbody th.team,.capture .approved-template thead th.team{
+  font-size:var(--label);padding:0 12px
+}
+.capture .approved-template tbody th.team>span:last-child{
+  display:inline-block;vertical-align:middle;max-width:calc(100% - 72px);
+  white-space:normal;overflow-wrap:anywhere;line-height:1.08
+}
+.capture .approved-template:is(.rolling,.calendar) tbody th.team>span:last-child{
+  max-width:calc(100% - 174px)
+}
+.capture .approved-template.full-season{--team:535px;--summary:142px;--label:43px;--num:52px;--small:33px}
+.capture .approved-template.full-season th.team{width:var(--team);min-width:var(--team)}
+.capture .approved-template.full-season th.avg{width:var(--summary);min-width:var(--summary)}
+.capture .approved-template.full-season thead th{font-size:29px}
+.capture .approved-template.full-season thead tr:first-child th{height:54px;font-size:41px}
+.capture .approved-template.full-season tbody tr{height:auto}
+.capture .approved-template.full-season .fixture b{font-size:40px;letter-spacing:-.035em}
+.capture .approved-template.full-season .fdr-value{font-size:var(--num)}
+.capture .approved-template.full-season .season-metrics{grid-template-columns:1.07fr 1fr;gap:5px}
+.capture .approved-template.full-season .season-metrics span{font-size:35px;letter-spacing:-.05em}
+.capture .approved-template.full-season .season-metrics span+span{border-left:2px solid #18364e99}
+.capture .approved-template.full-season .metric>.fixture:only-child{height:156px}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture{
+  height:76px;grid-template:1fr 1fr / 1.15fr 1fr;column-gap:4px
+}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture .season-metrics{grid-column:1/-1}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(2))>.fixture :is(b,.fdr-value,.season-metrics span){
+  font-size:27px
+}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture{height:50px}
+.capture .approved-template.full-season .metric:has(>.fixture:nth-child(3))>.fixture :is(b,.fdr-value,.season-metrics span){
+  font-size:21px
+}
+
+.capture .approved-template.rolling{--team:625px;--summary:164px;--label:45px;--num:61px;--small:34px}
+.capture .approved-template.rolling .club-track{width:var(--team)}
+.capture .approved-template.rolling .summary-track{width:var(--summary)}
+.capture .approved-template.rolling .fixture-track{
+  width:clamp(275px,calc((var(--canvas-w) - var(--team) - 3 * var(--summary)) / var(--rolling-weeks) * .39),1050px)
+}
+.capture .approved-template.rolling .rolling-grid thead th{font-size:36px}
+.capture .approved-template.rolling .rolling-grid thead tr:first-child th{height:54px;font-size:44px}
+.capture .approved-template.rolling .rolling-grid thead tr:first-child th.avg{font-size:33px}
+.capture .approved-template.rolling .rolling-grid tbody tr{height:auto}
+.capture .approved-template.rolling .rolling-grid :is(.fixture,.number){height:154px;font-size:61px}
+.capture .approved-template.rolling .rolling-grid .fixture b{font-size:47px}
+.capture .approved-template.rolling .rolling-grid .fdr-value{font-size:57px}
+.capture .approved-template.rolling .rolling-grid .avg{font-size:54px}
+.capture .approved-template.rolling .rolling-grid [data-count="2"]>:is(.fixture,.number){height:75px;font-size:46px}
+.capture .approved-template.rolling .rolling-grid [data-count="2"] .fixture{flex-direction:row;gap:7px}
+.capture .approved-template.rolling .rolling-grid [data-count="2"] :is(.fixture b,.fdr-value){font-size:36px}
+.capture .approved-template.rolling .rolling-grid [data-count="3"]>:is(.fixture,.number){height:49px;font-size:36px}
+.capture .approved-template.rolling .rolling-grid [data-count="3"] .fixture{flex-direction:row;gap:6px}
+.capture .approved-template.rolling .rolling-grid [data-count="3"] :is(.fixture b,.fdr-value){font-size:29px}
+
+.capture .approved-template.calendar{--team:635px;--label:42px;--num:45px;--small:29px}
+.capture .approved-template.calendar .date-grid{
+  --date-track:calc((var(--canvas-w) - var(--team) - 72px) / var(--date-count) - 4px);
+  --date-type:clamp(18px,calc(var(--date-track) * .205),49px);
+  --metric-type:clamp(15px,calc(var(--date-track) * .17),42px)
+}
+.capture .approved-template.calendar .date-grid tbody tr{height:auto}
+.capture .approved-template.calendar .date-grid thead th:not(.team){font-size:var(--date-type);padding:6px 0}
+.capture .approved-template.calendar .day-card{
+  font-size:var(--date-type);height:152px;align-content:center;padding:0
+}
+.capture .approved-template.calendar .day-card.pl-card{grid-template-rows:1fr 1fr 1fr;align-items:center}
+.capture .approved-template.calendar .day-card.pl-card>b{letter-spacing:-.035em}
+.capture .approved-template.calendar .day-metrics{font-size:var(--metric-type);gap:4px;align-self:stretch}
+.capture .approved-template.calendar .day-metrics>span{align-content:center;padding:0}
+.capture .approved-template.calendar .day.empty-fixture{font-size:var(--metric-type)}
+.capture .approved-template.calendar .day-card.event:not(.break-label){
+  display:grid;grid-template-rows:1fr 1fr;align-items:center
+}
+.capture .approved-template.calendar .cup-badge{align-self:stretch;padding:0}
+.capture .approved-template.calendar .cup-icon{
+  width:clamp(24px,calc(var(--date-track) * .31),76px);
+  height:clamp(24px,calc(var(--date-track) * .31),76px)
+}
+.capture .approved-template.calendar [data-games="2"] .cup-icon{width:36px;height:36px}
+.capture .approved-template.calendar [data-games="3"] .cup-icon{width:23px;height:23px}
+.capture .approved-template.calendar .day-card + .day-card{margin-top:3px}
+.capture .approved-template.calendar [data-games="2"] .day-card{height:74px;font-size:calc(var(--date-type) * .82)}
+.capture .approved-template.calendar [data-games="3"] .day-card{height:48px;font-size:calc(var(--date-type) * .66)}
+.capture .approved-template.calendar :is([data-games="2"],[data-games="3"]) .pl-card{
+  grid-template:1fr 1fr / 1.25fr 1fr
+}
+.capture .approved-template.calendar :is([data-games="2"],[data-games="3"]) .pl-card>b{font-size:.86em}
+.capture .approved-template.calendar :is([data-games="2"],[data-games="3"]) .day-metrics{
+  grid-column:1/-1;font-size:calc(var(--metric-type) * .74)
+}
+@media(max-width:750px){
+  body:not(.capture) .approved-template header>div{inset:3% 18% auto}
+}
+
+
+/* Empty is not uncertain: use near-white date fields and a muted violet pending chip. */
+.sheet .empty-fixture{
+  background:#edf3fa;color:#172a41;text-align:center;
+  border:1px solid #c7d3e1;font-weight:800
+}
+.sheet td.empty-fixture{font-size:var(--small);line-height:1}
+.sheet .pending-date{
+  background:#ede5f8;color:#453265;text-align:center;
+  border:1px solid #c6b7df;border-radius:4px;font-weight:900;font-size:var(--label)
+}
+.capture .approved-template.calendar .pending-date{font-size:var(--date-type)}
+
+
+/* A quiet slate grid keeps positive fixture colours and the cream cup cards in focus. */
+.sheet.calendar .day.empty-fixture{
+  background:#1d344a;color:#91a9c0;border-color:#2a4359
+}
+.sheet.calendar tbody tr:nth-child(even) .day.empty-fixture{background:#1a3046}
+.calendar .date-grid .lead-in{background:#37465a;color:#ffefb5;border-bottom:3px solid #c7a252}
+.calendar .calendar-average{text-align:center;font-weight:900;border-left:2px solid #162e46}
+.calendar thead .calendar-average{background:#354b66!important;color:#f5f8fe!important}
+.calendar .calendar-fdr-line{display:flex;align-items:center;justify-content:center;gap:.22em}
+.calendar .rest-gap{
+  font-size:.68em;line-height:1.03;padding:.16em .22em;text-transform:none;
+  border-radius:.24em;color:#101d2d;background:#162b4222;white-space:nowrap
+}
+.calendar .pl-card.red .rest-gap:not(.short){color:#fff8f2;background:#47122f66}
+.calendar .rest-gap.short{color:#fff3f0;background:#7b2740}
+.capture .approved-template.calendar{--team:500px;--calendar-avg:133px}
+.capture .approved-template.calendar .calendar-club-track{width:var(--team)}
+.capture .approved-template.calendar .calendar-avg-track{width:var(--calendar-avg)}
+.capture .approved-template.calendar .date-grid{
+  --date-track:calc((var(--canvas-w) - var(--team) - var(--calendar-avg) - 72px) / var(--date-count) - 4px);
+  --type-track:calc((var(--canvas-w) - 635px - 72px) / var(--base-date-count) - 4px);
+  --date-type:clamp(18px,calc(var(--type-track) * .205),49px);
+  --metric-type:clamp(15px,calc(var(--type-track) * .17),42px)
+}
+.capture .approved-template.calendar tbody th.team>span:last-child{max-width:calc(100% - 126px)}
+.capture .approved-template.calendar .date-grid .rank{width:1.6em}
+.capture .approved-template.calendar .date-grid tbody th.team img{width:42px;height:42px;margin-right:8px}
+.capture .approved-template.calendar .date-grid tbody th.team{padding:0 8px}
+.capture .approved-template.calendar .date-grid :is(th,td).calendar-average{font-size:36px}
+.capture .approved-template.calendar .date-grid tbody td.calendar-average:not(.empty-fixture){font-size:51px}
+.capture .approved-template.calendar :is([data-games="2"],[data-games="3"]) .calendar-fdr-line{gap:0;flex-wrap:wrap}

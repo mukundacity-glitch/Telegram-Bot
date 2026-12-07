@@ -137,9 +137,6 @@ def render(content: Content, output: Path, session: requests.Session | None = No
     if content.kind == "daily_stats":
         from .daily_stats_render import render_daily_stats
         return render_daily_stats(content, output, client)
-    if content.kind == "fixture_guide":
-        from .fixture_guide_render import render_fixture_guide
-        return render_fixture_guide(content, output, client)
     if content.kind in {"comparison", "transfer"}:
         from .matchup import render_comparison
         return render_comparison(content, output, client)

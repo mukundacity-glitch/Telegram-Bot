@@ -97,8 +97,7 @@ def generate(kind: str, snapshot: FplSnapshot, now: datetime, previous_prices: d
         from .daily_stats import build
         return build(snapshot, now)
     if kind == "elite":
-        from .fixture_guide import build
-        return build(snapshot)
+        raise ValueError("The #1 graphic is built only by the Sunday FDR renderer")
     if kind in ("projections", "team_analysis", "transfer_suggestions", "start_bench"):
         from .extra_posts import generate_extra
         return generate_extra(kind, snapshot, now)

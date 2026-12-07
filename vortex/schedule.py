@@ -6,22 +6,36 @@ from zoneinfo import ZoneInfo
 
 TIMEZONE = ZoneInfo("America/New_York")
 SLOT_CRONS: dict[str, str] = {
-    "30 6 * * *": "elite",
+    "0 6 * * 0": "elite",
     "30 7 * * *": "daily_stats",
     "30 17 * * *": "review",
     "30 18 * * *": "sell",
     # Backup schedule checks 15 minutes later; previously delivered slots are skipped.
-    "45 6 * * *": "elite",
+    "15 6 * * 0": "elite",
     "45 7 * * *": "daily_stats",
     "45 17 * * *": "review",
     "45 18 * * *": "sell",
 }
 SLOT_HOURS: dict[str, tuple[int, int]] = {
-    "elite": (6, 30),
+    "elite": (6, 0),
     "daily_stats": (7, 30),
     "review": (17, 30),
     "sell": (18, 30),
 }
+
+
+def legacy_slots(now: datetime) -> dict[str, tuple[int, int]]:
+    """Only #1 is weekly; its identity is unchanged for numbering and receipts."""
+    sunday = now.astimezone(TIMEZONE).weekday() == 6
+    return {name: clock for name, clock in SLOT_HOURS.items() if name != "elite" or sunday}
+
+
+def _check_elite_window(slot: str, current: datetime) -> str:
+    eastern = current.astimezone(TIMEZONE)
+    if slot == "elite" and ("elite" not in legacy_slots(eastern) or
+                            (eastern.hour, eastern.minute) < SLOT_HOURS["elite"]):
+        raise ValueError("The #1 FDR slot is eligible on Sunday from 06:00 Eastern only")
+    return slot
 
 
 def resolve_slot(requested: str, scheduled_cron: str | None, current: datetime) -> str:
@@ -29,14 +43,15 @@ def resolve_slot(requested: str, scheduled_cron: str | None, current: datetime) 
         permitted = set(SLOT_HOURS) | {"preview-midfielders", "preview-team_analysis", "preview-prices", "buy", "preview-buy", "comparison", "preview-comparison", "start_bench", "preview-start_bench", "test", "discover", "preview", "projections", "preview-projections"} | {f"preview-{slot}" for slot in SLOT_HOURS}
         if requested not in permitted:
             raise ValueError(f"Unknown requested slot: {requested}")
-        return requested
+        return _check_elite_window(requested, current)
     if scheduled_cron:
         try:
-            return SLOT_CRONS[scheduled_cron.strip()]
+            slot = SLOT_CRONS[scheduled_cron.strip()]
         except KeyError as error:
             raise ValueError("Unrecognized workflow schedule; refusing ambiguous delivery") from error
+        return _check_elite_window(slot, current)
     eastern = current.astimezone(TIMEZONE)
-    for slot, hour_minute in SLOT_HOURS.items():
+    for slot, hour_minute in legacy_slots(eastern).items():
         if (eastern.hour, eastern.minute) == hour_minute:
             return slot
     raise ValueError("Manual auto run is outside a configured posting time; choose a slot")

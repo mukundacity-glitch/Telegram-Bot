@@ -7,6 +7,7 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 from typing import Any
 
@@ -43,6 +44,53 @@ def write_state(path: Path, data: dict[str, Any]) -> None:
     temp.replace(path)
 
 
+def _publish_sunday_fdr(*, key, snapshot, now, journal, prior, client,
+                        dual_publish, preview_only, audit):
+    """Publish the pinned FDR image itself, using the original #1 receipt key."""
+    from .sunday_fdr import TITLE, caption_from_png, generate as generate_fdr
+
+    day = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    # Keep the exact PNG and its embedded caption across GitHub runner retries.
+    # The standard publisher checkpoints outbox/assets/*.png with its receipts.
+    assets = OUTPUT if preview_only else ROOT / "outbox" / "assets"
+    name = f"{day}-sunday-fdr{'-preview' if preview_only else ''}.png"
+    path = assets / name
+    if path.is_file() and not preview_only:
+        caption = caption_from_png(path)
+    else:
+        if not preview_only and any(prior.get(field) for field in (
+            "delivered", "discord_delivered", "telegram_send_pending", "discord_send_pending",
+        )):
+            raise RuntimeError("Original Sunday FDR image missing; refusing to replay different media")
+        assets.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=assets) as tmp:
+            candidate = Path(tmp) / name
+            caption = generate_fdr(candidate, preview=preview_only)
+            if caption != caption_from_png(candidate):
+                raise RuntimeError("Sunday FDR caption does not match the saved image")
+            candidate.replace(path)
+
+    if not isinstance(caption, str) or not caption.strip() or len(caption) > 1024:
+        raise ValueError("Sunday FDR requires a complete Telegram-length caption")
+    if preview_only:
+        print(f"Sunday FDR preview generated locally: {path.name}")
+        return 0
+    gw = (snapshot or collect_snapshot()).gameweek()
+    if type(gw) is not int or gw <= 0:
+        raise RuntimeError("No official gameweek available for Sunday FDR")
+    if audit is not None:
+        audit["generated"] = True
+    post = NewsPost(identity=key, title=TITLE, caption=caption,
+                    gameweek=gw, image=path, source="Official FPL")
+    receipts = publish_shared(post, journal, client, DiscordWebhookClient() if dual_publish else None,
+                              send_discord=dual_publish, now_iso=now.isoformat())
+    if not receipts.get("delivered") or (dual_publish and not receipts.get("discord_delivered")):
+        raise RuntimeError("Sunday FDR delivery requires all configured platform receipts")
+    print(f"SHARED DELIVERY {key}: Telegram={bool(receipts.get('delivered'))}, "
+          f"Discord={bool(receipts.get('discord_delivered'))}")
+    return 0
+
+
 def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now=None, audit=None) -> int:
     now = now or datetime.now(timezone.utc)
     # The GitHub "Run workflow" button is NOT how to turn on cron.
@@ -53,7 +101,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
               "cron events publish the appropriate slot automatically.")
         return 0
     slot = resolve_slot(requested, scheduled_cron, now)
-    client = TelegramClient()
+    client = None if slot == "preview-elite" else TelegramClient()
     if slot == "discover":
         connected_username = client.get_bot_username()
         print(f"GitHub secret connects to Telegram bot: @{connected_username}")
@@ -78,6 +126,12 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         try:
             assert_dual_destinations()
         except RuntimeError:
+            if slot == "elite":
+                message = "Sunday FDR requires verified Telegram and Discord destinations"
+                if audit is not None:
+                    audit["error"] = message
+                print(f"Delivery failed: {message}", file=sys.stderr)
+                return 1
             # Preserve the PRE-EXISTING working Telegram schedule if the
             # Telegram repository lacks its own Discord webhook secret.
             # New migrated tasks still fail closed without both destinations.
@@ -102,6 +156,12 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         return 0
 
     try:
+        if publication_slot == "elite":
+            return _publish_sunday_fdr(
+                key=key, snapshot=snapshot, now=now, journal=delivery_state_path,
+                prior=delivery_state.get(key, {}), client=client, dual_publish=dual_publish,
+                preview_only=preview_only, audit=audit,
+            )
         snapshot = snapshot or collect_snapshot()
         previous_prices = read_state(price_state_path)
         article = generate(publication_slot, snapshot, now, previous_prices)
@@ -181,8 +241,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         else:
             group = None
 
-        file_slot = article.kind if publication_slot == "elite" else slot
-        path = OUTPUT / f"FPLVortex_GW{article.gw}_{file_slot}.png"
+        path = OUTPUT / f"FPLVortex_GW{article.gw}_{slot}.png"
         if audit is not None:
             from .queue_retry import dated_caption, verified_caption
             caption = verified_caption(article.title, article.caption)
@@ -230,9 +289,6 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
                                           DiscordWebhookClient() if dual_publish else None,
                                           send_discord=dual_publish, now_iso=now.isoformat())
             finally:
-                if publication_slot == "elite" and read_state(delivery_state_path).get(key, {}).get("delivered"):
-                    from .retire_elite_message import retire_replaced_elite
-                    retire_replaced_elite(client, delivery_state_path, datetime.now(timezone.utc))
                 # publish_shared checkpoints each platform even on a partial
                 # error. Persist editorial recovery mapping for the next run.
                 if group is not None:
