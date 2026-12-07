@@ -167,9 +167,9 @@ def render(board, snapshot, path):
             txt(f"{r[metric]:.2f}", x+2250, y+(row_height-11)/2, 495, 116, accent, "rm")
 
     txt(f"Official FPL season totals  •  {MIN_MINUTES}+ minutes  •  White ticks = eligible-keeper medians  •  Updated {info['date']} ET",
-        3840, 3853, 7250, 91, muted, "mm")
+        3840, 3808, 7250, 91, muted, "mm")
     txt("Conceded rate reflects team defence as well as the keeper. No projected points or recommendations.",
-        3840, 3942, 7250, 82, muted, "mm")
+        3840, 3890, 7250, 82, muted, "mm")
     approved_social_footer(im)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
