@@ -9575,6 +9575,19 @@
     "trigger": "2026-12-07T09:30:00-05:00",
     "type": "defender-watch"
   },
+  "2026-12-07:task2:goalkeeper-striker-watch": {
+    "attempts": 1,
+    "completed_at": "2026-12-07T16:56:48.261878+00:00",
+    "confirmed_telegram_message_ids": [],
+    "error": "RequiredInput: Missing verified advance research for existing weekly edition",
+    "generated": false,
+    "post_id": "2026-12-07:task2:goalkeeper-striker-watch",
+    "status": "RETRY",
+    "telegram_message_ids": [],
+    "timestamp": "2026-12-07T16:56:48.138424+00:00",
+    "trigger": "2026-12-07T10:30:00-05:00",
+    "type": "goalkeeper-striker-watch"
+  },
   "2026-12-07T00:15:07.017838+00:00": {
     "posts": [],
     "status": "RUN",
@@ -9875,6 +9888,25 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-07T16:10:54.523708+00:00"
+  },
+  "2026-12-07T16:56:48.138424+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-07T16:56:48.261878+00:00",
+        "confirmed_telegram_message_ids": [],
+        "error": "RequiredInput: Missing verified advance research for existing weekly edition",
+        "generated": false,
+        "post_id": "2026-12-07:task2:goalkeeper-striker-watch",
+        "status": "RETRY",
+        "telegram_message_ids": [],
+        "timestamp": "2026-12-07T16:56:48.138424+00:00",
+        "trigger": "2026-12-07T10:30:00-05:00",
+        "type": "goalkeeper-striker-watch"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-07T16:56:48.138424+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
