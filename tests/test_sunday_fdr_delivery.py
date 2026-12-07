@@ -28,7 +28,7 @@ def lane(monkeypatch, tmp_path):
     monkeypatch.setenv("DUAL_PUBLISH_ENABLED", "true")
 
     class Telegram:
-        def send_png(self, path, caption, title, gw):
+        def send_shared_document(self, path, caption, title, gw):
             assert path.read_bytes() == b"same-pinned-png"
             assert caption == CAPTION and gw == 16
             events.append("telegram")
@@ -38,6 +38,7 @@ def lane(monkeypatch, tmp_path):
         def send(self, post):
             assert post.identity == "2026-12-13:elite"
             assert post.title == "ALL COMPETITIONS INTELLIGENCE"
+            assert post.telegram_document
             assert post.caption == CAPTION
             assert post.image.read_bytes() == b"same-pinned-png"
             events.append("discord")

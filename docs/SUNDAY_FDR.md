@@ -15,8 +15,9 @@ and the existing optional odds or approved schedule feed. Its date window
 advances on each independent rebuild. The active FPL-FDR/Drive job need not
 run. No unverified model is promoted and missing cup coverage is labelled.
 
-Render an 8K master and send one full-frame 16:9 PNG sized within Telegram's
-photo limit. The heading reads its number from the shared catalog. The same
+Send one untouched 7680×4320 PNG as an original document on Telegram and
+the same attachment on Discord. Club crests appear in the first column only;
+fixture cells keep the approved reference design without team logos. The heading reads its number from the shared catalog. The same
 photo and three-hashtag caption, with the follow link for @FPLVORTEXM, go to
 both destinations. A private local preview is available with
 `python -m vortex.sunday_fdr --preview output/sunday-fdr-preview.png`

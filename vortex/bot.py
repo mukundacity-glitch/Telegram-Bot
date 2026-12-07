@@ -81,7 +81,7 @@ def _publish_sunday_fdr(*, key, snapshot, now, journal, prior, client,
     if audit is not None:
         audit["generated"] = True
     post = NewsPost(identity=key, title=TITLE, caption=caption,
-                    gameweek=gw, image=path, source="Official FPL")
+                    gameweek=gw, image=path, source="Official FPL", telegram_document=True)
     receipts = publish_shared(post, journal, client, DiscordWebhookClient() if dual_publish else None,
                               send_discord=dual_publish, now_iso=now.isoformat())
     if not receipts.get("delivered") or (dual_publish and not receipts.get("discord_delivered")):

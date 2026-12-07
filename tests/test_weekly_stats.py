@@ -1,10 +1,14 @@
 from collections import Counter
+import sys
+from types import SimpleNamespace
 from datetime import datetime, timedelta
-from PIL import Image
+from PIL import Image, ImageDraw, PngImagePlugin
 import pytest
 
 from vortex import weekly_stats, weekly_stats_delivery
+from vortex.daily_stats_render import WEEKLY_MAX_BYTES, WEEKLY_SIZE
 from vortex.fpl import FplSnapshot
+from vortex.graphic_numbers import graphic_label
 from vortex.schedule import TIMEZONE
 from vortex.syndication import DeliveryRejected
 
@@ -65,18 +69,63 @@ def test_missing_settlement_stale_round_and_insufficient_evidence_fail_closed():
         weekly_stats.build(snapshot,SUNDAY,15,live,[])
 
 
+def _mock_media(monkeypatch, missing=frozenset()):
+    photo = Image.new("RGBA", (250,250))
+    d = ImageDraw.Draw(photo)
+    d.ellipse((81,19,173,115),fill="#ffa350")
+    d.rounded_rectangle((34,121,224,248),radius=30,fill="#47f7d2")
+    crest = Image.new("RGBA", (100,100))
+    ImageDraw.Draw(crest).polygon(((1,1),(98,1),(95,67),(50,99),(5,67)),fill="#fb49ef")
+    calls = []
+    def get(photo_code, team_code):
+        calls.append((photo_code,team_code))
+        return (photo,crest) if photo_code not in missing else None
+    module = SimpleNamespace(OfficialPlayerMedia=lambda: SimpleNamespace(get=get))
+    monkeypatch.setitem(sys.modules,"vortex.official_player_media",module)
+    return calls
+
+
+def test_unavailable_media_reselects_eligible_players_without_reducing_coverage(monkeypatch):
+    snapshot, live = sample(15,SUNDAY)
+    _, baseline = weekly_stats.build(snapshot,SUNDAY,15,live,[])
+    bad = baseline["facts"][0]["code"]
+    calls = _mock_media(monkeypatch, {bad})
+    article, revised, media = weekly_stats_delivery._verified_article(snapshot,SUNDAY,15,live,[])
+    assert len(article.cards) == len(revised["facts"]) == 10 and len(media) >= 10
+    assert bad not in {row["code"] for row in revised["facts"]}
+    assert {m["metric"] for m in baseline["facts"]} == {m["metric"] for m in revised["facts"]}
+    assert sum(code == bad for code, _ in calls) == 1
+
+
+def test_missing_real_assets_hold_weekly_board_without_preparing_a_post(tmp_path,monkeypatch):
+    snapshot, live = sample(15,SUNDAY)
+    monkeypatch.setattr(weekly_stats,"fetch_round",lambda _:live)
+    _mock_media(monkeypatch, {player["code"] for player in snapshot.players})
+    with pytest.raises(ValueError, match="official portraits and club crests unavailable"):
+        weekly_stats_delivery.publish(snapshot=snapshot,now=SUNDAY,key="2026-12-13:daily_stats",
+             journal=tmp_path/"journal.json",manifest=tmp_path/"manifest.json",assets=tmp_path,
+             telegram=None,discord=None,preview=True)
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_verified_weekly_board_renders_local_numbered_image(tmp_path,monkeypatch):
     snapshot, live = sample(15,SUNDAY)
     monkeypatch.setattr(weekly_stats,"fetch_round",lambda _:live)
-    monkeypatch.setattr("vortex.daily_stats_render._media",lambda *_:None)
-    monkeypatch.setattr("vortex.daily_stats_render._player_image",lambda *_:None)
+    _mock_media(monkeypatch)
     result=weekly_stats_delivery.publish(snapshot=snapshot,now=SUNDAY,key="2026-12-13:daily_stats",
              journal=tmp_path/"journal.json",manifest=tmp_path/"manifest.json",assets=tmp_path,
              telegram=None,discord=None,preview=True)
     assert result == 0 and not (tmp_path/"manifest.json").exists()
-    from vortex.graphic_numbers import graphic_label
-    with Image.open(tmp_path/"2026-12-13-weekly-stats-preview.png") as image:
-        assert image.size == (1920,1080) and image.info["vortex_graphic_number"] == graphic_label("daily_stats")
+    output = tmp_path/"2026-12-13-weekly-stats-preview.png"
+    assert output.stat().st_size <= WEEKLY_MAX_BYTES
+    with Image.open(output) as image:
+        assert image.size == WEEKLY_SIZE and image.info["vortex_graphic_number"] == graphic_label("daily_stats")
+        # Spot-check each of ten cards contains both separately placed media.
+        for i in range(10):
+            row,col = divmod(i,5)
+            x,y = 64+362*col,153+419*row
+            assert image.getpixel(((x+132)*4,(y+161)*4)) == (71,247,210)
+            assert image.getpixel(((x+282)*4,(y+125)*4)) == (251,73,239)
 
 
 def test_successful_channel_is_not_resent_and_changed_image_is_rejected(tmp_path,monkeypatch):
@@ -86,10 +135,14 @@ def test_successful_channel_is_not_resent_and_changed_image_is_rejected(tmp_path
         calls.append(("fetch",gw))
         return live
     monkeypatch.setattr(weekly_stats,"fetch_round",fetch)
-    monkeypatch.setattr(weekly_stats_delivery,"render_daily_stats",
-                        lambda article,path,_session:Image.new("RGB",(1920,1080)).save(path))
+    _mock_media(monkeypatch)
+    def render(article, path, media):
+        info = PngImagePlugin.PngInfo()
+        info.add_text("vortex_graphic_number", graphic_label("daily_stats"))
+        Image.new("RGB",WEEKLY_SIZE).save(path,pnginfo=info)
+    monkeypatch.setattr(weekly_stats_delivery,"render_weekly_stats",render)
     class Telegram:
-        def send_png(self, path, caption, title, gw):
+        def send_shared_document(self, path, caption, title, gw):
             calls.append(("telegram",path.read_bytes(),caption))
             return 127
     class Discord:
