@@ -170,7 +170,7 @@ def _odds_events(client, teams, now):
                          'opponent': opponent, 'venue': venue,
                          'venue_basis': 'provider designated home/away; physical venue not verified',
                          'source': url, 'source_provider': 'The Odds API',
-                         'retrieved_at_utc': feed.as_of_utc}
+                         'retrieved_at_utc': feed.as_of_utc, 'status': 'scheduled'}
                 if oppcode:
                     event['opponent_code'] = oppcode
                 result['events'].append(event)
@@ -179,22 +179,108 @@ def _odds_events(client, teams, now):
     return result
 
 
+def _same_game(a, b, teams, *, match_id=True):
+    """Deduplicate exact club identities, never fuzzy opponent names."""
+    if match_id and a['id'] == b['id']:
+        return True
+    if a['type'] != b['type']:
+        return False
+    left_comp, right_comp = (str(e.get('competition_code') or '').upper() for e in (a, b))
+    if left_comp and right_comp and left_comp != right_comp:
+        return False
+    left, right = set(a['team_codes']), set(b['team_codes'])
+    common = left & right
+    start, end = instant(a['start_utc']), instant(b['start_utc'])
+    if len(common) != 1 and (not common or left != right):
+        return False
+    if start.date() != end.date():
+        return False
+    if len(common) == 2:
+        return True  # A maintained feed may put both clubs on one row.
+    club = next(iter(common))
+    lookup = _club_lookup(teams)
+
+    def opponent(row, codes):
+        known = row.get('opponent_code') or next(iter(codes - {club}), None)
+        normalized = _club_key(str(row.get('opponent') or ''))
+        return known or lookup.get(normalized), normalized
+
+    lc, ln = opponent(a, left)
+    rc, rn = opponent(b, right)
+    if lc and rc:
+        return lc == rc
+    return bool(ln and ln == rn or start == end and (not ln or not rn))
+
+
+def _same_fixture_time(a, b, teams):
+    """A withdrawal of an old date must not suppress a later rescheduling."""
+    return (abs(instant(a['start_utc']) - instant(b['start_utc'])) <= timedelta(hours=6)
+            and _same_game(a, b, teams))
+
+
+def _listing_status(event):
+    status = str(event.get('status') or '').strip().casefold()
+    if status in ('cancelled', 'canceled', 'postponed', 'withdrawn', 'abandoned', 'suspended'):
+        return 'withdrawn'
+    if status in ('final', 'finished', 'played', 'complete', 'completed'):
+        return 'final'
+    if status in ('scheduled', 'upcoming'):
+        return 'scheduled'
+    return None
+
+
 def collect(client, teams: list[dict], now: datetime, config: dict) -> tuple[dict, str]:
-    """Prefer the configured maintained feed; otherwise collect listed cup fixtures."""
+    """Merge current listings without replacing maintained evidence or promising completeness."""
+    from .public_schedule import FORWARD_DAYS, collect_public
+
     address = os.getenv(config['feed_url_env'], '')
-    empty = {'events':[], 'complete_club_coverage':[]}
+    primary = {'events': [], 'complete_club_coverage': [], 'source_status': {}}
     if address:
         parts = urlparse(address)
-        if parts.scheme != 'https' or parts.username or parts.password or parts.query:
-            return empty, 'Schedule unavailable: use an HTTPS feed without credentials in its URL'
-        try:
-            feed = client.feed('schedule', address, 'schedule', lambda d: validate(d, teams, config))
-            age = (now - instant(feed.data['as_of_utc'])).total_seconds()/3600
-            if not feed.stale and 0 <= age <= config['max_feed_age_hours']:
-                return feed.data, 'Verified supplemental schedule; coverage varies by club and date'
-        except (RuntimeError, ValueError, KeyError, TypeError):
-            pass
-    supplemental = _odds_events(client, teams, now)
+        if parts.scheme == 'https' and parts.hostname and not (parts.username or parts.password or parts.query):
+            try:
+                feed = client.feed('schedule', address, 'schedule', lambda d: validate(d, teams, config))
+                age = (now - instant(feed.data['as_of_utc'])).total_seconds()/3600
+                if not feed.stale and 0 <= age <= config['max_feed_age_hours']:
+                    primary = feed.data
+            except (RuntimeError, ValueError, KeyError, TypeError):
+                pass
+
+    coverage = primary.get('complete_club_coverage', [])
+    events = []
+    primary_withdrawn = []
+    for event in primary['events']:
+        status = _listing_status(event)
+        kickoff = instant(event['start_utc'])
+        if status == 'withdrawn':
+            primary_withdrawn.append(event)
+        elif not ((status == 'scheduled' and kickoff <= now) or (status == 'final' and kickoff > now)):
+            events.append(event)
+
+    def covered(event):
+        kickoff = instant(event['start_utc'])
+        return all(any(c['team_code'] == code and instant(c['from_utc']) <= kickoff <= instant(c['through_utc'])
+                       for c in coverage) for code in event['team_codes'])
+
+    complete = {c['team_code'] for c in coverage
+                if instant(c['from_utc']) <= now - timedelta(days=LEAD_IN_DAYS)
+                and instant(c['through_utc']) >= now + timedelta(days=FORWARD_DAYS)}
+    if teams and complete == {team['short_name'] for team in teams}:
+        return ({**primary, 'events': events, 'withdrawn_events': primary_withdrawn},
+                'Verified supplemental schedule; coverage varies by club and date')
+
+    paid = _odds_events(client, teams, now)
+    public = collect_public(client, teams, now)
+    withdrawn = primary_withdrawn + public['withdrawn_events']
+    for event in (*paid['events'], *public['events']):
+        if (covered(event) or any(_same_fixture_time(event, denied, teams) for denied in withdrawn)
+                or any(_same_game(event, prior, teams) for prior in events)):
+            continue
+        events.append(event)
+    events.sort(key=lambda e: (instant(e['start_utc']), e['id']))
+    supplemental = {**primary, 'events': events, 'withdrawn_events': withdrawn,
+                    'source_status': {**primary.get('source_status', {}),
+                                      **paid['source_status'], 'public_listings': public['source_status']}}
     supplemental['as_of_utc'] = now.isoformat()
     validate(supplemental, teams, config)
     count = len(supplemental['events'])
@@ -204,30 +290,22 @@ def collect(client, teams: list[dict], now: datetime, config: dict) -> tuple[dic
 
 
 def recent_listings(supplement: dict, previous: list, teams: list[dict], now: datetime, config: dict) -> tuple[dict, int]:
-    """Recover recently listed cup kickoffs without restoring withdrawn upcoming fixtures."""
+    """Recover recently confirmed finals without reviving stale scheduled or withdrawn events."""
     fresh = list(supplement.get('events', []))
     if not isinstance(previous, list):
         return supplement, 0
-    ids = {e['id'] for e in fresh}
-
-    def fingerprint(e):
-        return (e['type'], str(e.get('competition_code') or '').upper(),
-                tuple(sorted(e['team_codes'])), instant(e['start_utc']).date(),
-                _club_key(str(e.get('opponent') or '')))
-
-    fingerprints = {fingerprint(e) for e in fresh}
     added = 0
     for event in previous:
         try:
             validate({'as_of_utc':now.isoformat(), 'events':[event]}, teams, config)
             start = instant(event['start_utc'])
             if (event['type'] in ('BREAK','INTERNATIONAL') or
+                _listing_status(event) != 'final' or
                 not now - timedelta(days=LEAD_IN_DAYS) <= start <= now or
-                event['id'] in ids or fingerprint(event) in fingerprints):
+                any(_same_game(event, e, teams) for e in fresh) or
+                any(_same_fixture_time(event, e, teams) for e in supplement.get('withdrawn_events', []))):
                 continue
             fresh.append({**event, 'retained_listing': True})
-            ids.add(event['id'])
-            fingerprints.add(fingerprint(event))
             added += 1
         except (ValueError, TypeError, KeyError, AttributeError):
             continue
