@@ -9927,6 +9927,29 @@
     "status": "RUN",
     "timestamp": "2026-12-07T16:57:29.763465+00:00"
   },
+  "2026-12-07T17:30:02.693283+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-07T17:30:07.855288+00:00",
+        "confirmed_telegram_message_ids": [
+          777
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-27:GW14:task2:weekly-analysis:day1",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          777
+        ],
+        "timestamp": "2026-12-07T17:30:02.693283+00:00",
+        "trigger": "2026-12-07T12:30:00-05:00",
+        "type": "weekly-analysis"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-07T17:30:02.693283+00:00"
+  },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
     "completed_at": "2026-11-24T20:34:10.811773+00:00",
@@ -10437,6 +10460,23 @@
     "timestamp": "2026-12-04T12:15:57.964301+00:00",
     "trigger": "2026-12-04T09:30:00+00:00",
     "type": "value-board"
+  },
+  "2026-27:GW14:task2:weekly-analysis:day1": {
+    "attempts": 1,
+    "completed_at": "2026-12-07T17:30:07.855288+00:00",
+    "confirmed_telegram_message_ids": [
+      777
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-27:GW14:task2:weekly-analysis:day1",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      777
+    ],
+    "timestamp": "2026-12-07T17:30:02.693283+00:00",
+    "trigger": "2026-12-07T12:30:00-05:00",
+    "type": "weekly-analysis"
   },
   "2026-27:GW15:task1:market-trends-next-five": {
     "attempts": 1,
