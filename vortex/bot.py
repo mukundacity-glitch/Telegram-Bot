@@ -101,7 +101,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
               "cron events publish the appropriate slot automatically.")
         return 0
     slot = resolve_slot(requested, scheduled_cron, now)
-    client = None if slot == "preview-elite" else TelegramClient()
+    client = None if slot in ("preview-elite", "preview-daily_stats") else TelegramClient()
     if slot == "discover":
         connected_username = client.get_bot_username()
         print(f"GitHub secret connects to Telegram bot: @{connected_username}")
@@ -126,8 +126,9 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         try:
             assert_dual_destinations()
         except RuntimeError:
-            if slot == "elite":
-                message = "Sunday FDR requires verified Telegram and Discord destinations"
+            if slot in ("elite", "daily_stats"):
+                report = "Sunday FDR" if slot == "elite" else "Sunday weekly stats"
+                message = f"{report} requires verified Telegram and Discord destinations"
                 if audit is not None:
                     audit["error"] = message
                 print(f"Delivery failed: {message}", file=sys.stderr)
@@ -161,6 +162,15 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
                 key=key, snapshot=snapshot, now=now, journal=delivery_state_path,
                 prior=delivery_state.get(key, {}), client=client, dual_publish=dual_publish,
                 preview_only=preview_only, audit=audit,
+            )
+        if publication_slot == "daily_stats":
+            from .weekly_stats_delivery import publish
+            return publish(
+                snapshot=snapshot or collect_snapshot(), now=now, key=key, journal=delivery_state_path,
+                manifest=STATE / "weekly_stats.json",
+                assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
+                telegram=client, discord=DiscordWebhookClient() if dual_publish else None,
+                preview=preview_only, audit=audit,
             )
         snapshot = snapshot or collect_snapshot()
         previous_prices = read_state(price_state_path)

@@ -32,7 +32,7 @@ One **existing** GitHub Actions workflow, thirteen Eastern-time publication slot
 |---|---|---|
 | 6:00 AM | 1/62 All Competitions Intelligence (fresh FPL-FDR) | Sunday; first safe send after the shared cooldown |
 | **7:00 AM** | **NEW — All 20 teams projected goals & clean-sheet board** | Daily |
-| 8:00 AM | Player comparison | Daily |
+| 8:00 AM | 2/62 10 FPL Stats of the Week | Sunday; fresh official settled statistics only |
 | 9:00 AM | Four next-GW buy candidates (firm or conditional) | Daily |
 | Dynamic pre-deadline | Premium Press Conference Round-Up (one per gameweek) | Every gameweek |
 | **11:00 AM** | **NEW — Single-team attack, defence & FPL decision desk** | Daily |

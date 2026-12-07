@@ -35,13 +35,6 @@ def validate_article(article: Any, snapshot: Any) -> None:
         raise RuntimeError("Official FPL gameweek / dated snapshot not established")
     if article.gw != snapshot.gameweek():
         raise RuntimeError("Graphic is for the wrong future Gameweek")
-    if article.kind == "daily_stats":
-        from datetime import datetime
-        from .daily_stats import build
-        from .schedule import TIMEZONE
-        day = datetime.strptime(article.kicker.split(" • ", 1)[1], "%d %b %Y")
-        if article != build(snapshot, day.replace(tzinfo=TIMEZONE)):
-            raise RuntimeError("Daily stats board does not match the official FPL snapshot")
         return
     if hasattr(article, "cards"):
         player_cards = [card for card in article.cards if card.team_code is not None]
