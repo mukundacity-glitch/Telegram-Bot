@@ -188,7 +188,7 @@ def _sync_discord(day, row, state, write, factory, path, caption, combined, vers
     if factory is None or row.get("discord_version") == version or row.get("discord_sending"):
         return False
     from .syndication import NewsPost, DeliveryRejected
-    from .publishing_window import press_delivery
+    from .publishing_window import QuietHour, press_delivery
     sources = []
     for fact in combined.values():
         url = fact["url"]
@@ -214,7 +214,7 @@ def _sync_discord(day, row, state, write, factory, path, caption, combined, vers
                 mid = client.send(post)
         if not str(mid).isdigit() or int(mid) <= 0:
             raise RuntimeError("Discord press receipt missing")
-    except DeliveryRejected:
+    except (DeliveryRejected, QuietHour):
         row.pop("discord_sending", None)
         write(STATE, state)
         raise
@@ -225,7 +225,7 @@ def _sync_discord(day, row, state, write, factory, path, caption, combined, vers
 
 def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=render,
         live_clock=None, schedule_lookup=discover, discord_factory=None):
-    from .publishing_window import press_delivery
+    from .publishing_window import allowed, press_delivery
     from .telegram_spacing import blocked_until
 
     state = read(STATE)
@@ -292,6 +292,8 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
             if not secondary or clock(item["published"]).astimezone(UK).date() >= clock(secondary["published"]).date():
                 combined[key] = item
         current = live_clock() if live_clock else now
+        if not allowed(current):
+            continue  # Collect verified news, but do not send or edit in quiet hour.
         if current >= day["deadline"] or current >= day["first"]:
             continue  # News published after the FPL deadline is not transfer advice.
         if not row.get("message") and current < target:
@@ -318,7 +320,7 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
         render_image(path, render_day, names, combined, False, teams=snapshot.teams)
         caption, entities = caption_for(day, names, combined, current, updated=updated)
         current = live_clock() if live_clock else now
-        if current >= day["deadline"]:
+        if not allowed(current) or current >= day["deadline"]:
             continue
         if len(caption) > 1024:
             raise ValueError("Press roundup caption exceeds Telegram size")
@@ -331,7 +333,7 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
             if os.getenv("GITHUB_ACTIONS") == "true":
                 subprocess.run(["bash", ".github/scripts/persist-publishing-receipts.sh"],
                                cwd=ROOT, check=True)
-        if live_clock and live_clock() >= day["deadline"]:
+        if live_clock and ((send_at := live_clock()) >= day["deadline"] or not allowed(send_at)):
             if not row.get("message"):
                 row.pop("sending", None)
                 write(STATE, state)

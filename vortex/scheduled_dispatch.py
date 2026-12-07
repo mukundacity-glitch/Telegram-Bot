@@ -14,7 +14,7 @@ from .autonomous_schedule import (
 from .bot import STATE, read_state, write_state, run as run_legacy
 from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
-from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed
+from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
 from .schedule import SLOT_HOURS, SLOT_CRONS
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
@@ -104,23 +104,35 @@ def observe_during_deferral(snapshot):
         record_price_ownership(snapshot, read_state(STATE_FILE))
 
 
-def exclusive_cutover_jobs(jobs, now, research_due=False):
-    """A guarded publication must own its run; do not displace other due jobs.
-
-    Idle rotation polling is not a publication. Preserve every unrelated real
-    job and hold guarded editions if another job actually competes for this run.
-    """
+def expiring_job(job, now):
+    """Finite non-press windows outrank flexible overdue content."""
     from .unified_runner import rotation_due
-    def guarded(job):
-        return ((job[1] == 'editorial' and job[3].edition in {
-            'price-prediction', 'player-radar-comparison', 'saturday-fdr-grid',
-            'most-transferred-in', 'team-decision-desk'})
-            or (job[1] == 'news' and rotation_due(now)))
-    if research_due or any(guarded(job) for job in jobs):
-        jobs = [job for job in jobs if job[1] != 'news' or rotation_due(now)]
-    if len(jobs) > 1:
-        return [job for job in jobs if not guarded(job)]
+    return ((job[1] == 'editorial' and job[3].edition in {
+        'price-prediction', 'player-radar-comparison', 'saturday-fdr-grid',
+        'most-transferred-in', 'team-decision-desk'})
+        or (job[1] == 'news' and rotation_due(now)))
+
+
+def exclusive_cutover_jobs(jobs, now, research_due=False):
+    """Retain every real due job. Idle news scans are not publications."""
+    from .unified_runner import rotation_due
+    if research_due or any(expiring_job(job, now) for job in jobs):
+        return [job for job in jobs if job[1] != 'news' or rotation_due(now)]
     return jobs
+
+
+def dispatch_priority(job, now):
+    from .price_prediction_board import PRICE_GRACE
+    from .unified_runner import rotation_due
+    trigger, lane, key, payload = job
+    if expiring_job(job, now):
+        if lane == 'news' and rotation_due(now):
+            target = now.astimezone(ET).replace(hour=20, minute=0, second=0, microsecond=0)
+            expiry = target + timedelta(minutes=30)
+        else:
+            expiry = trigger + (PRICE_GRACE if payload.edition == 'price-prediction' else timedelta(minutes=30))
+        return (0, expiry, trigger, lane, key)
+    return (1 if payload in EVENING_WATCH_SLOTS else 2, trigger, trigger, lane, key)
 
 
 def run(now=None, cron=None, snapshot=None):
@@ -143,8 +155,40 @@ def run(now=None, cron=None, snapshot=None):
                 return {'status': 'research-verified', 'new_posts': 0, 'edition': research_slots[0].edition}
         except (RuntimeError, ValueError, KeyError, TypeError, OSError):
             pass
-        return {'status': 'no-new-verified-content', 'new_posts': 0}
+        # A completed or unavailable research lane must not consume an
+        # otherwise usable overnight send opportunity.
     if not allowed(now):
+        # Advance research is read-only; run the overnight Radar/weekly matrix
+        # lanes even while regular publishing is closed. A later heartbeat can
+        # recover missing evidence without interfering with press priority.
+        if snapshot is not None:
+            from .autonomous_schedule import (prepare_radar_research, radar_research_due,
+                fdr_phase, fdr_research_valid, SATURDAY_FDR_GRID, FDR_RESEARCH_STATE)
+            from .unified_runner import prepare_rotation_research, rotation_research_due
+            from .research_gap import verified_gap
+            clock = (lambda: now) if injected_time else (lambda: datetime.now(timezone.utc))
+            try:
+                state = read_state(STATE_FILE)
+                if radar_research_due(now) and prepare_radar_research(snapshot, now, state, Evidence(snapshot, now), clock):
+                    write_state(STATE_FILE, state)
+                    return {'status': 'research-verified', 'new_posts': 0, 'edition': 'player-radar-comparison'}
+                if rotation_research_due(now) and prepare_rotation_research(snapshot, now, clock=clock):
+                    return {'status': 'research-verified', 'new_posts': 0, 'edition': 'rotation-planner'}
+                if fdr_phase(now) == 'research':
+                    target = slot_start(SATURDAY_FDR_GRID, now)
+                    if not fdr_research_valid(state, snapshot, target):
+                        from .evening_intelligence import build_evening
+                        build_evening(SATURDAY_FDR_GRID, snapshot, now, Evidence(snapshot, now))
+                        checked = clock()
+                        if verified_gap(checked.isoformat(), target):
+                            state[FDR_RESEARCH_STATE] = {'date': now.astimezone(ET).date().isoformat(),
+                                'gw': snapshot.gameweek(), 'season': season_id(snapshot, now),
+                                'verified': True, 'fetched_at': snapshot.fetched_at.isoformat(),
+                                'checked_at': checked.isoformat()}
+                            write_state(STATE_FILE, state)
+                            return {'status': 'research-verified', 'new_posts': 0, 'edition': 'saturday-fdr-grid'}
+            except (RuntimeError, ValueError, KeyError, TypeError, OSError, AttributeError) as error:
+                print('Overnight advance research: ' + failure_reason(error))
         # Earlier price check is a read-only branch on the existing heartbeat.
         # Never publish outside the approved window.
         if snapshot is not None and getattr(snapshot, 'game_config', None) is not None:
@@ -300,7 +344,12 @@ def run(now=None, cron=None, snapshot=None):
     # even when the exclusivity guard removed it.
     from .unified_runner import rotation_due
     real_jobs = [job for job in original_jobs if job[1] != 'news' or rotation_due(now)]
-    research_allowed = snapshot is not None and not real_jobs
+    cooldown = blocked_until(now)
+    # A reserved cooldown is time to do read-only research, not a reason to
+    # discard it. Require a buffer before the next possible send.
+    safe_read_only = (dedicated_research and cooldown is not None
+                      and cooldown - now >= timedelta(minutes=25))
+    research_allowed = snapshot is not None and (not real_jobs or safe_read_only)
     # The cooldown prevents a second send, not an isolated read-only check.
     if dedicated_research and blocked_until(now):
         jobs = []
@@ -327,28 +376,31 @@ def run(now=None, cron=None, snapshot=None):
     if research_allowed and candidate_price_research is None and phase == 'research':
         from .evening_intelligence import build_evening
         try:
+            from .research_gap import verified_gap
+            target = slot_start(SATURDAY_FDR_GRID, now)
+            if fdr_research_valid(editorial, snapshot, target):
+                raise ValueError('FDR research already verified for this edition')
             build_evening(SATURDAY_FDR_GRID, snapshot, now, evidence)
+            checked = now if injected_time else datetime.now(timezone.utc)
+            if not verified_gap(checked.isoformat(), target):
+                raise ValueError('FDR research completed after cutoff')
             editorial[FDR_RESEARCH_STATE] = {
                 'date': local.date().isoformat(), 'gw': snapshot.gameweek(),
                 'season': season_id(snapshot, now), 'verified': True,
                 'fetched_at': snapshot.fetched_at.isoformat(),
-                'checked_at': (now if injected_time else datetime.now(timezone.utc)).isoformat(),
+                'checked_at': checked.isoformat(),
             }
             write_state(STATE_FILE, editorial)
         except (RuntimeError, ValueError, KeyError, TypeError, OSError):
             pass  # No verified research means no post.
     if phase == 'post':
-        other_due = any(lane != 'editorial' or payload != SATURDAY_FDR_GRID
-                        for _, lane, _, payload in jobs)
-        if other_due or snapshot is None or not fdr_research_valid(editorial, snapshot, now):
+        if snapshot is None or not fdr_research_valid(editorial, snapshot, now):
             jobs = [job for job in jobs if job[1] != 'editorial' or job[3] != SATURDAY_FDR_GRID]
     rows = []
     processed_jobs = 0
     deferred = None
     # The 8 PM edition gets the next open send window once it is due.
-    for trigger, lane, key, payload in sorted(jobs, key=lambda item: (
-        item[3] not in EVENING_WATCH_SLOTS, item[0], item[1], item[2]
-    )):
+    for trigger, lane, key, payload in sorted(jobs, key=lambda item: dispatch_priority(item, now)):
         if until := blocked_until(now if injected_time else datetime.now(timezone.utc)):
             deferred = (upcoming_editorial(payload, until) if lane == 'editorial' else
                         {'post': payload[0] if lane == 'legacy' else lane, 'trigger': until.isoformat()})
@@ -462,6 +514,13 @@ def run(now=None, cron=None, snapshot=None):
         upcoming.extend(upcoming_editorial(slot, retry_at) for slot in EVENING_WATCH_SLOTS
                         if slot.edition in retry_editions)
     upcoming.extend(item for item in pending if item['trigger'])
+    if price_status.get('status') in ('waiting', 'research-verified') and price_status.get('trigger'):
+        if datetime.fromisoformat(price_status['trigger']) > now:
+            upcoming.append({'post':'price-prediction','trigger':price_status['trigger']})
+    if local.weekday() == 4:
+        rotation_at = local.replace(hour=20, minute=0, second=0, microsecond=0)
+        if rotation_at > now:
+            upcoming.append({'post':'rotation-planner','trigger':rotation_at.isoformat()})
     if not upcoming:
         tomorrow = local + timedelta(days=1)
         upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
@@ -504,8 +563,10 @@ def followup_wait(report, now, started_at, cooldown=None):
         if not timestamp or not next_due or datetime.fromisoformat(timestamp) < started_at:
             return 0
         target = max(datetime.fromisoformat(next_due), cooldown or now)
-    delay = (target - now).total_seconds()
-    if 0 < delay <= 65 * 60 and target.astimezone(ET).date() == local.date() and allowed(target):
+    delay = (target.astimezone(timezone.utc) - now.astimezone(timezone.utc)).total_seconds()
+    same_day = not allowed(now) or publishing_date(target) == publishing_date(now)
+    wake = target.astimezone(timezone.utc) + timedelta(seconds=1)
+    if 0 < delay <= 65 * 60 and same_day and allowed(wake):
         return int(delay) + 1
     return 0
 

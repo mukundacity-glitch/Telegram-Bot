@@ -133,7 +133,7 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
                 or (not preview and (allow_outside_window or not publication_due(now)
                 or not publication_due(publish_at)
                 or publish_at.astimezone(ET).date() != now.astimezone(ET).date()))):
-            raise ValueError('Combined weekly position watch requires one Monday graphic at or after 10:30 ET')
+            raise ValueError('Combined weekly position watch requires one Monday graphic at or after 15:30 ET')
     if record.get('edition') == 'positional-vulnerability':
         from .weekly_wildcard_vulnerability import publication_due
         if (len(images) != 1 or not (record.get('facts') or {}).get('extra', {}).get('combined_wildcard')

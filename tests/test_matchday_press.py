@@ -99,6 +99,11 @@ class MatchdayPress(TestCase):
         self.assertEqual(len(self.edited), 1)
 
     @mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "false"})
+    def test_quiet_hour_never_sends_or_leaves_uncertain_receipt(self):
+        self.assertFalse(self.check(clock(21, 9)))
+        self.assertEqual(self.sent, [])
+        self.assertNotIn("sending", self.state.get("2026:GW11", {}))
+
     def test_never_publish_one_club_as_a_full_roundup(self):
         self.covered = {"Club 1"}
         self.assertFalse(self.check(clock(21, 7)))

@@ -22,7 +22,7 @@ old Python task adapters are retained for historical compatibility only.
 Every hour has one content owner. The existing shared GitHub workflow checks
 at :15 and :45 from 05:15 through 19:45, posting at most one queued edition per
 serialized job to BOTH platforms. Retries reuse independently saved platform
-receipts. No automatic post may leave outside 05:30 inclusive to 23:00 exclusive.
+receipts. No automatic post may leave outside 05:00 inclusive to 04:00 the next morning, exclusive.
 The old Discord-only injury/price schedules are retired; manual diagnostics remain.
 No new ChatGPT task or GitHub workflow was created. The existing price task is resumed at 17:00 under the user’s all-tasks instruction.
 
@@ -79,4 +79,4 @@ Four-midfielder comparisons must use ONE combined four-player graphic and ONE ca
 
 ## Explicit Discord-only press news (cutover branch)
 
-A newly reviewed manual press-news outbox record may specify `"delivery": "discord-only"` with `"task": "press_news"`. The existing outbox worker routes that one record through the shared receipt-aware Discord transport without constructing or sending a Telegram client for it. No other task can select this route. Require one reviewed 1920×1080 PNG, a five-line caption with four hashtags, current sources, an actionable pre-deadline edition, and the intersection of the repository and press windows (05:30–20:00 ET). Manual mode does not waive these restrictions. A real Discord message ID is required to report delivery; retries preserve pending/confirmed receipts. Legacy records and other publishers retain their prior routing. This is not evidence of production deployment or a live send; the cutover remains subject to all release gates.
+A newly reviewed manual press-news outbox record may specify `"delivery": "discord-only"` with `"task": "press_news"`. The existing outbox worker routes that one record through the shared receipt-aware Discord transport without constructing or sending a Telegram client for it. No other task can select this route. Require one reviewed 1920×1080 PNG, a five-line caption with four hashtags, current sources, an actionable pre-deadline edition, and the intersection of the repository and press windows (05:00–20:00 ET). Manual mode does not waive these restrictions. A real Discord message ID is required to report delivery; retries preserve pending/confirmed receipts. Legacy records and other publishers retain their prior routing. This is not evidence of production deployment or a live send; the cutover remains subject to all release gates.

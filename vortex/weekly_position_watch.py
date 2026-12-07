@@ -13,7 +13,7 @@ def research_due(now):
 
 def publication_due(now):
     local = now.astimezone(ET)
-    return local.weekday() == 0 and (10,30) <= (local.hour,local.minute) < (23,0)
+    return local.weekday() == 0 and (15,30) <= (local.hour,local.minute) < (23,0)
 
 def _matching(row, snapshot, now, completed):
     try:

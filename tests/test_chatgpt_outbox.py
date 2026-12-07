@@ -22,14 +22,14 @@ def record(tmp_path):
             'images': ['outbox/assets/graphic.png']}
 
 
-def test_window_handles_dst_and_runs_0530_to_2200_eastern():
-    assert not allowed(datetime(2026, 11, 3, 10, 29, tzinfo=timezone.utc))  # 05:29 EST
-    assert allowed(datetime(2026, 11, 3, 10, 30, tzinfo=timezone.utc))      # 05:30 EST
-    assert allowed(datetime(2026, 11, 4, 2, 59, tzinfo=timezone.utc))       # 21:59 EST
-    assert not allowed(datetime(2026, 11, 4, 4, 0, tzinfo=timezone.utc))    # 23:00 EST
-    assert not allowed(datetime(2026, 7, 3, 9, 29, tzinfo=timezone.utc))    # 05:29 EDT
-    assert allowed(datetime(2026, 7, 3, 9, 30, tzinfo=timezone.utc))        # 05:30 EDT
-
+def test_window_handles_dst_and_runs_0500_to_0400_eastern():
+    assert allowed(datetime(2026, 11, 3, 8, 59, tzinfo=timezone.utc))     # 03:59 EST
+    assert not allowed(datetime(2026, 11, 3, 9, 0, tzinfo=timezone.utc))   # 04:00 EST
+    assert not allowed(datetime(2026, 11, 3, 9, 59, tzinfo=timezone.utc))  # 04:59 EST
+    assert allowed(datetime(2026, 11, 3, 10, 0, tzinfo=timezone.utc))      # 05:00 EST
+    assert allowed(datetime(2026, 7, 3, 7, 59, tzinfo=timezone.utc))      # 03:59 EDT
+    assert not allowed(datetime(2026, 7, 3, 8, 0, tzinfo=timezone.utc))    # 04:00 EDT
+    assert allowed(datetime(2026, 7, 3, 9, 0, tzinfo=timezone.utc))       # 05:00 EDT
 
 def test_stale_and_external_assets_rejected(tmp_path):
     r = record(tmp_path)
@@ -77,7 +77,7 @@ def test_partial_delivery_retries_only_missing_platform(tmp_path, monkeypatch):
 
 def test_outside_window_never_attempts_transport(tmp_path, monkeypatch):
     monkeypatch.setattr(outbox, 'QUEUE', tmp_path)
-    assert outbox.run(datetime(2026, 11, 3, 7, 0, tzinfo=timezone.utc)) == 0
+    assert outbox.run(datetime(2026, 11, 3, 9, 15, tzinfo=timezone.utc)) == 0
 
 def test_due_delivery_failure_is_not_reported_as_green_success(tmp_path, monkeypatch):
     r = record(tmp_path)
@@ -240,7 +240,7 @@ def test_press_discord_only_cannot_bypass_window_or_apply_to_other_slots(tmp_pat
     with pytest.raises(ValueError, match='scoped'):
         outbox.validate(r, tmp_path, NOW)
     r.update(task='press_news', pre_deadline=True)
-    outside = datetime(2026, 11, 3, 10, 0, tzinfo=timezone.utc)
+    outside = datetime(2026, 11, 3, 9, 30, tzinfo=timezone.utc)
     r.update(generated_at=outside.isoformat(), publish_at=outside.isoformat())
     with pytest.raises(ValueError, match='approved due publication window'):
         outbox.validate(r, tmp_path, outside, allow_outside_window=True)

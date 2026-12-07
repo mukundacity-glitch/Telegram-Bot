@@ -110,7 +110,7 @@ def test_every_editorial_builder_is_executable_offline_without_chatgpt(world,nam
     assert len(plan.caption)<=1024
     if name == 'goalkeeper-striker-watch':
         from vortex.autonomous_render import render
-        assert (slot.hour, slot.minute) == (10, 30)
+        assert (slot.hour, slot.minute) == (15, 30)
         assert [p['element_type'] for p in plan.players] == [1, 1, 4, 4, 4]
         assert slot.weekday == 0
         assert [p['position'] for p in plan.extra['groups']] == ['goalkeeper', 'striker']

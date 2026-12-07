@@ -163,10 +163,10 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          # A deliberate manual dispatch bypasses the scheduled ET window.
-          # Scheduled jobs and ordinary push publishers retain the normal guard.
+          # Preserve manual selection, not a quiet-hour delivery bypass.
+          # Every Telegram send/edit observes the 04:00–05:00 ET quiet hour.
           FPL_MANUAL_PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && inputs.edition != 'due-queue' && inputs.edition != 'reconcile-telegram') || contains(github.event.head_commit.message, '[FPL-MANUAL-PUBLISH]') }}
-          FPL_PUBLISH_WINDOW_ENFORCED: ${{ !((github.event_name == 'workflow_dispatch' && inputs.edition != 'due-queue' && inputs.edition != 'reconcile-telegram') || contains(github.event.head_commit.message, '[FPL-MANUAL-PUBLISH]')) }}
+          FPL_PUBLISH_WINDOW_ENFORCED: 'true'
           TELEGRAM_RECONCILIATION: ${{ inputs.reconciliation }}
           MANUAL_EDITION: ${{ inputs.edition || 'vortex-captain' }}
           FPL_ENRICHED_VISUALS_ENABLED: 'true'
