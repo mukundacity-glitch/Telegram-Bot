@@ -10,7 +10,7 @@ catalogue totals. Legacy publishing identities and historical receipts stay put.
 | Tuesday | 07:00 #3 · 10:00 #4 · 14:00 #5 · 18:45 #6 · 20:00 #7 |
 | Wednesday | 08:00 #8 · 11:00 #15 Fixture Guide · 13:00 #13 Rotation Planner · 17:00 #16 Most Sold · 21:00 #17 Team Decision Desk |
 | Thursday | 08:00 #18 Ball Winning vs Box Involvement · 11:00 #19 Bonus Magnets · 13:00 #20 Goalkeeper Fixture Difficulty · 17:00 #21 Injury & Availability · 21:00 #22 Availability & Transfer Decisions |
-| Friday | 08:00 #23 Season to Date: DC Awards & FPL Points Against · 11:00 #24 GW15 Free Hit Picks (Dec 11 only) · 13:00 open · 17:00 open · 21:00 open |
+| Friday | 08:00 #23 Season to Date: DC Awards & FPL Points Against · 11:00 #24 GW15 Free Hit Picks (Dec 11 only) · 13:00 #25 reserved · 17:00 #26 reserved separately · 21:00 #27 Goalkeeper Spotlight |
 | Saturday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
 
 Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
@@ -64,3 +64,10 @@ Official FPL verifies the ten player identities, positions and opponents;
 the user's rounded historical model values are not overwritten by prices
 or a different model. It will not republish in a different gameweek. This
 is separate from the original, independent Monday Free Hit pitch.
+
+Friday #27 is separate from Thursday's goalkeeper fixture board. Its two leader
+cards and comparison bars use official FPL saves and goals conceded per 90
+from the current season snapshot. Only keepers with 450+ minutes qualify; median
+ticks use the whole eligible group. The chart compares leaders on both measures,
+not predictions or a ranking of ability. The Friday 9 p.m. ET slot is independent
+of any VORTEX projection feed. Shared booking and pre-deadline safeguards remain.

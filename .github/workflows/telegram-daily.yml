@@ -145,6 +145,18 @@ jobs:
           path: output/friday-fh15/*.png
           if-no-files-found: error
           retention-days: 5
+      - name: Verify Friday goalkeeper spotlight without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-keeper-spotlight'
+        timeout-minutes: 3
+        run: python -m vortex.wednesday_delivery --preview fri-keeper-spotlight --output-dir output/friday-keepers
+      - name: Archive Friday goalkeeper spotlight preview
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/friday-keeper-spotlight'
+        uses: actions/upload-artifact@v4
+        with:
+          name: friday-keeper-spotlight-native-8k
+          path: output/friday-keepers/*.png
+          if-no-files-found: error
+          retention-days: 5
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:
