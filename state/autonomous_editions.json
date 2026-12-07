@@ -4140,8 +4140,8 @@
     ]
   },
   "2026-12-07:task2:goalkeeper-striker-watch": {
-    "at": "2026-12-07T16:56:48.138424+00:00",
-    "attempts": 1,
+    "at": "2026-12-07T16:57:29.763465+00:00",
+    "attempts": 2,
     "edition": "goalkeeper-striker-watch",
     "reason": "RequiredInput: Missing verified advance research for existing weekly edition",
     "status": "held",
@@ -4843,7 +4843,7 @@
     ]
   },
   "_consecutive_cost_snapshot": {
-    "at": "2026-12-07T16:56:04.571114+00:00",
+    "at": "2026-12-07T16:57:29.762609+00:00",
     "deadline": "2026-12-08T00:00:00+00:00",
     "players": {
       "1": {
