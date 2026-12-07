@@ -61,7 +61,7 @@ def candidate_pool(snapshot, weeks, verified):
 
 
 def solve(candidates, values, *, time_limit=35, first_week_weight=1.2,
-          bench_weight=.08, roster_priority=None):
+          bench_weight=.08, roster_priority=None, required_starter_groups=()):
     """Binary roster, XI and captain variables with budget and formation bounds."""
     points = np.asarray(values, dtype=float).T
     weeks, n = points.shape
@@ -95,6 +95,8 @@ def solve(candidates, values, *, time_limit=35, first_week_weight=1.2,
         start, captain = n * (w + 1), n * (weeks + w + 1)
         constraint(range(start, start + n), 11, 11)
         constraint(range(captain, captain + n), 1, 1)
+        for group in required_starter_groups:
+            constraint((start + i for i in group), 1, np.inf)
         for pos, minimum in START_MINIMUM.items():
             constraint((start + i for i in positions[pos]), minimum, 1 if pos == 1 else QUOTAS[pos])
         for i in range(n):

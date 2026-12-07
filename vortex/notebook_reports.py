@@ -2277,7 +2277,7 @@ def _persist_goal_archive(state_path, directory):
 def render(report_name, fresh_dir, label, *, goal_archive=None):
     """Produce one self-contained report and return (PNG path, notebook caption, metadata)."""
     global _OUTPUT_ROOT, _BOARD_LABEL, _RUN_BOOT, _RUN_FIXTURES, EO
-    if report_name not in REPORT_NAMES or not re.fullmatch(r"[1-9]\d*/[1-9]\d*", label):
+    if report_name not in REPORT_NAMES or not re.fullmatch(r"(?:#[1-9]\d*|[1-9]\d*/[1-9]\d*)", label):
         raise ValueError("Unknown report or invalid stable edition numbering")
     with _RENDER_LOCK:
         root=Path(fresh_dir).resolve()

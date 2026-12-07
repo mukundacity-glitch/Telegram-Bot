@@ -42,7 +42,7 @@ def facts(plan,snapshot,evidence):
         return {'edition': plan.edition, 'update_at': plan.extra['update_at'],
                 'source_updated_at': plan.extra['source_updated_at'], 'research': plan.extra['research'],
                 'target_deadline': plan.extra['target_deadline'], 'board': canonical(plan.extra)}
-    if plan.kind in ('chance_creators', 'wildcard', 'positional_vulnerability', 'monday_intelligence', 'chip_strategy'):
+    if plan.kind in ('chance_creators', 'wildcard', 'positional_vulnerability', 'monday_intelligence', 'chip_strategy', 'value_xi'):
         return {'players': [{k:p.get(k) for k in keys} for p in plan.players],
                 'edition': plan.edition, 'extra': canonical(plan.extra)}
     return {'players':[{k:p.get(k) for k in keys}|{'recent':evidence.recent(p)} for p in plan.players],
@@ -66,12 +66,17 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
     pages=render(plan,snapshot,now,output,evidence.session)
     if (slot in (WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS or plan.edition in ('four-midfielders', 'afternoon-rotation', 'scouting-rotation', 'passing-creators')) and len(pages) != 1:
         raise RuntimeError(f'{plan.edition} requires exactly one graphic')
+    if plan.kind == 'value_xi' and len(pages) != 1:
+        raise RuntimeError('Value XI requires exactly one original 8K PNG')
     for index, path in enumerate(pages):
         key = graphic_key(slot.edition, day.weekday(), slot.series_day, index)
         # Every active production edition must have a permanent catalog number.
-        stamp(path, key, required=slot.edition in {s.edition for s in SLOTS} or slot.edition in SPECIAL_EDITIONS or slot.edition == 'price-prediction' or slot.edition in CUTOVER_CATALOG)
+        if plan.kind != 'value_xi':
+            stamp(path, key, required=slot.edition in {s.edition for s in SLOTS} or slot.edition in SPECIAL_EDITIONS or slot.edition == 'price-prediction' or slot.edition in CUTOVER_CATALOG)
         with Image.open(path) as image:
             expected_sizes = ((1600,1200),) if plan.kind == 'price_prediction' else ((1920,1080),(1080,1920))
+            if plan.kind == 'value_xi':
+                expected_sizes = ((7680,4320),)
             if image.size not in expected_sizes:raise RuntimeError('Generated PNG dimensions failed QA')
             image.verify()
     weekly = slot.edition == 'weekly-analysis'
@@ -83,6 +88,9 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
         deadline = min(deadline, upcoming_deadline(snapshot)) if upcoming_deadline(snapshot) else None
     if plan.kind == 'price_prediction':
         deadline = datetime.fromisoformat(plan.extra['update_at'])
+    if plan.kind == 'value_xi' and deadline is not None:
+        from .deadline_priority import LEAD
+        deadline -= LEAD
     if deadline is None or deadline <= datetime.now(timezone.utc):
         raise RuntimeError('Verified next deadline elapsed during rendering')
     season=season_id(snapshot,now)
@@ -117,6 +125,8 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
         record['caption'] = dated_caption(safe_caption, day) if recurring else safe_caption
     if plan.kind == 'gw_key_players':
         record['editorial_reference'] = plan.extra.get('editorial_reference')
+    if plan.kind == 'value_xi':
+        record['sources'].extend(link for link in plan.extra['sources'] if link not in record['sources'])
     if plan.kind == 'chance_creators':
         record['sources'].append(plan.extra['source'])
     if editorial_after_deadline:
@@ -147,6 +157,9 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
         raise ValueError('Position Watch is available through the scheduled due queue only')
     if manual and edition in ('afternoon-rotation', 'scouting-rotation'):
         raise ValueError('Scheduled rotations are available through the due queue only')
+    from .deadline_priority import enabled as deadline_protected
+    if manual and edition == 'value-board' and deadline_protected():
+        raise ValueError('Value Board is scheduled after verified Press Roundup only')
     if manual and not edition:
         raise ValueError('Manual delivery requires one explicitly selected edition')
     if not audit and not manual and not allowed(now):
@@ -239,7 +252,9 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
                 if any(receipt.get('telegram_send_pending') or receipt.get('telegram_album_pending')
                        for receipt in previous):
                     raise RuntimeError('Telegram acceptance uncertain; reconcile the original upload')
-                if selected_slots is not None and previous and all(receipt.get('delivered') for receipt in previous):
+                paired_value = slot.edition == 'value-board' and deadline_protected()
+                if selected_slots is not None and previous and all(receipt.get('delivered') and
+                        (not paired_value or receipt.get('discord_delivered')) for receipt in previous):
                     state[key] = {**prior, 'status': 'delivered'}
                     write_state(STATE_FILE, state)
                     rows.append({'edition': slot.edition, 'status': 'already-delivered'})
@@ -271,11 +286,11 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
                     # Only publish the newly verified, generated edition. Historical
                     # stale queue entries cannot starve the current scheduled post.
                     result=publish_outbox(datetime.now(timezone.utc),target_file=file,
-                                          telegram_primary=selected_slots is not None)
+                                          telegram_primary=selected_slots is not None and not (slot.edition == 'value-board' and deadline_protected()))
                 receipts=read_state(RECEIPTS)
                 sent = [receipts.get(f'{identity}:page{i+1}', {}) for i in range(count)]
                 complete = all(item.get('delivered') and
-                               (selected_slots is not None or item.get('discord_delivered')) for item in sent)
+                               ((selected_slots is not None and not (slot.edition == 'value-board' and deadline_protected())) or item.get('discord_delivered')) for item in sent)
                 new = any(item.get('telegram_message_id') is not None
                           and item['telegram_message_id'] not in known_ids for item in sent)
                 row['status'] = ('delivered' if new else 'already-delivered') if complete else 'queued-or-partial'

@@ -10,6 +10,22 @@ import os
 from contextvars import ContextVar
 from contextlib import contextmanager
 
+_before = ContextVar("editorial_cutoff", default=None)
+
+
+@contextmanager
+def before_cutoff(cutoff):
+    token = _before.set(cutoff)
+    try:
+        yield
+    finally:
+        _before.reset(token)
+
+
+def active_cutoff():
+    return _before.get()
+
+
 _press = ContextVar("matchday_press_delivery", default=False)
 
 @contextmanager
@@ -53,5 +69,8 @@ class QuietHour(RuntimeError):
 
 
 def assert_allowed(now=None):
+    cutoff = active_cutoff()
+    if cutoff is not None and (now or datetime.now(timezone.utc)) >= cutoff:
+        raise QuietHour('Editorial deadline protection: no late publication')
     if os.getenv('FPL_PUBLISH_WINDOW_ENFORCED', 'false').lower() == 'true' and not allowed(now):
         raise QuietHour(f'Outside {WINDOW_LABEL}; retain pending edition for next window')

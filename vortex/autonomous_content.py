@@ -231,6 +231,10 @@ def build(slot, snapshot, now, evidence=None, model=None, prices=None, research=
         article=generate('start_bench',snapshot,now,{})
         return Plan(slot.task,name,article.title,article.caption,gw,[],[],kind='legacy',extra={'content':asdict(article)})
     elif name == 'value-board':
+        from .deadline_priority import VALUE_BOARD, enabled as deadline_protected
+        if deadline_protected() and slot == VALUE_BOARD:
+            from .value_xi import build as value_xi
+            return value_xi(slot, snapshot, now, e, model=model)
         feed=verified_feed(snapshot,now,e.session,payload=model)
         from math import isfinite
         players=[];values={}

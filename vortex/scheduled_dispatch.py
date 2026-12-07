@@ -16,6 +16,7 @@ from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
 from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
+from .daily_price_schedule import enabled as new_daily_prices
 from .schedule import NOTEBOOK_SLOTS, SLOT_CRONS, WEEKLY_DUAL_BOARDS, legacy_slots
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
 from .unified_runner import PENDING as NEWS_PENDING, RECEIPTS as NEWS_RECEIPTS, run as run_news
@@ -198,7 +199,8 @@ def run(now=None, cron=None, snapshot=None):
                 print('Overnight advance research: ' + failure_reason(error))
         # Earlier price check is a read-only branch on the existing heartbeat.
         # Never publish outside the approved window.
-        if snapshot is not None and getattr(snapshot, 'game_config', None) is not None:
+        if (snapshot is not None and getattr(snapshot, 'game_config', None) is not None
+                and not new_daily_prices()):
             from .price_prediction_board import opportunity, RESEARCH_KEY
             from .editorial_inputs import RequiredInput
             state = read_state(STATE_FILE)
@@ -280,7 +282,7 @@ def run(now=None, cron=None, snapshot=None):
     else:
         gw, season = snapshot.gameweek(), season_id(snapshot, now)
         evidence = Evidence(snapshot, now)
-        if getattr(snapshot, 'game_config', None) is not None:
+        if getattr(snapshot, 'game_config', None) is not None and not new_daily_prices():
             from .price_prediction_board import opportunity
             from .editorial_inputs import RequiredInput
             evidence.price_previous = record_price_ownership(snapshot, editorial)
@@ -625,6 +627,63 @@ def weekly_catchup_safe(report, now):
                 and not report.get('posts_failed') and not report.get('posts_retry_pending'))
 
 
+def process_gameweek_priority(snapshot, now, *, clock, run_press):
+    """Process protected news or reserve its next send without dropping regular jobs."""
+    from . import deadline_priority as priority
+    from .publishing_window import before_cutoff
+    from .telegram_spacing import DeliveryDeferred
+    press_rows = read_state(priority.PRESS_STATE)
+    editorial = read_state(STATE_FILE)
+    plan = priority.focus(snapshot, now, press_rows, editorial)
+    # Once both press receipts exist, Value goes before optional press edits.
+    if plan and plan[0] == priority.VALUE_BOARD.edition:
+        cutoff = plan[2]
+        if not allowed(now):
+            return priority.report(now, plan, reason="outside publishing window")
+        if until := blocked_until(now):
+            return priority.report(now, (plan[0], min(until, cutoff), cutoff), reason="shared send cooldown")
+        with before_cutoff(cutoff):
+            if clock() >= cutoff:
+                return priority.report(now, plan, reason="90-minute cutoff passed")
+            try:
+                outcome = run_editions(now=now, snapshot=snapshot, selected_slots=[priority.VALUE_BOARD])
+            except DeliveryDeferred as error:
+                return priority.report(now, (plan[0], min(error.until, cutoff), cutoff), reason="shared send cooldown")
+        row = (outcome.get("editions") or [{}])[0]
+        completed = row.get("status") in ("delivered", "already-delivered")
+        live = clock()
+        if completed:
+            # Resume the unchanged regular queue at the first actual safe slot.
+            resume = blocked_until(live) or live + timedelta(seconds=5)
+            following = ("due-queue", resume, cutoff)
+        else:
+            following = (plan[0], min(live + priority.HEARTBEAT, cutoff), cutoff)
+        return priority.report(live, following, status="deadline-value-checked",
+                               delivered=row.get("status") == "delivered",
+                               reason=row.get("reason") or row.get("status"))
+
+    from .matchday_press import matchdays
+    day = next((d for d in matchdays(snapshot, now) if d["gw"] == snapshot.gameweek()), None)
+    if not day:
+        return None
+    cutoff = priority.press_cutoff(day)
+    if now >= cutoff:
+        return None
+    # Source collection can run before the reserved window. The transport also
+    # enforces the cutoff during upload retries, not just at dispatch time.
+    with before_cutoff(cutoff):
+        sent = run_press()
+    live = clock()
+    refreshed = priority.focus(snapshot, live, read_state(priority.PRESS_STATE), editorial)
+    if sent:
+        if not refreshed:
+            refreshed = ("press-roundup", min(live + priority.HEARTBEAT, cutoff), cutoff)
+        elif (until := blocked_until(live)) and refreshed[0] == priority.VALUE_BOARD.edition:
+            refreshed = (refreshed[0], min(until, cutoff), cutoff)
+        return priority.report(live, refreshed, status="deadline-press-checked")
+    return priority.report(live, refreshed) if refreshed else None
+
+
 def main():
     import os
     import sys
@@ -649,15 +708,41 @@ def main():
                 observe_daily_prices(snapshot, now, STATE / "daily_price_evidence.json")
             except (OSError, ValueError, TypeError, KeyError) as error:
                 print("Daily price evidence: " + failure_reason(error))
-            if press_run(snapshot, now, read_state, write_state, TelegramClient,
-                         live_clock=lambda: datetime.now(timezone.utc),
-                         discord_factory=DiscordWebhookClient if os.getenv('DISCORD_WEBHOOK_URL') else None):
+            from . import deadline_priority as priority
+            live_clock = lambda: datetime.now(timezone.utc)
+            def run_press():
+                return press_run(snapshot, now, read_state, write_state, TelegramClient,
+                                 live_clock=live_clock,
+                                 discord_factory=DiscordWebhookClient if os.getenv('DISCORD_WEBHOOK_URL') else None,
+                                 protected=priority.enabled())
+
+            if os.getenv("GITHUB_EVENT_NAME") == "schedule" and new_daily_prices():
+                from .daily_price_schedule import tick
+                from .daily_price_publisher import prepare, publish
+                # The official price warning is fixed to one minute; the
+                # conference sequence can use the surrounding safe windows.
+                outcome = tick(snapshot, now, root=STATE.parent, clock=live_clock,
+                               prepare=prepare, publish=publish, cooldown=blocked_until)
+                if outcome is not None:
+                    write_state(REPORT, outcome)
+                    print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
+                    return 0
+            if priority.enabled():
+                priority_pass_at = live_clock()
+                outcome = process_gameweek_priority(snapshot, priority_pass_at, clock=live_clock, run_press=run_press)
+                if outcome is not None:
+                    priority.reserve_regular_window(priority_pass_at, outcome, read_state, write_state,
+                                                    STATE / 'deadline_reservations.json')
+                    write_state(REPORT, outcome)
+                    print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
+                    return 0
+            elif run_press():
                 try:
                     observe_during_deferral(snapshot)
                 except (RuntimeError, ValueError, OSError) as error:
                     print('Price ownership research: ' + failure_reason(error))
                     return 1
-                print('Matchday press roundup has publication priority on this pass')
+                print("Matchday press roundup has publication priority on this pass")
                 return 0
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
@@ -670,7 +755,29 @@ def main():
         except (RuntimeError, ValueError, OSError) as error:
             print('Matchday press check: ' + failure_reason(error))
             press_error = True
-    result = run(cron=os.getenv('SCHEDULED_CRON') or None, snapshot=snapshot)
+            from . import deadline_priority as priority
+            if snapshot is not None and priority.enabled():
+                current = datetime.now(timezone.utc)
+                reservation = priority.focus(snapshot, current, read_state(priority.PRESS_STATE), read_state(STATE_FILE))
+                if reservation:
+                    outcome = priority.report(current, reservation, reason=failure_reason(error))
+                    priority.reserve_regular_window(current, outcome, read_state, write_state,
+                                                    STATE / 'deadline_reservations.json')
+                    write_state(REPORT, outcome)
+                    return 1
+    from contextlib import nullcontext
+    from . import deadline_priority as priority
+    from .publishing_window import before_cutoff
+    edge = None
+    if snapshot is not None and priority.enabled():
+        edge = priority.next_reservation(snapshot, datetime.now(timezone.utc), read_state(priority.PRESS_STATE))
+    with before_cutoff(edge) if edge is not None else nullcontext():
+        result = run(cron=os.getenv('SCHEDULED_CRON') or None, snapshot=snapshot)
+    if edge is not None and result.get('queue_enumerated'):
+        upcoming = (result.get('next_due') or {}).get('trigger')
+        if not upcoming or datetime.fromisoformat(upcoming) > edge:
+            result['next_due'] = {'post': 'press-roundup-reservation', 'trigger': edge.isoformat()}
+            write_state(REPORT, result)
     if snapshot is not None and os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'push', 'workflow_dispatch'):
         now = datetime.now(timezone.utc)
         if allowed(now) and weekly_catchup_safe(result, now):

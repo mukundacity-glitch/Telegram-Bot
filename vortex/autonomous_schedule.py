@@ -216,6 +216,9 @@ def special_triggers(snapshot, now):
         triggers['market-trends-next-five'] = (
             last if last and event.get('finished') and all(f.get('finished') for f in previous) else None
         )
+    from .deadline_priority import enabled as deadline_protected
+    if deadline_protected():
+        triggers.pop('value-board', None)  # Only through the verified post-press lane.
     chance_time = first.astimezone(ET).replace(hour=6, minute=0, second=0, microsecond=0) - timedelta(days=2)
     if last is not None and chance_time == last:
         chance_time += timedelta(minutes=10)
