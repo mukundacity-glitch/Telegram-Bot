@@ -61,23 +61,23 @@ def _publish_sunday_fdr(*, key, snapshot, now, journal, prior, client,
         if not preview_only and any(prior.get(field) for field in (
             "delivered", "discord_delivered", "telegram_send_pending", "discord_send_pending",
         )):
-            raise RuntimeError("Original Sunday FDR image missing; refusing to replay different media")
+            raise RuntimeError("Original All Competitions FDR image missing; refusing to replay different media")
         assets.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=assets) as tmp:
             candidate = Path(tmp) / name
             caption = generate_fdr(candidate, preview=preview_only)
             if caption != caption_from_png(candidate):
-                raise RuntimeError("Sunday FDR caption does not match the saved image")
+                raise RuntimeError("All Competitions FDR caption does not match the saved image")
             candidate.replace(path)
 
     if not isinstance(caption, str) or not caption.strip() or len(caption) > 1024:
-        raise ValueError("Sunday FDR requires a complete Telegram-length caption")
+        raise ValueError("All Competitions FDR requires a complete Telegram-length caption")
     if preview_only:
-        print(f"Sunday FDR preview generated locally: {path.name}")
+        print(f"All Competitions FDR preview generated locally: {path.name}")
         return 0
     gw = (snapshot or collect_snapshot()).gameweek()
     if type(gw) is not int or gw <= 0:
-        raise RuntimeError("No official gameweek available for Sunday FDR")
+        raise RuntimeError("No official gameweek available for All Competitions FDR")
     if audit is not None:
         audit["generated"] = True
     post = NewsPost(identity=key, title=TITLE, caption=caption,
@@ -85,14 +85,14 @@ def _publish_sunday_fdr(*, key, snapshot, now, journal, prior, client,
     receipts = publish_shared(post, journal, client, DiscordWebhookClient() if dual_publish else None,
                               send_discord=dual_publish, now_iso=now.isoformat())
     if not receipts.get("delivered") or (dual_publish and not receipts.get("discord_delivered")):
-        raise RuntimeError("Sunday FDR delivery requires all configured platform receipts")
+        raise RuntimeError("All Competitions FDR delivery requires all configured platform receipts")
     print(f"SHARED DELIVERY {key}: Telegram={bool(receipts.get('delivered'))}, "
           f"Discord={bool(receipts.get('discord_delivered'))}")
     return 0
 
 
 def _position_watch_cutover_status(day):
-    """Guard a same-Sunday rollout against old #3 receipts; never clear them."""
+    """Guard a same-day rollout against old #3 receipts; never clear them."""
     prefix = f"{day}:task1:{POSITION_WATCH}:GW"
     existing = tuple(row for key, row in read_state(STATE / "autonomous_editions.json").items()
                      if key.startswith(prefix))
@@ -150,8 +150,8 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
             assert_dual_destinations()
         except RuntimeError:
             if slot in WEEKLY_DUAL_BOARDS:
-                report = NOTEBOOK_SLOTS[slot].title if slot in NOTEBOOK_SLOTS else {"elite": "Sunday FDR", "daily_stats": "Sunday weekly stats",
-                          POSITION_WATCH: "Sunday Position Watch"}[slot]
+                report = NOTEBOOK_SLOTS[slot].title if slot in NOTEBOOK_SLOTS else {"elite": "All Competitions FDR", "daily_stats": "Monday weekly stats",
+                          POSITION_WATCH: "Position Watch"}[slot]
                 message = f"{report} requires verified Telegram and Discord destinations"
                 if audit is not None:
                     audit["error"] = message

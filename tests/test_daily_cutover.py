@@ -65,7 +65,5 @@ def test_new_daily_slots_have_nominal_spacing_and_existing_heartbeats():
         others += [(name,now.replace(hour=h,minute=m)) for name,(h,m) in legacy_slots(now).items()]
         nominal_overlaps = [(s.edition,name) for s in daily for name,t in others
                             if abs(slot_start(s,now)-t)<GAP]
-        # #1 is eligible at 06:00 Sunday; actual delivery waits for the 05:30
-        # transfer post's persisted cooldown whenever that post is sent.
-        assert nominal_overlaps == ([("most-transferred-in","elite")] if now.weekday()==6 else [])
+        assert nominal_overlaps == []
         assert all(slot_start(s,now).astimezone(timezone.utc).minute in (0,30) for s in daily)

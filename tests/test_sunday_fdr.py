@@ -20,9 +20,9 @@ def test_caption_uses_active_gameweek_span_and_three_tags():
 
 def test_available_only_sunday_from_six(monkeypatch):
     monkeypatch.setattr("vortex.bot.read_state", lambda _: {})
-    assert not fdr.needs_runtime(datetime(2026, 12, 13, 5, 59, tzinfo=ZONE))
-    assert fdr.needs_runtime(datetime(2026, 12, 13, 6, tzinfo=ZONE))
-    assert not fdr.needs_runtime(datetime(2026, 12, 14, 6, tzinfo=ZONE))
+    assert not fdr.needs_runtime(datetime(2026, 12, 14, 14, 59, tzinfo=ZONE))
+    assert fdr.needs_runtime(datetime(2026, 12, 14, 15, tzinfo=ZONE))
+    assert not fdr.needs_runtime(datetime(2026, 12, 13, 15, tzinfo=ZONE))
 
 
 def test_partial_does_not_need_to_render_a_different_photo(tmp_path: Path):

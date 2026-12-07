@@ -10,8 +10,8 @@ import pytest
 from vortex import bot
 from vortex.syndication import DeliveryRejected
 
-SUNDAY = datetime(2026, 12, 13, 6, 15, tzinfo=ZoneInfo("America/New_York"))
-CRON = "0 6 * * 0"
+MONDAY = datetime(2026, 12, 14, 15, 15, tzinfo=ZoneInfo("America/New_York"))
+CRON = "0 15 * * 1"
 CAPTION = "FPL VORTEX FDR\n\n#FPL #FPLVortex #PremierLeague"
 
 
@@ -36,7 +36,7 @@ def lane(monkeypatch, tmp_path):
 
     class Discord:
         def send(self, post):
-            assert post.identity == "2026-12-13:elite"
+            assert post.identity == "2026-12-14:elite"
             assert post.title == "ALL COMPETITIONS INTELLIGENCE"
             assert post.telegram_document
             assert post.caption == CAPTION
@@ -66,33 +66,33 @@ def lane(monkeypatch, tmp_path):
 def test_partial_delivery_reuses_the_same_image_and_never_resends_telegram(lane):
     events, snapshot = lane
     receipt = bot.STATE / "deliveries.json"
-    key = "2026-12-13:elite"
-    assert bot.run("auto", CRON, snapshot=snapshot, now=SUNDAY, audit={}) == 1
+    key = "2026-12-14:elite"
+    assert bot.run("auto", CRON, snapshot=snapshot, now=MONDAY, audit={}) == 1
     first = bot.read_state(receipt)[key]
     assert first["delivered"] and not first.get("discord_delivered")
-    assert bot.run("auto", CRON, snapshot=snapshot, now=SUNDAY, audit={}) == 0
+    assert bot.run("auto", CRON, snapshot=snapshot, now=MONDAY, audit={}) == 0
     final = bot.read_state(receipt)[key]
     assert final["telegram_message_id"] == 100 and final["discord_message_id"] == "200"
     assert events == ["generate", "telegram", "discord", "discord"]
-    assert bot.run("auto", CRON, snapshot=snapshot, now=SUNDAY, audit={}) == 0
+    assert bot.run("auto", CRON, snapshot=snapshot, now=MONDAY, audit={}) == 0
     assert events == ["generate", "telegram", "discord", "discord"]
 
 
 def test_partial_delivery_without_original_image_fails_closed(lane):
     events, snapshot = lane
-    bot.write_state(bot.STATE / "deliveries.json", {"2026-12-13:elite": {"delivered": True}})
+    bot.write_state(bot.STATE / "deliveries.json", {"2026-12-14:elite": {"delivered": True}})
     audit = {}
-    assert bot.run("auto", CRON, snapshot=snapshot, now=SUNDAY, audit=audit) == 1
-    assert "Original Sunday FDR image missing" in audit["error"]
+    assert bot.run("auto", CRON, snapshot=snapshot, now=MONDAY, audit=audit) == 1
+    assert "Original All Competitions FDR image missing" in audit["error"]
     assert events == []
 
 
 def test_preview_writes_a_local_file_and_never_creates_a_transport(lane, monkeypatch):
     events, snapshot = lane
     monkeypatch.setattr(bot, "TelegramClient", lambda: pytest.fail("preview instantiated Telegram"))
-    assert bot.run("preview-elite", snapshot=snapshot, now=SUNDAY, audit={}) == 0
+    assert bot.run("preview-elite", snapshot=snapshot, now=MONDAY, audit={}) == 0
     assert events == ["preview"]
-    assert (bot.OUTPUT / "2026-12-13-sunday-fdr-preview.png").is_file()
+    assert (bot.OUTPUT / "2026-12-14-sunday-fdr-preview.png").is_file()
 
 
 def test_dual_configuration_cannot_silently_downgrade_fdr(lane, monkeypatch):
@@ -101,7 +101,7 @@ def test_dual_configuration_cannot_silently_downgrade_fdr(lane, monkeypatch):
         raise RuntimeError("test preflight")
     monkeypatch.setattr("vortex.delivery_preflight.assert_dual_destinations", unavailable)
     audit = {}
-    assert bot.run("auto", CRON, snapshot=snapshot, now=SUNDAY, audit=audit) == 1
+    assert bot.run("auto", CRON, snapshot=snapshot, now=MONDAY, audit=audit) == 1
     assert "requires verified Telegram and Discord" in audit["error"]
     assert events == []
 
@@ -109,4 +109,4 @@ def test_dual_configuration_cannot_silently_downgrade_fdr(lane, monkeypatch):
 def test_old_generic_builder_cannot_publish_legacy_fixture_guide():
     from vortex.content import generate
     with pytest.raises(ValueError, match="Sunday FDR renderer"):
-        generate("elite", None, SUNDAY, {})
+        generate("elite", None, MONDAY, {})

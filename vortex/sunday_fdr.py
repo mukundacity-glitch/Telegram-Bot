@@ -162,7 +162,8 @@ def generate(output: Path, *, preview: bool = False, payload_override: Path | No
 
 def needs_runtime(now=None) -> bool:
     local = (now or datetime.now(timezone.utc)).astimezone(ZONE)
-    if local.weekday() != 6 or local.hour < 6:
+    from .schedule import weekly_board_due
+    if not weekly_board_due("elite", local):
         return False
     from .bot import STATE as BOT_STATE, read_state
     prefix = f"{local.date()}:elite"

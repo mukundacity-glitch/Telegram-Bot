@@ -16,7 +16,7 @@ from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
 from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
-from .schedule import NOTEBOOK_SLOTS, SLOT_CRONS, SUNDAY_BOARDS, WEEKLY_DUAL_BOARDS, legacy_slots
+from .schedule import NOTEBOOK_SLOTS, SLOT_CRONS, WEEKLY_DUAL_BOARDS, legacy_slots
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
 from .unified_runner import PENDING as NEWS_PENDING, RECEIPTS as NEWS_RECEIPTS, run as run_news
 
@@ -141,7 +141,7 @@ def dispatch_priority(job, now):
         return (0, expiry, trigger, lane, key)
     # Give the requested clock a chance before ordinary catch-up, without
     # bypassing press, hard expiry, or the shared 45-minute send fence.
-    if lane == 'legacy' and payload[0] in NOTEBOOK_SLOTS:
+    if lane == 'legacy' and payload[0] in WEEKLY_DUAL_BOARDS:
         return (0.5, trigger, trigger, lane, key)
     return (1 if payload in EVENING_WATCH_SLOTS else 2, trigger, trigger, lane, key)
 
@@ -363,10 +363,10 @@ def run(now=None, cron=None, snapshot=None):
     research_allowed = snapshot is not None and (not real_jobs or safe_read_only)
     # The cooldown prevents a second send, not an isolated read-only check.
     if dedicated_research and blocked_until(now):
-        # Keep Sunday's due boards visible to the common cooldown barrier. Otherwise
+        # Keep due weekly boards visible to the common cooldown barrier. Otherwise
         # the concurrent research window drops it from the report and
-        # the workflow can't wake at its first safe time after the 05:30 post.
-        jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] in SUNDAY_BOARDS]
+        # the workflow can't wake for the first safe send.
+        jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] in WEEKLY_DUAL_BOARDS]
     if candidate_price_research is not None:
         if research_allowed:
             from .price_prediction_board import RESEARCH_KEY
