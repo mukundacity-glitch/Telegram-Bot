@@ -344,6 +344,7 @@ jobs:
           TELEGRAM_RECONCILIATION: ${{ inputs.reconciliation }}
           MANUAL_EDITION: ${{ inputs.edition || 'due-queue' }}
           FPL_REFRESHED_ONLY: 'true'
+          FPL_FIXTURE_PLAN_SHADOW: 'true'
           FPL_ENRICHED_VISUALS_ENABLED: 'true'
           DUAL_PUBLISH_ENABLED: 'true'
           FPL_PORTED_TASKS_ENABLED: 'false'
@@ -435,5 +436,6 @@ jobs:
             output/autonomous-audit.json
             output/news/*.png
             output/*.png
+            output/fixture-plan.json
           if-no-files-found: ignore
           retention-days: 30

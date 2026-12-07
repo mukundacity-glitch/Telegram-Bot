@@ -683,6 +683,16 @@ def main():
         try:
             snapshot = retry_source(collect_snapshot)
             now = datetime.now(timezone.utc)
+            if os.getenv("FPL_FIXTURE_PLAN_SHADOW", "").lower() == "true":
+                from .fixture_schedule import received_from_journals, write_preview
+                try:
+                    plan = write_preview(snapshot, STATE.parent / "output" / "fixture-plan.json",
+                                         now=now, confirmed_sent=received_from_journals(STATE))
+                    print("FIXTURE PLAN (read-only): " + json.dumps({
+                        k: plan[k] for k in ("cycle_start","match_counts","held")
+                    }))
+                except (OSError, ValueError, TypeError, KeyError) as error:
+                    print("Fixture preview held: " + failure_reason(error))
             # Read-only price baseline collection pending the two approved
             # graphics. No queue entry or transport is created here.
             from .daily_price_observer import observe as observe_daily_prices
