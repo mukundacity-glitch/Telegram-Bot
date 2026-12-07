@@ -27,12 +27,22 @@ def _dt(stamp):
 
 def window(kind, snapshot, now):
     """Return (official update, scheduled dispatch) as UTC-aware datetimes."""
-    upcoming, _ = _clock(snapshot, now)
-    upcoming = upcoming.astimezone(UTC)
     if kind == "warning":
+        upcoming, _ = _clock(snapshot, now)
+        upcoming = upcoming.astimezone(UTC)
         return upcoming, upcoming - timedelta(hours=1)
     if kind != "confirmed":
         raise ValueError("Unknown daily price edition")
+    try:
+        if (now.tzinfo is None or snapshot.fetched_at.tzinfo is None
+                or not timedelta(0) <= now-snapshot.fetched_at <= timedelta(minutes=15)):
+            raise ValueError("stale official prices")
+        deadlines = snapshot.game_config["settings"]["price_change_deadlines"]
+        upcoming = _dt(deadlines[0])
+        if not now < upcoming <= now+timedelta(hours=26):
+            raise ValueError("invalid next cutoff")
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError) as exc:
+        raise RequiredInput("Current official price snapshot unavailable") from exc
     day = now.astimezone(ET).date()
     # Observer's actual cutoff is authoritative; this date selects its edition.
     target = datetime.combine(day,time(5),ET).astimezone(UTC)
@@ -179,7 +189,7 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
     if not target <= at < end:
         return dict(status="skipped",reason="dispatch window expired")
     try:
-        _clock(snapshot,at)
+        window(kind,snapshot,at)
         if kind=="warning" and at-_dt(m["payload"]["source_updated_at"]) > timedelta(minutes=45):
             raise RequiredInput("Prepared prediction timestamp expired")
     except RequiredInput as exc:

@@ -75,3 +75,12 @@ def test_confirmed_requires_matching_dated_evidence(tmp_path):
     assert m["payload"]["falls"][0]["to_tenths"]==59
     t+=timedelta(days=1); s=snapshot(t,upcoming+timedelta(days=1))
     assert prepare("confirmed",s,t,root=tmp_path,renderer=render)["status"]=="skipped"
+
+
+def test_morning_clock_is_independent_of_stale_forecast_timestamp():
+    from vortex.daily_price_publisher import window
+    t = D+timedelta(hours=10)
+    upcoming = D+timedelta(days=1)
+    s = snapshot(t,upcoming)
+    s.game_config["status"]["price_change_last_updated"]=(t-timedelta(hours=4)).isoformat()
+    assert window("confirmed",s,t)==(upcoming,t)
