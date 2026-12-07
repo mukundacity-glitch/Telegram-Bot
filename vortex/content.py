@@ -94,8 +94,7 @@ def _caption(lines: list[str], gw: int) -> str:
 
 def generate(kind: str, snapshot: FplSnapshot, now: datetime, previous_prices: dict[str, Any]) -> Content:
     if kind == "daily_stats":
-        from .daily_stats import build
-        return build(snapshot, now)
+        raise ValueError("Scheduled #2 requires the verified Sunday weekly stats planner")
     if kind == "elite":
         raise ValueError("The #1 graphic is built only by the Sunday FDR renderer")
     if kind in ("projections", "team_analysis", "transfer_suggestions", "start_bench"):

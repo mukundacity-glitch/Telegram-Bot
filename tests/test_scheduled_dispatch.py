@@ -247,10 +247,26 @@ def test_fixed_times_leave_telegram_spacing_on_each_weekday():
 
     for day in range(16, 23):
         now = datetime(2026, 11, day, 12, tzinfo=dispatcher.ET)
-        editorial = [slot_start(slot, now) for slot in SLOTS if eligible_on(slot, now)]
-        legacy = [now.replace(hour=hour, minute=minute) for hour, minute in legacy_slots(now).values()]
+        editorial = [(slot_start(slot, now), slot.edition) for slot in SLOTS if eligible_on(slot, now)]
+        legacy = [(now.replace(hour=hour, minute=minute), name)
+                  for name,(hour,minute) in legacy_slots(now).items()]
         slots = sorted(editorial + legacy)
-        assert all(right - left >= GAP for left, right in zip(slots, slots[1:]))
+        overlaps = [(left,right) for (a,left),(b,right) in zip(slots, slots[1:]) if b-a<GAP]
+        assert overlaps == ([("most-transferred-in","elite"), ("daily_stats","form-minutes-targets")] if now.weekday()==6 else [])
+
+
+def test_weekly_stats_uses_existing_receipt_and_bounded_known_partial_retries():
+    sunday = datetime(2026, 11, 22, 8, tzinfo=dispatcher.ET)
+    key = '2026-11-22:daily_stats'
+    def stats_jobs(now, ledger, checks):
+        return [job for job in dispatcher.legacy_jobs(now, ledger, checks) if job[2]=='daily_stats']
+    assert not stats_jobs(sunday.replace(hour=7,minute=59), {}, {})
+    assert stats_jobs(sunday, {}, {}) == [(sunday,key,'daily_stats','0 8 * * 0')]
+    assert not stats_jobs(sunday.replace(day=23), {}, {})
+    held = {key: {'status':'held','attempts':1}}
+    assert stats_jobs(sunday,{key:{'delivered':True}},held)
+    for flag in ('discord_send_pending','discord_delivered'):
+        assert not stats_jobs(sunday,{key:{'delivered':True,flag:True}},held)
 
 def test_retired_evening_has_no_legacy_publication_slot():
     from vortex.schedule import SLOT_CRONS, SLOT_HOURS, resolve_slot

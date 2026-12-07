@@ -24,7 +24,7 @@ def render_daily_stats(content: Content, output: Path, session: requests.Session
     draw = ImageDraw.Draw(canvas, "RGBA")
     draw.text((960, 29), content.title, fill=INK, font=font(47), anchor="mm",
               stroke_width=2, stroke_fill="#06142c")
-    draw.polygon([(719, 75), (1224, 75), (1201, 124), (696, 124)],
+    draw.polygon([(626, 75), (1320, 75), (1294, 124), (600, 124)],
                  fill=(6, 26, 65, 255), outline=CYAN, width=2)
     draw.text((960, 100), content.kicker, fill=INK, font=font(28), anchor="mm")
 
@@ -71,8 +71,14 @@ def render_daily_stats(content: Content, output: Path, session: requests.Session
         draw.rounded_rectangle((x + 18, y + 237, right - 18, y + 346), radius=11,
                                fill=(6, 36, 76), outline=(35, 102, 152), width=2)
         value, detail = card.fields
-        draw.text((x + 171, y + 291), value, fill=CYAN, anchor="mm",
-                  font=_fit_text(draw, value, 286, 65))
+        family = (card.metrics or {}).get("family")
+        colors = {"Attack": "#89f5f7", "Defence": "#ffda88", "FPL returns": "#b5c7ff"}
+        accent = colors.get(str(family), CYAN)
+        if family:
+            draw.text((x + 171, y + 260), str(family).upper(), fill=accent,
+                      anchor="mm", font=font(19))
+        draw.text((x + 171, y + (307 if family else 291)), value, fill=accent, anchor="mm",
+                  font=_fit_text(draw, value, 286, 60))
         draw.text((x + 171, y + 370), detail, fill=MUTED, anchor="mm",
                   font=_fit_text(draw, detail, 297, 25, 18))
 

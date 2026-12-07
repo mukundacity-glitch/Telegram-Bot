@@ -9,7 +9,7 @@ and evidence gates. Two native additions are #52 Most Transferred In and #53 Tea
 Decision Desk. The nine migrated deliverable kinds take #54–#62, in registry
 order. Native Radar and Press keep their existing numbers, not duplicates.
 The current denominator is 62 registered slots (61 eligible report types);
-this is not a promise to publish 62 images per gameweek. The Sunday release replaces only edition 1; existing messages are not edited.
+this is not a promise to publish 62 images per gameweek. Sunday editions 1 and 2 retain their numbers; existing messages are not edited.
 
 Migrated reports use this repository's modules, assets, and a vendored copy of the
 previously pinned static WC-FH renderer. Verified queued originals and delivery

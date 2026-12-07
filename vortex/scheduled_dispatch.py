@@ -38,9 +38,9 @@ def legacy_jobs(now, ledger, checks):
         related = [v for k, v in ledger.items() if k == key or k.startswith(key + ':GW')]
         if any(v.get('delivered') for v in related):
             original = ledger.get(key, {})
-            # Only a *known* partial #1 attempt can finish Discord. Pending
+            # Only a *known* partial Sunday board attempt can finish Discord. Pending
             # acceptance still requires reconciliation; never resend Telegram.
-            if not (name == 'elite' and check.get('status') == 'held'
+            if not (name in ('elite', 'daily_stats') and check.get('status') == 'held'
                     and original.get('delivered') and not original.get('discord_delivered')
                     and not original.get('discord_send_pending')):
                 continue
@@ -359,10 +359,10 @@ def run(now=None, cron=None, snapshot=None):
     research_allowed = snapshot is not None and (not real_jobs or safe_read_only)
     # The cooldown prevents a second send, not an isolated read-only check.
     if dedicated_research and blocked_until(now):
-        # Keep Sunday's due #1 visible to the common cooldown barrier. Otherwise
+        # Keep Sunday's due boards visible to the common cooldown barrier. Otherwise
         # the concurrent Radar research window drops it from the report and
         # the workflow can't wake at its first safe time after the 05:30 post.
-        jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] == 'elite']
+        jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] in ('elite', 'daily_stats')]
     if candidate_price_research is not None:
         if research_allowed:
             from .price_prediction_board import RESEARCH_KEY

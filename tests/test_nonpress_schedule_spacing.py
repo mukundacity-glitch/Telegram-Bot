@@ -16,7 +16,7 @@ def test_entire_fixed_week_has_sixty_minute_nominal_spacing_and_recovery_slot():
         assert len(clocks)==len(set(clocks))
         overlaps = [(earlier,later) for (a,earlier),(b,later) in zip(times,times[1:])
                     if b-a<timedelta(hours=1)]
-        assert overlaps == ([('most-transferred-in','elite')] if now.weekday()==6 else [])
+        assert overlaps == ([('most-transferred-in','elite'), ('daily_stats','form-minutes-targets')] if now.weekday()==6 else [])
         assert now.replace(hour=10,minute=30) not in clocks
 
 def test_research_recovery_windows_keep_real_cutoffs():
