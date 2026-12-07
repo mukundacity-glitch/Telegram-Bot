@@ -63,7 +63,7 @@ UPDATED_POSTS = (
     "news-rotation-planner", "mini-league-buy-hold",
     "wed-fixture-guide", "wed-most-sold", "wed-team-desk",
     "thu-ball-box", "thu-bonus", "thu-goalkeepers",
-    "thu-injuries", "thu-transfer-decisions", "fri-season-against",
+    "thu-injuries", "thu-transfer-decisions", "fri-season-against", "fri-fh-spotlight",
 )
 
 

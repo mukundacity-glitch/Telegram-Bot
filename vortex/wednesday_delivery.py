@@ -20,7 +20,7 @@ from .telegram_spacing import DeliveryDeferred, GAP
 from .wednesday_slots import ET, MODULES, active
 from .thursday_slots import THURSDAY_MODULES, active as thursday_active
 
-from .friday_slots import FRIDAY_MODULES, active as friday_active
+from .friday_slots import FRIDAY_MODULES, eligible as friday_eligible
 
 ALL_MODULES = {**MODULES, **THURSDAY_MODULES, **FRIDAY_MODULES}
 PORTRAIT_EDITION = "thu-ball-box"
@@ -32,7 +32,7 @@ LEGACY = {"wed-most-sold": "sell", "wed-team-desk": "team-decision-desk"}
 
 
 def check(clock, snapshot, key):
-    appropriate_day = (friday_active(clock) if key in FRIDAY_MODULES
+    appropriate_day = (friday_eligible(key,clock) if key in FRIDAY_MODULES
                        else thursday_active(clock) if key in THURSDAY_MODULES else active(clock))
     if not appropriate_day or not allowed(clock) or not weekly_board_due(key, clock):
         raise ValueError("Board has no eligible Eastern send window")
@@ -125,7 +125,7 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
             build, render = build or module.build, render or module.render
         board = build(snapshot,now)
         base_caption = board["caption"].strip()
-        caption = base_caption if re.match(re.escape(label)+r"(?![0-9])",base_caption) else f"{label} • {base_caption}"
+        caption = base_caption if (key=="fri-fh-spotlight" or re.match(re.escape(label)+r"(?![0-9])",base_caption)) else f"{label} • {base_caption}"
         if not 3 <= len(re.findall(r"(?<!\w)#[A-Za-z]\w*",caption)) <= 6 or len(caption) > 1024:
             raise ValueError("Wednesday caption does not meet Telegram bounds")
         semantic = sha256(json.dumps(board["facts"],sort_keys=True,separators=(",",":"),

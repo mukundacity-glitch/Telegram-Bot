@@ -49,7 +49,7 @@ def test_missing_or_unreconciled_records_never_publish_partial_totals():
 def test_only_friday_eight_am_uses_this_new_series_number(monkeypatch):
     at=datetime(2026,12,11,8,tzinfo=schedule.TIMEZONE)
     monkeypatch.setenv("FPL_FRIDAY_REFRESHED","true")
-    assert schedule.legacy_slots(at)=={"fri-season-against":(8,0)}
+    assert schedule.legacy_slots(at)=={"fri-season-against":(8,0),"fri-fh-spotlight":(11,0)}
     assert schedule.resolve_slot("auto","0 8 * * 5",at)=="fri-season-against"
     assert updated_label("fri-season-against")=="#23"
     with pytest.raises(ValueError,match="not active"):

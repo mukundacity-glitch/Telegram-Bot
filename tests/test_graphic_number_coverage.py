@@ -94,7 +94,7 @@ def test_active_delivery_routes_use_unique_fixed_labels():
 
 def test_refreshed_labels_have_no_total_and_do_not_renumber_old_catalogue():
     from vortex.graphic_numbers import UPDATED_POSTS, updated_label
-    assert [updated_label(key) for key in UPDATED_POSTS] == [f"#{n}" for n in range(1, 24)]
+    assert [updated_label(key) for key in UPDATED_POSTS] == [f"#{n}" for n in range(1, 25)]
     assert (updated_label("wildcard-pitch"), updated_label("free-hit-pitch"),
             updated_label("migrated-confirmed-price"), updated_label("price-prediction")) == (
         "#9", "#10", "#11", "#12"
