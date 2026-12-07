@@ -22,12 +22,16 @@ quiet. Press Roundup and Value Board have no fixed time; use the existing
 verified gameweek rules and fit them into regular slots before the deadline.
 
 
-### Deadline priority (existing art)
+### Deadline priority
 
 Press Roundup and Value Board use the next gameweek's official FPL transfer
 deadline, not a fixed weekday or first-kickoff offset. Press still uses
 verified conference reports and its existing source timetable, and sends
-first. Value uses its existing build and due-queue receipt once the Press
+first. Only its board gets the new approved-master two-column native 8K
+layout: verified availability on the left, injury/minutes watch on the
+right, official past/future context never inferred from the design sample,
+and real upcoming fixture chips. Details remain linked to their sources.
+Value Board artwork is unchanged. Value uses its existing build and due-queue receipt once the Press
 Roundup has Telegram and Discord receipts and the shared cooldown clears.
 Routine editions wait while these sends are reserved. Initial sends and
 edits are not replayed after the 90-minute cutoff. Missing evidence, a

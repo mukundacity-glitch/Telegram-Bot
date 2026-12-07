@@ -81,11 +81,14 @@ def caption_for(day, names, facts, now, *, updated=False):
     coverage = f"{len(facts)}/{len(names)} clubs: verified pre-match reports"
     if len(facts) < len(names):
         coverage += "; others awaiting evidence"
+    from .publishing_window import ZONE
+    deadline = day["deadline"].astimezone(ZONE if day.get("protected") else NEPAL)
+    label = " ET" if day.get("protected") else " NPT"
     lines = [
         f"GW{day['gw']} | FPL VORTEX PRESS CONFERENCE | {day['season']}/{str(day['season']+1)[-2:]} | "
         + ("UPDATED " if updated else "AS OF ") + now.astimezone(timezone.utc).strftime("%d %b %Y %H:%M UTC"),
         coverage,
-        "Fantasy deadline: " + day["deadline"].astimezone(NEPAL).strftime("%a %d %b, %I:%M %p NPT"),
+        "Fantasy deadline: " + deadline.strftime("%a %d %b, %I:%M %p") + label,
         "Report sources: ",
         f"#FPL #FPLVORTEX #GW{day['gw']}",
     ]
@@ -237,6 +240,7 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
         row = state.setdefault(day["key"], {})
         if row.get("sending"):
             continue  # Uncertain acceptance: do not blindly send a duplicate.
+        day["protected"] = protected
         pairs = day["pairs"]
         names = {key: snapshot.teams[int(key)]["name"] for key in sorted(pairs, key=int)}
         checked_schedule = row.get("schedule_checked")
@@ -308,8 +312,11 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
         if len(combined) < min(MIN_CLUBS, len(pairs)):
             print(f"GW{day['gw']} press roundup awaiting verified reports ({len(combined)}/{len(pairs)})")
             continue  # Do not publish a 1/20 pseudo-roundup or fabricate quotes.
+        # Keep existing photo messages editable in their original media format.
+        # From the next unposted gameweek, send true 8K as a Telegram document.
+        use_document = protected and (not row.get("message") or row.get("media") == "document")
         version = sha256(json.dumps(
-            ["premium-neon-numbered-v3-catalog51", day["first"].isoformat(), day["deadline"].isoformat(), pairs,
+            ["two-panel-press-native8k-v1" if use_document else "premium-neon-numbered-v3-catalog51", day["first"].isoformat(), day["deadline"].isoformat(), pairs,
              {key: (fact["news"], fact.get("quote"), fact["url"])
               for key, fact in combined.items()}],
             sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -323,8 +330,12 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
             continue
         updated = bool(row.get("message"))
         render_day = {**day, "data_at": current.astimezone(timezone.utc), "updated": updated,
-                      "players": getattr(snapshot, "players", ())}
-        render_image(path, render_day, names, combined, False, teams=snapshot.teams)
+                      "players": getattr(snapshot, "players", ()), "fixtures": snapshot.fixtures}
+        if use_document and render_image is render:
+            from .press_roundup_board import render as render_board
+            render_board(path, render_day, names, combined, teams=snapshot.teams)
+        else:
+            render_image(path, render_day, names, combined, False, teams=snapshot.teams)
         caption, entities = caption_for(day, names, combined, current, updated=updated)
         current = live_clock() if live_clock else now
         if not allowed(current) or current >= cutoff:
@@ -348,7 +359,10 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
         try:
             with press_delivery():
                 if row.get("message"):
-                    mid = client.edit_shared_png(path, caption, row["message"], entities=entities)
+                    edits = {"document": True} if use_document else {}
+                    mid = client.edit_shared_png(path, caption, row["message"], entities=entities, **edits)
+                elif use_document:
+                    mid = client.send_shared_document(path, caption, "Press conference", day["gw"], entities=entities)
                 else:
                     mid = client.send_shared_png(path, caption, "Press conference", day["gw"],
                                                  entities=entities)
@@ -358,7 +372,8 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
                 write(STATE, state)
             raise
         row.update(message=mid, version=version, sending=False, facts=facts,
-                   posted_at=render_day["data_at"].isoformat(), was_update=updated)
+                   posted_at=render_day["data_at"].isoformat(), was_update=updated,
+                   media="document" if use_document else "photo")
         write(STATE, state)
         _sync_discord(day, row, state, write, discord_factory, path, caption, combined, version)
         return True
