@@ -20,3 +20,20 @@ never presented as current.
 Published delivery window: 05:00 to 04:00 Eastern the next day, with 04:00–05:00
 quiet. Press Roundup and Value Board have no fixed time; use the existing
 verified gameweek rules and fit them into regular slots before the deadline.
+
+
+### Deadline priority (existing art)
+
+Press Roundup and Value Board use the next gameweek's official FPL transfer
+deadline, not a fixed weekday or first-kickoff offset. Press still uses
+verified conference reports and its existing source timetable, and sends
+first. Value uses its existing build and due-queue receipt once the Press
+Roundup has Telegram and Discord receipts and the shared cooldown clears.
+Routine editions wait while these sends are reserved. Initial sends and
+edits are not replayed after the 90-minute cutoff. Missing evidence, a
+conference published too late, or an unavailable delivery service can
+prevent a post; the bot does not invent reports or send after the cutoff.
+
+The daily price slots keep their independent 05:00 Eastern confirmed-change
+clock and official London cutoff minus one hour warning. The 04:00–05:00
+Eastern quiet hour is unchanged. No YouTube output is involved.

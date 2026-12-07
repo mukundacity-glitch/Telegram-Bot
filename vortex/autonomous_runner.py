@@ -147,6 +147,9 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
         raise ValueError('Position Watch is available through the scheduled due queue only')
     if manual and edition in ('afternoon-rotation', 'scouting-rotation'):
         raise ValueError('Scheduled rotations are available through the due queue only')
+    from .deadline_priority import enabled as deadline_protected
+    if manual and edition == 'value-board' and deadline_protected():
+        raise ValueError('Value Board is scheduled after verified Press Roundup only')
     if manual and not edition:
         raise ValueError('Manual delivery requires one explicitly selected edition')
     if not audit and not manual and not allowed(now):
@@ -239,7 +242,9 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
                 if any(receipt.get('telegram_send_pending') or receipt.get('telegram_album_pending')
                        for receipt in previous):
                     raise RuntimeError('Telegram acceptance uncertain; reconcile the original upload')
-                if selected_slots is not None and previous and all(receipt.get('delivered') for receipt in previous):
+                paired_value = slot.edition == 'value-board' and deadline_protected()
+                if selected_slots is not None and previous and all(receipt.get('delivered') and
+                        (not paired_value or receipt.get('discord_delivered')) for receipt in previous):
                     state[key] = {**prior, 'status': 'delivered'}
                     write_state(STATE_FILE, state)
                     rows.append({'edition': slot.edition, 'status': 'already-delivered'})
@@ -271,11 +276,11 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
                     # Only publish the newly verified, generated edition. Historical
                     # stale queue entries cannot starve the current scheduled post.
                     result=publish_outbox(datetime.now(timezone.utc),target_file=file,
-                                          telegram_primary=selected_slots is not None)
+                                          telegram_primary=selected_slots is not None and not (slot.edition == 'value-board' and deadline_protected()))
                 receipts=read_state(RECEIPTS)
                 sent = [receipts.get(f'{identity}:page{i+1}', {}) for i in range(count)]
                 complete = all(item.get('delivered') and
-                               (selected_slots is not None or item.get('discord_delivered')) for item in sent)
+                               ((selected_slots is not None and not (slot.edition == 'value-board' and deadline_protected())) or item.get('discord_delivered')) for item in sent)
                 new = any(item.get('telegram_message_id') is not None
                           and item['telegram_message_id'] not in known_ids for item in sent)
                 row['status'] = ('delivered' if new else 'already-delivered') if complete else 'queued-or-partial'

@@ -173,13 +173,13 @@ SCOUT_CLUB_ALIASES = {
 }
 
 
-def report_target(deadline, times, clubs):
+def report_target(deadline, times, clubs, *, fallback=DEADLINE_FALLBACK):
     if not times:
-        return deadline - DEADLINE_FALLBACK
+        return deadline - fallback
     last = times[-1]
     ready = max(last, min(last + REPORT_GRACE, deadline - REPORT_GRACE))
     if len(times) < clubs:
-        ready = max(ready, deadline - DEADLINE_FALLBACK)
+        ready = max(ready, deadline - fallback)
     return ready
 
 
@@ -224,13 +224,16 @@ def _sync_discord(day, row, state, write, factory, path, caption, combined, vers
 
 
 def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=render,
-        live_clock=None, schedule_lookup=discover, discord_factory=None):
+        live_clock=None, schedule_lookup=discover, discord_factory=None, protected=False):
     from .publishing_window import allowed, press_delivery
     from .telegram_spacing import blocked_until
 
     state = read(STATE)
-    _retire_incorrect_legacy_post(state, write, client_factory, now)
+    if not protected:
+        _retire_incorrect_legacy_post(state, write, client_factory, now)
     for day in matchdays(snapshot, now):
+        if protected and day["gw"] != snapshot.gameweek():
+            continue
         row = state.setdefault(day["key"], {})
         if row.get("sending"):
             continue  # Uncertain acceptance: do not blindly send a duplicate.
@@ -247,7 +250,11 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
             write(STATE, state)
         timetable = row.get("timetable", {})
         times = conference_times(timetable, day["deadline"])
-        target = report_target(day["deadline"], times, len(pairs))
+        if protected:
+            from .deadline_priority import press_cutoff, press_target
+            target, cutoff = press_target(day, row), press_cutoff(day)
+        else:
+            target, cutoff = report_target(day["deadline"], times, len(pairs)), day["deadline"]
         if not row.get("message") and now < target:
             print(f"GW{day['gw']} press roundup waiting until {target.isoformat()} "
                   f"({len(times)}/{len(pairs)} published conference times)")
@@ -294,7 +301,7 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
         current = live_clock() if live_clock else now
         if not allowed(current):
             continue  # Collect verified news, but do not send or edit in quiet hour.
-        if current >= day["deadline"] or current >= day["first"]:
+        if current >= cutoff or current >= day["first"]:
             continue  # News published after the FPL deadline is not transfer advice.
         if not row.get("message") and current < target:
             continue
@@ -320,7 +327,7 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
         render_image(path, render_day, names, combined, False, teams=snapshot.teams)
         caption, entities = caption_for(day, names, combined, current, updated=updated)
         current = live_clock() if live_clock else now
-        if not allowed(current) or current >= day["deadline"]:
+        if not allowed(current) or current >= cutoff:
             continue
         if len(caption) > 1024:
             raise ValueError("Press roundup caption exceeds Telegram size")
@@ -333,7 +340,7 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
             if os.getenv("GITHUB_ACTIONS") == "true":
                 subprocess.run(["bash", ".github/scripts/persist-publishing-receipts.sh"],
                                cwd=ROOT, check=True)
-        if live_clock and ((send_at := live_clock()) >= day["deadline"] or not allowed(send_at)):
+        if live_clock and ((send_at := live_clock()) >= cutoff or not allowed(send_at)):
             if not row.get("message"):
                 row.pop("sending", None)
                 write(STATE, state)

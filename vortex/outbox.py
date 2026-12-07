@@ -184,6 +184,9 @@ def queued_files(now):
         try:
             row = json.loads(file.read_text())
             from .daily_cutover import KINDS
+            from .deadline_priority import enabled as deadline_protected
+            if row.get('edition') == 'value-board' and deadline_protected():
+                continue
             if retired_record(row) or row.get('edition') in ('price-prediction', 'saturday-fdr-grid') or row.get('edition') in KINDS:
                 continue
             due = datetime.fromisoformat(row['publish_at'].replace('Z', '+00:00'))
@@ -215,6 +218,10 @@ def run(now=None, telegram=None, discord=None, *, manual=False, target_file=None
             record = json.loads(file.read_text())
             if retired_record(record):
                 continue
+            from .deadline_priority import enabled as deadline_protected
+            from .publishing_window import active_cutoff
+            if record.get('edition') == 'value-board' and deadline_protected() and active_cutoff() is None:
+                continue  # No generic or manual replay outside the verified sequence.
             identity, images, due = validate(record, root=ROOT, now=now,
                                              allow_outside_window=manual)
             if not manual and (due > now or (

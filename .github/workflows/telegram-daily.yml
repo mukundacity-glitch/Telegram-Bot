@@ -38,7 +38,6 @@ on:
           - due-queue
           - reconcile-telegram
           - vortex-captain
-          - value-board
           - start-bench-board
           - captaincy-comparison
           - market-trends-next-five
@@ -206,6 +205,7 @@ jobs:
           FPL_FDR_SCHEDULE_URL: ${{ vars.FPL_FDR_SCHEDULE_URL }}
           FPL_TELEGRAM_SPACING: 'true'
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
+          FPL_PROTECT_GAMEWEEK_DEADLINE: 'true'
           FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
