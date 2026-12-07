@@ -134,7 +134,7 @@ def test_default_manual_auto_never_sends_test_or_posts(delivery_environment, mon
 
 def test_existing_cron_still_executes_normal_publish(delivery_environment):
     """The cron dispatcher, unlike manual AUTO, must deliver as before."""
-    assert bot.run("auto", "30 6 * * *") == 0
+    assert bot.run("auto", "30 17 * * *") == 0
     assert delivery_environment == ["THE FPL DECISION ROOM"]
 
 
