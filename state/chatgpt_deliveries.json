@@ -1,4 +1,17 @@
 {
+  "chatgpt:2026-12-06:cutover:team-decision-desk:page1": {
+    "caption_sha256": "c11c722de043042e3d91667e2b8a4e72cf3e5d1d1dae35de9d55285747e9d6c6",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_message_id": "1579331641204154419",
+    "gameweek": 15,
+    "source": "",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-07T03:00:05.245541+00:00",
+    "telegram_message_id": 771,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-07T03:00:03.356244+00:00"
+  },
   "chatgpt:2026-27:GW10:task1:availability-transfer-decisions:68160d3a2c02e1db78dc:page1": {
     "delivered": true,
     "discord_delivered": true,

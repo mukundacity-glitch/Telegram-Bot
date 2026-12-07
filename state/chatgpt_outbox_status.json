@@ -1573,6 +1573,11 @@
     "identity": "chatgpt:2026-27:GW15:task2:sunday-chance-watch:4bd2677de34bcd1f43f1",
     "status": "delivered"
   },
+  "2026-12-06-team-decision-desk.json": {
+    "at": "2026-12-07T03:00:03.356244+00:00",
+    "identity": "chatgpt:2026-12-06:cutover:team-decision-desk",
+    "status": "delivered"
+  },
   "2026-12-06-vortex-captain.json": {
     "at": "2026-12-07T02:00:03.391648+00:00",
     "identity": "chatgpt:2026-27:GW15:three_daily:vortex-captain:9b31194c8e51a672b19b",
