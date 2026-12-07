@@ -642,6 +642,13 @@ def main():
         try:
             snapshot = retry_source(collect_snapshot)
             now = datetime.now(timezone.utc)
+            # Read-only price baseline collection pending the two approved
+            # graphics. No queue entry or transport is created here.
+            from .daily_price_observer import observe as observe_daily_prices
+            try:
+                observe_daily_prices(snapshot, now, STATE / "daily_price_evidence.json")
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                print("Daily price evidence: " + failure_reason(error))
             if press_run(snapshot, now, read_state, write_state, TelegramClient,
                          live_clock=lambda: datetime.now(timezone.utc),
                          discord_factory=DiscordWebhookClient if os.getenv('DISCORD_WEBHOOK_URL') else None):
