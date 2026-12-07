@@ -7,6 +7,9 @@ from zoneinfo import ZoneInfo
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
 from .mini_league_model import KEY as MINI_LEAGUE
 from .wednesday_slots import WEDNESDAY_SLOTS, WEDNESDAY_EXISTING, active as refreshed_wed
+from .thursday_slots import THURSDAY_SLOTS, active as refreshed_thu
+
+REFRESHED_WEEKLY = {**WEDNESDAY_SLOTS, **THURSDAY_SLOTS}
 
 TIMEZONE = ZoneInfo("America/New_York")
 POSITION_WATCH = "form-minutes-targets"
@@ -15,7 +18,7 @@ RETIRED_POSITION_WATCHES = frozenset({"defender-watch", "goalkeeper-striker-watc
 PRIMARY_BOARDS = {MINI_LEAGUE: (0, 7, 0), "elite": (0, 15, 0), "daily_stats": (0, 19, 30), POSITION_WATCH: (1, 7, 0)}
 WEEKLY_TIMES = {
     **PRIMARY_BOARDS,
-    **WEDNESDAY_SLOTS,
+    **REFRESHED_WEEKLY,
     **{slot.key: (slot.weekday, slot.hour, slot.minute) for slot in NOTEBOOK_SLOTS.values()},
 }
 WEEKLY_DUAL_BOARDS = tuple(WEEKLY_TIMES)
@@ -41,8 +44,10 @@ def legacy_slots(now: datetime) -> dict[str, tuple[int, int]]:
     if refreshed_wed(now):
         return {name: clock for name, clock in SLOT_HOURS.items()
                 if name in WEDNESDAY_SLOTS or name in WEDNESDAY_EXISTING}
+    if refreshed_thu(now):
+        return {name: SLOT_HOURS[name] for name in THURSDAY_SLOTS}
     return {name: clock for name, clock in SLOT_HOURS.items()
-            if name not in WEDNESDAY_SLOTS and (name not in WEEKLY_TIMES or WEEKLY_TIMES[name][0] == weekday)}
+            if name not in REFRESHED_WEEKLY and (name not in WEEKLY_TIMES or WEEKLY_TIMES[name][0] == weekday)}
 
 
 def weekly_board_due(slot: str, now: datetime) -> bool:
@@ -52,8 +57,9 @@ def weekly_board_due(slot: str, now: datetime) -> bool:
 
 
 def _check_weekly_window(slot: str, current: datetime) -> str:
-    if slot in WEDNESDAY_SLOTS and not refreshed_wed(current):
-        raise ValueError("New Wednesday board is not active outside the refreshed Wednesday queue")
+    if ((slot in WEDNESDAY_SLOTS and not refreshed_wed(current)) or
+            (slot in THURSDAY_SLOTS and not refreshed_thu(current))):
+        raise ValueError("This new board is not active outside its refreshed weekday queue")
     if slot in WEEKLY_TIMES and not weekly_board_due(slot, current):
         weekday, hour, minute = WEEKLY_TIMES[slot]
         from calendar import day_name
@@ -63,7 +69,7 @@ def _check_weekly_window(slot: str, current: datetime) -> str:
 
 def resolve_slot(requested: str, scheduled_cron: str | None, current: datetime) -> str:
     if requested != "auto":
-        if requested in (POSITION_WATCH, MINI_LEAGUE) or requested in NOTEBOOK_SLOTS or requested in WEDNESDAY_SLOTS:
+        if requested in (POSITION_WATCH, MINI_LEAGUE) or requested in NOTEBOOK_SLOTS or requested in REFRESHED_WEEKLY:
             raise ValueError("Position Watch is available through the scheduled due queue only"
                              if requested == POSITION_WATCH else "Notebook boards use the due queue only")
         permitted = set(SLOT_HOURS) | {"preview-midfielders", "preview-team_analysis", "preview-prices", "buy", "preview-buy", "comparison", "preview-comparison", "start_bench", "preview-start_bench", "test", "discover", "preview", "projections", "preview-projections"} | {f"preview-{slot}" for slot in SLOT_HOURS}

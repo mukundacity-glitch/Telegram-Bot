@@ -18,6 +18,10 @@ from .schedule import weekly_board_due
 from .syndication import NewsPost, load_journal, publish_shared, save_journal
 from .telegram_spacing import DeliveryDeferred, GAP
 from .wednesday_slots import ET, MODULES, active
+from .thursday_slots import THURSDAY_MODULES, active as thursday_active
+
+ALL_MODULES = {**MODULES, **THURSDAY_MODULES}
+PORTRAIT_EDITION = "thu-ball-box"
 
 SIZE = (7680, 4320)
 LIMIT = 8_000_000
@@ -26,8 +30,9 @@ LEGACY = {"wed-most-sold": "sell", "wed-team-desk": "team-decision-desk"}
 
 
 def check(clock, snapshot, key):
-    if not active(clock) or not allowed(clock) or not weekly_board_due(key, clock):
-        raise ValueError("Wednesday board has no eligible Eastern send window")
+    appropriate_day = thursday_active(clock) if key in THURSDAY_MODULES else active(clock)
+    if not appropriate_day or not allowed(clock) or not weekly_board_due(key, clock):
+        raise ValueError("Board has no eligible Eastern send window")
     deadline = upcoming_deadline(snapshot)
     if deadline is None or clock >= deadline:
         raise ValueError("Do not replay a Wednesday board after its gameweek deadline")
@@ -46,11 +51,11 @@ def check(clock, snapshot, key):
     return deadline
 
 
-def finalize(path, label):
+def finalize(path, label, expected_size=SIZE):
     """Visibly stamp the approved stable number at the board masthead."""
     from .press_graphic import font
     with Image.open(path) as src:
-        if src.size != SIZE or src.format != "PNG":
+        if src.size != expected_size or src.format != "PNG":
             raise ValueError("Wednesday boards must be real 8K UHD PNGs")
         canvas = src.convert("RGB")
         previous = src.info.get("vortex_graphic_number")
@@ -113,7 +118,7 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
             raise ValueError("Old/uncertain Wednesday delivery needs original media and reconciliation")
     else:
         if build is None or render is None:
-            module = import_module(f".{MODULES[key]}", __package__)
+            module = import_module(f".{ALL_MODULES[key]}", __package__)
             build, render = build or module.build, render or module.render
         board = build(snapshot,now)
         base_caption = board["caption"].strip()
@@ -130,7 +135,7 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
         with TemporaryDirectory(dir=assets) as directory:
             source = Path(directory)/output.name
             render(board,snapshot,source)
-            finalize(source,label)
+            finalize(source,label,(4320,7680) if key == PORTRAIT_EDITION else SIZE)
             digest = sha256(source.read_bytes()).hexdigest()
             source.replace(output)
         stored = {"gw":snapshot.gameweek(),"caption":caption,"title":board["title"],"sha256":digest,
@@ -162,7 +167,7 @@ def main():
     import argparse
     from .fpl import collect_snapshot
     parser=argparse.ArgumentParser()
-    parser.add_argument("--preview",choices=MODULES,required=True)
+    parser.add_argument("--preview",choices=ALL_MODULES,required=True)
     parser.add_argument("--output-dir",type=Path,default=Path("output/wednesday"))
     args=parser.parse_args()
     snap=collect_snapshot()

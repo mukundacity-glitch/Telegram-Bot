@@ -62,6 +62,7 @@ UPDATED_POSTS = (
     "wildcard-pitch", "free-hit-pitch", "migrated-confirmed-price", "price-prediction",
     "news-rotation-planner", "mini-league-buy-hold",
     "wed-fixture-guide", "wed-most-sold", "wed-team-desk",
+    "thu-ball-box", "thu-bonus", "thu-goalkeepers",
 )
 
 

@@ -344,6 +344,11 @@ def run(now=None, cron=None, snapshot=None):
         if f'outbox/{file.name}' not in owned_files:
             jobs.append((trigger, 'outbox', file.name, file))
     from .wednesday_slots import active as refreshed_wed
+    from .thursday_slots import active as refreshed_thu, replaced_legacy_edition
+    jobs = [job for job in jobs if job[1] != 'editorial' or not replaced_legacy_edition(job[3], now)]
+    if refreshed_thu(now):
+        jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board')]
+        pending = []
     if refreshed_wed(now):
         from .unified_runner import rotation_due
         # A finished Wednesday has five regular posts, not legacy extras.
@@ -519,7 +524,7 @@ def run(now=None, cron=None, snapshot=None):
     upcoming = [upcoming_editorial(slot, slot_start(slot, now))
                 for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
                 and eligible_on(slot, now)]
-    if refreshed_wed(now):
+    if refreshed_wed(now) or refreshed_thu(now):
         upcoming = []
     for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)

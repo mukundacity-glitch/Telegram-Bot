@@ -106,6 +106,21 @@ jobs:
           path: output/wednesday-release/*.png
           if-no-files-found: error
           retention-days: 5
+      - name: Verify the three Thursday boards from live data (no posting)
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/thursday-distinct-boards'
+        timeout-minutes: 6
+        run: |
+          for edition in thu-ball-box thu-bonus thu-goalkeepers; do
+            python -m vortex.wednesday_delivery --preview "$edition" --output-dir output/thursday-release
+          done
+      - name: Archive the three native 8K Thursday previews
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/thursday-distinct-boards'
+        uses: actions/upload-artifact@v4
+        with:
+          name: thursday-three-native-8k-boards
+          path: output/thursday-release/*.png
+          if-no-files-found: error
+          retention-days: 5
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:
@@ -222,6 +237,7 @@ jobs:
           FPL_TELEGRAM_SPACING: 'true'
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
           FPL_WEDNESDAY_REFRESHED: 'true'
+          FPL_THURSDAY_REFRESHED: 'true'
           FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
