@@ -1,11 +1,12 @@
 """Permanent Telegram graphic IDs, independent of posting order."""
+import os
 from pathlib import Path
+from .chip_pitch_slots import CHIP_SLOTS
 from shutil import copyfile
 from PIL import Image, ImageDraw, ImageFont
 from PIL.PngImagePlugin import PngInfo
 
 from .notebook_slots import SLOTS as NOTEBOOK_EDITIONS
-from .chip_pitch_slots import CHIP_SLOTS
 
 PRESS_REPORT_KEY = 'verified-press-availability'  # stable edition identity
 
@@ -27,7 +28,8 @@ CATALOG = (
 )
 
 
-# #9 and #10 now hold the approved chip drafts; the old identities are still blocked.
+# #4 and #5 now start the five notebook boards. Old #9 and #10 are
+# retired without moving any number from #11 onward.
 RESERVED_CATALOG = frozenset({'friday-rotation-planner'})
 ACTIVE_CATALOG = tuple(key for key in CATALOG if key not in RESERVED_CATALOG)
 
@@ -60,11 +62,22 @@ UPDATED_POSTS = (
     "elite", "daily_stats", "form-minutes-targets",
     *(slot.key for slot in NOTEBOOK_EDITIONS),
     "wildcard-pitch", "free-hit-pitch", "migrated-confirmed-price", "price-prediction",
+    "news-rotation-planner", "mini-league-buy-hold",
+    "wed-fixture-guide", "wed-most-sold", "wed-team-desk",
+    "thu-ball-box", "thu-bonus", "thu-goalkeepers",
+    "thu-injuries", "thu-transfer-decisions", "fri-season-against", "fri-fh-spotlight",
+    "fri-transfer-radar", "fri-fixture-run", "fri-keeper-spotlight",
+    "confirmed-transfer-desk", "deadline-market-forecast",  # Event-driven #28 and #29.
+    "sun-defcon-attack", "sun-suspension-watch", "sun-rank-climb",
 )
 
 
 def updated_label(key):
-    return f"#{UPDATED_POSTS.index(key) + 1}"
+    return f"{UPDATED_POSTS.index(key) + 1}/{len(UPDATED_POSTS)}"
+
+
+def refreshed_only():
+    return os.getenv("FPL_REFRESHED_ONLY", "").lower() == "true"
 
 
 def graphic_key(edition, weekday, series_day=None, page=0):
@@ -83,7 +96,7 @@ def stamp(path, key, destination=None, *, required=False):
         if required:
             raise ValueError(f'No permanent graphic number registered for {key!r}')
         return path
-    label = graphic_label(key)
+    label = updated_label(key) if key in UPDATED_POSTS else graphic_label(key)
     target = Path(destination) if destination is not None else path
     with Image.open(path) as source:
         if source.info.get('vortex_graphic_number') == label:
@@ -98,6 +111,8 @@ def stamp(path, key, destination=None, *, required=False):
             # Existing VORTEX numbering already reserved the header. Replace
             # that band in place, never shrink a previously stamped image.
             parts = previous.split('/')
+            if previous.startswith('#') and previous[1:].isdigit() and key in UPDATED_POSTS:
+                parts = [previous[1:], str(len(UPDATED_POSTS))]
             if len(parts) != 2 or not all(part.isdecimal() for part in parts) or not 1 <= int(parts[0]) <= int(parts[1]):
                 raise ValueError('Invalid prior VORTEX graphic number')
             frame = source.convert('RGB')

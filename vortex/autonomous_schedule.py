@@ -260,9 +260,9 @@ def weekly_analysis_slot(snapshot, now, state):
 def schedule_catalogue():
     """Derive the 42 regular and eight event-driven permanent graphic IDs."""
     from .graphic_numbers import CATALOG, ACTIVE_CATALOG, PRESS_REPORT_KEY, graphic_key
-    from .schedule import SLOT_HOURS
+    from .schedule import MINI_LEAGUE, SLOT_HOURS, REFRESHED_WEEKLY
 
-    regular = set(SLOT_HOURS)
+    regular = set(SLOT_HOURS) - {MINI_LEAGUE, *REFRESHED_WEEKLY}  # New-series identifier, outside the saved archive catalog.
     for slot in SLOTS:
         for weekday in range(7):
             if not valid_weekday(slot, weekday) or (slot == SERIES and weekday == 0):

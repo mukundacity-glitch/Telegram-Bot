@@ -140,13 +140,18 @@ def test_preview_render_size_with_verified_media(kind, monkeypatch, tmp_path: Pa
         assert img.getbbox() is not None
 
 
-def test_new_schedule_is_non_conflicting_and_has_backup():
+def test_new_schedule_is_non_conflicting_and_has_backup(monkeypatch):
+    from datetime import timedelta
+    from vortex.schedule import TIMEZONE, legacy_slots
     assert "buy" not in SLOT_HOURS
     assert SLOT_HOURS["sell"] == (18, 30)
-    from vortex.schedule import legacy_slots, TIMEZONE
-    for day in range(7,14):
-        clocks = list(legacy_slots(datetime(2026,12,day,tzinfo=TIMEZONE)).values())
-        assert len(set(clocks)) == len(clocks)
+    monday = datetime(2026, 12, 7, 12, tzinfo=TIMEZONE)
+    for mode in ("false", "true"):
+        monkeypatch.setenv("FPL_WEDNESDAY_REFRESHED", mode)
+        for shift in range(7):
+            day = monday + timedelta(days=shift)
+            clocks = tuple(legacy_slots(day).values())
+            assert len(set(clocks)) == len(clocks)
     assert "buy" not in SLOT_CRONS.values()
     assert SLOT_CRONS["45 18 * * *"] == "sell"
 

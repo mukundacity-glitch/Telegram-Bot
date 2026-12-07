@@ -216,7 +216,7 @@ class TelegramClient:
             )
         return int(data["result"]["message_id"])
 
-    def send_shared_document(self, image: Path, caption: str, title: str, gw: int) -> int:
+    def send_shared_document(self, image: Path, caption: str, title: str, gw: int, *, entities=None) -> int:
         """Preserve one full-resolution PNG instead of forcing photo compression."""
         from .publishing_window import QuietHour
 
@@ -228,7 +228,8 @@ class TelegramClient:
             with image.open("rb") as source:
                 payload = self._post("sendDocument",
                     {"chat_id": self.chat_id, "caption": caption,
-                     "disable_content_type_detection": True},
+                     "disable_content_type_detection": True,
+                     **({"caption_entities": json.dumps(entities)} if entities else {})},
                     {"document": (image.name, source, "image/png")})
         except QuietHour as exc:
             denied = TelegramDeliveryError(str(exc))
@@ -271,7 +272,7 @@ class TelegramClient:
             raise TelegramDeliveryError("Telegram did not confirm message deletion")
         return True
 
-    def edit_shared_png(self, image: Path, caption: str, message_id: int, *, entities=None) -> int:
+    def edit_shared_png(self, image: Path, caption: str, message_id: int, *, entities=None, document=False) -> int:
         """Update the EXISTING Telegram photo in place, never publish a repeat.
 
         Telegram editMessageMedia returns the edited Message for chat_id
@@ -285,7 +286,7 @@ class TelegramClient:
             raise ValueError("Cannot edit Telegram news with missing image")
         if len(caption.splitlines()) != 5 or len(caption) > 1024:
             raise ValueError("Updated caption must be five Telegram-sized lines")
-        media = {"type": "photo", "media": "attach://edited_photo",
+        media = {"type": "document" if document else "photo", "media": "attach://edited_photo",
                  "caption": caption}
         if entities:
             media["caption_entities"] = entities

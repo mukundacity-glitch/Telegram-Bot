@@ -73,10 +73,6 @@ def _team_image(session: requests.Session, code: int | None) -> Image.Image | No
 
 def _background(content: Content) -> Image.Image:
     asset = ROOT / "assets" / "references" / "brand_background.png"
-    if content.kind == "evening":
-        assists = ROOT / "assets" / "assists" / "5.png"
-        if assists.exists():
-            asset = assists
     if not asset.exists():
         raise FileNotFoundError(f"Missing graphic background: {asset}")
     with Image.open(asset) as original:

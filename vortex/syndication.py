@@ -287,7 +287,8 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
                 record_telegram_receipt(entry, message_id)
             else:
                 message_id = discord.send(post)
-                entry.update({"discord_delivered": True, "discord_message_id": str(message_id)})
+                entry.update({"discord_delivered": True, "discord_message_id": str(message_id),
+                              "discord_delivered_at": datetime.now(timezone.utc).isoformat()})
                 entry.pop("discord_send_pending", None)
         except (RuntimeError, ValueError, OSError, requests.RequestException) as exc:
             # A failed destination must not block the other destination. Do not
@@ -386,6 +387,7 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
                     row[flag]=True
                     row.pop(pending,None)
                     row['discord_message_id']=message_id
+                    row['discord_delivered_at']=datetime.now(timezone.utc).isoformat()
                 row['timestamp']=now_iso;row['caption_once_album']=True
                 row['album_caption_sha256']=digest;journal[key]=row
             save_journal(journal_path,journal)

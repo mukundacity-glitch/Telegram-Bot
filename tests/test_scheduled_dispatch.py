@@ -18,7 +18,7 @@ def test_heartbeat_covers_all_utc_hours_with_eastern_runtime_guard():
     assert "cron: '43 * * * *'" in workflow
     assert "cron: '13 * * * *'" in workflow
     assert 'python -m vortex.scheduled_dispatch' in workflow
-    assert 'python -m vortex.autonomous_runner --manual --edition "$MANUAL_EDITION"' in workflow
+    assert "python -m vortex.autonomous_runner --manual" not in workflow
 
 
 def _eastern_ticks(local_day):
@@ -81,14 +81,15 @@ def test_due_legacy_deduplicates_existing_two_platform_receipts():
 def test_monday_fdr_is_only_listed_after_15_and_never_uses_a_new_receipt_for_retry():
     sunday = datetime(2026, 11, 16, 15, tzinfo=dispatcher.ET)
     key = '2026-11-16:elite'
-    assert list(dispatcher.legacy_jobs(sunday.replace(hour=14, minute=59), {}, {})) == []
-    assert list(dispatcher.legacy_jobs(sunday, {}, {})) == [(sunday,key,'elite','0 15 * * 1')]
+    mini = {'2026-11-16:mini-league-buy-hold': {'delivered': True, 'discord_delivered': True}}
+    assert list(dispatcher.legacy_jobs(sunday.replace(hour=14, minute=59), mini, {})) == []
+    assert list(dispatcher.legacy_jobs(sunday, mini, {})) == [(sunday,key,'elite','0 15 * * 1')]
     assert not list(dispatcher.legacy_jobs(sunday.replace(day=15), {}, {}))
     held = {key: {'status':'held','attempts':1}}
     known_partial = {key: {'delivered':True}}
-    assert list(dispatcher.legacy_jobs(sunday, known_partial, held)) == [(sunday,key,'elite','0 15 * * 1')]
+    assert list(dispatcher.legacy_jobs(sunday, mini | known_partial, held)) == [(sunday,key,'elite','0 15 * * 1')]
     for flag in ('discord_send_pending','discord_delivered'):
-        assert not list(dispatcher.legacy_jobs(sunday, {key: {'delivered':True,flag:True}}, held))
+        assert not list(dispatcher.legacy_jobs(sunday, mini | {key: {'delivered':True,flag:True}}, held))
 
 
 def test_monday_fdr_waits_for_real_cooldown(monkeypatch, tmp_path):
@@ -106,6 +107,8 @@ def test_monday_fdr_waits_for_real_cooldown(monkeypatch, tmp_path):
     monkeypatch.setattr(dispatcher,'special_triggers',lambda *_a: [])
     monkeypatch.setattr(dispatcher,'queued_files',lambda *_a: [])
     monkeypatch.setattr(dispatcher,'run_legacy',lambda *_a, **_k: pytest.fail('still cooling down'))
+    mini_receipts = {'2026-11-16:mini-league-buy-hold': {'delivered': True, 'discord_delivered': True}}
+    dispatcher.write_state(dispatcher.LEGACY_RECEIPTS, mini_receipts)
     telegram_spacing.checkpoint(sunday - timedelta(minutes=30))
     snapshot = SimpleNamespace(gameweek=lambda: 15,events=[],fixtures=[])
     report = dispatcher.run(now=sunday,snapshot=snapshot)
@@ -115,7 +118,7 @@ def test_monday_fdr_waits_for_real_cooldown(monkeypatch, tmp_path):
     assert report['next_telegram_at'] == next_send.isoformat()
     assert dispatcher.followup_wait(report,sunday,sunday) == 901
     assert telegram_spacing.blocked_until(next_send) is None
-    assert next(dispatcher.legacy_jobs(next_send,{},{}))[2] == 'elite'
+    assert next(dispatcher.legacy_jobs(next_send,mini_receipts,{}))[2] == 'elite'
 
 def test_dispatch_orders_all_due_lanes_and_continues_after_failure(monkeypatch, tmp_path):
     from datetime import timedelta

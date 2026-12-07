@@ -88,12 +88,13 @@ def test_runner_manual_bypasses_due_filter_and_targets_exact_file(monkeypatch):
     assert runner.run(edition='vortex-captain', manual=False, now=EARLY_ET,
                       snapshot=s)['status'] == 'deferred-outside-window'
 
-def test_workflow_manual_input_is_not_a_due_only_noop():
+def test_workflow_manual_can_process_live_numbered_queue_or_reconcile():
     from pathlib import Path
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
-    assert 'python -m vortex.autonomous_runner --manual --edition "$MANUAL_EDITION"' in workflow
-    assert "FPL_MANUAL_PUBLISH:" in workflow
+    assert "python -m vortex.autonomous_runner --manual" not in workflow
+    assert "python -m vortex.scheduled_dispatch" in workflow
+    assert "python -m vortex.reconcile_telegram" in workflow
 
 def test_prior_day_receipt_is_not_mistaken_for_new_manual_upload(monkeypatch):
     from test_publication_contract import snap
