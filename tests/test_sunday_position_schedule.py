@@ -32,8 +32,6 @@ def test_sunday_position_slot_has_no_nominal_collision_in_est_or_edt(when, utc_h
             resolve_slot("auto", CRON, when_invalid)
     with pytest.raises(ValueError, match="Sunday due queue only"):
         resolve_slot(POSITION_WATCH, None, when)
-    radar = next(slot for slot in SLOTS if slot.edition == "player-radar-comparison")
-    assert when.replace(hour=radar.hour, minute=radar.minute) - when >= GAP
     assert when - when.replace(hour=8, minute=0) >= GAP
     assert not RETIRED_POSITION_WATCHES & {s.edition for s in SLOTS}
 
@@ -68,7 +66,11 @@ def test_former_outbox_and_manual_senders_can_never_replay(edition, tmp_path, mo
     workflow = (Path(__file__).parents[1] / ".github/workflows/telegram-daily.yml").read_text()
     assert f"          - {edition}" not in workflow
     assert graphic_key(edition, 6) == (POSITION_WATCH if edition == POSITION_WATCH else None)
-    assert graphic_label(edition) in {"3/62", "4/62", "5/62"}
+    if edition == POSITION_WATCH:
+        assert graphic_label(edition) == "3/62"
+    else:
+        with pytest.raises(ValueError):
+            graphic_label(edition)
 
 
 def _route(tmp_path, monkeypatch):

@@ -11,7 +11,6 @@ from .fpl import collect_snapshot, latest_completed_gw
 from .price_prediction_board import official_clock, build_board, render_board, price_schedule, SETTLEMENT_KEY, valid_settlement
 from .extra_posts import generate_extra
 from .publish_checks import render_checked
-from .radar_comparison import build_radar
 from .rotation_planner import build_rotation_plan, render_rotation_plan
 from .evening_intelligence import build_evening
 from .autonomous_render import render
@@ -54,12 +53,6 @@ def run(folder=Path("output/six-slot-live-audit")):
     def daily(kind, target):
         article = generate_extra(kind, snapshot, now)
         return render_checked(article, snapshot, target, session=session)
-    def radar(target):
-        completed = latest_completed_gw(snapshot)
-        slot = Slot("task1", "player-radar-comparison", 11, 30, series_gw=completed)
-        plan = build_radar(slot, snapshot, now, evidence)
-        page, = render(plan, snapshot, now, target, session)
-        return page
     def fdr(target):
         plan = build_evening(SATURDAY_FDR_GRID, snapshot, now, evidence)
         for row in plan.extra["rows"]:
@@ -71,11 +64,10 @@ def run(folder=Path("output/six-slot-live-audit")):
         return page
     check(1, "Price change", price, (1600,1200))
     check(2, "Most transferred-in", lambda p: daily("most_transferred_in",p), (1920,1080))
-    check(3, "Player comparison", radar, (1920,1080))
     check(4, "Team Decision Desk", lambda p: daily("team_analysis",p), (1920,1080))
     check(5, "Rotation Planner", lambda p: render_rotation_plan(build_rotation_plan(snapshot,now),p,session), (1920,1080))
     check(6, "FDR Matrix", fdr, (1080,1920))
-    covered = set(WINDOWS) | {"player-radar-comparison", "saturday-fdr-grid"}
+    covered = set(WINDOWS) | {"saturday-fdr-grid"}
     report["global_gap_unverified"] = sorted((set(SLOT_HOURS) | set(SPECIAL_EDITIONS) |
         {s.edition for s in SLOTS} | {"matchday-press", "manual/legacy-outbox"}) - covered)
     report["release_ready"] = False  # This audit cannot prove an actual timed platform delivery.

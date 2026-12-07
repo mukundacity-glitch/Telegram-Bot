@@ -29,7 +29,7 @@ def test_old_slots_retire_and_new_slot_deduplicates_by_eastern_date():
     assert SCOUTING not in catchup_slots(SUNDAY, {key: {'status': 'delivered'}}, 12, limit=None)
 
 
-@pytest.mark.parametrize('day', range(7))
+@pytest.mark.parametrize('day', [0, 2, 3, 4, 5, 6])
 def test_one_branded_graphic_per_day(day, world, tmp_path, monkeypatch):
     snapshot, _, evidence, _ = world
     monkeypatch.setenv('FPL_TELEGRAM_HANDLE', '@FPLVortexDailyBot')
@@ -93,6 +93,8 @@ def test_missing_dribbles_replaces_all_four_editions_without_inventing_zeros(wor
 
     monkeypatch.setattr(scouting_rotation, 'player_totals', stats)
     for day, (title, x, y, _) in enumerate(scouting_rotation.DRIBBLE_FALLBACKS):
+        if day == 1:  # Monday edition is retired.
+            continue
         plan = scouting_rotation.build_scouting(SCOUTING, snapshot, SUNDAY+timedelta(days=day), evidence.session)
         assert plan.title == title
         assert (plan.extra['x_name'], plan.extra['y_name']) == (x[0], y[0])

@@ -14,18 +14,18 @@ from test_autonomous_engine import world  # noqa: F401
 MONDAY = datetime(2026, 11, 16, 13, 30, tzinfo=ZoneInfo('America/New_York'))
 
 
-def test_one_slot_per_eastern_date_even_when_gameweek_rolls():
-    assert AFTERNOON not in catchup_slots(MONDAY-timedelta(seconds=1), {}, 11, limit=None)
-    assert AFTERNOON in catchup_slots(MONDAY, {}, 11, limit=None)
-    key = publication_key(AFTERNOON, MONDAY, 11, '2026-27')
-    assert key == publication_key(AFTERNOON, MONDAY+timedelta(hours=2), 12, '2026-27')
-    state = {key: {'status': 'delivered'}}
-    assert AFTERNOON not in catchup_slots(MONDAY, state, 12, limit=None)
-    assert AFTERNOON in catchup_slots(MONDAY+timedelta(days=1), state, 12, limit=None)
+def test_monday_is_retired_and_tuesday_still_deduplicates_across_gw_change():
+    assert AFTERNOON not in catchup_slots(MONDAY, {}, 11, limit=None)
+    tuesday = MONDAY + timedelta(days=1)
+    assert AFTERNOON not in catchup_slots(tuesday-timedelta(seconds=1), {}, 11, limit=None)
+    assert AFTERNOON in catchup_slots(tuesday, {}, 11, limit=None)
+    key = publication_key(AFTERNOON, tuesday, 11, '2026-27')
+    assert key == publication_key(AFTERNOON, tuesday+timedelta(hours=1), 12, '2026-27')
+    assert AFTERNOON not in catchup_slots(tuesday, {key: {'status': 'delivered'}}, 12, limit=None)
 
 
 @pytest.mark.parametrize('day,kind', [
-    (1, 'availability25'), (2, 'low_owned_six'), (3, 'odds_board'),
+    (2, 'low_owned_six'), (3, 'odds_board'),
     (4, 'rotation_value'), (5, 'rotation_transfers'), (6, 'odds_board'), (7, 'rotation_transfers'),
 ])
 def test_all_editions_render_one_png_with_five_caption_lines(day, kind, world, tmp_path, monkeypatch):

@@ -7,7 +7,6 @@ from PIL import Image, ImageDraw, ImageOps
 from .comparison_board import CYAN, GOLD, WHITE, contain, text
 from .matchup import _media
 from .minimal_theme import social_footer
-from .team_points_render import render_team_points
 from .vortex_style import LION, gradient
 
 PANEL = '#172340'
@@ -16,8 +15,6 @@ RULE = '#39547e'
 
 
 def render_weekly_analysis(plan, output, session):
-    if plan.extra['day'] == 1:
-        return render_team_points(plan, output, session)
     canvas = gradient((1080, 1920), (22, 13, 49), (8, 13, 31))
     draw = ImageDraw.Draw(canvas)
     rows = plan.extra['rows']

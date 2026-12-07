@@ -16,7 +16,7 @@ from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
 from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
-from .schedule import SLOT_CRONS, SUNDAY_BOARDS, legacy_slots
+from .schedule import NOTEBOOK_SLOTS, SLOT_CRONS, SUNDAY_BOARDS, WEEKLY_DUAL_BOARDS, legacy_slots
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
 from .unified_runner import PENDING as NEWS_PENDING, RECEIPTS as NEWS_RECEIPTS, run as run_news
 
@@ -40,7 +40,7 @@ def legacy_jobs(now, ledger, checks):
             original = ledger.get(key, {})
             # Only a *known* partial Sunday board attempt can finish Discord. Pending
             # acceptance still requires reconciliation; never resend Telegram.
-            if not (name in SUNDAY_BOARDS and check.get('status') == 'held'
+            if not (name in WEEKLY_DUAL_BOARDS and check.get('status') == 'held'
                     and original.get('delivered') and not original.get('discord_delivered')
                     and not original.get('discord_send_pending')):
                 continue
@@ -115,7 +115,7 @@ def expiring_job(job, now):
     """Finite non-press windows outrank flexible overdue content."""
     from .unified_runner import rotation_due
     return ((job[1] == 'editorial' and job[3].edition in {
-        'price-prediction', 'player-radar-comparison', 'saturday-fdr-grid',
+        'price-prediction', 'saturday-fdr-grid',
         'most-transferred-in', 'team-decision-desk'})
         or (job[1] == 'news' and rotation_due(now)))
 
@@ -139,6 +139,10 @@ def dispatch_priority(job, now):
         else:
             expiry = trigger + (PRICE_GRACE if payload.edition == 'price-prediction' else timedelta(minutes=30))
         return (0, expiry, trigger, lane, key)
+    # Give the requested clock a chance before ordinary catch-up, without
+    # bypassing press, hard expiry, or the shared 45-minute send fence.
+    if lane == 'legacy' and payload[0] in NOTEBOOK_SLOTS:
+        return (0.5, trigger, trigger, lane, key)
     return (1 if payload in EVENING_WATCH_SLOTS else 2, trigger, trigger, lane, key)
 
 
@@ -165,20 +169,16 @@ def run(now=None, cron=None, snapshot=None):
         # A completed or unavailable research lane must not consume an
         # otherwise usable overnight send opportunity.
     if not allowed(now):
-        # Advance research is read-only; run the overnight Radar/weekly matrix
+        # Advance research is read-only; run the overnight weekly matrix
         # lanes even while regular publishing is closed. A later heartbeat can
         # recover missing evidence without interfering with press priority.
         if snapshot is not None:
-            from .autonomous_schedule import (prepare_radar_research, radar_research_due,
-                fdr_phase, fdr_research_valid, SATURDAY_FDR_GRID, FDR_RESEARCH_STATE)
+            from .autonomous_schedule import (fdr_phase, fdr_research_valid, SATURDAY_FDR_GRID, FDR_RESEARCH_STATE)
             from .unified_runner import prepare_rotation_research, rotation_research_due
             from .research_gap import verified_gap
             clock = (lambda: now) if injected_time else (lambda: datetime.now(timezone.utc))
             try:
                 state = read_state(STATE_FILE)
-                if radar_research_due(now) and prepare_radar_research(snapshot, now, state, Evidence(snapshot, now), clock):
-                    write_state(STATE_FILE, state)
-                    return {'status': 'research-verified', 'new_posts': 0, 'edition': 'player-radar-comparison'}
                 if rotation_research_due(now) and prepare_rotation_research(snapshot, now, clock=clock):
                     return {'status': 'research-verified', 'new_posts': 0, 'edition': 'rotation-planner'}
                 if fdr_phase(now) == 'research':
@@ -216,9 +216,9 @@ def run(now=None, cron=None, snapshot=None):
         return result
 
     previous_report = read_state(REPORT) if spacing_enabled() else {}
-    from .autonomous_schedule import radar_research_due, fdr_phase
+    from .autonomous_schedule import fdr_phase
     from .unified_runner import rotation_research_due
-    dedicated_research = radar_research_due(now) or rotation_research_due(now) or fdr_phase(now) == 'research'
+    dedicated_research = rotation_research_due(now) or fdr_phase(now) == 'research'
     if (until := blocked_until(now)) and not dedicated_research:
         observe_during_deferral(snapshot)
         result = {**previous_report, 'status': 'deferred-telegram-spacing',
@@ -227,9 +227,20 @@ def run(now=None, cron=None, snapshot=None):
                   'new_posts': 0, 'telegram_messages_sent': 0}
         for field in ('posts_generated', 'posts_retried', 'posts_failed', 'posts_retry_pending'):
             result[field] = 0
+        # Report the specific weekly board if one is waiting on the spacing
+        # fence. This reads receipts only; no sources or publishers are called.
+        waiting = 'due-queue'
+        try:
+            due = (job for job in legacy_jobs(now, read_state(LEGACY_RECEIPTS), read_state(LEGACY))
+                   if job[2] in WEEKLY_DUAL_BOARDS)
+            first = min(due, default=None)
+            if first:
+                waiting = first[2]
+        except (OSError, ValueError, TypeError, KeyError):
+            pass  # A receipt read failure must never weaken the cooldown fence.
         result.update(queue_enumerated=False, posts_due=None, posts_processed=0,
                       queue_items_unprocessed=None,
-                      next_due={'post': 'due-queue', 'trigger': until.isoformat()})
+                      next_due={'post': waiting, 'trigger': until.isoformat()})
         result['source_error'] = None
         write_state(REPORT, result)
         print('SCHEDULED PUBLISH REPORT ' + json.dumps(result, ensure_ascii=False))
@@ -292,12 +303,6 @@ def run(now=None, cron=None, snapshot=None):
         for slot in catchup_slots(now, editorial, gw, season, limit=None):
             jobs.append((slot_start(slot, now), 'editorial',
                          publication_key(slot, now, gw, season), slot))
-        from .autonomous_schedule import finalized_radar_slot
-        radar = finalized_radar_slot(snapshot, now, editorial)
-        from .autonomous_schedule import radar_research_valid
-        if radar is not None and radar_research_valid(editorial, radar, snapshot, now):
-            jobs.append((slot_start(radar, now), 'editorial',
-                         publication_key(radar, now, gw, season), radar))
         from .daily_cutover import eligible as daily_eligible, day_key, RESEARCH_STATE, claimed_ids
         from .outbox import QUEUE
         for daily in daily_slots(now):
@@ -338,9 +343,8 @@ def run(now=None, cron=None, snapshot=None):
         if f'outbox/{file.name}' not in owned_files:
             jobs.append((trigger, 'outbox', file.name, file))
     # Research occupies its own heartbeat, never a competing publication run.
-    from .autonomous_schedule import radar_research_due, fdr_phase
     from .unified_runner import rotation_research_due
-    research_window = (candidate_price_research is not None or radar_research_due(now)
+    research_window = (candidate_price_research is not None
                        or rotation_research_due(now) or fdr_phase(now) == 'research')
     original_jobs = jobs
     jobs = exclusive_cutover_jobs(jobs, now, research_window)
@@ -360,7 +364,7 @@ def run(now=None, cron=None, snapshot=None):
     # The cooldown prevents a second send, not an isolated read-only check.
     if dedicated_research and blocked_until(now):
         # Keep Sunday's due boards visible to the common cooldown barrier. Otherwise
-        # the concurrent Radar research window drops it from the report and
+        # the concurrent research window drops it from the report and
         # the workflow can't wake at its first safe time after the 05:30 post.
         jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] in SUNDAY_BOARDS]
     if candidate_price_research is not None:
@@ -371,12 +375,9 @@ def run(now=None, cron=None, snapshot=None):
         else:
             price_status['status'] = 'skipped-schedule-conflict'
     if research_allowed and candidate_price_research is None:
-        from .autonomous_schedule import prepare_radar_research
         from .unified_runner import prepare_rotation_research
         clock = (lambda: now) if injected_time else (lambda: datetime.now(timezone.utc))
         try:
-            if prepare_radar_research(snapshot, now, editorial, evidence, clock):
-                write_state(STATE_FILE, editorial)
             prepare_rotation_research(snapshot, now, clock=clock)
         except (RuntimeError, ValueError, KeyError, TypeError, OSError):
             pass
@@ -420,10 +421,6 @@ def run(now=None, cron=None, snapshot=None):
             from .daily_cutover import eligible as daily_eligible
             if not daily_eligible(payload, snapshot, live_now, read_state(STATE_FILE)):
                 continue
-        if lane == 'editorial' and payload.edition == 'player-radar-comparison':
-            from .autonomous_schedule import radar_post_due
-            if not radar_post_due(live_now):
-                continue
         if lane == 'editorial' and payload.edition == 'saturday-fdr-grid' and fdr_phase(live_now) != 'post':
             continue
         if lane == 'news' and rotation_due(now) and not rotation_due(live_now):
@@ -446,7 +443,7 @@ def run(now=None, cron=None, snapshot=None):
         news_rows = []
         try:
             if lane == 'legacy':
-                if snapshot is None:
+                if snapshot is None and payload[0] not in NOTEBOOK_SLOTS:
                     raise RuntimeError(source_error)
                 generated, error = legacy_delivery(now, snapshot, key, payload[1], checks)
                 attempts = checks[key]['attempts']
@@ -481,7 +478,7 @@ def run(now=None, cron=None, snapshot=None):
             break
         except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
             error = failure_reason(exc)
-            if lane == 'legacy' and snapshot is not None:
+            if lane == 'legacy' and (snapshot is not None or payload[0] in NOTEBOOK_SLOTS):
                 attempts = checks.get(key, {}).get('attempts', 0) + 1
                 checks[key] = {'status': 'held', 'reason': error, 'attempts': attempts, 'at': run_key}
                 write_state(LEGACY, checks)
@@ -586,10 +583,10 @@ def followup_wait(report, now, started_at, cooldown=None):
 
 def prepare_weekly_research(snapshot, now, *, clock=None):
     """Read-only catch-up; isolate failures and never displace a due post."""
-    from . import weekly_wildcard_vulnerability, monday_intelligence
+    from . import monday_intelligence
     clock = clock or (lambda: datetime.now(timezone.utc))
     failed = False
-    for module in (weekly_wildcard_vulnerability, monday_intelligence):
+    for module in (monday_intelligence,):
         if not module.research_due(now):
             continue
         try:
@@ -603,10 +600,10 @@ def prepare_weekly_research(snapshot, now, *, clock=None):
 
 def protected_research_due(now):
     from .daily_cutover import slots as daily_slots, research_window
-    from .autonomous_schedule import radar_research_due, fdr_phase
+    from .autonomous_schedule import fdr_phase
     from .unified_runner import rotation_research_due
     return (any(research_window(slot, now) for slot in daily_slots(now))
-            or radar_research_due(now) or rotation_research_due(now)
+            or rotation_research_due(now)
             or fdr_phase(now) == 'research')
 
 

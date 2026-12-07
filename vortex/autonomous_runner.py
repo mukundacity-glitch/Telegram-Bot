@@ -11,7 +11,7 @@ import json,os
 from PIL import Image
 from .bot import ROOT,STATE,read_state,write_state
 from .fpl import collect_snapshot,price_snapshot,upcoming_deadline
-from .autonomous_schedule import CHIP_STRATEGY, PASSING_CREATORS, SATURDAY_BOARDS, EVENING_WATCH_SLOTS, VULNERABILITY, SHOT_QUALITY, WILDCARD, SERIES, RETIRED_EDITIONS,SLOTS,NEWS_CRONS,SPECIAL_CRONS,CATCHUP_CRONS,SPECIAL_EDITIONS,Slot,due_specials,catchup_slots,slot_for,publication_key,season_id,ET
+from .autonomous_schedule import CHIP_STRATEGY, PASSING_CREATORS, SATURDAY_BOARDS, EVENING_WATCH_SLOTS, SHOT_QUALITY, WILDCARD, SERIES, RETIRED_EDITIONS,SLOTS,NEWS_CRONS,SPECIAL_CRONS,CATCHUP_CRONS,SPECIAL_EDITIONS,Slot,due_specials,catchup_slots,slot_for,publication_key,season_id,ET
 from .autonomous_content import build,Evidence
 from .autonomous_render import render
 from .graphic_numbers import CUTOVER_CATALOG, graphic_key, stamp
@@ -42,7 +42,7 @@ def facts(plan,snapshot,evidence):
         return {'edition': plan.edition, 'update_at': plan.extra['update_at'],
                 'source_updated_at': plan.extra['source_updated_at'], 'research': plan.extra['research'],
                 'target_deadline': plan.extra['target_deadline'], 'board': canonical(plan.extra)}
-    if plan.kind in ('player_radar', 'chance_creators', 'wildcard', 'positional_vulnerability', 'weekly_wildcard_vulnerability', 'monday_intelligence', 'chip_strategy'):
+    if plan.kind in ('chance_creators', 'wildcard', 'positional_vulnerability', 'monday_intelligence', 'chip_strategy'):
         return {'players': [{k:p.get(k) for k in keys} for p in plan.players],
                 'edition': plan.edition, 'extra': canonical(plan.extra)}
     return {'players':[{k:p.get(k) for k in keys}|{'recent':evidence.recent(p)} for p in plan.players],
@@ -64,7 +64,7 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
     base=ROOT/'output/autonomous-audit' if audit else ROOT
     output=base/'outbox/assets'/f'{now.astimezone(ET).date()}-{slot.edition}-GW{plan.gw}.png'
     pages=render(plan,snapshot,now,output,evidence.session)
-    if (slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS or plan.edition in ('four-midfielders', 'afternoon-rotation', 'scouting-rotation', 'passing-creators')) and len(pages) != 1:
+    if (slot in (WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS or plan.edition in ('four-midfielders', 'afternoon-rotation', 'scouting-rotation', 'passing-creators')) and len(pages) != 1:
         raise RuntimeError(f'{plan.edition} requires exactly one graphic')
     for index, path in enumerate(pages):
         key = graphic_key(slot.edition, day.weekday(), slot.series_day, index)
@@ -77,7 +77,7 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
     weekly = slot.edition == 'weekly-analysis'
     editorial_after_deadline = weekly or slot in SATURDAY_BOARDS or slot in EVENING_WATCH_SLOTS
     deadline = window_end(now) if editorial_after_deadline else upcoming_deadline(snapshot)
-    if (slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS) and deadline is not None:
+    if (slot in (WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS) and deadline is not None:
         deadline = min(deadline, window_end(now))
     if plan.kind == 'monday_intelligence':
         deadline = min(deadline, upcoming_deadline(snapshot)) if upcoming_deadline(snapshot) else None
@@ -96,33 +96,32 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
                 'https://fantasy.premierleague.com/api/bootstrap-static/',
                 'https://fantasy.premierleague.com/api/fixtures/']+[
                 f"https://fantasy.premierleague.com/api/element-summary/{p['id']}/" for p in plan.players
-                if plan.kind not in ('wildcard', 'positional_vulnerability', 'weekly_wildcard_vulnerability', 'chip_strategy', 'price_prediction')]+(
+                if plan.kind not in ('wildcard', 'positional_vulnerability', 'chip_strategy', 'price_prediction')]+(
                     ['https://github.com/olbauday/FPL-Core-Insights',
                      'https://github.com/mukundacity-glitch/FPL-VORTEX-AGENT/blob/main/models/day3_fixture_forecast.py']
-                    if plan.kind not in ('wildcard', 'weekly_wildcard_vulnerability') and plan.extra and plan.extra.get('model') else []),
+                    if plan.kind not in ('wildcard') and plan.extra and plan.extra.get('model') else []),
             'images':[str(p.relative_to(base)) for p in pages]}
-    if slot.edition in ('player-radar-comparison', 'saturday-fdr-grid') and not audit:
-        from .autonomous_schedule import RADAR_RESEARCH_STATE, FDR_RESEARCH_STATE
-        key = RADAR_RESEARCH_STATE if slot.edition == 'player-radar-comparison' else FDR_RESEARCH_STATE
-        record['facts']['research'] = read_state(STATE_FILE).get(key, {})
+    if slot.edition == 'saturday-fdr-grid' and not audit:
+        from .autonomous_schedule import FDR_RESEARCH_STATE
+        record['facts']['research'] = read_state(STATE_FILE).get(FDR_RESEARCH_STATE, {})
     if legacy_proof:
         record['facts']['research'] = legacy_proof
     if recurring:
         record['facts']['publication_date'] = day.isoformat()
     if not manual and not audit:
         safe_caption = plan.caption if plan.kind == 'price_prediction' else verified_caption(plan.title, plan.caption)
-        if slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) or slot.edition in ('weekly-analysis', 'afternoon-rotation', 'scouting-rotation', 'passing-creators'):
+        if slot in (WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) or slot.edition in ('weekly-analysis', 'afternoon-rotation', 'scouting-rotation', 'passing-creators'):
             safe_caption = '\n'.join(line for line in safe_caption.splitlines() if line)
             if len(safe_caption.splitlines()) != 5:
                 raise RequiredInput('Watch editions require a five-line caption')
-        record['caption'] = dated_caption(safe_caption, day) if recurring and slot != VULNERABILITY else safe_caption
+        record['caption'] = dated_caption(safe_caption, day) if recurring else safe_caption
     if plan.kind == 'gw_key_players':
         record['editorial_reference'] = plan.extra.get('editorial_reference')
     if plan.kind == 'chance_creators':
         record['sources'].append(plan.extra['source'])
     if editorial_after_deadline:
         record['sources'].extend(plan.extra['sources'])
-    if slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) or plan.kind == 'odds_board' or slot.edition in ('afternoon-rotation', 'scouting-rotation', 'passing-creators'):
+    if slot in (WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) or plan.kind == 'odds_board' or slot.edition in ('afternoon-rotation', 'scouting-rotation', 'passing-creators'):
         record['sources'].extend(plan.extra.get('sources', []))
     if audit and not allowed(now):
         hour, minute = divmod(OPEN_MINUTE, 60)
@@ -138,7 +137,7 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
 
 def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,snapshot=None,model=None,research=None,catchup_limit=3, selected_slots=None, evidence=None):
     now=now or datetime.now(timezone.utc)
-    if edition in (WILDCARD.edition, VULNERABILITY.edition, SHOT_QUALITY.edition, CHIP_STRATEGY.edition, PASSING_CREATORS.edition, *(s.edition for s in EVENING_WATCH_SLOTS), *(s.edition for s in SATURDAY_BOARDS)):
+    if edition in (WILDCARD.edition, SHOT_QUALITY.edition, CHIP_STRATEGY.edition, PASSING_CREATORS.edition, *(s.edition for s in EVENING_WATCH_SLOTS), *(s.edition for s in SATURDAY_BOARDS)):
         raise ValueError('This post is available through the due queue only')
     if edition == 'price-prediction':
         raise ValueError('Price prediction is available only through the API-clock due queue')
@@ -187,6 +186,14 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
         # at the price slot instead of being absorbed by an earlier hourly run.
         write_state(STATE/'prices.json',price_snapshot(snapshot))
     for slot in slots:
+        from .autonomous_schedule import eligible_on, AFTERNOON, SCOUTING
+        if slot in (AFTERNOON, SCOUTING) and not eligible_on(slot, now):
+            continue
+        if slot == SERIES:
+            from .autonomous_schedule import weekly_analysis_slot
+            slot = weekly_analysis_slot(snapshot, now, state)
+            if slot is None:
+                continue
         if slot.edition == POSITION_WATCH or slot.edition in RETIRED_EDITIONS:
             continue
         from .daily_cutover import KINDS, eligible as daily_eligible
@@ -194,22 +201,12 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
             if manual or selected_slots is None or not daily_eligible(slot, snapshot, now, state):
                 rows.append({'edition': slot.edition, 'status': 'no-new-facts', 'reason': 'Daily research/window gate'})
                 continue
-        if slot.edition == 'positional-vulnerability' and not audit:
-            from .weekly_wildcard_vulnerability import publication_due
-            if not publication_due(now):
-                continue
         if slot.edition == 'monday-defence-watch' and not audit:
             from .monday_intelligence import publication_due
             if not publication_due(now):
                 continue
         if slot.edition == 'price-prediction' and (audit or manual or selected_slots is None):
             raise ValueError('Price prediction is available only through the API-clock due queue')
-        if slot.edition == 'player-radar-comparison' and not audit:
-            from .autonomous_schedule import radar_research_valid
-            if not radar_research_valid(state, slot, snapshot, now):
-                rows.append({'edition': slot.edition, 'status': 'no-new-facts',
-                             'reason': 'Missing finalized GW research or minimum three-hour gap'})
-                continue
         if slot.edition == 'saturday-fdr-grid' and not audit:
             from .autonomous_schedule import fdr_research_valid
             if not fdr_research_valid(state, snapshot, now):
@@ -247,7 +244,7 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
                     write_state(STATE_FILE, state)
                     rows.append({'edition': slot.edition, 'status': 'already-delivered'})
                     continue
-                if slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS or slot == PASSING_CREATORS or any(receipt.get('delivered') or receipt.get('discord_delivered')
+                if slot in (WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS or slot == PASSING_CREATORS or any(receipt.get('delivered') or receipt.get('discord_delivered')
                        or receipt.get('discord_send_pending') or receipt.get('discord_album_pending')
                        for receipt in previous):
                     file, identity, count = ROOT / prior['file'], prior_identity, prior['pages']
@@ -323,7 +320,7 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--edition',choices=sorted({s.edition for s in SLOTS if s not in (VULNERABILITY, WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS + SATURDAY_BOARDS and s.edition not in ('weekly-analysis', 'afternoon-rotation', 'scouting-rotation', 'passing-creators')}|set(SPECIAL_EDITIONS)))
+    parser.add_argument('--edition',choices=sorted({s.edition for s in SLOTS if s not in (WILDCARD, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS + SATURDAY_BOARDS and s.edition not in ('weekly-analysis', 'afternoon-rotation', 'scouting-rotation', 'passing-creators')}|set(SPECIAL_EDITIONS)))
     parser.add_argument('--audit-all',action='store_true')
     parser.add_argument('--due', action='store_true', help='Process eligible daily editions already due')
     parser.add_argument('--manual', action='store_true', help='Publish exactly one selected, verified edition immediately')

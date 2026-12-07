@@ -39,7 +39,7 @@ def test_gap_is_elapsed_not_dst_wall_clock():
     assert not verified_gap(start.isoformat(),end)
 
 
-def test_final_outbox_weekly_and_radar_gate_rejects_short_gap_and_late_delivery():
+def test_final_outbox_weekly_gate_rejects_short_gap_and_late_delivery():
     import pytest
     from vortex.research_gap import verify_settled_or_weekly_record
     post = datetime(2026,11,28,20,0,tzinfo=ET)
@@ -50,13 +50,6 @@ def test_final_outbox_weekly_and_radar_gate_rejects_short_gap_and_late_delivery(
     with pytest.raises(ValueError, match="three-hour"):
         verify_settled_or_weekly_record(item,post+timedelta(minutes=30),post)
     row["checked_at"]=(post-timedelta(minutes=179)).isoformat()
-    with pytest.raises(ValueError, match="three-hour"):
-        verify_settled_or_weekly_record(item,post,post)
-    post=post.replace(hour=11,minute=30)
-    row.update(completed_gw=11,checked_at=(post-timedelta(hours=3)).isoformat())
-    item.update(edition="player-radar-comparison",facts={"research":row,"extra":{"completed_gw":11}})
-    assert ":GW11:" in verify_settled_or_weekly_record(item,post,post)
-    item["facts"]["extra"]["completed_gw"]=10
     with pytest.raises(ValueError, match="three-hour"):
         verify_settled_or_weekly_record(item,post,post)
 

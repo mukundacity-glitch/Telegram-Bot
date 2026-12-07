@@ -299,9 +299,6 @@ def render(plan,snapshot,now,output,session=None):
     if plan.edition == 'weekly-analysis':
         from .weekly_analysis_render import render_weekly_analysis
         return [render_weekly_analysis(plan, output, client)]
-    if plan.kind == 'weekly_wildcard_vulnerability':
-        from .weekly_wildcard_vulnerability import render_combined
-        return [render_combined(plan, snapshot, output, client)]
     if plan.kind == 'positional_vulnerability':
         from .vulnerability_render import render_vulnerability
         return [render_vulnerability(plan, output, client)]
@@ -317,9 +314,6 @@ def render(plan,snapshot,now,output,session=None):
     if plan.kind in ('rotation_value', 'rotation_transfers'):
         from .afternoon_rotation_render import render_players
         return [render_players(plan, snapshot, output, client)]
-    if plan.kind == 'player_radar':
-        from .radar_render import render_radar
-        return [render_radar(plan, snapshot, output, client)]
     if plan.kind=='availability25':
         from .availability_render import render_availability
         return [render_availability(plan,snapshot,now,output,client)]
