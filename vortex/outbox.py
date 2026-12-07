@@ -139,6 +139,14 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
     if not caption.strip() or len(caption) > 1024 or not 3 <= len(re.findall(r'(?<!\w)#[\w]+', caption)) <= 6:
         raise ValueError('Caption must fit Telegram and contain three to six hashtags')
     images = record.get('images') or []
+    extra = (record.get('facts') or {}).get('extra') or {}
+    value_document = record.get('edition') == 'value-board' and bool(extra.get('xi'))
+    if value_document:
+        from .deadline_priority import LEAD
+        if (allow_outside_window or len(images) != 1 or record['task'] != 'task1'
+                or record.get('pre_deadline') is not True
+                or datetime.fromisoformat(extra['deadline']) - LEAD != deadline):
+            raise ValueError('Value XI requires one 8K PNG before the protected FPL cutoff')
     if destination == 'discord-only' and (len(images) != 1 or len(caption.splitlines()) != 5 or len(re.findall(r'(?<!\w)#[\w]+', caption)) != 4):
         raise ValueError('Discord-only press news requires one graphic and five caption lines with four hashtags')
     if record.get('edition') == 'four-midfielders' and len(images) != 1:
@@ -164,6 +172,10 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
             raise ValueError('PNG upload exceeds safe size')
         with Image.open(path) as image:
             expected_sizes = ((1600, 1200),) if record.get('edition') == 'price-prediction' else ((1920, 1080), (1080, 1920))
+            if value_document:
+                expected_sizes = ((7680,4320),)
+                if image.info.get('vortex_edition') != 'value-xi' or image.info.get('vortex_gameweek') != str(gw):
+                    raise ValueError('Value XI media proof missing')
             if destination == 'discord-only':
                 expected_sizes = ((1920, 1080),)
             if image.size not in expected_sizes:
@@ -248,7 +260,9 @@ def run(now=None, telegram=None, discord=None, *, manual=False, target_file=None
                 local_day = due.astimezone(ET).weekday()
                 extra = record['facts'].get('extra') or {}
                 series_day = extra.get('day') if isinstance(extra, dict) else None
-                images = [
+                value_document = (record.get('edition') == 'value-board'
+                                  and bool((record['facts'].get('extra') or {}).get('xi')))
+                images = images if value_document else [
                     stamp(path, graphic_key(record['edition'], local_day, series_day, index),
                           Path(tmp) / f'{index}-{path.name}')
                     for index, path in enumerate(images)
@@ -264,7 +278,7 @@ def run(now=None, telegram=None, discord=None, *, manual=False, target_file=None
                 for key, image in zip(keys, images):
                     assert_allowed()
                     post = NewsPost(identity=key, title=record['title'], caption=record['caption'],
-                                    gameweek=record['gameweek'], image=image)
+                                    gameweek=record['gameweek'], image=image, telegram_document=value_document)
                     result = publish_shared(post, RECEIPTS, telegram, discord,
                                             send_telegram=not discord_only, send_discord=discord is not None, now_iso=now.isoformat())
                     if discord_only:

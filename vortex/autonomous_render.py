@@ -276,6 +276,9 @@ def render(plan,snapshot,now,output,session=None):
                      'rotation_planner', 'fdr_grid'):
         from .evening_intelligence_render import render_evening
         return [render_evening(plan, output, client)]
+    if plan.kind == 'value_xi':
+        from .value_xi_board import render as render_value
+        return [render_value(plan, snapshot, output)]
     if plan.kind == 'price_prediction':
         from .price_prediction_board import render_board
         return [render_board(snapshot, plan.extra, output, client)]

@@ -31,8 +31,15 @@ first. Only its board gets the new approved-master two-column native 8K
 layout: verified availability on the left, injury/minutes watch on the
 right, official past/future context never inferred from the design sample,
 and real upcoming fixture chips. Details remain linked to their sources.
-Value Board artwork is unchanged. Value uses its existing build and due-queue receipt once the Press
-Roundup has Telegram and Discord receipts and the shared cooldown clears.
+The Value Board renders a recommended XI, four-player bench, captain and
+vice on the native 8K approved pitch template. It combines a single
+comparable next-gameweek projection source with official transfers in by
+position, uses existing legal-squad budget and club rules, and preserves
+the existing due-queue receipt. It waits for Telegram and Discord Press
+Roundup receipts and the shared cooldown. When a trusted one-week xPts
+feed cannot cover a legal squad, the entire board switches to clearly
+labeled official FPL projected points (never a mixture). Dates and players
+from the screenshot are not hardcoded.
 Routine editions wait while these sends are reserved. Initial sends and
 edits are not replayed after the 90-minute cutoff. Missing evidence, a
 conference published too late, or an unavailable delivery service can
