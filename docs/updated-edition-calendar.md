@@ -8,7 +8,7 @@ catalogue totals. Legacy publishing identities and historical receipts stay put.
 | --- | --- |
 | Monday | 07:00 #14 Buy vs Hold · 15:00 #1 · 18:45 #9 · 19:30 #2 · 21:00 #10 |
 | Tuesday | 07:00 #3 · 10:00 #4 · 14:00 #5 · 18:45 #6 · 20:00 #7 |
-| Wednesday | 08:00 #8 · 11:00 open · 13:00 #13 Rotation Planner · 17:00 open · 21:00 open |
+| Wednesday | 08:00 #8 · 11:00 #15 Fixture Guide · 13:00 #13 Rotation Planner · 17:00 #16 Most Sold · 21:00 #17 Team Decision Desk |
 | Thursday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
 
 Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
@@ -20,3 +20,12 @@ never presented as current.
 Published delivery window: 05:00 to 04:00 Eastern the next day, with 04:00–05:00
 quiet. Press Roundup and Value Board have no fixed time; use the existing
 verified gameweek rules and fit them into regular slots before the deadline.
+
+
+The three new Wednesday boards are independent live-data 8K graphics in
+the approved Vortex broadcast template. Screenshot data and archived
+series numbers are not reused. BUY uses green/black; HOLD yellow/black;
+SELL red/white. Most Sold replaces Wednesday's old sell lane rather than
+sending both. The updated Wednesday queue reserves its five regular
+editions plus the two existing daily price windows, with Press/Value
+still governed by the official gameweek deadline. Other days are unchanged.

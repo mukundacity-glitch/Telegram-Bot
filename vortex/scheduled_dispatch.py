@@ -343,6 +343,13 @@ def run(now=None, cron=None, snapshot=None):
             continue
         if f'outbox/{file.name}' not in owned_files:
             jobs.append((trigger, 'outbox', file.name, file))
+    from .wednesday_slots import active as refreshed_wed
+    if refreshed_wed(now):
+        from .unified_runner import rotation_due
+        # A finished Wednesday has five regular posts, not legacy extras.
+        # Press/Value and both price jobs are handled by the priority dispatcher.
+        jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board') or (job[1] == 'news' and rotation_due(now))]
+        pending = []
     # Research occupies its own heartbeat, never a competing publication run.
     from .unified_runner import rotation_research_due
     research_window = (candidate_price_research is not None
@@ -512,6 +519,8 @@ def run(now=None, cron=None, snapshot=None):
     upcoming = [upcoming_editorial(slot, slot_start(slot, now))
                 for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
                 and eligible_on(slot, now)]
+    if refreshed_wed(now):
+        upcoming = []
     for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if trigger > now:

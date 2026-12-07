@@ -91,6 +91,21 @@ jobs:
           retention-days: 5
       - name: Validate all graphics and scheduling
         run: python -m pytest -q
+      - name: Verify all three live-data Wednesday graphics without posting
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/wednesday-three-boards'
+        timeout-minutes: 4
+        run: |
+          for edition in wed-fixture-guide wed-most-sold wed-team-desk; do
+            python -m vortex.wednesday_delivery --preview "$edition" --output-dir output/wednesday-release
+          done
+      - name: Archive the three 8K Wednesday previews
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/wednesday-three-boards'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wednesday-three-native-8k-boards
+          path: output/wednesday-release/*.png
+          if-no-files-found: error
+          retention-days: 5
       - name: Read-only verification of configured Telegram destination
         if: github.event_name == 'push'
         env:
@@ -206,6 +221,7 @@ jobs:
           FPL_FDR_SCHEDULE_URL: ${{ vars.FPL_FDR_SCHEDULE_URL }}
           FPL_TELEGRAM_SPACING: 'true'
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
+          FPL_WEDNESDAY_REFRESHED: 'true'
           FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
