@@ -1,0 +1,77 @@
+from datetime import datetime,timedelta
+from pathlib import Path
+from types import SimpleNamespace
+from PIL import Image
+from vortex.daily_price_publisher import prepare,publish,window
+from vortex.daily_price_data import observation,confirmed_preview
+from vortex.syndication import save_journal,publish_shared
+
+D=datetime.fromisoformat("2026-12-08T00:00:00+00:00")
+W=D-timedelta(hours=1)
+M=timedelta(minutes=1)
+
+
+def snapshot(at,deadline=D,a=45,b=60):
+    return SimpleNamespace(fetched_at=at,gameweek=lambda:15,team_code=lambda p:1,photo_code=lambda p:p["code"],
+       players=[dict(id=i,code=i+300,now_cost=v,web_name=f"P{i}",element_type=1,
+         can_transact=True,price_change_calibrating=False,price_change_percent=sign*80,
+         price_change_projections=[{"offset":0,"projected_percent":sign*106,"likelihood":sign*4}])
+          for i,v,sign in ((1,a,1),(2,b,-1))],game_config={"settings":{"price_change_deadlines":[deadline.isoformat()]},
+       "status":{"price_change_last_updated":at.isoformat()}})
+
+
+def render(p,s,path):
+    Image.new("1",(7680,4320)).save(path,"PNG")
+
+
+def test_warmup_and_hard_window(tmp_path):
+    pre=W-10*M; s=snapshot(pre)
+    m=prepare("warning",s,pre,root=tmp_path,renderer=render)["manifest"]
+    assert "16/" in m["caption"] and m["payload"]["falls"][0]["likelihood_band"]==-4
+    never=lambda *args: (_ for _ in ()).throw(AssertionError())
+    for n,t in ((pre,pre),(W,W+M),(W+M,W+M)):
+        assert publish("warning",s,n,root=tmp_path,clock=lambda:t,sender=never,renderer=never)["status"]=="skipped"
+    s.players.clear()
+    assert publish("warning",s,W,root=tmp_path,clock=lambda:W,sender=never)["status"]=="skipped"
+
+
+def test_two_platform_receipts_and_immutable_retry(tmp_path):
+    s=snapshot(W)
+    class Tg:
+        calls=0
+        def send_shared_document(self,*args):
+            self.calls+=1
+            return 31
+    class Dc:
+        calls=0
+        def send(self,post):
+            self.calls+=1
+            if self.calls==1:
+                raise RuntimeError("stub rejected")
+            return 32
+    tg,dc=Tg(),Dc()
+    def send(post,path,at):
+        return publish_shared(post,path,tg,dc,now_iso=at.isoformat())
+    args=dict(root=tmp_path,clock=lambda:W,sender=send,renderer=render)
+    a=publish("warning",s,W,**args)
+    assert a["status"]=="partial" and a["receipt"]["telegram_message_id"]=="31" or (a["status"]=="partial" and a["receipt"]["telegram_message_id"]==31)
+    assert publish("warning",s,W,**args)["status"]=="sent"
+    assert publish("warning",s,W,**args)["status"]=="already-sent"
+    assert (tg.calls,dc.calls)==(1,2)
+    next((tmp_path/"outbox/assets").glob("*.png")).write_bytes(b"broken")
+    assert publish("warning",s,W,**args)["status"]=="skipped"
+
+
+def test_confirmed_requires_matching_dated_evidence(tmp_path):
+    t=D+timedelta(hours=10); upcoming=D+timedelta(days=1)
+    s=snapshot(t,upcoming,46,59)
+    assert prepare("confirmed",s,t,root=tmp_path)["status"]=="skipped"
+    before=observation(snapshot(W),W,"26/27"); post=D+20*M
+    after=observation(snapshot(post,upcoming,46,59),post,"26/27")
+    p=confirmed_preview(before,after)
+    save_journal(tmp_path/"state/daily_price_evidence.json",{"confirmed_preview":p})
+    m=prepare("confirmed",s,t,root=tmp_path,renderer=render)["manifest"]
+    assert m["caption"].startswith("61/") and not "forecast" in m["caption"]
+    assert m["payload"]["falls"][0]["to_tenths"]==59
+    t+=timedelta(days=1); s=snapshot(t,upcoming+timedelta(days=1))
+    assert prepare("confirmed",s,t,root=tmp_path,renderer=render)["status"]=="skipped"

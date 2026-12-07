@@ -48,7 +48,9 @@ class DailyPrices(unittest.TestCase):
         self.assertEqual([x["to_tenths"] for x in r["rises"]],[46])
         self.assertEqual([x["to_tenths"] for x in r["falls"]],[59])
         self.assertIsNone(confirmed_preview(before,dict(after,season="27/28")))
-        self.assertIsNone(confirmed_preview(before,dict(after,players=before["players"])))
+        quiet = confirmed_preview(before,dict(after,players=before["players"]))
+        self.assertEqual(quiet["rises"] + quiet["falls"], [])
+        self.assertEqual(quiet["compared_players"], 2)
         self.assertIsNone(confirmed_preview(before,dict(after,players={"new":[67,"X"]})))
         self.assertIsNone(confirmed_preview(before,dict(after,at=(later+timedelta(hours=4)).isoformat())))
 
