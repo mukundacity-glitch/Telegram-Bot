@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .fpl import collect_snapshot
+from .official_player_media import OfficialPlayerMedia
 from .publishing_window import ZONE
 from .sunday_position_data import build_sunday_position_watch
 from .sunday_position_render import TITLE, image_receipt, render_position_watch
@@ -44,11 +45,13 @@ def publish(*, snapshot, now, key, journal, assets, telegram, discord, preview=F
                 "delivered", "discord_delivered", "telegram_send_pending", "discord_send_pending")):
             raise ValueError("Position Watch needs its original prepared image for receipt reconciliation")
         snapshot = snapshot or collect_snapshot()
-        report = build_sunday_position_watch(snapshot, now)
+        media = OfficialPlayerMedia()
+        report = build_sunday_position_watch(snapshot, now,
+            media_eligible=lambda player, club: media.get(player, club) is not None)
         asset_dir.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix="position-watch-", dir=asset_dir) as tmp:
             image = Path(tmp) / path.name
-            render_position_watch(report, image, day=day)
+            render_position_watch(report, image, day=day, media=media)
             gw, caption = image_receipt(image, day)
             if gw != report.gw or caption != report.caption:
                 raise ValueError("Prepared Position Watch caption or gameweek changed")

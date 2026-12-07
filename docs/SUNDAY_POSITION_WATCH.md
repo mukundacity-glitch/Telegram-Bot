@@ -9,7 +9,9 @@ The board includes four midfielders, four defenders, two keepers and three
 strikers, with recent match minutes and points, role-specific official
 statistics, current form, price and ownership, and confirmed future fixtures.
 Without enough verified evidence, preserve the slot and hold rather than
-fill it with stale or fabricated recommendations.
+fill it with stale or fabricated recommendations. Every selected player must
+have an authentic code-matched league portrait and the current official club
+crest. If either is unavailable, consider the next fully verified candidate.
 
 The dark navy artwork uploaded in this repository is checksum-pinned. Render
 one native 7680×4320 PNG with the source logos and footer intact. Telegram

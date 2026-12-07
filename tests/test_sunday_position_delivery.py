@@ -18,7 +18,7 @@ def mock_board():
         for _ in range(count):
             n += 1
             picks.append(SimpleNamespace(player_id=n, name=f"Player {n}",
-                team="BRE", price="£5.5m", ownership=7.2, form=4.2, recent_minutes=(90, 76, 90),
+                team="BRE", team_code=94, photo_code=n, price="£5.5m", ownership=7.2, form=4.2, recent_minutes=(90, 76, 90),
                 recent_points=19, metric_label="xGI", metric_value=1.21, fixtures=(match,)))
         groups.append(SimpleNamespace(position=position, title=position, players=picks))
     return SimpleNamespace(gw=15, through_gw=14, data_at=datetime(2026, 12, 13, 10, tzinfo=ZONE),
@@ -28,7 +28,9 @@ def mock_board():
 def test_native_8k_keeps_actual_template_logos_footer_and_number(tmp_path):
     target = tmp_path / "position.png"
     report = mock_board()
-    render_position_watch(report, target, day="2026-12-13")
+    official_stub = SimpleNamespace(get=lambda *_: (
+        Image.new("RGBA", (80, 100), "#c6a614"), Image.new("RGBA", (50, 50), "#ff5232")))
+    render_position_watch(report, target, day="2026-12-13", media=official_stub)
     assert image_receipt(target, "2026-12-13") == (15, report.caption)
     with Image.open(MASTER) as base, Image.open(target) as output:
         expected = base.convert("RGB").resize(SIZE, Image.Resampling.LANCZOS)

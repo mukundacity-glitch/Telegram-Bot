@@ -6,7 +6,7 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
+from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
 
 from .graphic_numbers import graphic_label
 
@@ -21,6 +21,7 @@ POSITIONS = (("MID", 4), ("DEF", 4), ("GK", 2), ("FWD", 3))
 PALETTE = ("#49e8fb", "#bba5ff", "#79edba", "#ffd980")
 WHITE, LIGHT, DIM = "#f8fcff", "#c6e3fb", "#a1b7d1"
 PANEL, CARD, STROKE = "#071427", "#10223c", "#34526e"
+DISPLAY_FONT = ROOT / "assets/fonts/barlow-condensed/BarlowCondensed-Bold.ttf"
 
 
 def edition() -> str:
@@ -29,7 +30,7 @@ def edition() -> str:
 
 @lru_cache(maxsize=40)
 def _font(px: int, bold: bool):
-    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    name = str(DISPLAY_FONT) if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(name, px * SCALE)
 
 
@@ -68,17 +69,21 @@ def _tag(draw, xy, text, fill, *, width=87):
 def _fixture(draw, x, y, row):
     palette = {1: "#93f9c3", 2: "#6eeaaf", 3: "#b9e6ff", 4: "#ffc091", 5: "#ffa4b9"}
     label = f"{row.opponent} ({row.venue}) · FDR {row.fdr}"
-    _tag(draw, (x, y), label, palette.get(row.fdr, LIGHT), width=174)
+    _tag(draw, (x, y), label, palette.get(row.fdr, LIGHT), width=144)
 
 
-def _card(draw, box, pick, accent, rank):
+def _card(image, draw, box, pick, accent, rank, media):
     x, y, right, bottom = box
     width = right - x
+    pair = media.get(pick.photo_code, pick.team_code)
+    if pair is None:
+        raise ValueError("Position card requires both the correct official portrait and current club crest")
+    portrait, badge = pair
     _panel(draw, box, CARD, outline=STROKE)
     _tag(draw, (x + 13, y + 14), f"{rank:02d}", accent, width=44)
-    _text(draw, (x + 68, y + 14), pick.name, 25, width - 84, bold=True)
+    _text(draw, (x + 68, y + 14), pick.name, 29, width - 187, bold=True)
     _text(draw, (x + 68, y + 49), f"{pick.team}  ·  {pick.price}  ·  {pick.ownership:.1f}% owned",
-          16, width - 81, color=LIGHT)
+          16, width - 181, color=LIGHT)
     played = "/".join(str(n) for n in pick.recent_minutes)
     if pick.metric_value is None:
         metric = f"{pick.metric_label} not listed"
@@ -87,18 +92,24 @@ def _card(draw, box, pick, accent, rank):
     else:
         metric = f"{pick.metric_value:.2f} {pick.metric_label}"
     _text(draw, (x + 15, y + 81), f"{pick.recent_points} pts  ·  {metric}",
-          22, width - 29, color=accent, bold=True)
+          25, width - 127, color=accent, bold=True)
     _text(draw, (x + 15, y + 113), f"Form {pick.form:.1f}  ·  Recent minutes {played}",
-          17, width - 29, color=LIGHT)
+          17, width - 127, color=LIGHT)
     if not pick.fixtures:
         raise ValueError("Position card requires a verified upcoming fixture")
     for offset, item in enumerate(pick.fixtures[:2]):
-        _fixture(draw, x + 15 + offset * 183, y + 146, item)
+        _fixture(draw, x + 15 + offset * 150, y + 146, item)
     if len(pick.fixtures) > 2:
         raise ValueError("Unexpected number of official round fixtures")
+    portrait = ImageOps.contain(portrait.crop(portrait.getbbox()), _rect((102, 142)), Image.Resampling.LANCZOS)
+    tip_x = (right - 61) * SCALE
+    image.paste(portrait, (round(tip_x - portrait.width / 2), round((y + 168) * SCALE - portrait.height)), portrait)
+    badge = ImageOps.contain(badge, _rect((34, 34)), Image.Resampling.LANCZOS)
+    pos = _rect((right - 45, y + 12))
+    image.paste(badge, pos, badge)
 
 
-def render_position_watch(report, target: Path, *, day: str) -> Path:
+def render_position_watch(report, target: Path, *, day: str, media) -> Path:
     """Render editable regions only; source header marks/footer stay untouched."""
     if tuple((s.position, len(s.players)) for s in report.sections) != POSITIONS:
         raise ValueError("Sunday 8K position board requires 4 MID, 4 DEF, 2 GK and 3 FWD")
@@ -130,7 +141,7 @@ def render_position_watch(report, target: Path, *, day: str) -> Path:
         # Use remaining height on grouped sections without sacrificing metric size.
         for j, player in enumerate(section.players):
             start = 220 + j * 180
-            _card(draw, (left, start, right, start + 177), player, accent, j + 1)
+            _card(image, draw, (left, start, right, start + 177), player, accent, j + 1, media)
         if count < 4:
             note = "Official saves across the last three played matches" if section.position == "GK" else "Official xG + xA across the last three played matches"
             _text(draw, (left + 14, 234 + count * 180), note, 18, 415, color=LIGHT)

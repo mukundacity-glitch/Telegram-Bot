@@ -182,6 +182,7 @@ def build_sunday_position_watch(
     *,
     session: requests.Session | None = None,
     history_loader: HistoryLoader | None = None,
+    media_eligible: Callable[[int | None, int | None], bool] | None = None,
 ) -> PositionWatch:
     """Rank verified players with the previous watches' points/xGI/FDR heuristic.
 
@@ -244,13 +245,15 @@ def build_sunday_position_watch(
                         or any(v is None for v in (*xgi, *values))
                         or (pos in (1, 2) and not all(value.is_integer() for value in values))):
                     continue
+                club_code = snapshot.team_code(player)
+                photo_code = snapshot.photo_code(player)
                 matches = schedules[player["team"]]
                 total = sum(values)
                 rank = ((sum(pts) + 2 * sum(xgi)) * 90 / sum(mins)
                         + 3 - sum(match.fdr for match in matches) / len(matches))
                 selected.append((rank, PositionPick(
                     player_id, " ".join(snapshot.name(player).split()), snapshot.team(player),
-                    snapshot.team_code(player), snapshot.photo_code(player), snapshot.price(player),
+                    club_code, photo_code, snapshot.price(player),
                     float(player["selected_by_percent"]), float(player["form"]), mins, sum(pts),
                     label, int(total) if pos in (1, 2) else round(total, 2), matches,
                 )))
@@ -258,7 +261,14 @@ def build_sunday_position_watch(
                     break
             selected.sort(key=lambda item: (-item[0], -item[1].form, item[1].name.casefold(),
                                             item[1].player_id))
-            picks = tuple(pick for _, pick in selected[:count])
+            picks = []
+            for _, pick in selected:
+                if media_eligible is not None and not media_eligible(pick.photo_code, pick.team_code):
+                    continue
+                picks.append(pick)
+                if len(picks) == count:
+                    break
+            picks = tuple(picks)
             if len(picks) != count:
                 raise RequiredInput(f"GW{gw} Position Watch needs {count} verified {title.lower()}; found {len(picks)}")
             used.update(pick.player_id for pick in picks)
