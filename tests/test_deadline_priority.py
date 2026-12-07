@@ -9,7 +9,8 @@ from vortex import publishing_window as window, scheduled_dispatch as dispatch
 from vortex.autonomous_schedule import publication_key, season_id
 
 D = datetime(2026, 12, 12, 13, 30, tzinfo=timezone.utc)
-C = D - timedelta(minutes=90)
+C = D - timedelta(minutes=105)
+P = D - timedelta(minutes=150)
 
 
 def fixture():
@@ -23,7 +24,7 @@ def test_reserve_before_official_deadline_and_release_without_backfill():
     snap = fixture()
     at = D - priority.PRESS_FALLBACK_LEAD
     assert priority.focus(snap, at - priority.RESERVE - timedelta(seconds=1), {}, {}) is None
-    assert priority.focus(snap, at - priority.RESERVE, {}, {}) == ("press-roundup", at, C)
+    assert priority.focus(snap, at - priority.RESERVE, {}, {}) == ("press-roundup", at, P)
     assert priority.focus(snap, at, {}, {})[0] == "press-roundup"
     assert priority.focus(snap, C, {}, {}) is None
 
@@ -35,12 +36,13 @@ def test_known_last_conference_is_not_moved_earlier(monkeypatch):
     monkeypatch.setattr(priority, "conference_times", lambda *_: times)
     assert priority.press_target(day, {}) == times[-1] + press.REPORT_GRACE
     times.append(D - timedelta(hours=1))
-    assert priority.focus(fixture(), C - timedelta(minutes=1), {}, {}) is None
+    assert priority.press_target(day,{}) == D-priority.PRESS_FALLBACK_LEAD
+    assert priority.focus(fixture(),C-timedelta(minutes=1),{}, {})[0]=="value-board"
 
 
 def test_original_value_key_no_duplicate_both_press_receipts_required():
     snap = fixture()
-    now = C - timedelta(minutes=45)
+    now = P - timedelta(minutes=1)
     day, = press.matchdays(snap, now)
     row = {"message": 10}
     key = publication_key(priority.VALUE_BOARD, now, 16, season_id(snap, now))
@@ -96,12 +98,12 @@ def test_press_value_follow_official_deadline_on_any_weekday(shift):
     snap.fixtures[0]["kickoff_time"] = (deadline + timedelta(minutes=90)).isoformat()
     day, = press.matchdays(snap,current)
     focus = priority.focus(snap,current,{},{})
-    assert focus[0] == "press-roundup" and focus[2] == deadline - timedelta(minutes=90)
+    assert focus[0] == "press-roundup" and focus[2] == deadline - timedelta(minutes=150)
     assert priority.focus(snap,current,{day["key"]:{"message":10,"discord_message":"21"}},{})[0] == "value-board"
 
 
 def test_value_completion_returns_same_regular_queue_after_cooldown(monkeypatch):
-    now = C-timedelta(hours=2)
+    now = C-timedelta(minutes=90)
     day, = press.matchdays(fixture(),now)
     monkeypatch.setattr(dispatch,"read_state",lambda path: (
         {day["key"]:{"message":10,"discord_message":"21"}} if path == priority.PRESS_STATE else {}))
@@ -129,3 +131,18 @@ def test_only_actual_reserved_intervals_are_saved_and_do_not_merge_gap():
     assert len(state[date])==2 and state[date][1]["start"]==later.isoformat()
     priority.reserve_regular_window(now+timedelta(minutes=1),{},read,write,None)
     assert len(state[date])==2
+
+
+def test_missing_or_late_press_releases_value_without_waiting(monkeypatch):
+    now=P
+    snap=fixture()
+    monkeypatch.setattr(dispatch,"read_state",lambda _: {})
+    monkeypatch.setattr(dispatch,"blocked_until",lambda _:None)
+    def value(**kw):
+        assert kw["selected_slots"]==[priority.VALUE_BOARD]
+        assert window.active_cutoff()==C
+        return {"editions":[{"status":"delivered"}]}
+    monkeypatch.setattr(dispatch,"run_editions",value)
+    result=dispatch.process_gameweek_priority(snap,now,clock=lambda:now,
+               run_press=lambda:pytest.fail("late press should never hold Value"))
+    assert result["new_posts"]==1

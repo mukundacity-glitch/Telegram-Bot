@@ -644,7 +644,7 @@ def process_gameweek_priority(snapshot, now, *, clock, run_press):
             return priority.report(now, (plan[0], min(until, cutoff), cutoff), reason="shared send cooldown")
         with before_cutoff(cutoff):
             if clock() >= cutoff:
-                return priority.report(now, plan, reason="90-minute cutoff passed")
+                return priority.report(now, plan, reason="Value Board deadline cutoff passed")
             try:
                 outcome = run_editions(now=now, snapshot=snapshot, selected_slots=[priority.VALUE_BOARD])
             except DeliveryDeferred as error:

@@ -9,19 +9,24 @@ from .telegram_spacing import GAP, IN_FLIGHT
 from .publishing_window import ZONE, allowed
 
 VALUE_BOARD = Slot("task1", "value-board", 0)
-LEAD = timedelta(minutes=90)
+LEAD = timedelta(minutes=105)
+PRESS_STOP = timedelta(minutes=150)
 HEARTBEAT = timedelta(minutes=15)
 RESERVE = GAP + IN_FLIGHT
 # Leave room for the shared cooldown and one ordinary heartbeat before lead.
-PRESS_FALLBACK_LEAD = LEAD + GAP + HEARTBEAT + IN_FLIGHT
+PRESS_FALLBACK_LEAD = timedelta(minutes=195)
 
 
 def enabled():
     return os.getenv("FPL_PROTECT_GAMEWEEK_DEADLINE", "").lower() == "true"
 
 
-def press_cutoff(day):
+def value_cutoff(day):
     return day["deadline"] - LEAD
+
+
+def press_cutoff(day):
+    return day["deadline"] - PRESS_STOP
 
 
 def press_target(day, row):
@@ -29,8 +34,9 @@ def press_target(day, row):
     times = conference_times(timetable, day["deadline"])
     # Keep the actual conference-aware target; with incomplete timings, start
     # looking for existing verified reports early enough for the paired board.
-    return report_target(day["deadline"], times, len(day["pairs"]),
-                         fallback=PRESS_FALLBACK_LEAD)
+    return min(report_target(day["deadline"], times, len(day["pairs"]),
+                             fallback=PRESS_FALLBACK_LEAD),
+               day["deadline"] - PRESS_FALLBACK_LEAD)
 
 
 def focus(snapshot, now, press_state, editorial):
@@ -39,7 +45,8 @@ def focus(snapshot, now, press_state, editorial):
     for day in matchdays(snapshot, now):
         if day["gw"] != gw:
             continue
-        cutoff = press_cutoff(day)
+        cutoff = value_cutoff(day)
+        press_stop = press_cutoff(day)
         if now >= cutoff:
             continue
         row = press_state.get(day["key"], {})
@@ -47,16 +54,12 @@ def focus(snapshot, now, press_state, editorial):
         press_sent = bool(row.get("message") and row.get("discord_message"))
         key = publication_key(VALUE_BOARD, now, gw, season_id(snapshot, now))
         prior = editorial.get(key, {})
-        if press_sent:
+        if press_sent or now >= press_stop:
             if not retryable(prior):
                 return None
             return VALUE_BOARD.edition, now, cutoff
-        # Reserve before a known time, and release regular posts when a
-        # real later presser makes the 90-minute pair physically impossible.
-        if target >= cutoff:
-            return None
         if now >= target - RESERVE:
-            return "press-roundup", min(max(target, now + HEARTBEAT), cutoff), cutoff
+            return "press-roundup", min(max(target, now + HEARTBEAT), press_stop), press_stop
     return None
 
 

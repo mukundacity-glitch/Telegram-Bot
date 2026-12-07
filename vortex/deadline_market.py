@@ -5,8 +5,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .autonomous_schedule import publication_key, season_id
-from .deadline_priority import PRESS_STATE, VALUE_BOARD
-from .matchday_press import matchdays
+from .deadline_priority import LEAD as VALUE_LEAD, VALUE_BOARD
 from .fpl import upcoming_deadline
 from .publishing_window import allowed, before_cutoff
 from .syndication import NewsPost, load_journal, publish_shared, save_journal
@@ -68,6 +67,12 @@ def opportunities(snapshot, now, state, value):
     value_done=when(value.get("confirmed_at"))
     if value_done and value_done<=now:
         return [("final",value_done+GAP,cutoff)]
+    # Without a Value receipt, allow independently sourced Final Odds once
+    # Value's reserved window has closed. Shared spacing still applies.
+    if now>=deadline-VALUE_LEAD:
+        last=when(value.get("last_platform_at"))
+        due=max(deadline-VALUE_LEAD,last+GAP) if last else deadline-VALUE_LEAD
+        return [("final",due,cutoff)]
     if ended:
         target=early_target(ended)
         if target<cutoff:
@@ -138,18 +143,22 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
     old_state=dict(state)
     value=dict(editorial.get(publication_key(VALUE_BOARD,now,gw,season),{}))
     # The regular edition's "at" is generation time, not acceptance time.
-    # Require both Press and Value receipts, and the latest actual Value send.
-    day=next((d for d in matchdays(snapshot,now) if d["gw"]==gw),{})
-    press=load_journal(dir/"state"/PRESS_STATE.name).get(day.get("key"),{})
-    if (press.get("message") and press.get("discord_message") and value.get("identity")
-            and type(value.get("pages")) is int and value["pages"]>0):
+    # Press is optional; confirmed Value waits 45 minutes from the last
+    # actual platform send. No receipt by the Value stop never blocks Odds.
+    if value.get("identity") and type(value.get("pages")) is int and value["pages"]>0:
         delivered=load_journal(dir/"state"/"chatgpt_deliveries.json")
         checks=[delivered.get(f'{value["identity"]}:page{i+1}',{}) for i in range(value["pages"])]
-        if all(r.get("delivered") and r.get("discord_delivered") for r in checks):
-            stamps=[when(r.get(field)) for r in checks
-                    for field in ("telegram_delivered_at","discord_delivered_at")]
-            seen=state.setdefault(f"value-receipt:GW{gw}",{"at":now.isoformat()})
-            value["confirmed_at"]=(max(stamps) if all(stamps) else when(seen["at"])).isoformat()
+        stamps=[]
+        for i,receipt in enumerate(checks):
+            for flag,field in (("delivered","telegram_delivered_at"),
+                               ("discord_delivered","discord_delivered_at")):
+                if receipt.get(flag):
+                    seen=state.setdefault(f"value-receipt:GW{gw}:{i}:{flag}",{"at":now.isoformat()})
+                    stamps.append(when(receipt.get(field)) or when(seen["at"]))
+        if stamps:
+            value["last_platform_at"]=max(stamps).isoformat()
+        if len(stamps)==2*len(checks):
+            value["confirmed_at"]=value["last_platform_at"]
     slots=opportunities(snapshot,now,state,value)
     if old_state!=state:
         save_journal(state_path,state)

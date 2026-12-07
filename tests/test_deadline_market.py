@@ -24,7 +24,7 @@ def test_final_has_minimum_wait_and_minimum_edit_buffer():
     slots=desk.opportunities(s,et(7),{},{"confirmed_at":et(6,30).isoformat()})
     assert slots==[("final",et(7,15),et(7,30))]
     assert not desk.opportunities(s,et(7,30),{},{"confirmed_at":et(6,30).isoformat()})
-    assert not desk.opportunities(s,et(7),{},{"at":et(6,30).isoformat(),"status":"delivered"})
+    assert desk.opportunities(s,et(7),{},{"at":et(6,30).isoformat(),"status":"delivered"}) == [("final",et(6,45),et(7,30))]
 
 
 def test_early_four_hours_and_night_deferral():
@@ -79,3 +79,16 @@ def test_solio_is_used_only_for_uncovered_fixtures(monkeypatch):
     assert (covered,total)==(2,3)
     assert sorted(r["source"] or "-" for r in rows)==["-","-","M","M","S","S"]
     assert max(r["goals"] or 0 for r in rows)==1.9
+
+
+def test_missing_value_releases_independently_verified_final_market():
+    s=snapshot()
+    assert not desk.opportunities(s,et(6,44),{}, {})
+    assert desk.opportunities(s,et(6,45),{}, {})==[("final",et(6,45),et(7,30))]
+    assert not desk.opportunities(s,et(7,30),{}, {})
+
+
+def test_partial_value_cannot_shorten_transport_gap():
+    s=snapshot()
+    slots=desk.opportunities(s,et(6,50),{}, {"last_platform_at":et(6,44).isoformat()})
+    assert slots==[("final",et(7,29),et(7,30))]

@@ -271,7 +271,10 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
         due = not checked or now - clock(checked) >= CHECK_INTERVAL
         # Deliver on time if the live league roundup already has enough evidence.
         # Slower official-club lookups can enrich the existing message afterward.
-        ready_from_scout = not row.get("message") and now >= target and len(scout) >= min(MIN_CLUBS, len(pairs))
+        # Protected lane may publish a clearly partial roundup. No verified
+        # report means no roundup; the later editions continue on their clocks.
+        minimum = 1 if protected else min(MIN_CLUBS, len(pairs))
+        ready_from_scout = not row.get("message") and now >= target and len(scout) >= minimum
         if due and not ready_from_scout:
             def find(key):
                 club = snapshot.teams[int(key)]
@@ -309,9 +312,9 @@ def run(snapshot, now, read, write, client_factory, fetch=lookup, render_image=r
             continue  # News published after the FPL deadline is not transfer advice.
         if not row.get("message") and current < target:
             continue
-        if len(combined) < min(MIN_CLUBS, len(pairs)):
+        if len(combined) < minimum:
             print(f"GW{day['gw']} press roundup awaiting verified reports ({len(combined)}/{len(pairs)})")
-            continue  # Do not publish a 1/20 pseudo-roundup or fabricate quotes.
+            continue  # Never send invented or empty news.
         # Keep existing photo messages editable in their original media format.
         # From the next unposted gameweek, send true 8K as a Telegram document.
         use_document = protected and (not row.get("message") or row.get("media") == "document")
