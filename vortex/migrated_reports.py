@@ -5,8 +5,10 @@ import hashlib
 import json
 import os
 import subprocess
+from tempfile import TemporaryDirectory
 from PIL import Image
 
+from .graphic_numbers import MIGRATED_REPORT_KEYS, stamp
 from .publishing_window import allowed
 from .telegram_spacing import GAP, blocked_until, checkpoint
 from .telegram import TelegramClient
@@ -95,6 +97,17 @@ def run(now=None, *, client=None, clock=None, started_at=None):
         return 0
     _, _, key, folder, row = min(rows)
     images, caption = verified_files(folder, row)
+    # Verify the original queue hashes first. Stamp disposable delivery copies
+    # before reserving a Telegram slot; never rewrite the queued source files.
+    edition = MIGRATED_REPORT_KEYS.get(row.get("kind"))
+    with TemporaryDirectory() as temp:
+        images = [stamp(image, edition, Path(temp) / image.name, required=True) for image in images]
+        if any(image.stat().st_size > 10_000_000 for image in images):
+            raise ValueError("Numbered report PNG too large for Telegram")
+        return deliver(images, caption, key, row, prior, report, started_at, clock, client)
+
+
+def deliver(images, caption, key, row, prior, report, started_at, clock, client):
     client = client or TelegramClient()
     client.verify_destination()
     now = clock()

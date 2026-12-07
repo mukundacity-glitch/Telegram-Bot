@@ -247,10 +247,7 @@ def handlers(snapshot, *, preview=False, state=None):
                               for row in records] for status, records in report["rows"].items()}
             return {"facts": facts}
         elif kind == "wildcard":
-            source = os.environ["WC_FH_SOURCE"]
-            if not (Path(source) / "wc_fh" / "broadcast.py").is_file():
-                raise ValueError("The pinned WC-FH renderer is unavailable")
-            environment = dict(os.environ, PYTHONPATH=source)
+            environment = dict(os.environ)
             environment.pop("ODDS_API_KEY", None)
             subprocess.run([sys.executable, "-m", "src.wildcard_fixture_intelligence",
                             "--gameweek", str(gw), "--output-dir", str(directory)],

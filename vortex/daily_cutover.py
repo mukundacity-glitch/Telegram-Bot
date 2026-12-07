@@ -1,6 +1,6 @@
 """Slots 2 and 4: one serialized GitHub check and one daily publication opportunity.
 
-No new cron, publisher, or change to the historical graphic catalogue.
+No new cron or publisher; permanent public IDs come from graphic_numbers.
 """
 from datetime import datetime, timedelta, timezone
 from pathlib import Path

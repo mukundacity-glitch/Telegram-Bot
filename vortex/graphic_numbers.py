@@ -1,4 +1,4 @@
-"""Active graphic IDs, compacted after explicitly approved mergers."""
+"""Permanent Telegram graphic IDs, independent of posting order."""
 from pathlib import Path
 from shutil import copyfile
 from PIL import Image, ImageDraw, ImageFont
@@ -29,25 +29,48 @@ CATALOG = (
 RESERVED_CATALOG = frozenset({'friday-rotation-planner'})
 ACTIVE_CATALOG = tuple(key for key in CATALOG if key not in RESERVED_CATALOG)
 
+# Keep all historical positions (including the retired #48) immutable.
+# Append new identities only. Native scheduler validation still uses its own
+# original catalogue because supplemental reports have different release gates.
+CUTOVER_CATALOG = ("most-transferred-in", "team-decision-desk")
+MIGRATED_REPORT_KEYS = {
+    "projected_pre": "migrated-projected-pre",
+    "players": "migrated-players",
+    "availability_after": "migrated-availability-after",
+    "availability_28h": "migrated-availability-28h",
+    "projected_after": "migrated-projected-after",
+    "manager_review": "migrated-manager-review",
+    "wildcard": "migrated-wildcard",
+    "price": "migrated-confirmed-price",
+    "six_differentials": "migrated-six-differentials",
+}
+NUMBERED_CATALOG = CATALOG + CUTOVER_CATALOG + tuple(MIGRATED_REPORT_KEYS.values())
+NUMBERED_ACTIVE_CATALOG = frozenset(NUMBERED_CATALOG) - RESERVED_CATALOG
+
+def graphic_label(key):
+    """The same edition has the same numerator even if its time moves."""
+    return f"{NUMBERED_CATALOG.index(key) + 1}/{len(NUMBERED_CATALOG)}"
+
+
 def graphic_key(edition, weekday, series_day=None, page=0):
     if edition == 'goalkeeper-striker-watch' and page != 0:
-        return None
+        return None  # Legacy second board is retired, not a live album page.
     if edition in ('afternoon-rotation', 'scouting-rotation') and weekday:
         return f'{edition}-{weekday + 1}'
     if edition == 'weekly-analysis' and series_day in range(2, 8):
         return f'{edition}-{series_day}'
-    return edition if edition in ACTIVE_CATALOG else None
+    return edition if edition in NUMBERED_ACTIVE_CATALOG else None
 
 
 def stamp(path, key, destination=None, *, required=False):
     """Reserve a header above the complete artwork and keep the upload dimensions."""
     path = Path(path)
     # Uncatalogued custom artwork never receives a scheduled edition number.
-    if key not in ACTIVE_CATALOG:
+    if key not in NUMBERED_ACTIVE_CATALOG:
         if required:
             raise ValueError(f'No permanent graphic number registered for {key!r}')
         return path
-    label = f'{CATALOG.index(key) + 1}/{len(CATALOG)}'
+    label = graphic_label(key)
     target = Path(destination) if destination is not None else path
     with Image.open(path) as source:
         if source.info.get('vortex_graphic_number') == label:

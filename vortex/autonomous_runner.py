@@ -14,7 +14,7 @@ from .fpl import collect_snapshot,price_snapshot,upcoming_deadline
 from .autonomous_schedule import CHIP_STRATEGY, PASSING_CREATORS, SATURDAY_BOARDS, EVENING_WATCH_SLOTS, VULNERABILITY, SHOT_QUALITY, WILDCARD, SERIES, WINDOW_CLOSE, RETIRED_EDITIONS,SLOTS,NEWS_CRONS,SPECIAL_CRONS,CATCHUP_CRONS,SPECIAL_EDITIONS,Slot,due_specials,catchup_slots,slot_for,publication_key,season_id,ET
 from .autonomous_content import build,Evidence
 from .autonomous_render import render
-from .graphic_numbers import graphic_key, stamp
+from .graphic_numbers import CUTOVER_CATALOG, graphic_key, stamp
 from .editorial_inputs import RequiredInput,NoUpdate
 from .publishing_window import OPEN_MINUTE, allowed
 from .outbox import validate,run as publish_outbox,RECEIPTS,STATUS
@@ -71,7 +71,7 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
     for index, path in enumerate(pages):
         key = graphic_key(slot.edition, day.weekday(), slot.series_day, index)
         # Every active production edition must have a permanent catalog number.
-        stamp(path, key, required=slot.edition in {s.edition for s in SLOTS} or slot.edition in SPECIAL_EDITIONS or slot.edition == 'price-prediction')
+        stamp(path, key, required=slot.edition in {s.edition for s in SLOTS} or slot.edition in SPECIAL_EDITIONS or slot.edition == 'price-prediction' or slot.edition in CUTOVER_CATALOG)
         with Image.open(path) as image:
             expected_sizes = ((1600,1200),) if plan.kind == 'price_prediction' else ((1920,1080),(1080,1920))
             if image.size not in expected_sizes:raise RuntimeError('Generated PNG dimensions failed QA')

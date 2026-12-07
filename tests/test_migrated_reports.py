@@ -47,7 +47,7 @@ def prepared_delivery(tmp_path, monkeypatch):
     Image.new("RGB", (1920,1080)).save(image)
     caption = folder / "caption.txt"
     caption.write_text("Verified FPL report #FPL")
-    row = {"key": "report:one", "content_key": "facts-one", "due": now.isoformat(),
+    row = {"key": "report:one", "kind": "projected_pre", "content_key": "facts-one", "due": now.isoformat(),
            "expires": (now+timedelta(hours=2)).isoformat(),
            "hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (image,caption)}}
     (folder/"receipt.json").write_text(json.dumps(row))
@@ -118,3 +118,21 @@ def test_idle_news_check_can_release_spare_slot_but_stale_pass_cannot(monkeypatc
     assert not m.gap_available(report,now+timedelta(seconds=1),now+timedelta(seconds=1))
     assert not m.gap_available({**report,"posts_retry_pending":1},now,now)
     assert not m.gap_available({**report,"queue_items_unprocessed":1},now,now)
+
+def test_delivery_stamps_verified_copy_not_queue_original(prepared_delivery):
+    from unittest.mock import Mock
+    now, _ = prepared_delivery
+    original = m.QUEUE / "one" / "report.png"
+    original_bytes = original.read_bytes()
+    client = Mock()
+
+    def send(method, data, files):
+        assert method == "sendPhoto"
+        with Image.open(files["photo"][1]) as image:
+            assert image.info["vortex_graphic_number"] == "54/62"
+            assert image.size == (1920, 1080)
+        return {"result": {"message_id": 123}}
+
+    client._request.side_effect = send
+    assert m.run(now, client=client, clock=lambda:now) == 1
+    assert original.read_bytes() == original_bytes

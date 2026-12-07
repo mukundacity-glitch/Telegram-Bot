@@ -62,7 +62,7 @@ def test_reference_four_by_three_render_and_catalog_id(world,monkeypatch,tmp_pat
     stamp(p,"price-prediction")
     with Image.open(p) as im:
         assert im.size==(1600,1200)
-        assert im.info["vortex_graphic_number"]=="16/51"
+        assert im.info["vortex_graphic_number"]=="16/62"
         im.verify()
     assert len(CATALOG) == 51
     monkeypatch.setattr("vortex.matchup._image_from_url",lambda *a:None)

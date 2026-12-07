@@ -40,8 +40,17 @@ def test_player_image_uses_only_official_fpl_portrait(monkeypatch):
 
 
 
-def test_unavailable_status_is_not_automatically_called_an_injury():
-    from main import fetch_fpl_injury_news
+def test_unavailable_status_is_not_automatically_called_an_injury(monkeypatch):
+    from datetime import datetime, timezone
+    import main
+
+    class FixtureClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            fixed = cls(2026, 11, 30, 12, tzinfo=timezone.utc)
+            return fixed.astimezone(tz) if tz is not None else fixed.replace(tzinfo=None)
+
+    monkeypatch.setattr(main, "datetime", FixtureClock)
 
     payload = {
         "teams": [{"id": 1, "name": "Arsenal", "short_name": "ARS"}],
@@ -72,7 +81,7 @@ def test_unavailable_status_is_not_automatically_called_an_injury():
             },
         ],
     }
-    rows = fetch_fpl_injury_news(payload)
+    rows = main.fetch_fpl_injury_news(payload)
     assert [row["_fpl_pre_built"]["player"] for row in rows] == [
         "Player Two", "Player Four",
     ]
