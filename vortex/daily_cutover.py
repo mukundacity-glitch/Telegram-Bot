@@ -122,18 +122,21 @@ def conflicts(slot, snapshot, now, state, *, research=False):
     from .schedule import legacy_slots
     from .telegram_spacing import GAP
     from .price_prediction_board import official_clock, price_schedule
+    from .daily_price_schedule import enabled as new_daily_prices
     from .editorial_inputs import RequiredInput
     at = now if research else max(now, slot_start(slot, now))
     other_times = [(s.edition, slot_start(s, now)) for s in SLOTS if eligible_on(s, now)]
     other_times += [(name, now.astimezone(ET).replace(hour=h, minute=m, second=0, microsecond=0))
                     for name, (h,m) in legacy_slots(now).items()]
-    if now.astimezone(ET).weekday() == 4:
-        other_times.append(("rotation-planner", now.astimezone(ET).replace(hour=20,minute=0,second=0,microsecond=0)))
+    from .unified_runner import rotation_target
+    rotation_time = rotation_target(now)
+    if rotation_time:
+        other_times.append(("rotation-planner", rotation_time))
     other_times += [(s.edition, t) for s,t in special_triggers(snapshot, now) if t is not None and
                     retryable(state.get(publication_key(s, now, snapshot.gameweek(), season_id(snapshot, now)), {}))]
     try:
         update, _ = official_clock({"game_config": snapshot.game_config}, max(now, snapshot.fetched_at))
-        check, post, _ = price_schedule(snapshot, now, update, state)
+        check, post, _ = price_schedule(snapshot, now, update, state) if not new_daily_prices() else (None, None, None)
         if check is not None and post is not None:
             other_times.extend([("price-research", check), ("price-prediction", post)])
     except (RequiredInput, AttributeError):

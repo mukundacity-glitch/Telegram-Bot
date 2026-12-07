@@ -1,0 +1,22 @@
+# Updated-edition schedule (America/New_York)
+
+Open positions have no sender until an approved design and content are available.
+The refreshed series uses plain numbers (#1, #2, and so on), not the archived
+catalogue totals. Legacy publishing identities and historical receipts stay put.
+
+| Day | Five regular edition targets, Eastern |
+| --- | --- |
+| Monday | 07:00 #14 Buy vs Hold · 15:00 #1 · 18:45 #9 · 19:30 #2 · 21:00 #10 |
+| Tuesday | 07:00 #3 · 10:00 #4 · 14:00 #5 · 18:45 #6 · 20:00 #7 |
+| Wednesday | 08:00 #8 · 11:00 open · 13:00 #13 Rotation Planner · 17:00 open · 21:00 open |
+| Thursday–Sunday, each day | 08:00 open · 11:00 open · 13:00 open · 17:00 open · 21:00 open |
+
+Daily data posts: #11 confirmed prices at 05:00, #12 forecast one hour before
+the official cutoff (18:00 Eastern under the usual offset). When UK/US offsets
+briefly differ, the price deadline moves relative to Eastern time. The confirmed
+45-minute spacing still applies to neighbouring posts; an expired warning is
+never presented as current.
+
+Published delivery window: 05:00 to 04:00 Eastern the next day, with 04:00–05:00
+quiet. Press Roundup and Value Board have no fixed time; use the existing
+verified gameweek rules and fit them into regular slots before the deadline.

@@ -14,7 +14,7 @@ from typing import Any
 from .content import generate
 from .fpl import collect_snapshot, price_snapshot, upcoming_deadline
 from .render import render
-from .schedule import NOTEBOOK_SLOTS, POSITION_WATCH, WEEKLY_DUAL_BOARDS, resolve_slot
+from .schedule import MINI_LEAGUE, NOTEBOOK_SLOTS, POSITION_WATCH, WEEKLY_DUAL_BOARDS, resolve_slot
 from .telegram import TelegramClient
 from .telegram_spacing import DeliveryDeferred
 from .syndication import DiscordWebhookClient, NewsPost, publish_shared
@@ -123,7 +123,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         return 0
     slot = resolve_slot(requested, scheduled_cron, now)
     offline_preview = slot.startswith("preview-") and slot.removeprefix("preview-") in WEEKLY_DUAL_BOARDS
-    client = None if offline_preview or slot == POSITION_WATCH or slot in NOTEBOOK_SLOTS else TelegramClient()
+    client = None if offline_preview or slot in (POSITION_WATCH, MINI_LEAGUE) or slot in NOTEBOOK_SLOTS else TelegramClient()
     if slot == "discover":
         connected_username = client.get_bot_username()
         print(f"GitHub secret connects to Telegram bot: @{connected_username}")
@@ -142,7 +142,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         return 0
 
     preview_only = slot == "preview" or slot.startswith("preview-")
-    dual_publish = not preview_only and (slot == POSITION_WATCH or slot in NOTEBOOK_SLOTS
+    dual_publish = not preview_only and (slot in (POSITION_WATCH, MINI_LEAGUE) or slot in NOTEBOOK_SLOTS
                                        or os.getenv("DUAL_PUBLISH_ENABLED", "false").lower() == "true")
     if dual_publish:
         from .delivery_preflight import assert_dual_destinations
@@ -151,7 +151,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         except RuntimeError:
             if slot in WEEKLY_DUAL_BOARDS:
                 report = NOTEBOOK_SLOTS[slot].title if slot in NOTEBOOK_SLOTS else {"elite": "All Competitions FDR", "daily_stats": "Monday weekly stats",
-                          POSITION_WATCH: "Position Watch"}[slot]
+                          POSITION_WATCH: "Position Watch", MINI_LEAGUE: "Mini-League Edge"}[slot]
                 message = f"{report} requires verified Telegram and Discord destinations"
                 if audit is not None:
                     audit["error"] = message
@@ -182,6 +182,13 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         return 0
 
     try:
+        if publication_slot == MINI_LEAGUE:
+            from .mini_league_delivery import publish
+            return publish(snapshot or collect_snapshot(), now, journal=delivery_state_path,
+                           assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
+                           telegram=None if preview_only else TelegramClient(),
+                           discord=DiscordWebhookClient() if dual_publish else None,
+                           preview=preview_only, audit=audit)
         if publication_slot in NOTEBOOK_SLOTS:
             from .notebook_delivery import publish
             return publish(publication_slot, now, journal=delivery_state_path,
@@ -398,7 +405,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="FPL Vortex Telegram content delivery")
-    parser.add_argument("--slot", default="auto", choices=["auto", "discover", "test", "elite", "comparison", "preview", "prices", "transfer", "captaincy", "review", "evening", "preview-transfer", "preview-prices", "preview-captaincy", "preview-review", "preview-elite", "preview-evening", "buy", "sell", "preview-buy", "preview-sell", "projections", "team_analysis", "transfer_suggestions", "preview-projections", "daily_stats", "preview-daily_stats", "preview-team_analysis", "preview-transfer_suggestions", "midfielders", "preview-midfielders", "start_bench", "preview-start_bench", f"preview-{POSITION_WATCH}", *(f"preview-{key}" for key in NOTEBOOK_SLOTS)])
+    parser.add_argument("--slot", default="auto", choices=["auto", "discover", "test", "elite", "comparison", "preview", "prices", "transfer", "captaincy", "review", "evening", "preview-transfer", "preview-prices", "preview-captaincy", "preview-review", "preview-elite", "preview-evening", "buy", "sell", "preview-buy", "preview-sell", "projections", "team_analysis", "transfer_suggestions", "preview-projections", "daily_stats", "preview-daily_stats", "preview-team_analysis", "preview-transfer_suggestions", "midfielders", "preview-midfielders", "start_bench", "preview-start_bench", f"preview-{POSITION_WATCH}", f"preview-{MINI_LEAGUE}", *(f"preview-{key}" for key in NOTEBOOK_SLOTS)])
     args = parser.parse_args()
     return run(args.slot, os.environ.get("SCHEDULED_CRON"))
 

@@ -196,8 +196,9 @@ def build(snapshot: FplSnapshot, now: datetime, source_gw: int, source: dict,
                           (display, details), code, snapshot.team_code(player), {"family": metric.family}))
         facts.append({"code": code, "metric": metric.key, "family": metric.family, "value": value})
     date = now.astimezone(TIMEZONE).date()
+    from .graphic_numbers import updated_label
     caption = "\n".join([
-        f"10 FPL STATS OF THE WEEK 📊 | {date:%d %b}",
+        f'{updated_label("daily_stats")} • 10 FPL STATS OF THE WEEK 📊 | {date:%d %b}',
         f"Ten different players, from officially settled GW{gw}.",
         *(f"{card.metrics['family']}: {card.headline} · {card.fields[0]} {card.label.lower()}"
           for card in (cards[0], cards[4], cards[7])),

@@ -5,15 +5,16 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
+from .mini_league_model import KEY as MINI_LEAGUE
 
 TIMEZONE = ZoneInfo("America/New_York")
 POSITION_WATCH = "form-minutes-targets"
 RETIRED_POSITION_WATCHES = frozenset({"defender-watch", "goalkeeper-striker-watch"})
 # Python weekdays in America/New_York. Keep the established receipt keys.
-PRIMARY_BOARDS = {"elite": (0, 15), "daily_stats": (0, 19), POSITION_WATCH: (1, 7)}
+PRIMARY_BOARDS = {MINI_LEAGUE: (0, 7, 0), "elite": (0, 15, 0), "daily_stats": (0, 19, 30), POSITION_WATCH: (1, 7, 0)}
 WEEKLY_TIMES = {
     **PRIMARY_BOARDS,
-    **{slot.key: (slot.weekday, slot.hour) for slot in NOTEBOOK_SLOTS.values()},
+    **{slot.key: (slot.weekday, slot.hour, slot.minute) for slot in NOTEBOOK_SLOTS.values()},
 }
 WEEKLY_DUAL_BOARDS = tuple(WEEKLY_TIMES)
 SLOT_CRONS: dict[str, str] = {
@@ -21,11 +22,12 @@ SLOT_CRONS: dict[str, str] = {
     "30 18 * * *": "sell",
     "45 17 * * *": "review",
     "45 18 * * *": "sell",
-    **{f"{minute} {hour} * * {(weekday + 1) % 7}": key
-       for key, (weekday, hour) in WEEKLY_TIMES.items() for minute in (0, 15)},
+    **{f"{total % 60} {(total // 60) % 24} * * {(weekday + 1 + total // 1440) % 7}": key
+       for key, (weekday, hour, minute) in WEEKLY_TIMES.items()
+       for total in (hour*60+minute, hour*60+minute+15)},
 }
 SLOT_HOURS: dict[str, tuple[int, int]] = {
-    **{key: (hour, 0) for key, (_, hour) in WEEKLY_TIMES.items()},
+    **{key: (hour, minute) for key, (_, hour, minute) in WEEKLY_TIMES.items()},
     "review": (17, 30),
     "sell": (18, 30),
 }
@@ -39,22 +41,22 @@ def legacy_slots(now: datetime) -> dict[str, tuple[int, int]]:
 
 
 def weekly_board_due(slot: str, now: datetime) -> bool:
-    weekday, hour = WEEKLY_TIMES[slot]
+    weekday, hour, minute = WEEKLY_TIMES[slot]
     local = now.astimezone(TIMEZONE)
-    return local.weekday() == weekday and local.hour >= hour
+    return local.weekday() == weekday and (local.hour, local.minute) >= (hour, minute)
 
 
 def _check_weekly_window(slot: str, current: datetime) -> str:
     if slot in WEEKLY_TIMES and not weekly_board_due(slot, current):
-        weekday, hour = WEEKLY_TIMES[slot]
+        weekday, hour, minute = WEEKLY_TIMES[slot]
         from calendar import day_name
-        raise ValueError(f"{slot} is eligible on {day_name[weekday]} from {hour:02d}:00 Eastern only")
+        raise ValueError(f"{slot} is eligible on {day_name[weekday]} from {hour:02d}:{minute:02d} Eastern only")
     return slot
 
 
 def resolve_slot(requested: str, scheduled_cron: str | None, current: datetime) -> str:
     if requested != "auto":
-        if requested == POSITION_WATCH or requested in NOTEBOOK_SLOTS:
+        if requested in (POSITION_WATCH, MINI_LEAGUE) or requested in NOTEBOOK_SLOTS:
             raise ValueError("Position Watch is available through the scheduled due queue only"
                              if requested == POSITION_WATCH else "Notebook boards use the due queue only")
         permitted = set(SLOT_HOURS) | {"preview-midfielders", "preview-team_analysis", "preview-prices", "buy", "preview-buy", "comparison", "preview-comparison", "start_bench", "preview-start_bench", "test", "discover", "preview", "projections", "preview-projections"} | {f"preview-{slot}" for slot in SLOT_HOURS}
