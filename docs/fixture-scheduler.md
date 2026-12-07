@@ -1,31 +1,27 @@
-# Fixture-aware scheduling (read-only rollout)
+# Official fixture-aware publishing
+The Telegram and Discord workflow keeps the existing 32 numbered editions and
+their branded renderers. Fixture-aware release starts Tuesday, 8 December 2026
+at 07:00 Eastern. The read-only planner artifact remains available during
+ordinary runs.
 
-The numbered catalogue remains unchanged. The fixture planner runs in
-shadow alongside the existing publisher. It does not claim receipts,
-change live posting time, generate a post or call either platform.
-The current publisher continues unchanged until the forecast and
-delivery integrations are proved.
-
-Each heartbeat can write `output/fixture-plan.json`. The ordinary
-workflow artifacts include this JSON; its short summary is also printed
-in the workflow log.
-To reproduce a preview directly from official FPL data:
-
-```sh
-python -m vortex.fixture_schedule --week-of 2026-12-08
-```
-
-- Tuesday through Monday, 07:00–20:00 America/New_York; retain the
-  actual timezone, league deadlines and first kickoffs, not fixed UTC offsets.
-- Four-plus fixture days: no regular boards on opening day; at most
-  one on a subsequent heavy day. One-match days avoid the match window,
-  not the whole day. Kickoff moves are recalculated from fresh official data.
-- Verified priority reports, exact price warnings, Final/Early Odds and
-  confirmed transfer batches reserve real slots before regular assignment.
-  The early edition needs a witnessed round close, not just the last kickoff.
-- A protected slot is not authority to publish unverified data. #25
-  is held; #24 is only its approved one-off. The planner accounts for
-  every catalogue ID, even when a report has no verified send opportunity.
-- The long-term release must wire real verified event/receipt inputs to the
-  planner, combine Press with #21 and Value with #17, and switch the live
-  dispatch to the planned slots. No extra numbered IDs are needed.
+- Official FPL supplies Premier League dates and transfer deadlines. The
+  existing FDR calendar collector adds fresh cup and European match windows
+  from the approved maintained feed when configured, and the ESPN listings
+  used by FDR. Supplemental results never change an FPL deadline. Coverage
+  may be incomplete; the Actions report names the available sources.
+- The calendar runs Tuesday–Monday, 07:00–20:00 Eastern. On the opening slate
+  with four-plus league games it schedules no ordinary boards; on other heavy
+  league days it aims for at most one ordinary board plus
+  the price pair. Cup/European listings block regular posts during their match windows. Time-sensitive verified items are exceptions. Delayed
+  workflow starts, actual platform receipts, match changes and retries are
+  checked before native renderers run, with no cross-date partial replay.
+- No retired /62 post was re-enabled. #21 adds available verified club press
+  notes in the same delivery caption. #17 adds the verified model or clearly
+  labeled official-projection XI in the same caption. Both keep their
+  existing branded graphics. Unavailable add-ons hold independently.
+- #9 and #10 use the original pitch with isolated Thursday/Friday
+  preparation. #13 keeps its verified Wednesday research-and-publish path.
+  #24 runs only on its approved one-off day. #25 remains reserved.
+- #29 keeps its official one-hour deadline floor and uses the first safe
+  post-match morning when its early edition falls outside publishing hours.
+  Confirmed news, verified data and valid platform receipts are required.

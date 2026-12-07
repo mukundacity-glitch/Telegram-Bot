@@ -177,6 +177,10 @@ def polling_interval(now):
     return timedelta(minutes=55 if busy else 170)
 
 def publishing_hours(now):
+    from .fixture_dispatch import live_enabled
+    if live_enabled(now):
+        from .fixture_schedule import EAST, OPEN, CLOSE
+        return OPEN <= now.astimezone(EAST).time() <= CLOSE and allowed(now)
     local=now.astimezone(UK)
     return 8<=local.hour<19 and allowed(now)
 

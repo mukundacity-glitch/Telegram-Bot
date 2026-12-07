@@ -37,7 +37,8 @@ def publish(key, now, *, journal, assets, telegram, discord, preview=False, audi
     label = updated_label(key)
     if not preview:
         assert_allowed(now)
-        if not slot.due(now):
+        from .fixture_dispatch import active_for
+        if not (slot.due(now) or active_for(key,now)):
             raise ValueError("Notebook edition is outside its Eastern publication day or before its start time")
         if telegram is None or discord is None:
             raise ValueError("Notebook editions require both Telegram and Discord destinations")

@@ -163,6 +163,22 @@ def generate(output: Path, *, preview: bool = False, payload_override: Path | No
 def needs_runtime(now=None) -> bool:
     local = (now or datetime.now(timezone.utc)).astimezone(ZONE)
     from .schedule import weekly_board_due
+    from .fixture_dispatch import live_enabled, select
+    if live_enabled(local):
+        from .bot import STATE as BOT_STATE, read_state
+        from .fpl import collect_snapshot
+        from .queue_retry import retry_source
+        from .telegram_spacing import blocked_until
+        if blocked_until(local):
+            return False
+        try:
+            source=retry_source(collect_snapshot)
+            live=datetime.now(timezone.utc) if now is None else local
+            row,_,_=select(source,live,BOT_STATE,
+                           checks=read_state(BOT_STATE/"fixture_dispatch_attempts.json"))
+        except (RuntimeError, ValueError, KeyError, TypeError, OSError):
+            return False
+        return bool(row and row[3]=="elite")
     if not weekly_board_due("elite", local):
         return False
     from .bot import STATE as BOT_STATE, read_state

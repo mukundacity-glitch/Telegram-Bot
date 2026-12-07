@@ -1,0 +1,204 @@
+"""Route proven native numbered boards using official fixture windows."""
+from __future__ import annotations
+
+from contextlib import contextmanager
+from contextvars import ContextVar
+from datetime import timedelta
+import os
+from pathlib import Path
+
+from .fixture_schedule import (EAST, STEP, OPEN, CLOSE, clock, cycle_start,
+    eastern_at, official_calendar, plan_cycle, received_from_journals)
+from .graphic_numbers import UPDATED_POSTS
+from .queue_retry import failure_reason
+from .syndication import load_journal
+from .telegram_spacing import DeliveryDeferred
+
+# Retain their isolated preparation and publication paths until those paths
+# have been moved as well. Alert lanes still run before ordinary fixture jobs.
+ANCHORED = frozenset({11,12,13,25,28,29})
+PRIORITY = {31:0, 21:1, 17:2}
+LEAD = {31:90, 21:150, 17:105}
+_ACTIVE = ContextVar("active_fixture_release",default=None)
+
+
+def enabled():
+    return os.getenv("FPL_FIXTURE_LIVE", "").lower() == "true"
+
+
+def live_enabled(now):
+    if not enabled():
+        return False
+    starts = os.getenv("FPL_FIXTURE_LIVE_START")
+    return not starts or now.astimezone(EAST) >= clock(starts)
+
+
+@contextmanager
+def release(key, day, cutoff):
+    token = _ACTIVE.set((key,day,cutoff))
+    try:
+        yield
+    finally:
+        _ACTIVE.reset(token)
+
+
+def active_for(key, now):
+    current = _ACTIVE.get()
+    if current is None:
+        return False
+    local = now.astimezone(EAST)
+    return (current[0] == key and local.date() == current[1] and
+            OPEN <= local.time() <= CLOSE and local < current[2])
+
+
+def current_receipts(entries, day, key):
+    prefix=f"{day}:{key}"
+    return [row for ident,row in entries.items() if ident == prefix or ident.startswith(prefix+":")]
+
+
+def claim(entries, start, today, key, *, gameweek=None, preparations=None):
+    for delta in range((today-start).days + 1):
+        day = start + timedelta(days=delta)
+        record=(preparations or {}).get(f"{day}:{key}",{})
+        if gameweek and record.get("gw") and record["gw"]!=gameweek:
+            continue
+        for row in current_receipts(entries,day,key):
+            if row.get("delivered") and row.get("discord_delivered"):
+                return "done"
+            if row.get("telegram_send_pending") or row.get("discord_send_pending"):
+                return "uncertain"
+            if row.get("delivered") or row.get("discord_delivered"):
+                return "partial" if day == today else "uncertain"
+    return None
+
+
+def select(snapshot, now, state, *, evidence=None, checks=None):
+    """Select at most one due item; absent data cannot enable the old queue."""
+    local=now.astimezone(EAST)
+    start=cycle_start(local)
+    end=start+timedelta(days=7)
+    raw = load_journal(Path(state)/"deliveries.json")
+    completed=received_from_journals(state)
+    preparations=load_journal(Path(state)/"wednesday_prepared.json")
+    evidence=evidence or {}
+    checks=checks or {}
+    if not OPEN <= local.time() <= CLOSE:
+        return None,[],start
+    if not timedelta(seconds=-2) <= now-snapshot.fetched_at <= timedelta(minutes=20):
+        return None,[{"reason":"Official FPL snapshot stale"}],start
+    days,weeks,tbd=official_calendar(snapshot.events,snapshot.fixtures)
+    league_matches=days.get(local.date(),())
+    cup_matches=[t.astimezone(EAST) for t in evidence.get("supplemental_kickoffs",())
+                 if t.astimezone(EAST).date()==local.date()]
+    matches = [*league_matches,*cup_matches]
+    opening=any(w.first_kickoff.date()==local.date() for w in weeks)
+    during=any(t-(STEP*2 if opening else STEP)<=local<t+timedelta(hours=2,minutes=10)
+               for t in matches)
+    # Plan against a stable weekly anchor. Using 'now' as the first valid grid
+    # minute at every heartbeat can make a delayed cron chase the next slot.
+    plan=plan_cycle(snapshot.events,snapshot.fixtures,start,confirmed_sent=completed,**evidence)
+    cutoff=eastern_at(local.date(),20)
+
+    def regular_already(today):
+        return any(n not in ANCHORED and n not in PRIORITY and at.date()==today
+                   for (n,_),at in completed.items())
+    remaining=[]
+    candidates=[]
+    for item in plan["items"]:
+        n=item["number"]
+        if n in ANCHORED or item["status"]=="sent":
+            continue
+        key=item["key"]
+        attempt = checks.get(f"{local.date()}:{key}",{})
+        if attempt.get("attempts",0)>=3:
+            remaining.append({**item,"reason":"Retry limit for today"})
+            continue
+        try:
+            last=clock(attempt["at"]) if attempt.get("at") else None
+        except ValueError:
+            last=None
+        if last and local-last<timedelta(minutes=20):
+            remaining.append({**item,"reason":"Retry interval"})
+            continue
+        prior=claim(raw,start,local.date(),key,gameweek=item["gameweek"] if n in PRIORITY else None,
+                    preparations=preparations)
+        if prior in ("done","uncertain"):
+            if prior=="uncertain":
+                remaining.append({**item,"reason":"Delivery needs reconciliation"})
+            continue
+        if not item["at"]:
+            remaining.append(item)
+            continue
+        planned=clock(item["at"])
+        deadline=cutoff
+        if item["gameweek"] is not None:
+            wk=next((w for w in weeks if w.number==item["gameweek"]),None)
+            if not wk or wk.number in tbd or wk.number!=snapshot.gameweek():
+                remaining.append({**item,"reason":"Official gameweek changed or kickoff pending"})
+                continue
+            deadline=min(deadline,wk.deadline-timedelta(minutes=LEAD.get(n,0)))
+        if local >= deadline:
+            remaining.append({**item,"reason":"Publishing window closed"})
+            continue
+        if planned > local:
+            remaining.append(item)
+            continue
+        if prior!="partial" and n not in PRIORITY and (
+                during or (len(league_matches)>=4 and (opening or regular_already(local.date())))):
+            remaining.append({**item,"reason":"Requeue after match traffic"})
+            continue
+        if n in (9,10):
+            from .chip_pitch_delivery import prepared_for
+            if not prepared_for(key,now,Path(state)):
+                remaining.append({**item,"reason":"Waiting for original WC/FH pitch preparation"})
+                continue
+        if n == 24 and local.date()!=planned.date():
+            remaining.append({**item,"reason":"Approved one-off date passed"})
+            continue
+        candidates.append((PRIORITY.get(n,3),planned,n,key,deadline))
+
+    return min(candidates,default=None),remaining,end
+
+
+def tick(snapshot, now, state, checks, *, publish, save, cooldown):
+    """Use the existing publisher, never a standalone send or stale fallback."""
+    from .fixture_competitions import read
+    fixture_times, coverage = read(snapshot,now,state)
+    from .fixture_schedule import write_preview
+    try:
+        write_preview(snapshot,Path(state).parent/"output"/"fixture-plan.json",now=now,
+                      supplemental_kickoffs=fixture_times,confirmed_sent=received_from_journals(state))
+    except (RuntimeError,ValueError,TypeError,KeyError,OSError) as exc:
+        print("Fixture dispatch preview held: "+failure_reason(exc))
+    chosen,remaining,_=select(snapshot,now,state,checks=checks,
+                              evidence={"supplemental_kickoffs":fixture_times})
+    base={"at":now.isoformat(),"queue_enumerated":True,
+          "new_posts":0,"posts_processed":0,"pending":remaining,"fixture_coverage":coverage}
+    if not chosen:
+        return {"status":"fixture-queue-clear",**base}
+    if until:=cooldown(now):
+        return {"status":"fixture-spacing",**base,"next_due":{"trigger":until.isoformat()}}
+    _,_,number,key,deadline=chosen
+    receipts=Path(state)/"deliveries.json"
+    day=now.astimezone(EAST).date()
+    retry=f"{day}:{key}"
+    attempts=checks.get(retry,{}).get("attempts",0)
+    audit={}
+    try:
+        from .publishing_window import before_cutoff
+        with release(key,day,deadline),before_cutoff(deadline):
+            status=publish(key,snapshot,now,audit)
+    except DeliveryDeferred as exc:
+        return {"status":"fixture-spacing",**base,"next_due":{"trigger":exc.until.isoformat()}}
+    except (RuntimeError, ValueError, OSError, KeyError, TypeError) as exc:
+        status=1
+        audit["error"]=failure_reason(exc)
+    rows=current_receipts(load_journal(receipts),day,key)
+    done=any(r.get("delivered") and r.get("discord_delivered") for r in rows)
+    checks[retry]={"attempts":attempts+1,"at":now.isoformat(),
+                   "status":"sent" if done else "held",
+                   "error":audit.get("error") or ("No dual receipt" if not done else None)}
+    save(checks)
+    return {**base,"status":"fixture-published" if done else "fixture-held",
+            "edition":key,"number":number,"posts_processed":1,"new_posts":int(done),
+            "reason":checks[retry]["error"],"exit":int(bool(status and not done))}

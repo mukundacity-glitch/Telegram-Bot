@@ -114,7 +114,7 @@ def official_calendar(events, fixtures):
 
 def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
                price_warnings=None, confirmed_news=None, transfer_items=(),
-               early_odds_ready=None, include_oneoff=True):
+               early_odds_ready=None, include_oneoff=True, supplemental_kickoffs=()):
     """Replan unsent items only. No forecast or claim is invented by the planner.
 
     confirmed_sent: actual receipt timestamps, keyed by (number, edition).
@@ -132,6 +132,13 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     end = start + timedelta(days=7)
     dates = [start + timedelta(days=i) for i in range(7)]
     firsts = {wk.first_kickoff.date() for wk in weeks}
+    supplemental = defaultdict(list)
+    for at in supplemental_kickoffs:
+        if at.tzinfo is None:
+            raise ValueError("Supplemental kickoff must be timezone-aware")
+        local = at.astimezone(EAST)
+        if local not in days.get(local.date(),()) and local not in supplemental[local.date()]:
+            supplemental[local.date()].append(local)
     counts = {day: len(days.get(day, ())) for day in dates}
     receipt_map = dict(confirmed_sent)
     reserved = [ts.astimezone(EAST) for ts in receipt_map.values()]
@@ -148,7 +155,7 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
             return False
         if not ordinary:
             return True
-        matches = sorted(days.get(t.date(), ()))
+        matches = sorted([*days.get(t.date(), ()),*supplemental.get(t.date(),())])
         if matches:
             # Avoid the actual match blocks; give the opening slate extra room.
             lead = STEP*2 if t.date() in firsts else STEP
@@ -158,7 +165,7 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
             return False
         return True
 
-    grid = [eastern_at(day,7)+i*STEP for day in dates for i in range(53)]
+    grid = [eastern_at(day,7)+i*STEP for day in dates for i in range(52)]
 
     def add(number, target, *, edition="weekly", earliest=None, latest=None,
             ordinary=False, note="", week=None, exact=False):
@@ -259,15 +266,25 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
         add(28,stamp.astimezone(EAST),edition=str(ident),earliest=stamp,
             note="Confirmed transfer batch")
 
+    # These three approvals have isolated preparation or a fixed one-off;
+    # reserve the published launch times before distributing movable boards.
+    for number in (9,10,24):
+        offset,h,m=PREFERRED[number]
+        target=eastern_at(dates[offset],h,m)
+        if number==24 and (not include_oneoff or not focus or focus.number!=15
+                           or date(2026,12,11) not in dates):
+            items.append(Item(24,None,"one-off","Only the approved Dec 11, 2026 GW15 spotlight"))
+        elif timed_week := next((w for w in weeks if w.deadline>target),None):
+            add(number,target,latest=timed_week.deadline,exact=True,
+                week=timed_week.number,note="Approved timed edition")
+        else:
+            items.append(Item(number,None,"held","Official FPL deadline missing"))
+
     for number,(offset,h,m) in PREFERRED.items():
-        if number in (17,21):
+        if number in (9,10,17,21,24):
             continue
         if number == 25:
             items.append(Item(25,None,"held","Requires a publishable verified forecast"))
-            continue
-        if number == 24 and (not include_oneoff or not focus or focus.number != 15
-                              or date(2026,12,11) not in dates):
-            items.append(Item(24,None,"one-off","Only the approved Dec 11, 2026 GW15 spotlight"))
             continue
         target = eastern_at(dates[offset],h,m)
         limit = focus.deadline if focus and number in PRE_DEADLINE else None
@@ -280,6 +297,8 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     return {
         "cycle_start": start.isoformat(), "timezone": EAST.key, "source": SOURCE,
         "match_counts": {d.isoformat(): counts[d] for d in dates},
+        "supplemental_watch_windows": {d.isoformat():[t.isoformat() for t in sorted(ts)]
+                                        for d,ts in supplemental.items() if d in dates},
         "first_kickoff_days": sorted(d.isoformat() for d in firsts if d in dates),
         "weeks": [{**asdict(w), "deadline": w.deadline.isoformat(),
                    "first_kickoff":w.first_kickoff.isoformat(),"last_kickoff":w.last_kickoff.isoformat()}

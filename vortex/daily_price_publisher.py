@@ -45,7 +45,8 @@ def window(kind, snapshot, now):
         raise RequiredInput("Current official price snapshot unavailable") from exc
     day = now.astimezone(ET).date()
     # Observer's actual cutoff is authoritative; this date selects its edition.
-    target = datetime.combine(day,time(5),ET).astimezone(UTC)
+    from .fixture_dispatch import live_enabled
+    target = datetime.combine(day,time(7 if live_enabled(now) else 5),ET).astimezone(UTC)
     return upcoming, target
 
 

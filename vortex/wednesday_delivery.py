@@ -37,7 +37,8 @@ def check(clock, snapshot, key):
     appropriate_day = (friday_eligible(key,clock) if key in FRIDAY_MODULES
                        else sunday_active(clock) if key in SUNDAY_MODULES
                        else thursday_active(clock) if key in THURSDAY_MODULES else active(clock))
-    if not appropriate_day or not allowed(clock) or not weekly_board_due(key, clock):
+    from .fixture_dispatch import active_for
+    if not (appropriate_day or active_for(key,clock)) or not allowed(clock) or not weekly_board_due(key, clock):
         raise ValueError("Board has no eligible Eastern send window")
     deadline = upcoming_deadline(snapshot)
     if deadline is None or clock >= deadline:
@@ -127,6 +128,10 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
             module = import_module(f".{ALL_MODULES[key]}", __package__)
             build, render = build or module.build, render or module.render
         board = build(snapshot,now)
+        from .fixture_dispatch import active_for
+        if not preview and active_for(key,now):
+            from .fixture_briefing import enrich
+            board = enrich(key,board,snapshot,now)
         base_caption = board["caption"].strip()
         caption = base_caption if re.match(re.escape(label)+r"(?![0-9])",base_caption) else f"{label} • {base_caption}"
         if not 3 <= len(re.findall(r"(?<!\w)#[A-Za-z]\w*",caption)) <= 6 or len(caption) > 1024:

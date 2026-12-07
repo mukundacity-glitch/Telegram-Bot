@@ -19,7 +19,8 @@ def enabled():
 def phase(snapshot, now):
     """Return a preparation/reservation/publication opportunity, or None."""
     local = now.astimezone(ZONE)
-    morning = local.replace(hour=5, minute=0, second=0, microsecond=0)
+    from .fixture_dispatch import live_enabled
+    morning = local.replace(hour=7 if live_enabled(now) else 5, minute=0, second=0, microsecond=0)
     if morning-timedelta(minutes=10) <= local < morning:
         return "confirmed-prepare", morning
     if morning <= local < morning+timedelta(hours=1):
