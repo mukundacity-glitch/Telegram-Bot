@@ -84,7 +84,7 @@ def render(rows,path,snapshot,*,archived=False):
     navy,panel,muted="#0A162B","#162B44","#B8D4E3"
     box(1510,20,4665,480,navy,42)
     txt("CONFIRMED TRANSFER DESK",3840,165,4480,225,anchor="mm")
-    txt(f"{EDITION}  •  " + ("ARCHIVE PREVIEW / NOT NEW" if archived else "PREMIER LEAGUE  •  WINTER UPDATE"),
+    txt(f"{EDITION}  •  " + ("ARCHIVE PREVIEW / NOT NEW" if archived else "PREMIER LEAGUE  •  CONFIRMED UPDATE"),
         3840,381,4450,120,"#82EBFC","mm")
     box(105,550,7470,3230,navy,42)
     n=len(rows)
@@ -127,12 +127,12 @@ def render(rows,path,snapshot,*,archived=False):
         txt(r["fee"],left,y+int(h*.87),split-45,fontsize(144))
         txt("TERM",left+split,y+int(h*.755),split-45,fontsize(91),muted)
         txt(r["term"],left+split,y+int(h*.87),split-45,fontsize(144))
-    txt("Confirmed by Premier League Transfer Centre  •  Undisclosed terms are not estimated",
+    txt("Source: FotMob Confirmed  •  Fees shown only when listed  •  Market values excluded",
         3840,3850,7280,93,muted,"mm")
     approved_social_footer(art)
     path=Path(path)
     meta=PngImagePlugin.PngInfo()
-    meta.add_text("vortex_edition","winter-transfer-desk")
+    meta.add_text("vortex_edition","confirmed-transfer-desk")
     meta.add_text("vortex_graphic_number",EDITION)
     art.save(path,format="PNG",compress_level=6,pnginfo=meta)
     if path.stat().st_size>LIMIT:

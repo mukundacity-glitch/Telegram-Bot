@@ -1,15 +1,12 @@
-"""Official, event-driven winter transfer desk. No rumours or market estimates."""
-from concurrent.futures import ThreadPoolExecutor
+"""Event-driven Premier League transfer desk. FotMob Confirmed, no rumours."""
 from datetime import datetime, timedelta
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import json
-import os
 import re
 from tempfile import TemporaryDirectory
 from unicodedata import combining, normalize
-from urllib.parse import urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -20,42 +17,17 @@ from .syndication import NewsPost, load_journal, publish_shared, save_journal
 from .telegram_spacing import GAP, blocked_until
 
 UK = ZoneInfo("Europe/London")
-START = datetime(2027, 1, 1, tzinfo=UK)
-CLOSE = datetime(2027, 2, 1, 23, tzinfo=UK)
-# Final-day late announcements can be carried to the next allowed morning.
-END = datetime(2027, 2, 2, 19, tzinfo=UK)
-TRACKERS = ("https://www.premierleague.com/en/transfers/2026-27/winter",
-            "https://www.premierleague.com/en/transfers/2026-27/january",
-            "https://www.premierleague.com/en/transfers")
-API = "https://api.premierleague.com/content/premierleague/playlist/en/"
-TAGS = {"transfer-in", "transfer-out", "loan-in", "loan-out"}
+FOTMOB = "https://www.fotmob.com/leagues/47/transfers/premier-league/players"
+MAX_STALE = timedelta(hours=36)
 WAIT = timedelta(minutes=12)
 MAX_BATCH = 6
 EDITION = "#28"
-# Club links must be direct and remain on a reviewed official host.
-CLUB_HOSTS = frozenset(("arsenal.com","avfc.co.uk","afcb.co.uk","brentfordfc.com",
-                       "brightonandhovealbion.com","chelseafc.com","ccfc.co.uk","cpfc.co.uk",
-                       "evertonfc.com","fulhamfc.com","wearehullcity.co.uk","itfc.co.uk",
-                       "leedsunited.com","liverpoolfc.com","mancity.com","manutd.com","newcastleunited.com",
-                       "nottinghamforest.co.uk","safc.com","tottenhamhotspur.com","premierleague.com"))
 ALIASES = {
     "afc bournemouth":"bournemouth", "manchester city":"man city", "manchester united":"man utd", "man united":"man utd",
     "newcastle":"newcastle united", "brighton":"brighton and hove albion",
     "tottenham":"tottenham hotspur", "spurs":"tottenham hotspur",
     "ipswich":"ipswich town", "hull":"hull city", "nottm forest":"nottingham forest",
 }
-EXPECTED_CLUBS = frozenset((
-    "arsenal","aston villa","bournemouth","brentford","brighton and hove albion",
-    "chelsea","coventry city","crystal palace","everton","fulham","hull city","ipswich town",
-    "leeds united","liverpool","man city","man utd","newcastle united","nottingham forest",
-    "sunderland","tottenham hotspur",
-))
-FEE = re.compile(r"\b(?:(?:for|transfer fee of|loan fee of)\s+(?:an initial\s+|a fee of\s+)?)"
-                 r"([£€]\s*\d+(?:[.,]\d+)?\s*(?:million|m)\b)", re.I)
-TERM = re.compile(r"\b((?:one|two|three|four|five|six|seven|[1-7])[ -]year"
-                  r"(?: and (?:a half|six months))?|season.long|"
-                  r"(?:until|through to)\s+(?:the end of (?:the|this) season|(?:June|July)\s+20\d{2}))\b", re.I)
-PATTERN = re.compile(r'\bdata-playlist-id="(\d{5,12})"')
 SPACES = re.compile(r"\s+")
 
 
@@ -68,150 +40,144 @@ def club(s):
     return ALIASES.get(key(s),key(s))
 
 
-def fetch(url, *, params=None):
-    response = requests.get(url, params=params, timeout=(12,15), allow_redirects=False)
+def fetch(url):
+    response = requests.get(url, timeout=(12,15), allow_redirects=False)
     if not response.ok or response.status_code != 200 or len(response.content)>8_000_000:
         raise ValueError("Official transfer source is not available")
     return response
 
 
-def playlist(pid, get=fetch):
-    return get(API+str(pid),params={"detail":"DETAILED","fullObjectResponse":"true"}).json()
-
-
-def find_winter(get=fetch):
-    extra = os.getenv("FPL_PL_WINTER_TRACKER_URL","").strip()
-    for url in ((extra,) if extra else ()) + TRACKERS:
-        parts = urlsplit(url)
-        if (parts.scheme,parts.netloc)!=("https","www.premierleague.com") or parts.query:
-            continue
-        try:
-            html=get(url).text
-            for pid in dict.fromkeys(PATTERN.findall(html)):
-                root=playlist(pid,get)
-                title=key(root.get("title",""))
-                if "summer" not in title and ("winter" in title or "january" in title) and (
-                        "2027" in title or "2026 27" in title):
-                    return root,url
-        except (ValueError,requests.RequestException):
-            continue
-    raise ValueError("Official January 2027 Premier League transfer playlist is not published or accessible")
-
-
-def source_link(row, default):
-    for entry in row.get("links") or ():
-        url = urlsplit(entry.get("promoUrl") or "")
-        if url.scheme=="https" and url.hostname and url.hostname.removeprefix("www.") in CLUB_HOSTS:
-            if not url.username and not url.password and url.port in (None,443) and url.path not in ("","/"):
-                return urlunsplit(("https",url.hostname,url.path,"",""))
-    return default
-
-
-class Description(HTMLParser):
+class NextData(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.fragments=[]
-        self.article=0
-        self.p=False
+        self.inside = False
+        self.fragments = []
 
-    def handle_starttag(self,tag,attrs):
-        attrs=dict(attrs)
-        if tag=="article":
-            self.article+=1
-        if tag=="p" and self.article:
-            self.p=True
-        if tag=="meta" and attrs.get("property")=="og:description" and attrs.get("content"):
-            self.fragments.append(attrs["content"])
+    def handle_starttag(self, tag, attrs):
+        if tag=="script" and dict(attrs).get("id")=="__NEXT_DATA__":
+            self.inside=True
 
-    def handle_endtag(self,tag):
-        if tag=="article" and self.article:
-            self.article-=1
-        if tag=="p":
-            self.p=False
+    def handle_endtag(self, tag):
+        if tag=="script":
+            self.inside=False
 
-    def handle_data(self,data):
-        if self.p:
+    def handle_data(self, data):
+        if self.inside:
             self.fragments.append(data)
 
 
-def enrich(row,get=fetch):
-    if "/transfers" in row["source"] and "premierleague.com" in row["source"]:
-        return row
-    try:
-        article=Description()
-        article.feed(get(row["source"]).text)
-    except (ValueError,requests.RequestException):
-        return row
-    # Use only text explicitly naming this player near the deal terms.
-    # Never fill fees with market value, rumours, clauses or salary figures.
-    if "loan" in row["kind"].lower():
-        scopes=("loan","temporary")
-    else:
-        scopes=("signed","signing","signs","transfer","joins","contract","deal")
-    name=key(row["name"])
-    for chunk in article.fragments:
-        for sentence in re.split(r"(?<=[.!?])\s+",SPACES.sub(" ",chunk)):
-            low=key(sentence)
-            if name not in low or not any(s in low for s in scopes) or any(
-                    v in low for v in ("reported","reportedly","market value","could sign","rumoured")):
-                continue
-            if row["kind"]!="Loan" and "free transfer" in low:
-                row.update(kind="Free transfer",fee="Free transfer")
-            elif row["kind"]=="Confirmed transfer" and "permanent" in low:
-                row["kind"]="Permanent"
-            fee=FEE.search(sentence)
-            term=TERM.search(sentence)
-            if fee and row["fee"]=="Not disclosed":
-                row["fee"]=("Initial " if "initial" in fee[0].lower() else "")+fee[1].strip()
-            if term and row["term"]=="Not disclosed":
-                row["term"]=term[1].strip()
-    return row
+def fotmob_payload(text):
+    parser=NextData()
+    parser.feed(text)
+    payload=json.loads("".join(parser.fragments))["props"]["pageProps"]
+    if payload.get("details",{}).get("id")!=47:
+        raise ValueError("FotMob result is not the English Premier League")
+    return payload
 
 
-def records(root, default, since, now, get=fetch):
-    if not isinstance(root.get("items"),list):
-        raise ValueError("Unexpected Premier League transfer data")
-    playlists=[i["response"] for i in root["items"] if i.get("response",{}).get("type")=="playlist"]
-    if len(playlists)!=20 or len({p.get("id") for p in playlists})!=20:
-        # Never silently conclude that there were no deals from a partial list.
-        raise ValueError("Official transfer source does not yet cover all 20 clubs")
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        sides=list(pool.map(lambda p: playlist(p["id"],get),playlists))
-    names=[d["title"].split(" - ")[-1].strip() for d in sides]
-    if set(map(club,names))!=EXPECTED_CLUBS:
-        raise ValueError("Premier League club identity could not be verified")
+def _fot_date(value):
+    if not isinstance(value,str):
+        raise ValueError("No dated FotMob transaction")
+    stamp=datetime.fromisoformat(value.replace("Z","+00:00"))
+    if stamp.tzinfo is None:
+        raise ValueError("No timezone on FotMob transaction")
+    return stamp
+
+
+def fotmob_rows(payload, since, now):
+    """Consume FotMob's public Confirmed league dataset, not rumours or market values."""
+    details=payload.get("details",{})
+    tables=payload.get("table") or []
+    transfer=payload.get("transfers") or {}
+    if details.get("id")!=47 or transfer.get("type")!="league" or not isinstance(transfer.get("data"),list):
+        raise ValueError("FotMob does not expose the Confirmed Premier League transfer list")
+    league=next((t["data"] for t in tables if t.get("data",{}).get("leagueId")==47),{})
+    clubs={int(r["id"]) for r in league.get("table",{}).get("all",[])}
+    if len(clubs)!=20:
+        raise ValueError("FotMob Premier League season membership is incomplete")
+    season=details.get("selectedSeason")
+    if not isinstance(season,str) or not re.fullmatch(r"20\d\d/20\d\d",season):
+        raise ValueError("Missing FotMob transfer season")
     selected={}
-    for team,official in zip(sides,names):
-        for item in team["items"]:
-            row=item.get("response") or {}
-            tag=next((t["label"] for t in row.get("tags",[]) if t.get("label") in TAGS),"")
-            if not tag or type(row.get("publishFrom")) is not int:
-                continue
-            at=datetime.fromtimestamp(row["publishFrom"]/1000,tz=UK)
-            if not since<=at<=now:
-                continue
-            name=SPACES.sub(" ",row.get("title") or "").strip()
-            other=SPACES.sub(" ",row.get("description") or "").strip().lstrip("-–— ").strip()
-            if (not name or not other or len(other)>75 or len(name)>65
-                    or re.search(r"[<>]",other+name) or len(key(other))<2):
-                # Don't guess the counterparty or use a release without a destination.
-                continue
-            loan=tag.startswith("loan")
-            entering=tag.endswith("-in")
-            src,dst=(other,official) if entering else (official,other)
-            ident=sha256(f"{key(name)}|{club(src)}|{club(dst)}|{loan}".encode()).hexdigest()[:24]
-            value={"name":name,"from":src,"to":dst,"kind":"Loan" if loan else "Confirmed transfer",
-                   "fee":"Not disclosed","term":"Not disclosed","source":source_link(row,default),
-                   "published":at.isoformat()}
-            old=selected.get(ident)
-            if old is None or (old["source"]==default and value["source"]!=default):
-                selected[ident]=value
+    for r in transfer["data"]:
+        if (not isinstance(r,dict) or r.get("contractExtension") is True
+                or r.get("isRumour") is True or r.get("isRumor") is True
+                or r.get("isConfirmed") is False
+                or str(r.get("status","")).lower() in {"rumour","rumor","pending","unconfirmed"}):
+            continue
+        typ=(r.get("transferType") or {}).get("localizationKey")
+        if typ not in ("on_loan","contract"):
+            continue
+        frm,to=r.get("fromClubId"),r.get("toClubId")
+        pid=r.get("playerId")
+        if (any(type(n) is not int or n<=0 for n in (frm,to,pid)) or frm==to
+                or not ({frm,to}&clubs)):
+            continue
+        try:
+            announced=_fot_date(r.get("transferDate"))
+        except (ValueError,TypeError):
+            continue
+        if not since<=announced<=now:
+            continue
+        name,src,dst=(SPACES.sub(" ",r.get(k) or "").strip()
+                      for k in ("name","fromClubFullName","toClubFullName"))
+        if (not (name and src and dst) or len(name)>65 or max(len(src),len(dst))>75
+                or re.search(r"[<>]",name+src+dst)):
+            continue
+        loan=typ=="on_loan"
+        fee_data=r.get("fee") or {}
+        fee_kind=fee_data.get("localizedFeeText")
+        fee_amount=fee_data.get("value")
+        free=not loan and fee_kind=="transfer_type_free_transfer"
+        fee="Not disclosed"
+        if free:
+            fee="Free transfer"
+        elif (fee_kind=="transfer_fee" and type(fee_amount) is int and fee_amount>0
+              and r.get("amountEuroEstimated") is None and fee_data.get("isEstimate") is not True):
+            fee="€"+f"{fee_amount:,}"
+        try:
+            end=_fot_date(r.get("toDate"))
+            if end<=announced or end-announced>timedelta(days=365*12):
+                raise ValueError("Unexpected FotMob term")
+            term=f"Through {end:%b %Y}"
+        except (ValueError,TypeError):
+            term="Not disclosed"
+        # Effective date + route keeps the transaction stable across season
+        # page rollover, while allowing a later distinct deal on the same route.
+        try:
+            effective=_fot_date(r.get("fromDate")).date()
+        except (ValueError,TypeError):
+            effective=announced.astimezone(UK).date()
+        ident=sha256(f"fm47|{effective}|{pid}|{frm}|{to}|{loan}".encode()).hexdigest()[:24]
+        value={"name":name,"from":src,"to":dst,
+               "kind":"Loan" if loan else "Free transfer" if free else "Permanent",
+               "fee":fee,"term":term,"source":FOTMOB,"provider":"FotMob",
+               "position":(r.get("position") or {}).get("label"),
+               "published":announced.isoformat()}
+        selected.setdefault(ident,value)
     return selected
 
 
+def get_fotmob(get=fetch):
+    return fotmob_payload(get(FOTMOB).text),FOTMOB
+
+
+def fotmob_load(root, page, since, now):
+    return fotmob_rows(root,since,now)
+
+
+def polling_interval(now):
+    uk=now.astimezone(UK)
+    # Season months speed up discovery, not a hard permission gate; confirmed
+    # early agreements and late announcements can also be reported all year.
+    busy=uk.month in (1,2,6,7,8,9)
+    if 8<=uk.hour<19:
+        return timedelta(minutes=12 if busy else 55)
+    return timedelta(minutes=55 if busy else 170)
+
 def publishing_hours(now):
     local=now.astimezone(UK)
-    return START<=local<END and 8<=local.hour<19 and allowed(now)
+    return 8<=local.hour<19 and allowed(now)
 
 
 def safe_gap(now,snapshot):
@@ -233,21 +199,19 @@ def caption(rows):
 
 
 def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
-         source=find_winter, load_rows=records):
+         source=get_fotmob, load_rows=fotmob_load):
     """Reserve one ordinary send only after protected lanes have had their turn."""
-    if not START<=now.astimezone(UK)<END:
-        return None
     clock=clock or (lambda: now)
-    journal_path=Path(root)/"state"/"winter_transferdesk_2027.json"
+    journal_path=Path(root)/"state"/"transferdesk_confirmed.json"
     journal=load_journal(journal_path)
     meta=journal.get("_source",{})
-    # British daytime checks follow the shared quarter-hour heartbeat; hourly
-    # monitoring outside the send window keeps late transactions for morning.
-    cadence=timedelta(minutes=12 if 8<=now.astimezone(UK).hour<19 else 55)
+    # Higher window-season polling catches breaking deals; overnight
+    # discovery keeps late transactions ready for the next allowed morning.
+    cadence=polling_interval(now)
     if not meta.get("checked") or now-datetime.fromisoformat(meta["checked"])>=cadence:
         try:
             root_list,page=source()
-            new=load_rows(root_list,page,max(START,now-timedelta(hours=36)),now)
+            new=load_rows(root_list,page,now-MAX_STALE,now)
             for ident,row in new.items():
                 journal.setdefault(ident,{"row":row,"seen":now.isoformat()})
             journal["_source"]={"checked":now.isoformat(),"url":page}
@@ -255,10 +219,10 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
         except (requests.RequestException,TypeError,KeyError,ValueError) as exc:
             journal["_source"]={**meta,"checked":now.isoformat(),"last_error":type(exc).__name__}
             save_journal(journal_path,journal)
-            print("Transfer desk: official winter feed not ready; regular posts unchanged")
+            print("Transfer desk: FotMob Confirmed feed not ready; regular posts unchanged")
     if not safe_gap(clock(),snapshot):
         return None
-    transport=Path(root)/"state"/"winter_transferdesk_receipts.json"
+    transport=Path(root)/"state"/"transferdesk_receipts.json"
     receipts=load_journal(transport)
     # Authoritative per-destination deduplication lives in publish_shared. A
     # previously frozen batch cannot change contents after a partial send.
@@ -291,10 +255,8 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
         "|".join(k for k,v in chosen).encode()).hexdigest()[:24])
     # Freeze the article-derived text and immutable set before sending.
     if not chosen[0][1].get("batch"):
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            details=list(pool.map(enrich,(v["row"] for _,v in chosen)))
-        for (_,v),row in zip(chosen,details):
-            v.update(batch=batch,row=row)
+        for _,v in chosen:
+            v["batch"]=batch
         save_journal(journal_path,journal)
     rows=[v["row"] for _,v in chosen]
     from .winter_transfer_graphic import render
@@ -311,7 +273,7 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
             v["image_sha"]=digest
         save_journal(journal_path,journal)
         post=NewsPost(batch,"Confirmed Transfer Desk",caption(rows),snapshot.gameweek(),
-                      media,"Premier League Transfer Centre",journal.get("_source",{}).get("url",""),
+                      media,"FotMob Confirmed",FOTMOB,
                       telegram_document=True)
         result=publish_shared(post,transport,telegram_factory(),discord_factory(),now_iso=live.isoformat())
     return {"status":"transfer-desk","at":live.isoformat(),"eastern_at":live.astimezone(ZoneInfo("America/New_York")).isoformat(),
@@ -320,20 +282,19 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
 
 
 def archive_preview(path):
-    """Reproduce archived official evidence privately; never calls a transport."""
+    """Read-only render of documented FotMob rows, never calls a transport."""
     from .fpl import collect_snapshot
     from .winter_transfer_graphic import render
-    news=records(playlist(4658365), "https://www.premierleague.com/en/transfers/2026-27/summer",
-                 datetime(2026,8,21,tzinfo=UK),datetime(2026,9,8,tzinfo=UK))
-    choices=[]
-    for name in ("chido obi","carlos baleba","ezri konsa"):
-        choices.append(enrich(next(r for r in news.values() if key(r["name"])==name)))
+    root,_=get_fotmob()
+    # Retrospective QA intentionally bypasses only the production age window.
+    news=fotmob_rows(root,datetime(2026,1,1,tzinfo=UK),datetime.now(UK))
+    rows=sorted(news.values(),key=lambda r:r["published"],reverse=True)
+    picks=[next(r for r in rows if r["kind"]==kind)
+           for kind in ("Loan","Free transfer","Permanent") if any(x["kind"]==kind for x in rows)]
     path=Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)
-    # Never make the archive preview look like current breaking news.
-    render(choices,path,collect_snapshot(),archived=True)
-    path.with_suffix(".json").write_text(json.dumps(choices,indent=2,ensure_ascii=False))
-    print(f"Verified {len(news)} official archived rows; previewed {len(choices)} including one loan")
+    render(picks,path,collect_snapshot(),archived=True)
+    print(f"Read {len(news)} FotMob Confirmed moves, rendered {len(picks)}")
     print(path)
 
 

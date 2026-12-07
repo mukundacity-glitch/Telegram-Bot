@@ -18,56 +18,56 @@ def test_monitor_and_publish_windows_keep_quiet_hour():
     assert desk.publishing_hours(uk(18,59))
     assert not desk.publishing_hours(uk(19))
     assert desk.publishing_hours(uk(8,month=2,day=2))
-    assert not desk.publishing_hours(uk(8,month=2,day=3))
+    assert desk.publishing_hours(uk(8,month=2,day=3))
+    assert desk.publishing_hours(uk(14,month=7,day=15))
+    assert desk.polling_interval(uk(14,month=7,day=15)) == timedelta(minutes=12)
+    assert desk.polling_interval(uk(14,month=3,day=15)) == timedelta(minutes=55)
 
 
-def root_and_get():
-    clubs=["Man Utd","Spurs"]+sorted(desk.EXPECTED_CLUBS-{"man utd","tottenham hotspur"})
-    root={"title":"Winter 2027 Transfer Centre","items":[{"response":{"type":"playlist","id":i}}
-           for i in range(20)]}
-    def get(url, *, params=None):
-        if url in desk.TRACKERS:
-            return SimpleNamespace(text='<section data-playlist-id="12345">')
-        n=int(url.split("/")[-1])
-        if n==12345:
-            return SimpleNamespace(json=lambda: root)
-        rows=[]
-        stamp=int(uk(11).timestamp()*1000)
-        if n in (0,1):
-            rows=[{"response":{"title":"One Player", "description":"- "+ ("Tottenham" if n==0 else "Man United"),
-                   "publishFrom":stamp,"tags":[{"label":"loan-out" if n==0 else "loan-in"}],
-                   "links":[{"promoUrl":"https://www.manutd.com/en/news/loan?utm_campaign=tracking"}]}},
-                  {"response":{"title":"Do Not Post","description":"- Anywhere","publishFrom":stamp,
-                   "tags":[{"label":"player-released"}]}}]
-        return SimpleNamespace(json=lambda:{"title":"Winter 2027 - Transfer Centre - "+clubs[n],
-               "references":[{"type":"SDP_FOOTBALL_TEAM","sid":str(n+1)}],"items":rows})
-    return root,get
+def confirmed_payload():
+    stamp=uk(11).isoformat()
+    one={"name":"Bea Player","transferDate":stamp,
+         "playerId":25,"fromClubId":302,"toClubId":2,"fromClubFullName":"Away Club",
+         "toClubFullName":"Premier Club",
+         "transferType":{"localizationKey":"contract"},
+         "fee":{"localizedFeeText":"transfer_fee","value":5000000},
+         "toDate":"2029-06-30T00:00:00Z"}
+    rows=[
+        one,one,
+        {**one,"playerId":26,"fee":{"localizedFeeText":"transfer_type_free_transfer"}},
+        {**one,"playerId":27,"transferType":{"localizationKey":"on_loan"},
+         "fee":{"localizedFeeText":"on_loan"},"marketValue":4000000},
+        {**one,"playerId":28,"isRumor":True},
+        {**one,"playerId":29,"fromClubId":302,"toClubId":303},
+        {**one,"playerId":30,"contractExtension":True},
+        {**one,"playerId":31,"amountEuroEstimated":4000000},
+    ]
+    return {"details":{"id":47,"selectedSeason":"2026/2027"},
+            "transfers":{"type":"league","data":rows},
+            "table":[{"data":{"leagueId":47,"table":{"all":[{"id":x} for x in range(1,21)]}}}]}
 
 
-def test_official_playlist_and_directional_dedup():
-    root,get=root_and_get()
-    source,url=desk.find_winter(get)
-    assert source is root
-    rows=desk.records(root,url,uk(10),uk(12),get)
-    assert len(rows)==1
-    item=next(iter(rows.values()))
-    assert (item["from"],desk.club(item["to"]),item["kind"])==("Man Utd","tottenham hotspur","Loan")
-    assert item["source"]=="https://www.manutd.com/en/news/loan"
-    with pytest.raises(ValueError,match="20 clubs"):
-        desk.records({"items":root["items"][:-1]},url,uk(10),uk(12),get)
-    root["title"]="Summer 2026 Transfer Centre"
-    with pytest.raises(ValueError,match="not published"):
-        desk.find_winter(get)
+def test_fotmob_confirmed_only_without_other_sources():
+    p=confirmed_payload()
+    out=desk.fotmob_rows(p,uk(10),uk(12))
+    assert [(r["kind"],r["fee"]) for r in out.values()] == [
+        ("Permanent","€5,000,000"),("Free transfer","Free transfer"),
+        ("Loan","Not disclosed"),("Permanent","Not disclosed"),
+    ]
+    assert all(r["term"]=="Through Jun 2029" for r in out.values())
+    assert not desk.fotmob_rows(p,uk(11,1),uk(12))
+    with pytest.raises(ValueError,match="membership"):
+        desk.fotmob_rows({**p,"table":[]},uk(10),uk(12))
 
 
-def test_enrichment_does_not_turn_value_or_rumours_into_fees():
-    row={"name":"One Player","kind":"Confirmed transfer","fee":"Not disclosed","term":"Not disclosed",
-         "source":"https://www.arsenal.com/news/new-signing"}
-    hay='<article><p>One Player reportedly signs for £50m.</p><p>The market value of One Player is £18m.</p><p>One Player signs on a permanent four-year contract for an initial £12 million.</p></article>'
-    good=desk.enrich(row,lambda _:SimpleNamespace(text=hay))
-    assert (good["kind"],good["fee"],good["term"])==("Permanent","Initial £12 million","four-year")
-    bad=desk.source_link({"links":[{"promoUrl":"https://arsenal.com.invalid/move"}]},"official")
-    assert bad=="official"
+def test_parser_only_accepts_fotmob_premier_league_page():
+    import json
+    props={"props":{"pageProps":confirmed_payload()}}
+    html='<script id="__NEXT_DATA__" type="application/json" crossorigin="anonymous">'+json.dumps(props)+'</script>'
+    assert desk.fotmob_payload(html)==confirmed_payload()
+    props["props"]["pageProps"]["details"]["id"]=118
+    with pytest.raises(ValueError,match="Premier League"):
+        desk.fotmob_payload('<script id="__NEXT_DATA__">'+json.dumps(props)+'</script>')
 
 
 def test_staggers_regular_queue_and_never_replays(monkeypatch,tmp_path):
@@ -80,7 +80,6 @@ def test_staggers_regular_queue_and_never_replays(monkeypatch,tmp_path):
         return {"one":row, "two":{**row,"name":"B. Player"}} if now>=first+timedelta(minutes=12) else {"one":row}
     data=SimpleNamespace(gameweek=lambda:20)
     monkeypatch.setattr(desk,"safe_gap",lambda *a:True)
-    monkeypatch.setattr(desk,"enrich",lambda r:r)
     sent=[]
     def render(rows,p,snapshot):
         p.write_bytes(b"mock-png")

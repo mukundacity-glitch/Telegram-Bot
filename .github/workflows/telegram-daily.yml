@@ -94,7 +94,7 @@ jobs:
           retention-days: 5
       - name: Validate all graphics and scheduling
         run: python -m pytest -q
-      - name: Verify the transfer desk on official archived announcements
+      - name: Verify the transfer desk on FotMob Confirmed
         if: github.event_name == 'pull_request' && github.head_ref == 'feature/winter-transfer-desk'
         timeout-minutes: 3
         run: python -m vortex.winter_transfers --archive-preview output/transfer-desk/verified-archive.png
@@ -299,7 +299,6 @@ jobs:
           FPL_FDR_SCHEDULE_URL: ${{ vars.FPL_FDR_SCHEDULE_URL }}
           FPL_TELEGRAM_SPACING: 'true'
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
-          FPL_PL_WINTER_TRACKER_URL: ${{ vars.FPL_PL_WINTER_TRACKER_URL || '' }}
           FPL_MIGRATED_REPORTS_ENABLED: ${{ vars.FPL_MIGRATED_REPORTS_ENABLED || 'true' }}
           SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
