@@ -1,0 +1,1535 @@
+{
+  "at": "2026-12-07T10:33:47.950051+00:00",
+  "defence": {
+    "data_at": "2026-12-07T05:33:44.232700-05:00",
+    "eligible": {
+      "DEFENDERS": 95,
+      "GOALKEEPERS": 21
+    },
+    "incomplete": {
+      "DEFENDERS": 0,
+      "GOALKEEPERS": 0
+    },
+    "metrics": {
+      "DEFENDERS": [
+        [
+          "clearances",
+          "CLEARANCES",
+          4
+        ],
+        [
+          "interceptions",
+          "INTERCEPTS",
+          1
+        ],
+        [
+          "tackles_won",
+          "TACKLES WON",
+          1.5
+        ]
+      ],
+      "GOALKEEPERS": [
+        [
+          "saves",
+          "SAVES",
+          3
+        ],
+        [
+          "saves_inside_box",
+          "BOX SAVES",
+          2
+        ],
+        [
+          "sweeper_actions",
+          "SWEEPS",
+          0.5
+        ]
+      ]
+    },
+    "retrieved_at": "2026-12-07T05:33:45.391353-05:00",
+    "rows": {
+      "DEFENDERS": [
+        {
+          "code": 91,
+          "mask": 7,
+          "minutes": 1170,
+          "name": "Silva",
+          "photo": 483067,
+          "player_id": 566,
+          "rates": [
+            8.0769230769,
+            1.0769230769,
+            1.6153846154
+          ]
+        },
+        {
+          "code": 31,
+          "mask": 7,
+          "minutes": 1170,
+          "name": "Richards",
+          "photo": 427623,
+          "player_id": 202,
+          "rates": [
+            7.5384615385,
+            1.4615384615,
+            2.0769230769
+          ]
+        },
+        {
+          "code": 91,
+          "mask": 7,
+          "minutes": 1170,
+          "name": "Hill",
+          "photo": 463981,
+          "player_id": 60,
+          "rates": [
+            7.3076923077,
+            2.0,
+            2.3846153846
+          ]
+        },
+        {
+          "code": 4,
+          "mask": 7,
+          "minutes": 542,
+          "name": "Burn",
+          "photo": 78916,
+          "player_id": 448,
+          "rates": [
+            6.6420664207,
+            1.3284132841,
+            1.6605166052
+          ]
+        },
+        {
+          "code": 56,
+          "mask": 7,
+          "minutes": 951,
+          "name": "Mukiele",
+          "photo": 200834,
+          "player_id": 533,
+          "rates": [
+            6.6246056782,
+            1.9873817035,
+            3.1230283912
+          ]
+        },
+        {
+          "code": 54,
+          "mask": 7,
+          "minutes": 900,
+          "name": "Affengruber",
+          "photo": 442299,
+          "player_id": 650,
+          "rates": [
+            6.4,
+            1.5,
+            1.6
+          ]
+        },
+        {
+          "code": 8,
+          "mask": 7,
+          "minutes": 634,
+          "name": "Lacroix",
+          "photo": 437499,
+          "player_id": 200,
+          "rates": [
+            6.2460567823,
+            1.4195583596,
+            1.9873817035
+          ]
+        },
+        {
+          "code": 40,
+          "mask": 7,
+          "minutes": 1170,
+          "name": "O'Shea",
+          "photo": 216616,
+          "player_id": 304,
+          "rates": [
+            6.0,
+            1.1538461538,
+            1.6153846154
+          ]
+        },
+        {
+          "code": 17,
+          "mask": 7,
+          "minutes": 1168,
+          "name": "Murillo",
+          "photo": 575476,
+          "player_id": 472,
+          "rates": [
+            5.7020547945,
+            1.5410958904,
+            2.0804794521
+          ]
+        },
+        {
+          "code": 31,
+          "mask": 7,
+          "minutes": 590,
+          "name": "Disasi",
+          "photo": 220362,
+          "player_id": 153,
+          "rates": [
+            5.4915254237,
+            2.8983050847,
+            1.8305084746
+          ]
+        },
+        {
+          "code": 31,
+          "mask": 7,
+          "minutes": 827,
+          "name": "Canvot",
+          "photo": 651426,
+          "player_id": 203,
+          "rates": [
+            4.7883917775,
+            1.4147521161,
+            2.0677146312
+          ]
+        },
+        {
+          "code": 14,
+          "mask": 7,
+          "minutes": 1135,
+          "name": "Jacquet",
+          "photo": 606702,
+          "player_id": 362,
+          "rates": [
+            4.2026431718,
+            1.6651982379,
+            2.2995594714
+          ]
+        },
+        {
+          "code": 88,
+          "mask": 7,
+          "minutes": 1123,
+          "name": "Ajayi",
+          "photo": 146426,
+          "player_id": 279,
+          "rates": [
+            4.1674087266,
+            1.4425645592,
+            2.1638468388
+          ]
+        },
+        {
+          "code": 88,
+          "mask": 5,
+          "minutes": 793,
+          "name": "Mendy",
+          "photo": 606930,
+          "player_id": 586,
+          "rates": [
+            8.3984867591,
+            0.9079445145,
+            1.815889029
+          ]
+        },
+        {
+          "code": 9,
+          "mask": 3,
+          "minutes": 948,
+          "name": "Thomas",
+          "photo": 461102,
+          "player_id": 173,
+          "rates": [
+            8.3544303797,
+            1.5189873418,
+            0.5696202532
+          ]
+        },
+        {
+          "code": 2,
+          "mask": 3,
+          "minutes": 1170,
+          "name": "Muharemović",
+          "photo": 522047,
+          "player_id": 334,
+          "rates": [
+            8.0769230769,
+            1.3846153846,
+            0.8461538462
+          ]
+        },
+        {
+          "code": 9,
+          "mask": 3,
+          "minutes": 1002,
+          "name": "Pinnock",
+          "photo": 231065,
+          "player_id": 91,
+          "rates": [
+            7.6347305389,
+            1.2574850299,
+            0.7185628743
+          ]
+        },
+        {
+          "code": 11,
+          "mask": 3,
+          "minutes": 1071,
+          "name": "Branthwaite",
+          "photo": 480455,
+          "player_id": 230,
+          "rates": [
+            7.3949579832,
+            1.512605042,
+            1.0084033613
+          ]
+        },
+        {
+          "code": 14,
+          "mask": 3,
+          "minutes": 1170,
+          "name": "Virgil",
+          "photo": 97032,
+          "player_id": 356,
+          "rates": [
+            7.1538461538,
+            1.0,
+            0.8461538462
+          ]
+        },
+        {
+          "code": 88,
+          "mask": 3,
+          "minutes": 933,
+          "name": "Egan",
+          "photo": 108416,
+          "player_id": 277,
+          "rates": [
+            6.8488745981,
+            1.1575562701,
+            1.3504823151
+          ]
+        },
+        {
+          "code": 8,
+          "mask": 3,
+          "minutes": 641,
+          "name": "Fofana",
+          "photo": 444463,
+          "player_id": 145,
+          "rates": [
+            6.5990639626,
+            2.9485179407,
+            1.4040561622
+          ]
+        },
+        {
+          "code": 56,
+          "mask": 5,
+          "minutes": 450,
+          "name": "Ballard",
+          "photo": 223827,
+          "player_id": 532,
+          "rates": [
+            6.2,
+            0.8,
+            2.0
+          ]
+        },
+        {
+          "code": 94,
+          "mask": 3,
+          "minutes": 1170,
+          "name": "Ajer",
+          "photo": 191866,
+          "player_id": 87,
+          "rates": [
+            6.0769230769,
+            1.6153846154,
+            1.0769230769
+          ]
+        },
+        {
+          "code": 56,
+          "mask": 5,
+          "minutes": 638,
+          "name": "O'Nien",
+          "photo": 167512,
+          "player_id": 539,
+          "rates": [
+            6.065830721,
+            0.8463949843,
+            1.6927899687
+          ]
+        },
+        {
+          "code": 36,
+          "mask": 3,
+          "minutes": 1112,
+          "name": "Vuskovic",
+          "photo": 610799,
+          "player_id": 504,
+          "rates": [
+            5.6654676259,
+            1.3758992806,
+            0.9712230216
+          ]
+        },
+        {
+          "code": 17,
+          "mask": 3,
+          "minutes": 720,
+          "name": "Milenković",
+          "photo": 227444,
+          "player_id": 471,
+          "rates": [
+            5.625,
+            1.25,
+            1.125
+          ]
+        },
+        {
+          "code": 40,
+          "mask": 3,
+          "minutes": 1170,
+          "name": "Diop",
+          "photo": 219924,
+          "player_id": 259,
+          "rates": [
+            5.2307692308,
+            1.6923076923,
+            0.8461538462
+          ]
+        },
+        {
+          "code": 11,
+          "mask": 3,
+          "minutes": 940,
+          "name": "Tarkowski",
+          "photo": 17761,
+          "player_id": 229,
+          "rates": [
+            4.9787234043,
+            2.3936170213,
+            1.4361702128
+          ]
+        },
+        {
+          "code": 14,
+          "mask": 3,
+          "minutes": 851,
+          "name": "Araujo",
+          "photo": 445087,
+          "player_id": 579,
+          "rates": [
+            4.6533490012,
+            1.2690951821,
+            1.4806110458
+          ]
+        },
+        {
+          "code": 94,
+          "mask": 3,
+          "minutes": 590,
+          "name": "Van den Berg",
+          "photo": 444765,
+          "player_id": 85,
+          "rates": [
+            4.5762711864,
+            1.3728813559,
+            0.7627118644
+          ]
+        },
+        {
+          "code": 1,
+          "mask": 3,
+          "minutes": 1013,
+          "name": "Maguire",
+          "photo": 95658,
+          "player_id": 418,
+          "rates": [
+            4.5310957552,
+            1.6880552813,
+            0.8884501481
+          ]
+        },
+        {
+          "code": 17,
+          "mask": 5,
+          "minutes": 985,
+          "name": "Jair Cunha",
+          "photo": 575458,
+          "player_id": 474,
+          "rates": [
+            4.4771573604,
+            0.6395939086,
+            1.8274111675
+          ]
+        },
+        {
+          "code": 6,
+          "mask": 3,
+          "minutes": 1125,
+          "name": "Van Hecke",
+          "photo": 469142,
+          "player_id": 112,
+          "rates": [
+            4.4,
+            1.28,
+            1.36
+          ]
+        },
+        {
+          "code": 54,
+          "mask": 5,
+          "minutes": 1170,
+          "name": "Bassey",
+          "photo": 232892,
+          "player_id": 257,
+          "rates": [
+            4.3846153846,
+            0.6153846154,
+            1.7692307692
+          ]
+        },
+        {
+          "code": 3,
+          "mask": 5,
+          "minutes": 911,
+          "name": "Konsa",
+          "photo": 199798,
+          "player_id": 31,
+          "rates": [
+            4.3468715697,
+            0.9879253568,
+            1.6794731065
+          ]
+        },
+        {
+          "code": 40,
+          "mask": 5,
+          "minutes": 454,
+          "name": "Greaves",
+          "photo": 449429,
+          "player_id": 306,
+          "rates": [
+            4.1629955947,
+            0.3964757709,
+            1.5859030837
+          ]
+        },
+        {
+          "code": 36,
+          "mask": 3,
+          "minutes": 839,
+          "name": "Dunk",
+          "photo": 83299,
+          "player_id": 116,
+          "rates": [
+            4.0762812872,
+            1.0727056019,
+            0.8581644815
+          ]
+        },
+        {
+          "code": 1,
+          "mask": 6,
+          "minutes": 629,
+          "name": "Yoro",
+          "photo": 550864,
+          "player_id": 420,
+          "rates": [
+            3.8632750397,
+            2.5755166932,
+            3.4340222576
+          ]
+        },
+        {
+          "code": 56,
+          "mask": 6,
+          "minutes": 1063,
+          "name": "Reinildo",
+          "photo": 434399,
+          "player_id": 536,
+          "rates": [
+            3.7253057385,
+            1.3546566322,
+            2.1166509878
+          ]
+        },
+        {
+          "code": 11,
+          "mask": 6,
+          "minutes": 1064,
+          "name": "Mykolenko",
+          "photo": 224967,
+          "player_id": 233,
+          "rates": [
+            3.7218045113,
+            1.2687969925,
+            2.1992481203
+          ]
+        },
+        {
+          "code": 43,
+          "mask": 6,
+          "minutes": 823,
+          "name": "Khusanov",
+          "photo": 578153,
+          "player_id": 393,
+          "rates": [
+            3.7181044957,
+            1.312272175,
+            2.7339003645
+          ]
+        },
+        {
+          "code": 4,
+          "mask": 6,
+          "minutes": 1167,
+          "name": "Hall",
+          "photo": 487838,
+          "player_id": 449,
+          "rates": [
+            3.7017994859,
+            1.6195372751,
+            2.236503856
+          ]
+        },
+        {
+          "code": 9,
+          "mask": 6,
+          "minutes": 1080,
+          "name": "van Ewijk",
+          "photo": 451284,
+          "player_id": 175,
+          "rates": [
+            3.5833333333,
+            1.75,
+            2.25
+          ]
+        },
+        {
+          "code": 91,
+          "mask": 6,
+          "minutes": 1164,
+          "name": "Truffert",
+          "photo": 494521,
+          "player_id": 61,
+          "rates": [
+            3.5567010309,
+            1.0051546392,
+            2.3969072165
+          ]
+        },
+        {
+          "code": 2,
+          "mask": 6,
+          "minutes": 1108,
+          "name": "Justin",
+          "photo": 220627,
+          "player_id": 332,
+          "rates": [
+            3.0054151625,
+            1.2996389892,
+            2.6805054152
+          ]
+        },
+        {
+          "code": 36,
+          "mask": 6,
+          "minutes": 533,
+          "name": "Costinha",
+          "photo": 451490,
+          "player_id": 119,
+          "rates": [
+            2.8705440901,
+            1.6885553471,
+            2.7016885553
+          ]
+        },
+        {
+          "code": 31,
+          "mask": 6,
+          "minutes": 865,
+          "name": "Khalaili",
+          "photo": 570794,
+          "player_id": 588,
+          "rates": [
+            2.8092485549,
+            1.6647398844,
+            3.9537572254
+          ]
+        },
+        {
+          "code": 43,
+          "mask": 6,
+          "minutes": 894,
+          "name": "Gvardiol",
+          "photo": 477424,
+          "player_id": 391,
+          "rates": [
+            2.7181208054,
+            1.711409396,
+            2.3154362416
+          ]
+        },
+        {
+          "code": 1,
+          "mask": 6,
+          "minutes": 560,
+          "name": "Shaw",
+          "photo": 106760,
+          "player_id": 423,
+          "rates": [
+            2.5714285714,
+            1.9285714286,
+            2.0892857143
+          ]
+        },
+        {
+          "code": 31,
+          "mask": 6,
+          "minutes": 1101,
+          "name": "Mitchell",
+          "photo": 244723,
+          "player_id": 204,
+          "rates": [
+            2.5340599455,
+            1.0626702997,
+            2.3705722071
+          ]
+        },
+        {
+          "code": 1,
+          "mask": 6,
+          "minutes": 910,
+          "name": "Dalot",
+          "photo": 216051,
+          "player_id": 417,
+          "rates": [
+            2.4725274725,
+            1.7802197802,
+            2.5714285714
+          ]
+        },
+        {
+          "code": 7,
+          "mask": 6,
+          "minutes": 870,
+          "name": "Maatsen",
+          "photo": 441302,
+          "player_id": 36,
+          "rates": [
+            1.6551724138,
+            1.3448275862,
+            2.6896551724
+          ]
+        },
+        {
+          "code": 2,
+          "mask": 6,
+          "minutes": 803,
+          "name": "Gudmundsson",
+          "photo": 243526,
+          "player_id": 331,
+          "rates": [
+            0.896637609,
+            1.0087173101,
+            2.2415940224
+          ]
+        },
+        {
+          "code": 4,
+          "mask": 1,
+          "minutes": 631,
+          "name": "Botman",
+          "photo": 220237,
+          "player_id": 447,
+          "rates": [
+            8.1299524564,
+            0.9984152139,
+            0.8557844691
+          ]
+        },
+        {
+          "code": 2,
+          "mask": 1,
+          "minutes": 940,
+          "name": "Elvedi",
+          "photo": 173774,
+          "player_id": 598,
+          "rates": [
+            6.8936170213,
+            0.7659574468,
+            0.8617021277
+          ]
+        },
+        {
+          "code": 11,
+          "mask": 1,
+          "minutes": 487,
+          "name": "O'Brien",
+          "photo": 512462,
+          "player_id": 232,
+          "rates": [
+            6.8377823409,
+            0.7392197125,
+            1.2936344969
+          ]
+        },
+        {
+          "code": 4,
+          "mask": 1,
+          "minutes": 986,
+          "name": "Thiaw",
+          "photo": 465642,
+          "player_id": 445,
+          "rates": [
+            6.4807302231,
+            0.8215010142,
+            0.2738336714
+          ]
+        },
+        {
+          "code": 7,
+          "mask": 1,
+          "minutes": 1080,
+          "name": "Lindelöf",
+          "photo": 184667,
+          "player_id": 37,
+          "rates": [
+            5.9166666667,
+            0.6666666667,
+            0.4166666667
+          ]
+        },
+        {
+          "code": 56,
+          "mask": 1,
+          "minutes": 467,
+          "name": "Danso",
+          "photo": 135720,
+          "player_id": 501,
+          "rates": [
+            5.5888650964,
+            0.5781584582,
+            0.3854389722
+          ]
+        },
+        {
+          "code": 3,
+          "mask": 1,
+          "minutes": 1170,
+          "name": "Gabriel",
+          "photo": 226597,
+          "player_id": 4,
+          "rates": [
+            5.3846153846,
+            0.8461538462,
+            1.0769230769
+          ]
+        },
+        {
+          "code": 7,
+          "mask": 1,
+          "minutes": 742,
+          "name": "Pau",
+          "photo": 244954,
+          "player_id": 34,
+          "rates": [
+            4.6091644205,
+            0.8490566038,
+            0.2425876011
+          ]
+        },
+        {
+          "code": 8,
+          "mask": 1,
+          "minutes": 961,
+          "name": "Colwill",
+          "photo": 460028,
+          "player_id": 149,
+          "rates": [
+            4.308012487,
+            0.8428720083,
+            1.1238293444
+          ]
+        },
+        {
+          "code": 36,
+          "mask": 2,
+          "minutes": 897,
+          "name": "Boscagli",
+          "photo": 204120,
+          "player_id": 114,
+          "rates": [
+            3.9130434783,
+            1.5050167224,
+            0.602006689
+          ]
+        },
+        {
+          "code": 4,
+          "mask": 4,
+          "minutes": 766,
+          "name": "Dedić",
+          "photo": 463726,
+          "player_id": 593,
+          "rates": [
+            3.6422976501,
+            0.5874673629,
+            1.7624020888
+          ]
+        },
+        {
+          "code": 54,
+          "mask": 4,
+          "minutes": 931,
+          "name": "Robinson",
+          "photo": 169528,
+          "player_id": 254,
+          "rates": [
+            3.5767991407,
+            0.8700322234,
+            2.7067669173
+          ]
+        },
+        {
+          "code": 43,
+          "mask": 4,
+          "minutes": 694,
+          "name": "Matheus N.",
+          "photo": 465351,
+          "player_id": 389,
+          "rates": [
+            3.5014409222,
+            0.9077809798,
+            2.0749279539
+          ]
+        },
+        {
+          "code": 56,
+          "mask": 4,
+          "minutes": 912,
+          "name": "Hume",
+          "photo": 487676,
+          "player_id": 534,
+          "rates": [
+            3.4539473684,
+            0.7894736842,
+            2.6644736842
+          ]
+        },
+        {
+          "code": 8,
+          "mask": 4,
+          "minutes": 767,
+          "name": "Acheampong",
+          "photo": 577016,
+          "player_id": 151,
+          "rates": [
+            3.4028683181,
+            0.8213820078,
+            3.0508474576
+          ]
+        },
+        {
+          "code": 14,
+          "mask": 4,
+          "minutes": 1032,
+          "name": "Kerkez",
+          "photo": 544877,
+          "player_id": 358,
+          "rates": [
+            3.226744186,
+            0.8720930233,
+            2.0930232558
+          ]
+        },
+        {
+          "code": 40,
+          "mask": 4,
+          "minutes": 812,
+          "name": "Ouattara",
+          "photo": 572584,
+          "player_id": 592,
+          "rates": [
+            3.2142857143,
+            0.9975369458,
+            2.10591133
+          ]
+        },
+        {
+          "code": 54,
+          "mask": 4,
+          "minutes": 769,
+          "name": "Castagne",
+          "photo": 166477,
+          "player_id": 258,
+          "rates": [
+            3.0429128739,
+            0.9362808843,
+            1.6384915475
+          ]
+        },
+        {
+          "code": 17,
+          "mask": 4,
+          "minutes": 901,
+          "name": "Muñoz",
+          "photo": 247348,
+          "player_id": 201,
+          "rates": [
+            2.7968923418,
+            0.6992230855,
+            3.1964483907
+          ]
+        },
+        {
+          "code": 17,
+          "mask": 4,
+          "minutes": 1146,
+          "name": "N.Williams",
+          "photo": 215136,
+          "player_id": 469,
+          "rates": [
+            2.7486910995,
+            0.7853403141,
+            1.9633507853
+          ]
+        },
+        {
+          "code": 3,
+          "mask": 4,
+          "minutes": 595,
+          "name": "White",
+          "photo": 198869,
+          "player_id": 10,
+          "rates": [
+            2.7226890756,
+            0.6050420168,
+            1.6638655462
+          ]
+        },
+        {
+          "code": 7,
+          "mask": 4,
+          "minutes": 770,
+          "name": "Cash",
+          "photo": 199796,
+          "player_id": 32,
+          "rates": [
+            2.4545454545,
+            0.4675324675,
+            3.5064935065
+          ]
+        },
+        {
+          "code": 94,
+          "mask": 2,
+          "minutes": 1015,
+          "name": "Kayode",
+          "photo": 607464,
+          "player_id": 88,
+          "rates": [
+            2.3054187192,
+            1.5073891626,
+            0.9753694581
+          ]
+        },
+        {
+          "code": 9,
+          "mask": 2,
+          "minutes": 985,
+          "name": "Dasilva",
+          "photo": 173878,
+          "player_id": 176,
+          "rates": [
+            2.0101522843,
+            1.0964467005,
+            1.3705583756
+          ]
+        },
+        {
+          "code": 43,
+          "mask": 4,
+          "minutes": 472,
+          "name": "O'Reilly",
+          "photo": 472769,
+          "player_id": 387,
+          "rates": [
+            1.7161016949,
+            0.3813559322,
+            2.0974576271
+          ]
+        },
+        {
+          "code": 6,
+          "mask": 4,
+          "minutes": 469,
+          "name": "Pedro Porro",
+          "photo": 441164,
+          "player_id": 499,
+          "rates": [
+            0.9594882729,
+            0.5756929638,
+            1.5351812367
+          ]
+        },
+        {
+          "code": 36,
+          "mask": 4,
+          "minutes": 1077,
+          "name": "De Cuyper",
+          "photo": 465730,
+          "player_id": 115,
+          "rates": [
+            0.9192200557,
+            0.7520891365,
+            1.7548746518
+          ]
+        }
+      ],
+      "GOALKEEPERS": [
+        {
+          "code": 31,
+          "mask": 7,
+          "minutes": 720,
+          "name": "Henderson",
+          "photo": 172649,
+          "player_id": 198,
+          "rates": [
+            4.75,
+            3.5,
+            0.75
+          ]
+        },
+        {
+          "code": 88,
+          "mask": 7,
+          "minutes": 1170,
+          "name": "Tzolakis",
+          "photo": 473284,
+          "player_id": 572,
+          "rates": [
+            4.0769230769,
+            2.8461538462,
+            1.0769230769
+          ]
+        },
+        {
+          "code": 8,
+          "mask": 7,
+          "minutes": 795,
+          "name": "Martinez",
+          "photo": 98980,
+          "player_id": 28,
+          "rates": [
+            3.8490566038,
+            2.6037735849,
+            0.679245283
+          ]
+        },
+        {
+          "code": 4,
+          "mask": 7,
+          "minutes": 1170,
+          "name": "Horníček",
+          "photo": 470551,
+          "player_id": 567,
+          "rates": [
+            3.6923076923,
+            2.5384615385,
+            1.2307692308
+          ]
+        },
+        {
+          "code": 7,
+          "mask": 7,
+          "minutes": 1080,
+          "name": "Suzuki",
+          "photo": 433969,
+          "player_id": 597,
+          "rates": [
+            3.3333333333,
+            2.0833333333,
+            1.0
+          ]
+        },
+        {
+          "code": 1,
+          "mask": 7,
+          "minutes": 1170,
+          "name": "Lammens",
+          "photo": 465247,
+          "player_id": 412,
+          "rates": [
+            3.2307692308,
+            2.2307692308,
+            0.7692307692
+          ]
+        },
+        {
+          "code": 40,
+          "mask": 3,
+          "minutes": 810,
+          "name": "Walton",
+          "photo": 108813,
+          "player_id": 300,
+          "rates": [
+            3.8888888889,
+            2.5555555556,
+            0.3333333333
+          ]
+        },
+        {
+          "code": 2,
+          "mask": 5,
+          "minutes": 1170,
+          "name": "Trafford",
+          "photo": 432720,
+          "player_id": 385,
+          "rates": [
+            3.3076923077,
+            1.8461538462,
+            1.6923076923
+          ]
+        },
+        {
+          "code": 94,
+          "mask": 5,
+          "minutes": 1170,
+          "name": "Kelleher",
+          "photo": 200720,
+          "player_id": 82,
+          "rates": [
+            3.2307692308,
+            1.8461538462,
+            0.5384615385
+          ]
+        },
+        {
+          "code": 36,
+          "mask": 6,
+          "minutes": 1170,
+          "name": "Verbruggen",
+          "photo": 489639,
+          "player_id": 109,
+          "rates": [
+            2.6923076923,
+            2.2307692308,
+            0.9230769231
+          ]
+        },
+        {
+          "code": 11,
+          "mask": 4,
+          "minutes": 1170,
+          "name": "Pickford",
+          "photo": 111234,
+          "player_id": 226,
+          "rates": [
+            2.6153846154,
+            1.4615384615,
+            1.2307692308
+          ]
+        },
+        {
+          "code": 54,
+          "mask": 4,
+          "minutes": 1170,
+          "name": "Leno",
+          "photo": 80201,
+          "player_id": 250,
+          "rates": [
+            2.5384615385,
+            1.7692307692,
+            0.6923076923
+          ]
+        },
+        {
+          "code": 14,
+          "mask": 4,
+          "minutes": 1170,
+          "name": "A.Becker",
+          "photo": 116535,
+          "player_id": 350,
+          "rates": [
+            2.5384615385,
+            1.3846153846,
+            0.6153846154
+          ]
+        },
+        {
+          "code": 17,
+          "mask": 4,
+          "minutes": 1170,
+          "name": "Sels",
+          "photo": 85633,
+          "player_id": 467,
+          "rates": [
+            2.3076923077,
+            1.4615384615,
+            0.6923076923
+          ]
+        },
+        {
+          "code": 9,
+          "mask": 4,
+          "minutes": 1170,
+          "name": "Rushworth",
+          "photo": 472739,
+          "player_id": 110,
+          "rates": [
+            2.3076923077,
+            1.3846153846,
+            0.5384615385
+          ]
+        },
+        {
+          "code": 6,
+          "mask": 4,
+          "minutes": 1170,
+          "name": "Kinsky",
+          "photo": 485055,
+          "player_id": 496,
+          "rates": [
+            2.2307692308,
+            1.7692307692,
+            0.6923076923
+          ]
+        },
+        {
+          "code": 3,
+          "mask": 4,
+          "minutes": 1150,
+          "name": "Raya",
+          "photo": 154561,
+          "player_id": 1,
+          "rates": [
+            2.1130434783,
+            1.3304347826,
+            1.0173913043
+          ]
+        }
+      ]
+    },
+    "season": "2026-27",
+    "sources": [
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/playermatchstats.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/playermatchstats.csv"
+    ],
+    "through": 13
+  },
+  "preliminary_picks": [
+    366,
+    426,
+    183,
+    453,
+    529
+  ],
+  "scope": {
+    "date": "2026-12-07",
+    "gw": 15,
+    "identity": "7ca2763665a2c4cf9386fec8f999e3b794d6e697e2a3e2572c49a36079740af2",
+    "season": "2026-27",
+    "through": 13
+  },
+  "zones": {
+    "method": "FPL Core shot start_y, not FotMob attack-channel percentages",
+    "rows": [
+      {
+        "centre": 87.5,
+        "code": 54,
+        "left": 6.25,
+        "name": "Fulham",
+        "right": 6.25,
+        "shots": 48
+      },
+      {
+        "centre": 87.17948717948718,
+        "code": 2,
+        "left": 5.128205128205129,
+        "name": "Leeds",
+        "right": 7.6923076923076925,
+        "shots": 78
+      },
+      {
+        "centre": 86.58536585365853,
+        "code": 7,
+        "left": 8.536585365853659,
+        "name": "Aston Villa",
+        "right": 4.878048780487805,
+        "shots": 82
+      },
+      {
+        "centre": 85.84070796460178,
+        "code": 14,
+        "left": 7.964601769911504,
+        "name": "Liverpool",
+        "right": 6.1946902654867255,
+        "shots": 113
+      },
+      {
+        "centre": 85.29411764705883,
+        "code": 9,
+        "left": 5.882352941176471,
+        "name": "Coventry City",
+        "right": 8.823529411764707,
+        "shots": 68
+      },
+      {
+        "centre": 84.90566037735849,
+        "code": 31,
+        "left": 7.547169811320755,
+        "name": "Crystal Palace",
+        "right": 7.547169811320755,
+        "shots": 53
+      },
+      {
+        "centre": 84.28571428571429,
+        "code": 91,
+        "left": 2.857142857142857,
+        "name": "Bournemouth",
+        "right": 12.857142857142858,
+        "shots": 70
+      },
+      {
+        "centre": 82.14285714285714,
+        "code": 4,
+        "left": 8.928571428571429,
+        "name": "Newcastle",
+        "right": 8.928571428571429,
+        "shots": 56
+      },
+      {
+        "centre": 81.70731707317073,
+        "code": 36,
+        "left": 2.4390243902439024,
+        "name": "Brighton",
+        "right": 15.853658536585366,
+        "shots": 82
+      },
+      {
+        "centre": 81.53846153846153,
+        "code": 11,
+        "left": 15.384615384615385,
+        "name": "Everton",
+        "right": 3.076923076923077,
+        "shots": 65
+      },
+      {
+        "centre": 81.48148148148148,
+        "code": 6,
+        "left": 9.876543209876543,
+        "name": "Spurs",
+        "right": 8.641975308641975,
+        "shots": 81
+      },
+      {
+        "centre": 81.35593220338983,
+        "code": 94,
+        "left": 13.559322033898304,
+        "name": "Brentford",
+        "right": 5.084745762711864,
+        "shots": 59
+      },
+      {
+        "centre": 80.95238095238095,
+        "code": 40,
+        "left": 6.349206349206349,
+        "name": "Ipswich Town",
+        "right": 12.698412698412698,
+        "shots": 63
+      },
+      {
+        "centre": 76.11940298507463,
+        "code": 17,
+        "left": 10.447761194029852,
+        "name": "Nott'm Forest",
+        "right": 13.432835820895523,
+        "shots": 67
+      },
+      {
+        "centre": 74.54545454545455,
+        "code": 88,
+        "left": 16.363636363636363,
+        "name": "Hull City",
+        "right": 9.090909090909092,
+        "shots": 55
+      },
+      {
+        "centre": 74.4186046511628,
+        "code": 1,
+        "left": 9.30232558139535,
+        "name": "Man Utd",
+        "right": 16.27906976744186,
+        "shots": 86
+      },
+      {
+        "centre": 72.97297297297297,
+        "code": 8,
+        "left": 9.45945945945946,
+        "name": "Chelsea",
+        "right": 17.56756756756757,
+        "shots": 74
+      },
+      {
+        "centre": 72.0,
+        "code": 56,
+        "left": 16.0,
+        "name": "Sunderland",
+        "right": 12.0,
+        "shots": 50
+      },
+      {
+        "centre": 70.83333333333333,
+        "code": 43,
+        "left": 16.666666666666668,
+        "name": "Man City",
+        "right": 12.5,
+        "shots": 72
+      },
+      {
+        "centre": 64.86486486486487,
+        "code": 3,
+        "left": 14.864864864864865,
+        "name": "Arsenal",
+        "right": 20.27027027027027,
+        "shots": 74
+      }
+    ],
+    "sources": [
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/matches.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/shots.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/matches.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/shots.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/matches.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/shots.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/matches.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/shots.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/matches.csv",
+      "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/shots.csv"
+    ],
+    "through": 13,
+    "weeks": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  }
+}
