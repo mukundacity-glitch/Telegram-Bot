@@ -1,6 +1,6 @@
 {
   "branding": "Original source workflow fallback crops of its approved checksum-pinned 3840\u00d72160 master. No title cards, screenshots, saved notebook outputs or cached squads are reused.",
-  "bundle_sha256": "80451fe356638b24bc5724af1652d797f8d0c2d7d1f69287cdc8704a3ade9863",
+  "bundle_sha256": "36fd5d010372c3791777f45f8f6ef85acce78709141f5f699e3acbd5591ec5ce",
   "commit": "064c27981320b3cc86d8436c0cecea6f5e2d56b5",
   "files": {
     "01.py": "44bdcf8fa769104724fa749810814272a5025ca5e54b13c2757776d8fbabc494",
@@ -13,12 +13,10 @@
     "09.py": "6e06aa2e476fa5782895d5200eed6cb358e9639c6c627b75df41896fa22ee22b",
     "10.py": "4da6af1c719848773e28551d2907fec8ee9f9cf7cb81fef1effb4d0cafbedfbb",
     "11.py": "7b2b5f37a1fc4855c267c2e4982dfc8d8e7effae0159777c52590be9e48462f8",
-    "12.py": "1ec920ad761a273e83b826a5e26a1f677074cfb19b6edd2066e879dbd115e875",
-    "13.py": "1021701d817bb22814eb627ab81825f7836f0d3ddcf42743f086103e537eef84",
     "14.py": "c2dd39b7511e3f5902c10873baddf679b3cf8bb50314ac5c90a3502fedbeb5cf",
     "15.py": "85a2eba8b412b458e64162b61e56894794c48426ee6577039260e166fa609553",
-    "16.py": "9dc05b1b28de184a7992aba8e6b85468b4bfaa09df4ec1dd2b43fb08c24cbae4",
-    "17.py": "583c6d7202847e112cdfccd9c725e56564adfc89b3d0c871f5a2292c8deb97ed",
+    "16.py": "c7f2c3e72cbb63571a44a17e98c7a04007b04d6c2a0c8e090ca27f83067ba6f0",
+    "17.py": "8a0bf0c32019ac66c421e763b9565b72e3833adcd6b33e3aeae0e4deef06c257",
     "forecast.py": "570481e1ec07d5c7c346b905fd58dac9d8f634db319c4bd000ef8a1fded11eef",
     "forecast_compat.py": "841ba6cf80145fcfcaa2931256e3de6fc704fba44b2b456eac1935e505e8c9b3"
   },

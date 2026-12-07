@@ -64,14 +64,30 @@ def test_valid_original_pitch_is_stamped_in_metadata_only_and_delivered_once(tmp
     assert row["delivered"] and row["discord_delivered"]
 
 
-def test_runtime_install_only_near_due_and_not_for_a_frozen_retry(tmp_path):
-    from vortex.chip_pitch_delivery import needs_runtime
+def test_dst_and_price_warning_choose_the_correct_early_build(tmp_path):
+    from vortex.chip_pitch_delivery import prep_key, prepared_for
     from vortex.syndication import save_journal
     monday = datetime(2026, 12, 7, 18, tzinfo=TIMEZONE)
-    journal = tmp_path/"deliveries.json"
-    assert not needs_runtime(monday-timedelta(hours=2), journal)
-    assert not needs_runtime(monday+timedelta(days=1), journal)
-    assert needs_runtime(monday-timedelta(minutes=30), journal)
-    save_journal(journal.with_name("chip_pitch_prepared.json"), {"2026-12-07:wildcard-pitch": {}})
-    assert not needs_runtime(monday, journal)
-    assert needs_runtime(monday.replace(hour=21), journal)
+    assert prep_key(monday-timedelta(minutes=55)) == "wildcard-pitch"
+    assert not prep_key(monday-timedelta(minutes=55), price_enabled=True)
+    assert prep_key(monday-timedelta(minutes=10), price_enabled=True) == "wildcard-pitch"
+    assert prep_key(monday.replace(hour=20, minute=5)) == "free-hit-pitch"
+    assert not prep_key(monday+timedelta(days=1))
+    assert not prepared_for("wildcard-pitch", monday, tmp_path)
+    save_journal(tmp_path/"chip_pitch_prepared.json", {"2026-12-07:wildcard-pitch": {"gw": 15}})
+    assert prepared_for("wildcard-pitch", monday, tmp_path)
+
+
+def test_warmed_pitch_validates_real_official_facts_before_send():
+    from vortex.chip_pitch_delivery import _verify_current_facts
+    now = datetime(2026, 12, 7, 18, tzinfo=TIMEZONE)
+    later = now+timedelta(days=5)
+    roster = [dict(id=p, code=p+100, team=(p%7)+1, now_cost=50, element_type=2,
+                   status="a", chance_of_playing_next_round=None) for p in range(1,16)]
+    report = {"gw": 15, "checked_deadline": later.isoformat(),
+              "player_facts": {str(p["id"]):dict(p) for p in roster}}
+    snapshot = SimpleNamespace(events=[{"id": 15, "deadline_time": later.isoformat()}],players=roster)
+    _verify_current_facts(report,snapshot,now)
+    roster[0]["status"]="i"
+    with pytest.raises(ValueError,match="player facts changed"):
+        _verify_current_facts(report,snapshot,now)

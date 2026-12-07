@@ -190,7 +190,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
                            discord=DiscordWebhookClient() if dual_publish else None,
-                           expected_gameweek=official.gameweek(), preview=preview_only, audit=audit)
+                           expected_gameweek=official.gameweek(), preview=preview_only, audit=audit, snapshot=official)
         if publication_slot in NOTEBOOK_SLOTS:
             from .notebook_delivery import publish
             return publish(publication_slot, now, journal=delivery_state_path,

@@ -1,5 +1,7 @@
 """Publish the original WC-FH pitch graphics with immutable Telegram/Discord receipts."""
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,6 +13,9 @@ from .chip_pitch_slots import CHIP_SLOTS
 from .publishing_window import assert_allowed
 from .schedule import TIMEZONE, weekly_board_due
 from .syndication import NewsPost, load_journal, publish_shared, save_journal
+
+ROOT = Path(__file__).resolve().parents[1]
+MAX_PREPARED_AGE = timedelta(hours=1)
 
 NATIVE_SIZE = (3840, 2160)
 # Limit the same image to Discord's ordinary upload size on both destinations.
@@ -34,12 +39,12 @@ def _number_png(original, target, label):
 
 
 def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
-            preview=False, audit=None, generator=None):
+            preview=False, audit=None, generator=None, prepare_only=False, clock=None, snapshot=None):
     slug, title, _, _ = CHIP_SLOTS[slot]
     label = graphic_label(slot)
     when = now.astimezone(TIMEZONE).date()
     identity = f"{when}:{slot}"
-    if not preview:
+    if not preview and not prepare_only:
         assert_allowed(now)
         if not weekly_board_due(slot, now):
             raise ValueError("Chip pitch is not due on this Eastern day and time")
@@ -58,9 +63,14 @@ def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
             raise ValueError("Missing or changed original WC-FH pitch; reconcile before retry")
         if record["gw"] != expected_gameweek:
             raise ValueError("Prepared pitch is for a different official gameweek")
+        at = datetime.fromisoformat(record["prepared_at"]).astimezone(timezone.utc)
+        if not timedelta(0) <= now.astimezone(timezone.utc) - at <= MAX_PREPARED_AGE:
+            raise ValueError("Prepared pitch aged past its one-hour freshness limit")
     else:
         if any(prior.get(k) for k in ("delivered", "discord_delivered", "telegram_send_pending", "discord_send_pending")):
             raise ValueError("Refusing to replace a chip pitch with an existing platform receipt")
+        if not (preview or prepare_only or generator):
+            raise ValueError("The isolated fresh WC-FH pitch build has not completed")
         if generator is None:
             from .chip_pitch import render_pitch
             generator = render_pitch
@@ -80,13 +90,19 @@ def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
                    "Check late team news and your own budget before playing the chip.\n\n"
                    "#FPL #FantasyPremierLeague #" + ("Wildcard" if slug == "wildcard" else "FreeHit"))
         record = {"sha256": _digest(out), "gw": expected_gameweek, "caption": caption,
-                  "number": label, "image": out.name}
+                  "number": label, "image": out.name,
+                  "prepared_at": (clock() if clock else now).isoformat(),
+                  "checked_deadline": meta.get("deadline"), "player_facts": meta.get("player_facts")}
         if not preview:
             prepared[identity] = record
             save_journal(manifest, prepared)
     if preview:
         print(f"Preview only: {out}")
         return 0
+    if prepare_only:
+        return 0
+    if snapshot is not None:
+        _verify_current_facts(record, snapshot, now)
     if audit is not None:
         audit["generated"] = True
     receipts = publish_shared(NewsPost(identity, title, record["caption"], record["gw"], out,
@@ -97,30 +113,61 @@ def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
     return 0
 
 
-def needs_runtime(now, journal, *, lookahead_minutes=65):
-    from datetime import timedelta
+def _verify_current_facts(record, snapshot, now):
+    facts = record.get("player_facts")
+    deadline = record.get("checked_deadline")
+    if not isinstance(facts, dict) or len(facts) != 15 or not isinstance(deadline, str):
+        raise ValueError("Missing verified WC-FH draft input facts")
+    event = next((e for e in snapshot.events if e.get("id") == record["gw"]), {})
+    actual = datetime.fromisoformat(event.get("deadline_time", "").replace("Z", "+00:00"))
+    if actual <= now or actual != datetime.fromisoformat(deadline.replace("Z", "+00:00")):
+        raise ValueError("Official WC-FH draft deadline changed after preparation")
+    fields = ("code", "team", "now_cost", "element_type", "status", "chance_of_playing_next_round")
+    current = {str(p["id"]): p for p in snapshot.players if str(p["id"]) in facts}
+    if current.keys() != facts.keys() or any(
+            current[key].get(f) != original.get(f) for key, original in facts.items() for f in fields):
+        raise ValueError("Official WC-FH player facts changed after preparation")
+
+
+def prep_key(now, *, price_enabled=False):
+    """Choose only the right Eastern occurrence despite paired UTC triggers."""
     local = now.astimezone(TIMEZONE)
-    due = []
-    for key, (_, _, day, hour) in CHIP_SLOTS.items():
+    london = ZoneInfo("Europe/London")
+    cutoff = datetime.combine(local.date() + timedelta(days=1), datetime.min.time(), london)
+    warning = cutoff.astimezone(TIMEZONE) - timedelta(hours=1)
+    for key, (_, _, weekday, hour) in CHIP_SLOTS.items():
         target = local.replace(hour=hour, minute=0, second=0, microsecond=0)
-        if day == local.weekday() and target - local <= timedelta(minutes=lookahead_minutes):
-            due.append(f"{local.date()}:{key}")
-    if not due:
-        return False
-    journal = Path(journal)
-    prepared = load_journal(journal.with_name("chip_pitch_prepared.json"))
-    delivery = load_journal(journal)
-    return any(key not in prepared and not (delivery.get(key, {}).get("delivered")
-                                            or delivery.get(key, {}).get("telegram_send_pending")
-                                            or delivery.get(key, {}).get("discord_send_pending"))
-               for key in due)
+        if price_enabled and abs(target-warning) < timedelta(minutes=45):
+            target = max(target, warning+timedelta(minutes=45))
+        if weekday == local.weekday() and timedelta(minutes=25) <= target-local <= timedelta(minutes=58):
+            return key
+    return None
+
+
+def prepared_for(key, now, state_dir):
+    row = load_journal(Path(state_dir) / "chip_pitch_prepared.json").get(
+        f"{now.astimezone(TIMEZONE).date()}:{key}", {})
+    return bool(row)
 
 
 if __name__ == "__main__":
     import argparse
-    from datetime import datetime, timezone
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--needs-runtime", action="store_true", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--prep-key", action="store_true")
+    mode.add_argument("--prepare", choices=CHIP_SLOTS)
     options = parser.parse_args()
-    raise SystemExit(0 if needs_runtime(datetime.now(timezone.utc),
-                                      Path(__file__).resolve().parents[1] / "state" / "deliveries.json") else 1)
+    now = datetime.now(timezone.utc)
+    key = prep_key(now, price_enabled=(ROOT / "vortex/daily_price_publisher.py").is_file())
+    if options.prep_key:
+        if key:
+            print(key)
+        raise SystemExit(0)
+    if options.prepare != key:
+        raise SystemExit("Not a current WC-FH preparation window")
+    from .fpl import collect_snapshot
+    snap = collect_snapshot()
+    raise SystemExit(publish(key, now, journal=ROOT / "state" / "deliveries.json",
+                              assets=ROOT / "outbox" / "assets", telegram=None, discord=None,
+                              expected_gameweek=snap.gameweek(), prepare_only=True,
+                              clock=lambda: datetime.now(timezone.utc)))

@@ -153,6 +153,11 @@ Monday 19:00 Eastern: research verified defence rates, 20-club shot origins and 
 ### Active catalogue numbering
 There are 61 active editorial editions across 62 stable numbers. Retired placeholder 48 is not dispatched. Previously stamped queued artwork has its numbering band replaced without resizing the underlying graphic. Existing historical channel messages are not bulk edited.
 
-### Forthcoming daily price graphics
+### Independent Wildcard and Free Hit drafts
 
-The existing heartbeat collects comparable official prices on both sides of the daily price cutoff. The warning target is one hour before the official London-midnight deadline, not a fixed US time; it moves automatically across differing DST offsets. Forecast bands are the official FPL labels, not guaranteed changes or invented probabilities. Morning confirmed changes use observed costs on both sides of the cutoff, never forecast values. No new price publishing is enabled without the approved graphics.
+The Monday 9/62 and 10/62 boards use the original WC-FH recommendation model and
+3840×2160 source pitch artwork. The preparer has no publishing credentials and
+saves a checked PNG for the normal Telegram/Discord dispatcher. Before sending,
+the dispatcher revalidates the official gameweek deadline and all 15 players.
+If current evidence changes or the source build is not ready, do not send an
+older pitch. The verified 45-minute gap between posts remains in force.

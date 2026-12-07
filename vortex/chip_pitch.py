@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, NamedTemporaryFile
 import hashlib
 import json
 import os
@@ -41,9 +41,13 @@ def render_pitch(chip, output_dir, *, expected_gameweek=None):
         subprocess.run(cmd, env=safe, cwd=target, check=True, timeout=7200)
         meta = json.loads((target/"pitch.json").read_text())
         path = output_dir/f'{chip}-gw{meta["gameweek"]}.png'
-        stage = path.with_suffix(".partial.png")
-        shutil.copyfile(target/"pitch.png", stage)
-        stage.replace(path)
+        with NamedTemporaryFile(dir=output_dir, prefix=path.stem+"-", suffix=".partial.png", delete=False) as handle:
+            stage = Path(handle.name)
+        try:
+            shutil.copyfile(target/"pitch.png", stage)
+            stage.replace(path)
+        finally:
+            stage.unlink(missing_ok=True)
         return path, meta
 
 def work(chip, target, expected=None):
@@ -116,7 +120,10 @@ def work(chip, target, expected=None):
         if Counter(int(latest[p]["element_type"]) for p in ids)!=Counter({1:2,2:5,3:5,4:3}) or max(Counter(latest[p]["team"] for p in ids).values())>3:
             raise ValueError("Current squad is not legal")
         meta=dict(gameweek=requested,chip=chip,formation=formation,captain=latest[cap]["web_name"],vice_captain=latest[vice]["web_name"],captain_id=cap,vice_captain_id=vice,player_ids=ids,starting_xi=xi,bench=bench,width=3840,height=2160,verified_at=datetime.now(timezone.utc).isoformat(),source_snapshot_at=contract.get("source_snapshot_at"),notebook_sha256=original["source_notebook_sha256"],bundle_sha256=original["bundle_sha256"])
+        meta["deadline"] = next(e["deadline_time"] for e in fresh["events"] if int(e["id"])==requested)
+        meta["player_facts"] = {str(pid): {field:latest[pid].get(field) for field in ("code","team","element_type","now_cost","status","chance_of_playing_next_round")} for pid in ids}
         image.convert("RGB").save(root/"pitch.png",format="PNG")
+        meta["png_sha256"] = hashlib.sha256((root/"pitch.png").read_bytes()).hexdigest()
         (root/"pitch.json").write_text(json.dumps(meta))
     finally:ns["VX_BROADCAST_RENDERER"].close()
 

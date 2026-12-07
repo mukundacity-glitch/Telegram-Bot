@@ -1,0 +1,193 @@
+"""Durable two-channel editions. The forecast is never dispatched outside T−1h."""
+from datetime import datetime, time, timedelta, timezone
+from hashlib import sha256
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from tempfile import TemporaryDirectory
+
+from PIL import Image
+
+from .daily_price_data import _clock
+from .graphic_numbers import graphic_label
+from .price_prediction_board import RequiredInput, SOURCE, UK, select_rows
+from .syndication import NewsPost, publish_shared, load_journal, save_journal
+
+ET = ZoneInfo("America/New_York")
+UTC = timezone.utc
+MIN = timedelta(minutes=1)
+KEYS = {"warning":"price-prediction", "confirmed":"migrated-confirmed-price"}
+
+
+def _dt(stamp):
+    t = datetime.fromisoformat(stamp)
+    if t.tzinfo is None:
+        raise RequiredInput("Timestamp without timezone")
+    return t.astimezone(UTC)
+
+
+def window(kind, snapshot, now):
+    """Return (official update, scheduled dispatch) as UTC-aware datetimes."""
+    upcoming, _ = _clock(snapshot, now)
+    upcoming = upcoming.astimezone(UTC)
+    if kind == "warning":
+        return upcoming, upcoming - timedelta(hours=1)
+    if kind != "confirmed":
+        raise ValueError("Unknown daily price edition")
+    day = now.astimezone(ET).date()
+    # Observer's actual cutoff is authoritative; this date selects its edition.
+    target = datetime.combine(day,time(5),ET).astimezone(UTC)
+    return upcoming, target
+
+
+def _payload(kind, snapshot, now, root, upcoming, target):
+    if kind == "warning":
+        _, updated = _clock(snapshot, now)
+        rises, falls = select_rows(snapshot, upcoming)
+        def pack(rows):
+            return [dict(id=r["player"]["id"],name=r["player"]["web_name"],
+                         price_tenths=r["player"]["now_cost"],likelihood_band=r["likelihood"],
+                         projected_threshold_progress_percent=r["projected"]) for r in rows]
+        return dict(edition="daily-price-warning",source=SOURCE,update_at=upcoming.isoformat(),
+                    target_at=target.isoformat(),source_updated_at=updated.isoformat(),
+                    rises=pack(rises),falls=pack(falls))
+    p = load_journal(root/"state/daily_price_evidence.json").get("confirmed_preview", {})
+    if p.get("edition") != "daily-price-confirmed" or p.get("source") != SOURCE:
+        raise RequiredInput("No verified overnight price changes")
+    before, update, after = (_dt(p[k]) for k in ("last_before","update_at","first_after"))
+    if (not before < update <= after <= now or update-before > timedelta(hours=2)
+            or after-update > timedelta(hours=2)
+            or update.astimezone(UK).date() != target.astimezone(UK).date()
+            or (upcoming.astimezone(UK).date()-update.astimezone(UK).date()).days != 1
+            or (not (p["rises"] or p["falls"]) and not p.get("compared_players"))):
+        raise RequiredInput("No verified changes for this morning")
+    return p
+
+
+def _caption(kind,p):
+    when = _dt(p["update_at"]).astimezone(UK).strftime("%d %b %Y, %H:%M UK")
+    n, m = len(p["rises"]),len(p["falls"])
+    checked = (f" FPL snapshot: {_dt(p['source_updated_at']).astimezone(ET):%I:%M %p} Eastern."
+               if kind == "warning" else "")
+    text = (f"Price watch: {n} rise candidates, {m} fall candidates before the {when} update. "
+            "The % shows projected progress toward the price threshold, not the chance of a move."
+            if kind=="warning" else
+            f"Overnight price check ({when}): {n} rises and {m} falls confirmed from official FPL prices. "
+            "Check the old and new prices before making your transfer.")
+    return f"{graphic_label(KEYS[kind])} | {text}{checked}\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague"
+
+
+def _asset(root, m):
+    image = root/"outbox/assets"/(m["identity"]+".png")
+    if not image.exists() or sha256(image.read_bytes()).hexdigest() != m["sha256"]:
+        raise RequiredInput("Original prepared image missing or changed")
+    return image
+
+
+def prepare(kind,snapshot,now,*,root=Path("."),renderer=None):
+    """Prepare 10 min before the slot, or at dispatch; never contacts either channel."""
+    root = Path(root)
+    try:
+        upcoming, target = window(kind,snapshot,now)
+        if not target - 10*MIN <= now < target + (MIN if kind=="warning" else 60*MIN):
+            return dict(status="skipped",reason="outside preparation window")
+        identity = f"daily-price-{kind}-{target:%Y%m%dT%H%MZ}"
+        path = root/"state/daily_price_manifests.json"
+        manifests = load_journal(path)
+        p = _payload(kind,snapshot,now,root,upcoming,target)
+        m = manifests.get(identity)
+        if m:
+            _asset(root,m)
+            # If the official rows have changed, never send the outdated warm-up.
+            if not any(m["payload"].get(k) != p.get(k) for k in ("update_at","rises","falls")):
+                return dict(status="prepared",manifest=m)
+            if load_journal(root/"state/deliveries.json").get(identity):
+                raise RequiredInput("Delivered/pending edition no longer matches current data")
+            # No channel was attempted. It is safe to replace an unsent warm-up.
+        if renderer is None:
+            from .daily_price_graphic import render as renderer
+        folder = root/"outbox/assets"
+        folder.mkdir(parents=True,exist_ok=True)
+        with TemporaryDirectory(dir=folder) as d:
+            temp = Path(d)/"original.png"
+            renderer(p,snapshot,temp)
+            if temp.stat().st_size > 10_000_000:
+                raise RequiredInput("Original 8K PNG exceeds the common delivery limit")
+            with Image.open(temp) as im:
+                if im.format != "PNG" or im.size != (7680,4320):
+                    raise RequiredInput("Original 8K UHD PNG required")
+                im.verify()
+            digest = sha256(temp.read_bytes()).hexdigest()
+            temp.replace(folder/(identity+".png"))
+        m = dict(identity=identity,target_at=target.isoformat(),gameweek=snapshot.gameweek(),
+                 prepared_at=now.isoformat(),sha256=digest,payload=p,caption=_caption(kind,p))
+        manifests[identity]=m
+        save_journal(path,manifests)
+        return dict(status="prepared",manifest=m)
+    except (RequiredInput,KeyError,ValueError) as exc:
+        return dict(status="skipped",reason=str(exc))
+
+
+def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=None):
+    """Two positive message IDs required. Interrupted/partial delivery keeps its identity."""
+    root=Path(root)
+    clock = clock or (lambda:datetime.now(UTC))
+    try:
+        _,target=window(kind,snapshot,now)
+    except RequiredInput as exc:
+        return dict(status="skipped",reason=str(exc))
+    end=target+(MIN if kind=="warning" else 60*MIN)
+    if not target <= now < end:
+        return dict(status="skipped",reason="not due")
+    identity = f"daily-price-{kind}-{target:%Y%m%dT%H%MZ}"
+    path = root/"state/deliveries.json"
+    prior = load_journal(path).get(identity, {})
+    m = load_journal(root/"state/daily_price_manifests.json").get(identity)
+    if prior.get("delivered") and prior.get("discord_delivered"):
+        try:
+            _asset(root, m or {})
+        except (RequiredInput, KeyError):
+            return dict(status="skipped", reason="Delivered original is not recoverable; never replay")
+        return dict(status="already-sent", identity=identity)
+    # Alert from the verified snapshot made within the last ten minutes.
+    # Rebuilding for normal decimal forecast drift risks missing T−1h entirely.
+    # The caption always states the official snapshot time.
+    if not (kind == "warning" and m and _dt(m["target_at"]) == target
+            and target-10*MIN <= _dt(m["prepared_at"]) <= now
+            and _dt(m["payload"]["update_at"]) == target+timedelta(hours=1)):
+        result=prepare(kind,snapshot,now,root=root,renderer=renderer)
+        if result["status"]!="prepared":
+            return result
+        m=result["manifest"]
+    if kind == "warning":
+        by_id = {p.get("id"):p for p in snapshot.players}
+        if any(by_id.get(r["id"], {}).get("now_cost") != r["price_tenths"]
+               for r in [*m["payload"]["rises"],*m["payload"]["falls"]]):
+            return dict(status="skipped",reason="Prepared warning no longer matches official current prices")
+    title="Price Change Watch" if kind=="warning" else "Confirmed Price Changes"
+    post=NewsPost(identity=m["identity"],title=title,caption=m["caption"],gameweek=m["gameweek"],
+                  source="Official FPL",source_url=SOURCE,image=_asset(root,m),telegram_document=True)
+    path=root/"state/deliveries.json"
+    if sender is None:
+        from .delivery_preflight import assert_dual_destinations
+        from .telegram import TelegramClient
+        from .syndication import DiscordWebhookClient
+        assert_dual_destinations()
+        tg,dc=TelegramClient(),DiscordWebhookClient()
+        def sender(post,path,at):
+            return publish_shared(post,path,tg,dc,now_iso=at.isoformat())
+    at=clock()
+    if not target <= at < end:
+        return dict(status="skipped",reason="dispatch window expired")
+    try:
+        _clock(snapshot,at)
+        if kind=="warning" and at-_dt(m["payload"]["source_updated_at"]) > timedelta(minutes=45):
+            raise RequiredInput("Prepared prediction timestamp expired")
+    except RequiredInput as exc:
+        return dict(status="skipped",reason=str(exc))
+    try:
+        receipt=sender(post,path,at)
+    except RuntimeError:
+        receipt=load_journal(path).get(post.identity,{})
+    both=all(receipt.get(flag) and str(receipt.get(mid,"")).isdigit() and int(receipt[mid])>0
+             for flag,mid in (("delivered","telegram_message_id"),("discord_delivered","discord_message_id")))
+    return dict(status="sent" if both else "partial",identity=post.identity,receipt=receipt)
