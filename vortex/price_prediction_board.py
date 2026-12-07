@@ -209,7 +209,7 @@ def price_schedule(snapshot, now, update, state):
         if local.weekday() in (4,5):
             ranges.extend([("matrix-research",3,13,30),("matrix-recovery",15,28,15)])
         if local.weekday()==0:
-            ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",3,43,15)])
+            ranges.append(("legacy-monday-research",3,43,15))
         if local.weekday()==1:
             ranges.append(("legacy-wildcard-research",3,13,15))
         research.extend((name,local.replace(hour=h,minute=m,second=0,microsecond=0),timedelta(minutes=length))

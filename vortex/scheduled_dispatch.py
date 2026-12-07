@@ -16,7 +16,7 @@ from .fpl import collect_snapshot
 from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_outbox
 from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
-from .schedule import SLOT_CRONS, legacy_slots
+from .schedule import SLOT_CRONS, SUNDAY_BOARDS, legacy_slots
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
 from .unified_runner import PENDING as NEWS_PENDING, RECEIPTS as NEWS_RECEIPTS, run as run_news
 
@@ -40,7 +40,7 @@ def legacy_jobs(now, ledger, checks):
             original = ledger.get(key, {})
             # Only a *known* partial Sunday board attempt can finish Discord. Pending
             # acceptance still requires reconciliation; never resend Telegram.
-            if not (name in ('elite', 'daily_stats') and check.get('status') == 'held'
+            if not (name in SUNDAY_BOARDS and check.get('status') == 'held'
                     and original.get('delivered') and not original.get('discord_delivered')
                     and not original.get('discord_send_pending')):
                 continue
@@ -362,7 +362,7 @@ def run(now=None, cron=None, snapshot=None):
         # Keep Sunday's due boards visible to the common cooldown barrier. Otherwise
         # the concurrent Radar research window drops it from the report and
         # the workflow can't wake at its first safe time after the 05:30 post.
-        jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] in ('elite', 'daily_stats')]
+        jobs = [job for job in jobs if job[1] == 'legacy' and job[3][0] in SUNDAY_BOARDS]
     if candidate_price_research is not None:
         if research_allowed:
             from .price_prediction_board import RESEARCH_KEY
@@ -586,10 +586,10 @@ def followup_wait(report, now, started_at, cooldown=None):
 
 def prepare_weekly_research(snapshot, now, *, clock=None):
     """Read-only catch-up; isolate failures and never displace a due post."""
-    from . import weekly_position_watch, weekly_wildcard_vulnerability, monday_intelligence
+    from . import weekly_wildcard_vulnerability, monday_intelligence
     clock = clock or (lambda: datetime.now(timezone.utc))
     failed = False
-    for module in (weekly_position_watch, weekly_wildcard_vulnerability, monday_intelligence):
+    for module in (weekly_wildcard_vulnerability, monday_intelligence):
         if not module.research_due(now):
             continue
         try:

@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from .schedule import RETIRED_POSITION_WATCHES
+
 ET = ZoneInfo('America/New_York')
 
 
@@ -27,6 +29,7 @@ RETIRED_EDITIONS = {
     "availability-transfer-decisions", "rank-booster", "fixture-targets",
     "confirmed-price-changes", "friday-rotation-planner",
     "start_bench", "squad-surgery", "transfer-market-team-news", "four-midfielders", "captain-differential",
+    *RETIRED_POSITION_WATCHES,
 }
 
 SERIES = Slot('task2', 'weekly-analysis', 12, 30)
@@ -73,13 +76,10 @@ TOP_100K_OWNERSHIP = Slot('task2', 'top-100k-ownership', 22, 30, weekday=5,
 SATURDAY_BOARDS = (BONUS_MAGNETS, TOP_100K_OWNERSHIP)
 
 SLOTS = (
-    Slot('task1', 'form-minutes-targets', 8, 30),
-    Slot('task2', 'defender-watch', 9, 30),
     Slot('task1', 'player-radar-comparison', 11, 30),
     SERIES,
     AFTERNOON,
     SCOUTING,
-    Slot('task2', 'goalkeeper-striker-watch', 15, 30, weekday=0),
     VULNERABILITY,
     PASSING_CREATORS,
     BONUS_MAGNETS,
@@ -256,7 +256,7 @@ def weekly_analysis_slot(snapshot, now, state):
 
 
 def schedule_catalogue():
-    """Derive the 42 regular and eight event-driven permanent graphic IDs."""
+    """Derive the 40 regular and eight event-driven permanent graphic IDs."""
     from .graphic_numbers import CATALOG, ACTIVE_CATALOG, PRESS_REPORT_KEY, graphic_key
     from .schedule import SLOT_HOURS
 
@@ -272,8 +272,8 @@ def schedule_catalogue():
     regular.add('news-rotation-planner')
     dynamic = set(SPECIAL_EDITIONS) | {PRESS_REPORT_KEY, 'price-prediction'}
     if (None in regular or regular & dynamic or regular | dynamic != set(ACTIVE_CATALOG)
-            or len(regular) != 42 or len(dynamic) != 8):
-        raise ValueError('Scheduled catalogue must cover 42 regular and 8 dynamic identities')
+            or len(regular) != 40 or len(dynamic) != 8):
+        raise ValueError('Scheduled catalogue must cover 40 regular and 8 dynamic identities')
     return tuple(key for key in CATALOG if key in regular), tuple(key for key in CATALOG if key in dynamic)
 
 

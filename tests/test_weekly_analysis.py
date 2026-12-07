@@ -47,7 +47,7 @@ def test_regular_and_dynamic_catalogue_are_disjoint_and_complete():
     from vortex.autonomous_schedule import schedule_catalogue, SPECIAL_EDITIONS
     from vortex.graphic_numbers import ACTIVE_CATALOG, RESERVED_CATALOG, PRESS_REPORT_KEY
     regular, dynamic = schedule_catalogue()
-    assert len(regular) == 42 and len(dynamic) == 8
+    assert len(regular) == 40 and len(dynamic) == 8
     assert set(dynamic) == set(SPECIAL_EDITIONS) | {PRESS_REPORT_KEY, 'price-prediction'}
     assert not set(regular) & set(dynamic)
     assert set(regular) | set(dynamic) == set(ACTIVE_CATALOG)

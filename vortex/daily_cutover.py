@@ -153,7 +153,7 @@ def conflicts(slot, snapshot, now, state, *, research=False):
     if local.weekday() in (4,5):
         ranges.extend([("matrix-research",3,13,30),("matrix-recovery",15,28,15)])
     if local.weekday() == 0:
-        ranges.extend([("legacy-position-research",3,13,15),("legacy-monday-research",3,43,15)])
+        ranges.append(("legacy-monday-research",3,43,15))
     if local.weekday() == 1:
         ranges.append(("legacy-wildcard-research",3,13,15))
     at = at.astimezone(timezone.utc)

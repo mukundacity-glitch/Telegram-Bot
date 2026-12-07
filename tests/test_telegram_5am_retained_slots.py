@@ -47,7 +47,7 @@ def test_5am_and_backup_reuse_exact_task1_6am_receipt_topic():
     assert _topic(early[0], 10) == _topic(ordinary[0], 10)
     assert _get_editions(now, "0 5 * * *", None) == ordinary
     assert {e.task for e in EDITIONS} == {"task1", "task2", "three_daily", "press_news"}
-    assert len(EDITIONS) == len(CRONS) == 12
+    assert len(EDITIONS) == len(CRONS) == 11
 
 
 def test_no_legacy_5am_double_publication():

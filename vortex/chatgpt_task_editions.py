@@ -37,7 +37,6 @@ EDITIONS: tuple[Edition, ...] = (
     Edition("task1", "availability-transfer-decisions", 6, 0, "availability"),
     Edition("three_daily", "fixture-targets", 7, 30, "fixture_targets"),
     Edition("task2", "all20-projected-goals", 8, 0, "projections"),
-    Edition("task1", "form-minutes-targets", 10, 0, "form_targets"),
     Edition("task2", "three-midfielders", 10, 45, "midfielders"),
     Edition("task2", "team-attack-defence", 12, 0, "team_analysis"),
     Edition("three_daily", "transfer-squad-structure", 12, 30, "squad_structure"),
@@ -174,7 +173,7 @@ def generate_edition(edition: Edition, snapshot: FplSnapshot, now: datetime,
         labels = ["MONITOR" if p.get("status") != "a" else "HOLD" for p in choices]
         heading, action = ("AVAILABILITY & TRANSFER DECISIONS"
                            if edition.kind == "availability" else "TEAM NEWS • PLAYER FLAGS"), "MONITOR"
-    elif edition.kind in ("form_targets", "fixture_targets", "next_gw_decisions", "squad_structure"):
+    elif edition.kind in ("fixture_targets", "next_gw_decisions", "squad_structure"):
         if edition.kind == "squad_structure":
             pair = choose_comparison(snapshot)
             choices = list(pair)
@@ -194,8 +193,7 @@ def generate_edition(edition: Edition, snapshot: FplSnapshot, now: datetime,
         else:
             choices = candidate[:3]
             labels = ["BUY", "HOLD", "MONITOR"]
-            heading, action = ("FORM, MINUTES & BEST TARGETS"
-                               if edition.kind == "form_targets" else "NEXT GW • DECISION"), "HOLD"
+            heading, action = "NEXT GW • DECISION", "HOLD"
     elif edition.kind == "captain_differential":
         available = [p for p in candidate if p.get("element_type") in (3, 4)]
         # A third high-owned star is not a differential. Require verified

@@ -78,7 +78,7 @@ def test_original_news_and_additional_editions_never_share_a_clock_slot():
     assert 'python -m vortex.scheduled_dispatch' in workflow
     # Matchday press and the weekly four-club rotation use their own routes.
     from vortex.autonomous_schedule import FRIDAY_ROTATION_PLANNER, RETIRED_EDITIONS
-    assert len(SLOTS) == 19
+    assert len(SLOTS) == 16
     assert FRIDAY_ROTATION_PLANNER not in SLOTS
     assert FRIDAY_ROTATION_PLANNER.edition in RETIRED_EDITIONS
     assert 'vortex.combine_midfielder_posts' not in workflow
@@ -108,39 +108,6 @@ def test_every_editorial_builder_is_executable_offline_without_chatgpt(world,nam
     assert plan.edition==name and plan.gw==10
     assert len([w for w in plan.caption.split() if w.startswith('#')])==4
     assert len(plan.caption)<=1024
-    if name == 'goalkeeper-striker-watch':
-        from vortex.autonomous_render import render
-        assert (slot.hour, slot.minute) == (15, 30)
-        assert [p['element_type'] for p in plan.players] == [1, 1, 4, 4, 4]
-        assert slot.weekday == 0
-        assert [p['position'] for p in plan.extra['groups']] == ['goalkeeper', 'striker']
-        assert len(plan.caption.splitlines()) == 5
-        asset = Image.new('RGBA', (100, 140), '#5a9ac9')
-        monkeypatch.setattr('vortex.autonomous_render._assets', lambda *args: (asset, asset))
-        pages = render(plan, s, now, tmp_path / 'watch.png')
-        assert pages == [tmp_path / 'watch.png']
-        from vortex.graphic_numbers import stamp
-        stamp(pages[0], slot.edition, required=True)
-        with Image.open(pages[0]) as image:
-            assert image.size == (1920, 1080)
-            assert image.info['vortex_graphic_number'] == '5/62'
-            image.verify()
-    if name in ('form-minutes-targets', 'defender-watch'):
-        from vortex.autonomous_render import render
-        defenders = name == 'defender-watch'
-        assert (slot.hour, slot.minute) == (9 if defenders else 8, 30)
-        assert plan.title == ('DEFENDER WATCH' if defenders else 'MIDFIELDER WATCH')
-        pool = e.qualified(24, position=2) if defenders else e.qualified(24)
-        assert plan.players == [p for p in sorted(pool, key=e.rank, reverse=True)
-                                if p['element_type'] == (2 if defenders else 3)][:4]
-        assert len(plan.caption.splitlines()) == 5
-        assert plan.caption.splitlines()[-1].split() == ['#FPL', '#GW10', '#FPLTransfers', '#FPLVORTEX']
-        asset = Image.new('RGBA', (100, 140), '#5a9ac9')
-        monkeypatch.setattr('vortex.autonomous_render._assets', lambda *args: (asset, asset))
-        output, = render(plan, s, now, tmp_path / f'{name}.png')
-        with Image.open(output) as image:
-            assert image.size == (1080, 1920)
-            image.verify()
     if name == 'player-radar-comparison':
         from vortex.autonomous_render import render
         monkeypatch.setenv('FPL_TELEGRAM_HANDLE', '@FPLVortexDailyBot')
@@ -214,7 +181,7 @@ def test_audit_art_is_never_enqueued_for_publication(world,tmp_path,monkeypatch)
         Image.new('RGB',(1920,1080),'navy').save(path)
         return [path]
     monkeypatch.setattr(runner,'render',render)
-    slot=next(slot for slot in SLOTS if slot.edition=='form-minutes-targets')
+    slot=next(slot for slot in SLOTS if slot.edition=='vortex-captain')
     file,_,_=runner.stage(slot,s,now,e,model=feed,audit=True)
     assert file.is_relative_to(tmp_path/'output/autonomous-audit')
     assert not (tmp_path/'outbox').exists()
