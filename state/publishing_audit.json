@@ -1,38 +1,4 @@
 {
-  "2026-11-23:daily_stats": {
-    "attempts": 1,
-    "completed_at": "2026-11-23T12:30:09.050184+00:00",
-    "confirmed_telegram_message_ids": [
-      566
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-23:daily_stats",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      566
-    ],
-    "timestamp": "2026-11-23T12:30:03.602452+00:00",
-    "trigger": "2026-11-23T07:30:00-05:00",
-    "type": "daily_stats"
-  },
-  "2026-11-23:elite": {
-    "attempts": 1,
-    "completed_at": "2026-11-23T11:30:09.586730+00:00",
-    "confirmed_telegram_message_ids": [
-      565
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-23:elite",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      565
-    ],
-    "timestamp": "2026-11-23T11:30:02.973613+00:00",
-    "trigger": "2026-11-23T06:30:00-05:00",
-    "type": "elite"
-  },
   "2026-11-23:review": {
     "attempts": 1,
     "completed_at": "2026-11-24T02:26:10.842387+00:00",
@@ -223,52 +189,6 @@
     "timestamp": "2026-11-24T03:56:17.639501+00:00",
     "trigger": "2026-11-23T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-23T11:30:02.973613+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-23T11:30:09.586730+00:00",
-        "confirmed_telegram_message_ids": [
-          565
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-23:elite",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          565
-        ],
-        "timestamp": "2026-11-23T11:30:02.973613+00:00",
-        "trigger": "2026-11-23T06:30:00-05:00",
-        "type": "elite"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-23T11:30:02.973613+00:00"
-  },
-  "2026-11-23T12:30:03.602452+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-23T12:30:09.050184+00:00",
-        "confirmed_telegram_message_ids": [
-          566
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-23:daily_stats",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          566
-        ],
-        "timestamp": "2026-11-23T12:30:03.602452+00:00",
-        "trigger": "2026-11-23T07:30:00-05:00",
-        "type": "daily_stats"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-23T12:30:03.602452+00:00"
   },
   "2026-11-23T20:24:35.969087+00:00": {
     "posts": [
@@ -9813,6 +9733,29 @@
     "status": "RUN",
     "timestamp": "2026-12-07T11:30:01.100359+00:00"
   },
+  "2026-12-07T13:54:23.938711+00:00": {
+    "posts": [
+      {
+        "attempts": 1,
+        "completed_at": "2026-12-07T13:54:29.524106+00:00",
+        "confirmed_telegram_message_ids": [
+          773
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-27:GW15:task1:market-trends-next-five",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          773
+        ],
+        "timestamp": "2026-12-07T13:54:23.938711+00:00",
+        "trigger": "2026-12-06T16:30:00+00:00",
+        "type": "market-trends-next-five"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-07T13:54:23.938711+00:00"
+  },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,
     "completed_at": "2026-11-24T20:34:10.811773+00:00",
@@ -10323,6 +10266,23 @@
     "timestamp": "2026-12-04T12:15:57.964301+00:00",
     "trigger": "2026-12-04T09:30:00+00:00",
     "type": "value-board"
+  },
+  "2026-27:GW15:task1:market-trends-next-five": {
+    "attempts": 1,
+    "completed_at": "2026-12-07T13:54:29.524106+00:00",
+    "confirmed_telegram_message_ids": [
+      773
+    ],
+    "error": null,
+    "generated": true,
+    "post_id": "2026-27:GW15:task1:market-trends-next-five",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      773
+    ],
+    "timestamp": "2026-12-07T13:54:23.938711+00:00",
+    "trigger": "2026-12-06T16:30:00+00:00",
+    "type": "market-trends-next-five"
   },
   "rotation:2026-11-24:GW12": {
     "attempts": 1,
