@@ -29,8 +29,16 @@ def when(value):
         return None
 
 
-def early_target(ended):
+def early_target(ended, *, fixture_live=False):
     local=(ended+EARLY_DELAY).astimezone(ET)
+    if fixture_live:
+        from .fixture_schedule import OPEN, CLOSE
+        if local.time() > CLOSE:
+            local += timedelta(days=1)
+            return local.replace(hour=7,minute=0,second=0,microsecond=0)
+        if local.time() < OPEN:
+            return local.replace(hour=7,minute=0,second=0,microsecond=0)
+        return local
     if local.hour>=22:
         return (local+timedelta(days=1)).replace(hour=6,minute=0,second=0,microsecond=0)
     if local.hour<6:
@@ -63,6 +71,15 @@ def opportunities(snapshot, now, state, value):
     if not deadline or now>=deadline-LEAD:
         return []
     cutoff=deadline-LEAD
+    from .fixture_dispatch import live_enabled
+    fixture_live=live_enabled(now)
+    if fixture_live:
+        from .fixture_schedule import OPEN
+        local_cutoff=cutoff.astimezone(ET)
+        if local_cutoff.time()<=OPEN:
+            target=(local_cutoff-timedelta(days=1)).replace(hour=19,minute=0,second=0,microsecond=0)
+            if now>=target:
+                return [("final",target,cutoff)]
     ended=observe_close(snapshot,gw,now,state)
     results=[]
     value_done=when(value.get("confirmed_at"))
@@ -75,7 +92,7 @@ def opportunities(snapshot, now, state, value):
         due=max(deadline-VALUE_LEAD,last+GAP) if last else deadline-VALUE_LEAD
         return [("final",due,cutoff)]
     if ended:
-        target=early_target(ended)
+        target=early_target(ended,fixture_live=fixture_live)
         if target<cutoff:
             results.append(("early",target,min(cutoff,target+timedelta(hours=18))))
     return results
@@ -133,6 +150,14 @@ def table(snapshot,fixtures,quotes):
     return rows,covered,len(fixtures)
 
 
+from .fixture_dispatch import live_enabled as live_enabled_for_market
+
+
+def fixture_hours(now):
+    from .fixture_schedule import OPEN, CLOSE
+    return OPEN <= now.astimezone(ET).time() <= CLOSE
+
+
 def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
     """Called after protected Press/Value/Price and before the regular queue."""
     dir=Path(root)
@@ -171,6 +196,8 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
                 or prior.get("telegram_send_pending") or prior.get("discord_send_pending")):
             continue
         live=clock()
+        if live_enabled_for_market(live) and not fixture_hours(live):
+            continue
         if not due<=live<cut or not allowed(live) or blocked_until(live):
             continue
         item=state.get(ident,{})

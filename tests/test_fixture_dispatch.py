@@ -1,0 +1,96 @@
+"""Route without real Telegram/Discord calls."""
+import json
+from datetime import date, timedelta
+from types import SimpleNamespace
+
+from test_fixture_schedule import START, fixtures
+from vortex import fixture_competitions, fixture_dispatch
+from vortex.fixture_briefing import enrich
+from vortex.fixture_schedule import eastern_at, plan_cycle
+from vortex.schedule import resolve_slot
+
+
+def snapshot(at):
+    events,matches=fixtures()
+    return SimpleNamespace(events=events,fixtures=matches,fetched_at=at,gameweek=lambda:15,teams={})
+
+
+def test_due_render_routes_even_after_a_delayed_github_run(tmp_path,monkeypatch):
+    at=eastern_at(START,8,13)
+    def publish(key,source,now,audit):
+        assert key=="form-minutes-targets"
+        assert resolve_slot("auto","0 7 * * 2",now)==key
+        (tmp_path/"deliveries.json").write_text(json.dumps({
+            f"{START}:{key}":{"delivered":True,"discord_delivered":True,"telegram_message_id":12,
+                "discord_message_id":"13","telegram_delivered_at":now.isoformat(),
+                "discord_delivered_at":now.isoformat()}}))
+        return 0
+    monkeypatch.setattr(fixture_competitions,"read",lambda *args:([],"test"))
+    checks={}
+    report=fixture_dispatch.tick(snapshot(at),at,tmp_path,checks,publish=publish,
+                                 save=lambda _:None,cooldown=lambda _:None)
+    assert report["edition"]=="form-minutes-targets"
+    assert report["status"]=="fixture-published"
+    assert fixture_dispatch.select(snapshot(at),at,tmp_path)[0] is None
+
+
+def test_uncertain_or_exhausted_slot_does_not_replay_or_starve(tmp_path):
+    at=eastern_at(START,10,15)
+    (tmp_path/"deliveries.json").write_text(json.dumps({
+        f"{START}:form-minutes-targets":{"telegram_send_pending":True}}))
+    row,left,_=fixture_dispatch.select(snapshot(at),at,tmp_path)
+    assert row[3]=="notebook-xg"
+    assert any(r.get("reason")=="Delivery needs reconciliation" for r in left)
+    row,left,_=fixture_dispatch.select(snapshot(at),at,tmp_path,
+                                        checks={f"{START}:notebook-xg":{"attempts":3}})
+    assert row is None
+    assert any(r.get("reason")=="Retry limit for today" for r in left)
+
+
+def test_backup_fdr_windows_do_not_replace_fpl_deadline():
+    at=eastern_at(START,10)
+    data=snapshot(at)
+    plan=plan_cycle(data.events,data.fixtures,START,supplemental_kickoffs=[at,at])
+    assert plan["match_counts"][str(START)]==0
+    assert len(plan["supplemental_watch_windows"][str(START)])==1
+    assert [w["deadline"] for w in plan["weeks"]]==["2026-12-12T08:30:00-05:00"]
+    assert next(i for i in plan["items"] if i["number"]==4)["at"] != at.isoformat()
+
+
+def test_busy_opening_matchday_parks_unserved_regular(tmp_path):
+    at=eastern_at(date(2026,12,12),12)
+    row,remaining,_=fixture_dispatch.select(snapshot(at),at,tmp_path)
+    assert row is None
+    assert any(r.get("reason")=="Requeue after match traffic" for r in remaining)
+
+
+def test_club_news_optional_and_value_append_to_the_same_number():
+    at=eastern_at(START,10)
+    data=snapshot(at)
+    data.events[0]["is_next"]=True
+    board={"caption":"FPL board #FPL #Vortex #GW15","facts":{}}
+    assert enrich("thu-injuries",board,data,at,press=lambda *_:[])==board
+    pressed=enrich("thu-injuries",board,data,at,press=lambda *_:[
+        {"club":"ABC","news":"Player ruled out","url":"https://example.com/article"}])
+    assert "verified, partial" in pressed["caption"]
+    valued=enrich("wed-team-desk",board,data,at,value=lambda *_:{
+        "formation":"3-4-3","cost":998,"captain":"Joe","vice":"Ian","total":62,
+        "method":"MODEL xPTS","xi":["Joe","Ian"]})
+    assert "Value Board" in valued["caption"] and "MODEL xPTS" in valued["caption"]
+    assert valued["caption"].startswith(board["caption"])
+
+
+def test_source_cache_and_withdrawn_competitions(tmp_path):
+    at=eastern_at(START,10)
+    data=snapshot(at)
+    calls=[]
+    def fetch(*args):
+        calls.append(1)
+        evergreen=dict(id="fixture",source_event_id="1",competition_code="UCL",start_utc=at.isoformat())
+        return {"events":[{**evergreen,"status":"scheduled"},
+                          {**evergreen,"status":"scheduled"},
+                          {**evergreen,"id":"other","source_event_id":"2","status":"withdrawn"}],
+                "coverage":"confirmed"}
+    assert fixture_competitions.read(data,at,tmp_path,fetch=fetch)==([at],"confirmed")
+    assert fixture_competitions.read(data,at+timedelta(hours=1),tmp_path,fetch=fetch)==([at],"confirmed")
+    assert len(calls)==1

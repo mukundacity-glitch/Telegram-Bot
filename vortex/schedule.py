@@ -62,12 +62,18 @@ def legacy_slots(now: datetime) -> dict[str, tuple[int, int]]:
 
 
 def weekly_board_due(slot: str, now: datetime) -> bool:
+    from .fixture_dispatch import active_for
+    if active_for(slot,now):
+        return True
     weekday, hour, minute = WEEKLY_TIMES[slot]
     local = now.astimezone(TIMEZONE)
     return local.weekday() == weekday and (local.hour, local.minute) >= (hour, minute)
 
 
 def _check_weekly_window(slot: str, current: datetime) -> str:
+    from .fixture_dispatch import active_for
+    if slot in WEEKLY_DUAL_BOARDS and active_for(slot,current):
+        return slot
     if ((slot in WEDNESDAY_SLOTS and not refreshed_wed(current)) or
             (slot in THURSDAY_SLOTS and not refreshed_thu(current)) or
             (slot in FRIDAY_SLOTS and not friday_eligible(slot,current)) or

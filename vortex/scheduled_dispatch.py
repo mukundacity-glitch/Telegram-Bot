@@ -34,6 +34,9 @@ def legacy_jobs(now, ledger, checks):
     for name, (hour, minute) in legacy_slots(local).items():
         if refreshed_only() and name not in UPDATED_POSTS:
             continue
+        from .fixture_dispatch import ANCHORED, live_enabled
+        if name in UPDATED_POSTS and live_enabled(now) and UPDATED_POSTS.index(name)+1 not in ANCHORED:
+            continue
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         key = f'{local.date()}:{name}'
         check = checks.get(key, {})
@@ -710,6 +713,26 @@ def main():
                     return 1
                 print('Matchday press roundup has publication priority on this pass')
                 return 0
+            # Final odds must not lose its pre-deadline slot to the new
+            # 07:00 confirmed-price post. The exact later price-warning
+            # minute remains unchanged.
+            from .fixture_dispatch import live_enabled
+            from .deadline_market import fixture_hours
+            from .fpl import upcoming_deadline
+            if (refreshed_only() and live_enabled(now) and fixture_hours(now)
+                    and os.getenv("GITHUB_REF")=="refs/heads/main"):
+                end=upcoming_deadline(snapshot)
+                if end is not None and timedelta(minutes=60)<end-now<=timedelta(minutes=105):
+                    try:
+                        result=market_edition(snapshot,now,TelegramClient,DiscordWebhookClient)
+                    except (RuntimeError,ValueError,OSError,TypeError,KeyError,DeliveryDeferred):
+                        result=None
+                    if not result:
+                        result={"status":"fixture-final-odds-reserved","at":now.isoformat(),
+                                "new_posts":0,"next_due":{"trigger":(end-timedelta(hours=1)).isoformat()}}
+                    write_state(REPORT,result)
+                    print("FIXTURE FINAL ODDS " + json.dumps(result,ensure_ascii=False))
+                    return 0
             if os.getenv("GITHUB_EVENT_NAME") == "schedule" and new_daily_prices():
                 from .daily_price_schedule import tick
                 from .daily_price_publisher import prepare, publish
@@ -729,6 +752,23 @@ def main():
                     if outcome is not None:
                         write_state(REPORT, outcome)
                         return 0
+            from .fixture_dispatch import tick as fixture_tick, live_enabled
+            live_at = datetime.now(timezone.utc)
+            from .unified_runner import rotation_due, rotation_research_due
+            if (refreshed_only() and live_enabled(live_at)
+                    and os.getenv("GITHUB_REF") == "refs/heads/main"
+                    and not (rotation_due(live_at) or rotation_research_due(live_at))):
+                def publish_native(key, source, at, audit):
+                    selected = next(cron for cron, k in SLOT_CRONS.items() if k==key)
+                    return run_legacy("auto", selected, snapshot=source, now=at, audit=audit)
+                record = STATE / "fixture_dispatch_attempts.json"
+                result = fixture_tick(snapshot, live_at, STATE, read_state(record),
+                                      publish=publish_native, save=lambda rows:write_state(record,rows),
+                                      cooldown=blocked_until)
+                if result["status"] != "fixture-queue-clear":
+                    write_state(REPORT, result)
+                    print("FIXTURE DISPATCH REPORT " + json.dumps(result, ensure_ascii=False))
+                    return result.get("exit",0)
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
             if not allowed(now) and not protected_research_due(now):
