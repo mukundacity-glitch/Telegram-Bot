@@ -142,7 +142,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         return 0
 
     preview_only = slot == "preview" or slot.startswith("preview-")
-    dual_publish = not preview_only and (slot in WEEKLY_DUAL_BOARDS
+    dual_publish = not preview_only and (slot == POSITION_WATCH or slot in NOTEBOOK_SLOTS
                                        or os.getenv("DUAL_PUBLISH_ENABLED", "false").lower() == "true")
     if dual_publish:
         from .delivery_preflight import assert_dual_destinations
