@@ -18,13 +18,13 @@ SUNDAY = datetime(2026, 12, 13, tzinfo=ET)
 
 @pytest.mark.parametrize("start", [SUNDAY, datetime(2027, 7, 18, tzinfo=ET)])
 def test_slots_match_exact_local_clocks_without_a_second_publisher(start):
-    expected = [(1, 10), (1, 14), (1, 18), (1, 20), (2, 8)]
-    for i, (slot, (day, hour)) in enumerate(zip(SLOTS, expected, strict=True), 4):
-        now = (start + timedelta(days=day+1)).replace(hour=hour)
-        assert (slot.weekday, slot.hour) == (day, hour)
+    expected = [(1, 10, 0), (1, 14, 0), (1, 18, 45), (1, 20, 0), (2, 8, 0)]
+    for i, (slot, (day, hour, minute)) in enumerate(zip(SLOTS, expected, strict=True), 4):
+        now = (start + timedelta(days=day+1)).replace(hour=hour, minute=minute)
+        assert (slot.weekday, slot.hour, slot.minute) == (day, hour, minute)
         assert updated_label(slot.key) == f"#{i}"
         key = f"{now.date()}:{slot.key}"
-        cron = f"0 {hour} * * {(day+1)%7}"
+        cron = f"{minute} {hour} * * {(day+1)%7}"
         assert resolve_slot("auto", cron, now) == slot.key
         assert not slot.due(now - timedelta(seconds=1))
         assert not slot.due(now + timedelta(days=1))
