@@ -1,0 +1,12 @@
+# Isolated Python 3.12 pitch renderer; do not install in the social runner.
+requests==2.34.2
+pandas==2.3.3
+numpy==2.5.5
+Pillow==11.3.0
+scipy==1.18.1
+matplotlib==3.11.2
+ipython==9.19.1
+ipywidgets==8.1.9
+nest-asyncio==1.6.0
+playwright==1.65.3
+imageio-ffmpeg==0.8.2

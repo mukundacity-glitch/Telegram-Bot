@@ -31,7 +31,9 @@ The existing GitHub Actions heartbeat uses Eastern-time publication windows (DST
 | Eastern day | Time | Updated edition |
 |---|---|---|
 | Monday | 3:00 p.m. | #1 All Competitions FDR |
+| Monday | 6:45 p.m. | #9 Wildcard Draft |
 | Monday | 7:30 p.m. | #2 10 FPL Stats of the Week |
+| Monday | 9:00 p.m. | #10 Free Hit Draft |
 | Tuesday | 7:00 a.m. | #3 Position Watch |
 | Tuesday | 10:00 a.m. | #4 Expected Goals |
 | Tuesday | 2:00 p.m. | #5 Defensive Contributions (DEFCON) |
@@ -134,19 +136,28 @@ To preview any new template on demand without affecting the once-per-day ledger,
 
 **Manual normal runs:** explicitly selecting `comparison`, `news`, etc. sends a new post even if one already went out today. **Automatic scheduled runs:** deduplicated by the Eastern calendar date and slot. This avoids silently ignoring the user's manual tests while preventing routine duplicate scheduled posts.
 
-### Tuesday Position Watch (3/62)
+### Tuesday Position Watch (#3)
 The combined GK, DEF, MID, and FWD report is due Tuesdays at 07:00 America/New_York. The existing serialized dispatcher honors the 45-minute Telegram cooldown and may post later if another edition recently sent. The former daily Midfielder and Defender watches and Monday Goalkeeper & Striker watch are no longer scheduled. Historical receipts and messages are unchanged.
 
-### Five portrait analytics boards (#4 through 8/62)
+### Five portrait analytics boards (#4 through #8)
 
 The five slots render independently using the approved `FINAL_XG-5_POST` notebook logic and its embedded FPL VORTEX and Premier League branding. GitHub uses original 4320×7680 artwork; Drive is not mounted or modified. Telegram receives the PNG as a document and Discord receives the same PNG. There are no test posts or sends to YouTube or X.
 
 These are due times, not guaranteed send times. The regular 45-minute cooldown, GitHub delays, and protected press windows still apply. The current receipts are preserved if the same edition was already sent earlier on the cutover day. If current data cannot be verified, the slot holds; old artwork is never substituted.
 
-The old contents and publication routes for former slots 6–10 are removed. Slots 9 and 10 are reserved; 11 onward retain their numbers. Historical receipts and messages already published to either channel are retained.
+The old contents and publication routes for former slots 6–10 are removed. Slots 9 and 10 now contain the WC-FH drafts; 11 onward retain their numbers. Historical receipts and messages already published to either channel are retained.
 
 ### Monday FPL Intelligence (14/51)
 Monday 19:00 Eastern: research verified defence rates, 20-club shot origins and five preliminary recommendations. Monday 20:00 Eastern: refresh official FPL forecast and availability, revalidate the archive cutoff, generate and deliver one 1080×1920 branded board (subject to shared cooldown and future deadline). Retire the separate Thursday shot-origin and gameweek elite-picks publication routes. The former standalone shot-origin and elite-picks editions are merged into 14/51; the catalogue contains no vacant numbers. Historical receipts are retained. The approved SELL masthead and footer are reused. No public data is fabricated when a source is missing.
 
 ### Active catalogue numbering
-There are 59 active editorial editions across 62 stable numbers. The three retired placeholders (9, 10 and 48) are not dispatched. Previously stamped queued artwork has its numbering band replaced without resizing the underlying graphic. Existing historical channel messages are not bulk edited.
+Refreshed posts use standalone numbers without a total. Legacy receipts and catalog labels remain intact. Previously stamped queued artwork has its numbering band replaced without resizing the underlying graphic. Existing historical channel messages are not bulk edited.
+
+### Independent Wildcard and Free Hit drafts
+
+The Monday #9 and #10 boards use the original WC-FH recommendation model and
+3840×2160 source pitch artwork. The preparer has no publishing credentials and
+saves a checked PNG for the normal Telegram/Discord dispatcher. Before sending,
+the dispatcher revalidates the official gameweek deadline and all 15 players.
+If current evidence changes or the source build is not ready, do not send an
+older pitch. The verified 45-minute gap between posts remains in force.

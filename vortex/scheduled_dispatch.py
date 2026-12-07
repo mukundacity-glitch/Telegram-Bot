@@ -17,7 +17,7 @@ from .outbox import RECEIPTS, STATUS as OUTBOX_STATUS, queued_files, run as run_
 from .publishing_window import OPEN_MINUTE, WINDOW_LABEL, allowed, publishing_date
 from .queue_retry import ATTEMPTS, failure_reason, retry_source
 from .daily_price_schedule import enabled as new_daily_prices
-from .schedule import NOTEBOOK_SLOTS, SLOT_CRONS, WEEKLY_DUAL_BOARDS, legacy_slots
+from .schedule import CHIP_SLOTS, NOTEBOOK_SLOTS, SLOT_CRONS, WEEKLY_DUAL_BOARDS, legacy_slots
 from .telegram_spacing import DeliveryDeferred, blocked_until, enabled as spacing_enabled
 from .unified_runner import PENDING as NEWS_PENDING, RECEIPTS as NEWS_RECEIPTS, run as run_news
 
@@ -36,6 +36,10 @@ def legacy_jobs(now, ledger, checks):
         check = checks.get(key, {})
         if trigger > now or not retryable(check):
             continue
+        if name in CHIP_SLOTS:
+            from .chip_pitch_delivery import prepared_for
+            if not prepared_for(name, now, LEGACY_RECEIPTS.parent):
+                continue  # Do not spend attempts while the isolated renderer is still working.
         related = [v for k, v in ledger.items() if k == key or k.startswith(key + ':GW')]
         if any(v.get('delivered') for v in related):
             original = ledger.get(key, {})

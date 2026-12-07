@@ -143,7 +143,10 @@ def test_preview_render_size_with_verified_media(kind, monkeypatch, tmp_path: Pa
 def test_new_schedule_is_non_conflicting_and_has_backup():
     assert "buy" not in SLOT_HOURS
     assert SLOT_HOURS["sell"] == (18, 30)
-    assert len(set(SLOT_HOURS.values())) == len(SLOT_HOURS)
+    from vortex.schedule import legacy_slots, TIMEZONE
+    for day in range(7,14):
+        clocks = list(legacy_slots(datetime(2026,12,day,tzinfo=TIMEZONE)).values())
+        assert len(set(clocks)) == len(clocks)
     assert "buy" not in SLOT_CRONS.values()
     assert SLOT_CRONS["45 18 * * *"] == "sell"
 

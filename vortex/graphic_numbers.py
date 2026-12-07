@@ -5,13 +5,14 @@ from PIL import Image, ImageDraw, ImageFont
 from PIL.PngImagePlugin import PngInfo
 
 from .notebook_slots import SLOTS as NOTEBOOK_EDITIONS
+from .chip_pitch_slots import CHIP_SLOTS
 
 PRESS_REPORT_KEY = 'verified-press-availability'  # stable edition identity
 
 CATALOG = (
     'elite', 'daily_stats', 'form-minutes-targets',
     *(slot.key for slot in NOTEBOOK_EDITIONS),
-    'scouting-rotation', 'positional-vulnerability',
+    *CHIP_SLOTS,
     'review', 'sell', PRESS_REPORT_KEY, 'monday-defence-watch',
     'vortex-captain', 'price-prediction', 'chip-strategy',
     'passing-creators', 'bonus-magnets', 'top-100k-ownership', 'assists-vs-shot-quality',
@@ -26,9 +27,8 @@ CATALOG = (
 )
 
 
-# #4 and #5 now start the five notebook boards. Old #9 and #10 are
-# retired without moving any number from #11 onward.
-RESERVED_CATALOG = frozenset({'scouting-rotation', 'positional-vulnerability', 'friday-rotation-planner'})
+# #9 and #10 now hold the approved chip drafts; the old identities are still blocked.
+RESERVED_CATALOG = frozenset({'friday-rotation-planner'})
 ACTIVE_CATALOG = tuple(key for key in CATALOG if key not in RESERVED_CATALOG)
 
 # Keep all historical positions (including the retired #48) immutable.

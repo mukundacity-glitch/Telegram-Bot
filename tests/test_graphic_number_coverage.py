@@ -1,4 +1,4 @@
-"""Numbering coverage for 48 active and three reserved historical graphic IDs."""
+"""Numbering coverage for 50 active and one reserved historical graphic IDs."""
 from PIL import Image
 import pytest
 from vortex.graphic_numbers import CATALOG, ACTIVE_CATALOG, RESERVED_CATALOG, PRESS_REPORT_KEY, graphic_key, stamp, graphic_label, NUMBERED_CATALOG, NUMBERED_ACTIVE_CATALOG, MIGRATED_REPORT_KEYS, CUTOVER_CATALOG
@@ -10,8 +10,8 @@ def test_active_scheduled_editions_cover_catalog_except_reserved_legacy_number()
     keys = set((*regular, *dynamic))
     assert None not in keys
     assert len(CATALOG) == len(set(CATALOG)) == 51
-    assert len(ACTIVE_CATALOG) == 48
-    assert RESERVED_CATALOG == {'friday-rotation-planner', 'scouting-rotation', 'positional-vulnerability'}
+    assert len(ACTIVE_CATALOG) == 50
+    assert RESERVED_CATALOG == {'friday-rotation-planner'}
     assert keys == set(ACTIVE_CATALOG)
     assert keys.isdisjoint(RESERVED_CATALOG)
     assert keys | RESERVED_CATALOG == set(CATALOG)
@@ -83,7 +83,7 @@ def test_active_delivery_routes_use_unique_fixed_labels():
     from vortex.daily_cutover import KINDS
     assert set(KINDS) == set(CUTOVER_CATALOG)
     assert len(NUMBERED_CATALOG) == len(set(NUMBERED_CATALOG)) == 62
-    assert len(NUMBERED_ACTIVE_CATALOG) == 59
+    assert len(NUMBERED_ACTIVE_CATALOG) == 61
     assert NUMBERED_CATALOG[:51] == CATALOG
     assert [graphic_label(k) for k in (
         'elite', 'friday-rotation-planner', 'news-rotation-planner',

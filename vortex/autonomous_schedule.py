@@ -258,7 +258,7 @@ def weekly_analysis_slot(snapshot, now, state):
 
 
 def schedule_catalogue():
-    """Derive the 40 regular and eight event-driven permanent graphic IDs."""
+    """Derive the 42 regular and eight event-driven permanent graphic IDs."""
     from .graphic_numbers import CATALOG, ACTIVE_CATALOG, PRESS_REPORT_KEY, graphic_key
     from .schedule import SLOT_HOURS
 
@@ -274,6 +274,6 @@ def schedule_catalogue():
     regular.add('news-rotation-planner')
     dynamic = set(SPECIAL_EDITIONS) | {PRESS_REPORT_KEY, 'price-prediction'}
     if (None in regular or regular & dynamic or regular | dynamic != set(ACTIVE_CATALOG)
-            or len(regular) != 40 or len(dynamic) != 8):
-        raise ValueError('Scheduled catalogue must cover 40 regular and 8 dynamic identities')
+            or len(regular) != 42 or len(dynamic) != 8):
+        raise ValueError('Scheduled catalogue must cover 42 regular and 8 dynamic identities')
     return tuple(key for key in CATALOG if key in regular), tuple(key for key in CATALOG if key in dynamic)
