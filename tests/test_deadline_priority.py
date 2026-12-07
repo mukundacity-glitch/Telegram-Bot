@@ -118,7 +118,7 @@ def test_value_completion_returns_same_regular_queue_after_cooldown(monkeypatch)
 
 
 def test_only_actual_reserved_intervals_are_saved_and_do_not_merge_gap():
-    now=C-timedelta(hours=2)
+    now=C-timedelta(minutes=90)
     state={}
     def write(_path,value): state.update(value)
     def read(_path): return state
