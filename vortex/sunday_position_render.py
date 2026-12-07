@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps, PngImagePlugin
 
-from .graphic_numbers import graphic_label
+from .graphic_numbers import updated_label
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "file_00000000960081f586618cb9ff52c91e.png"
@@ -25,7 +25,7 @@ DISPLAY_FONT = ROOT / "assets/fonts/barlow-condensed/BarlowCondensed-Bold.ttf"
 
 
 def edition() -> str:
-    return graphic_label("form-minutes-targets")
+    return updated_label("form-minutes-targets")
 
 
 @lru_cache(maxsize=40)

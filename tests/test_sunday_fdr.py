@@ -5,12 +5,12 @@ import pytest
 from PIL import Image, PngImagePlugin
 
 from vortex import sunday_fdr as fdr
-from vortex.graphic_numbers import graphic_label
+from vortex.graphic_numbers import updated_label
 from vortex.publishing_window import ZONE
 
 
 def test_caption_uses_active_gameweek_span_and_three_tags():
-    assert fdr.number() == graphic_label("elite")
+    assert fdr.number() == updated_label("elite")
     assert "GW15–22" in fdr.caption([15, 22])
     assert fdr._valid_caption(fdr.caption([15]))
     assert not fdr._valid_caption(fdr.caption([15]) + " #another")

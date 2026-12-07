@@ -29,12 +29,12 @@ def _validate_png(path, label):
 
 
 def publish(key, now, *, journal, assets, telegram, discord, preview=False, audit=None, generator=None):
-    from .graphic_numbers import graphic_label
+    from .graphic_numbers import updated_label
 
     slot = BY_KEY[key]
     day = now.astimezone(ET).date()
     identity = f"{day}:{key}"
-    label = graphic_label(key)
+    label = updated_label(key)
     if not preview:
         assert_allowed(now)
         if not slot.due(now):

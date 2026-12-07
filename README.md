@@ -30,14 +30,14 @@ The existing GitHub Actions heartbeat uses Eastern-time publication windows (DST
 
 | Eastern day | Time | Updated edition |
 |---|---|---|
-| Monday | 3:00 p.m. | 1/62 All Competitions FDR |
-| Monday | 7:00 p.m. | 2/62 10 FPL Stats of the Week |
-| Tuesday | 7:00 a.m. | 3/62 Position Watch |
-| Tuesday | 10:00 a.m. | 4/62 Expected Goals |
-| Tuesday | 2:00 p.m. | 5/62 Defensive Contributions (DEFCON) |
-| Tuesday | 6:00 p.m. | 6/62 Game State |
-| Tuesday | 8:00 p.m. | 7/62 Opponent Exploit Matrix |
-| Wednesday | 8:00 a.m. | 8/62 Chip Strategy |
+| Monday | 3:00 p.m. | #1 All Competitions FDR |
+| Monday | 7:30 p.m. | #2 10 FPL Stats of the Week |
+| Tuesday | 7:00 a.m. | #3 Position Watch |
+| Tuesday | 10:00 a.m. | #4 Expected Goals |
+| Tuesday | 2:00 p.m. | #5 Defensive Contributions (DEFCON) |
+| Tuesday | 6:45 p.m. | #6 Game State |
+| Tuesday | 8:00 p.m. | #7 Opponent Exploit Matrix |
+| Wednesday | 8:00 a.m. | #8 Chip Strategy |
 
 This table tracks the updated editions only; unrelated edition clocks are unchanged. Wednesday's 11 a.m., 1 p.m., 5 p.m. and 9 p.m. slots remain open for new editions. No edition is duplicated to fill empty slots. The shared publishing cooldown can delay a send.
 
@@ -137,7 +137,7 @@ To preview any new template on demand without affecting the once-per-day ledger,
 ### Tuesday Position Watch (3/62)
 The combined GK, DEF, MID, and FWD report is due Tuesdays at 07:00 America/New_York. The existing serialized dispatcher honors the 45-minute Telegram cooldown and may post later if another edition recently sent. The former daily Midfielder and Defender watches and Monday Goalkeeper & Striker watch are no longer scheduled. Historical receipts and messages are unchanged.
 
-### Five portrait analytics boards (4/62 through 8/62)
+### Five portrait analytics boards (#4 through 8/62)
 
 The five slots render independently using the approved `FINAL_XG-5_POST` notebook logic and its embedded FPL VORTEX and Premier League branding. GitHub uses original 4320×7680 artwork; Drive is not mounted or modified. Telegram receives the PNG as a document and Discord receives the same PNG. There are no test posts or sends to YouTube or X.
 
