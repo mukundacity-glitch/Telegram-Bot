@@ -12,13 +12,13 @@ import vortex.task_publisher as publisher
 
 
 def test_all_four_task_catalogs_have_exact_original_slots():
-    assert len(EDITIONS) == 12
+    assert len(EDITIONS) == 11
     assert {e.task for e in EDITIONS} == {"task1", "task2", "three_daily", "press_news"}
     assert len(CRONS) == len(EDITIONS)
     by_task = {}
     for e in EDITIONS:
         by_task.setdefault(e.task, []).append(f"{e.hour:02d}:{e.minute:02d}")
-    assert by_task["task1"] == ["06:00", "10:00", "15:00", "19:00"]
+    assert by_task["task1"] == ["06:00", "15:00", "19:00"]
     assert by_task["task2"] == ["08:00", "10:45", "12:00", "15:45"]
     assert by_task["three_daily"] == ["07:30", "12:30", "19:30"]
     assert by_task["press_news"] == ["14:00"]
@@ -33,7 +33,7 @@ def test_press_news_keeps_actual_three_day_cadence():
 
 def test_player_topic_uses_verified_football_stats_and_four_hashtags():
     s = snap()
-    article = generate_edition(next(e for e in EDITIONS if e.kind == "form_targets"), s, s.fetched_at)
+    article = generate_edition(next(e for e in EDITIONS if e.kind == "next_gw_decisions"), s, s.fetched_at)
     assert 1 <= len(article.cards) <= 3
     assert all(c.photo_code == 123 and c.team_code == 3 for c in article.cards)
     assert all("£7.1m" in " ".join(c.fields) for c in article.cards)
@@ -90,7 +90,7 @@ def test_true_same_caption_real_dual_receipts_and_no_repost(monkeypatch, tmp_pat
             messages.append(("discord", post.image, post.caption, post.gameweek))
             return "discord-message-21"
 
-    inputs = dict(cron="0 10 * * *", snapshot=s, now=now,
+    inputs = dict(cron="30 19 * * *", snapshot=s, now=now,
                   telegram=Telegram(), discord=Discord())
     result = publisher.run(**inputs)
     assert result["published"] == 1 and not result["held"]

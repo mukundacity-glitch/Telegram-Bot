@@ -243,16 +243,18 @@ def test_followup_wait_obeys_cooldown_and_publishing_window():
 def test_fixed_times_leave_telegram_spacing_on_each_weekday():
     from vortex.autonomous_schedule import SLOTS, eligible_on, slot_start
     from vortex.schedule import legacy_slots
+    from vortex.daily_cutover import slots as daily_slots
     from vortex.telegram_spacing import GAP
 
     for day in range(16, 23):
         now = datetime(2026, 11, day, 12, tzinfo=dispatcher.ET)
-        editorial = [(slot_start(slot, now), slot.edition) for slot in SLOTS if eligible_on(slot, now)]
+        editorial = [(slot_start(slot, now), slot.edition) for slot in (*SLOTS, *daily_slots(now))
+                     if eligible_on(slot, now)]
         legacy = [(now.replace(hour=hour, minute=minute), name)
                   for name,(hour,minute) in legacy_slots(now).items()]
         slots = sorted(editorial + legacy)
         overlaps = [(left,right) for (a,left),(b,right) in zip(slots, slots[1:]) if b-a<GAP]
-        assert overlaps == ([("daily_stats","form-minutes-targets")] if now.weekday()==6 else [])
+        assert overlaps == ([("most-transferred-in","elite")] if now.weekday()==6 else [])
 
 
 def test_weekly_stats_uses_existing_receipt_and_bounded_known_partial_retries():
@@ -307,11 +309,11 @@ def test_price_research_during_cooldown_keeps_a_usable_baseline(monkeypatch, tmp
 
 def test_press_priority_survives_ownership_journal_failure(monkeypatch):
     from types import SimpleNamespace
-    from vortex import matchday_press, monday_intelligence, weekly_position_watch, weekly_wildcard_vulnerability
+    from vortex import matchday_press, monday_intelligence, weekly_wildcard_vulnerability
 
     monkeypatch.setenv('GITHUB_EVENT_NAME', 'schedule')
     monkeypatch.setattr(dispatcher, 'collect_snapshot', lambda: SimpleNamespace(game_config={}))
-    for module in (monday_intelligence, weekly_position_watch, weekly_wildcard_vulnerability):
+    for module in (monday_intelligence, weekly_wildcard_vulnerability):
         monkeypatch.setattr(module, 'research_due', lambda now: False)
     monkeypatch.setattr(matchday_press, 'run', lambda *args, **kwargs: True)
 

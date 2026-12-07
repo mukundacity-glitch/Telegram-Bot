@@ -14,7 +14,7 @@ from typing import Any
 from .content import generate
 from .fpl import collect_snapshot, price_snapshot, upcoming_deadline
 from .render import render
-from .schedule import resolve_slot
+from .schedule import POSITION_WATCH, SUNDAY_BOARDS, resolve_slot
 from .telegram import TelegramClient
 from .telegram_spacing import DeliveryDeferred
 from .syndication import DiscordWebhookClient, NewsPost, publish_shared
@@ -91,6 +91,27 @@ def _publish_sunday_fdr(*, key, snapshot, now, journal, prior, client,
     return 0
 
 
+def _position_watch_cutover_status(day):
+    """Guard a same-Sunday rollout against old #3 receipts; never clear them."""
+    prefix = f"{day}:task1:{POSITION_WATCH}:GW"
+    existing = tuple(row for key, row in read_state(STATE / "autonomous_editions.json").items()
+                     if key.startswith(prefix))
+    if not existing:
+        return None
+    journal = read_state(STATE / "chatgpt_deliveries.json")
+    pending = ("telegram_send_pending", "telegram_album_pending", "discord_send_pending",
+               "discord_album_pending")
+    sent = ("delivered", "discord_delivered")
+    previous = [receipt for row in existing if (identity := row.get("identity"))
+                for key, receipt in journal.items() if key.startswith(f"{identity}:page")]
+    if any(receipt.get(flag) for receipt in previous for flag in pending):
+        return "uncertain"
+    if (any(row.get("status") in ("delivered", "already-delivered") for row in existing)
+            or any(receipt.get(flag) for receipt in previous for flag in sent)):
+        return "delivered"
+    return None
+
+
 def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now=None, audit=None) -> int:
     now = now or datetime.now(timezone.utc)
     # The GitHub "Run workflow" button is NOT how to turn on cron.
@@ -101,7 +122,8 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
               "cron events publish the appropriate slot automatically.")
         return 0
     slot = resolve_slot(requested, scheduled_cron, now)
-    client = None if slot in ("preview-elite", "preview-daily_stats") else TelegramClient()
+    offline_preview = slot.startswith("preview-") and slot.removeprefix("preview-") in SUNDAY_BOARDS
+    client = None if offline_preview or slot == POSITION_WATCH else TelegramClient()
     if slot == "discover":
         connected_username = client.get_bot_username()
         print(f"GitHub secret connects to Telegram bot: @{connected_username}")
@@ -120,14 +142,16 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
         return 0
 
     preview_only = slot == "preview" or slot.startswith("preview-")
-    dual_publish = os.getenv("DUAL_PUBLISH_ENABLED", "false").lower() == "true" and not preview_only
+    dual_publish = not preview_only and (slot == POSITION_WATCH
+                                       or os.getenv("DUAL_PUBLISH_ENABLED", "false").lower() == "true")
     if dual_publish:
         from .delivery_preflight import assert_dual_destinations
         try:
             assert_dual_destinations()
         except RuntimeError:
-            if slot in ("elite", "daily_stats"):
-                report = "Sunday FDR" if slot == "elite" else "Sunday weekly stats"
+            if slot in SUNDAY_BOARDS:
+                report = {"elite": "Sunday FDR", "daily_stats": "Sunday weekly stats",
+                          POSITION_WATCH: "Sunday Position Watch"}[slot]
                 message = f"{report} requires verified Telegram and Discord destinations"
                 if audit is not None:
                     audit["error"] = message
@@ -142,14 +166,15 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
             # player/club imagery, and semantic cross-day duplicate checks.
             # Missing Discord credentials must NOT disable Telegram QA.
     publication_slot = "comparison" if slot == "preview" else slot.removeprefix("preview-") if preview_only else slot
-    daily_board = publication_slot in ("elite", "daily_stats")
+    daily_board = publication_slot in SUNDAY_BOARDS
     dated_run = audit is not None and bool(scheduled_cron) and not preview_only
     delivery_state_path = STATE / "deliveries.json"
     price_state_path = STATE / "prices.json"
     delivery_state = read_state(delivery_state_path)
     editorial_path = STATE / "editorial_versions.json"
     editorial = read_state(editorial_path)
-    key = f"{now.astimezone(ZoneInfo('America/New_York')).date()}:{slot}"
+    day = now.astimezone(ZoneInfo("America/New_York")).date()
+    key = f"{day}:{publication_slot if publication_slot == POSITION_WATCH else slot}"
     if (scheduled_cron or daily_board) and not preview_only and slot != "projections" and delivery_state.get(key, {}).get("delivered") and (
         not dual_publish or delivery_state.get(key, {}).get("discord_delivered")
     ):
@@ -170,6 +195,24 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
                 manifest=STATE / "weekly_stats.json",
                 assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                 telegram=client, discord=DiscordWebhookClient() if dual_publish else None,
+                preview=preview_only, audit=audit,
+            )
+        if publication_slot == POSITION_WATCH:
+            if not preview_only:
+                from .publishing_window import assert_allowed
+                assert_allowed(now)
+                prior = _position_watch_cutover_status(day)
+                if prior == "uncertain":
+                    raise RuntimeError("Reconcile the former Position Watch upload before sending #3")
+                if prior == "delivered":
+                    print(f"ALREADY DELIVERED {key} by the former route; skipping duplicate")
+                    return 0
+            from .sunday_position_delivery import publish
+            return publish(
+                snapshot=snapshot or collect_snapshot(), now=now, key=key, journal=delivery_state_path,
+                assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
+                telegram=None if preview_only else TelegramClient(),
+                discord=DiscordWebhookClient() if dual_publish else None,
                 preview=preview_only, audit=audit,
             )
         snapshot = snapshot or collect_snapshot()
@@ -348,7 +391,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="FPL Vortex Telegram content delivery")
-    parser.add_argument("--slot", default="auto", choices=["auto", "discover", "test", "elite", "comparison", "preview", "prices", "transfer", "captaincy", "review", "evening", "preview-transfer", "preview-prices", "preview-captaincy", "preview-review", "preview-elite", "preview-evening", "buy", "sell", "preview-buy", "preview-sell", "projections", "team_analysis", "transfer_suggestions", "preview-projections", "daily_stats", "preview-daily_stats", "preview-team_analysis", "preview-transfer_suggestions", "midfielders", "preview-midfielders", "start_bench", "preview-start_bench"])
+    parser.add_argument("--slot", default="auto", choices=["auto", "discover", "test", "elite", "comparison", "preview", "prices", "transfer", "captaincy", "review", "evening", "preview-transfer", "preview-prices", "preview-captaincy", "preview-review", "preview-elite", "preview-evening", "buy", "sell", "preview-buy", "preview-sell", "projections", "team_analysis", "transfer_suggestions", "preview-projections", "daily_stats", "preview-daily_stats", "preview-team_analysis", "preview-transfer_suggestions", "midfielders", "preview-midfielders", "start_bench", "preview-start_bench", f"preview-{POSITION_WATCH}"])
     args = parser.parse_args()
     return run(args.slot, os.environ.get("SCHEDULED_CRON"))
 

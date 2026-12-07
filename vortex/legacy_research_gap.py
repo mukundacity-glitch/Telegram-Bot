@@ -4,7 +4,6 @@ from .autonomous_schedule import ET, season_id
 from .research_gap import MIN_RESEARCH_GAP, verified_gap
 
 WINDOWS = {
-    "goalkeeper-striker-watch": (0, 3, 13, 15, 30),
     "positional-vulnerability": (1, 3, 13, 15, 30),
     "monday-defence-watch": (0, 3, 43, 20, 0),
 }
@@ -43,12 +42,8 @@ def proof_valid(edition, proof, season, gw, at):
 
 def read_proof(edition, snapshot, now, evidence):
     from .bot import read_state
-    from . import weekly_position_watch as position, weekly_wildcard_vulnerability as wildcard, monday_intelligence as monday
-    if edition == "goalkeeper-striker-watch":
-        module = position
-        row = read_state(module.RESEARCH)
-        matches = module._matching(row, snapshot, now, evidence.completed)
-    elif edition == "positional-vulnerability":
+    from . import weekly_wildcard_vulnerability as wildcard, monday_intelligence as monday
+    if edition == "positional-vulnerability":
         module = wildcard
         row = read_state(module.RESEARCH)
         matches = module._cache(snapshot, now) is not None

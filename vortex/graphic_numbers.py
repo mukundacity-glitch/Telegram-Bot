@@ -4,6 +4,8 @@ from shutil import copyfile
 from PIL import Image, ImageDraw, ImageFont
 from PIL.PngImagePlugin import PngInfo
 
+from .schedule import RETIRED_POSITION_WATCHES
+
 PRESS_REPORT_KEY = 'verified-press-availability'  # stable edition identity
 
 CATALOG = (
@@ -24,9 +26,9 @@ CATALOG = (
 )
 
 
-# The two-club Friday board was replaced by the weekly four-club news route.
-# Reserve its historical number until the Telegram cleanup; never dispatch it.
-RESERVED_CATALOG = frozenset({'friday-rotation-planner'})
+# Preserve historical numbers. #4 and #5 were consolidated into #3; #48
+# was replaced by the weekly four-club news route. None are dispatched.
+RESERVED_CATALOG = RETIRED_POSITION_WATCHES | {'friday-rotation-planner'}
 ACTIVE_CATALOG = tuple(key for key in CATALOG if key not in RESERVED_CATALOG)
 
 # Keep all historical positions (including the retired #48) immutable.
@@ -53,8 +55,6 @@ def graphic_label(key):
 
 
 def graphic_key(edition, weekday, series_day=None, page=0):
-    if edition == 'goalkeeper-striker-watch' and page != 0:
-        return None  # Legacy second board is retired, not a live album page.
     if edition in ('afternoon-rotation', 'scouting-rotation') and weekday:
         return f'{edition}-{weekday + 1}'
     if edition == 'weekly-analysis' and series_day in range(2, 8):
