@@ -34,6 +34,7 @@ One **existing** GitHub Actions workflow, thirteen Eastern-time publication slot
 | **7:00 AM** | **NEW — All 20 teams projected goals & clean-sheet board** | Daily |
 | 8:00 AM | 2/62 10 FPL Stats of the Week | Sunday; fresh official settled statistics only |
 | 9:00 AM | Four next-GW buy candidates (firm or conditional) | Daily |
+| 10:00 AM | 3/62 Position Watch (GK · DEF · MID · FWD) | Sunday; first safe send after the shared cooldown |
 | Dynamic pre-deadline | Premium Press Conference Round-Up (one per gameweek) | Every gameweek |
 | **11:00 AM** | **NEW — Single-team attack, defence & FPL decision desk** | Daily |
 | 12:00 PM | Confirmed official FPL price snapshot differences | Daily |
@@ -141,8 +142,8 @@ To preview any new template on demand without affecting the once-per-day ledger,
 
 **Manual normal runs:** explicitly selecting `comparison`, `news`, etc. sends a new post even if one already went out today. **Automatic scheduled runs:** deduplicated by the Eastern calendar date and slot. This avoids silently ignoring the user's manual tests while preventing routine duplicate scheduled posts.
 
-### Weekly goalkeeper and striker watch (5/51)
-Monday 09:30 Eastern: research official recent minutes, form and fixtures without publishing. Monday 10:30 Eastern: refresh the FPL snapshot and publish one combined landscape board (two goalkeepers, three strikers) when the shared Telegram cooldown permits. The standalone Striker Watch position is removed from the compacted 51-graphic catalogue. Older two-page watch outbox records cannot replay.
+### Sunday Position Watch (3/62)
+The combined GK, DEF, MID, and FWD report is due Sundays at 10:00 America/New_York. The existing serialized dispatcher honors the 45-minute Telegram cooldown and may post later if another edition recently sent. The former daily Midfielder and Defender watches and Monday Goalkeeper & Striker watch are no longer scheduled. Numbers #4 and #5 are reserved; historical receipts and messages are unchanged.
 
 ### Weekly Wildcard and Positional Vulnerability (10/51)
 Tuesday 14:30 Eastern: research completed match data and a preliminary Wildcard without publishing. Tuesday 15:30 Eastern: refresh official prices, fixtures and availability, recompute the legal £100m wildcard, and publish one combined landscape board with the full 15-player five-GW fixture matrix and matchup scatterplot. No standalone Wildcard or off-day positional chart. Old records are blocked. The two merged slots are removed from the numbering: 51 active graphics, 1/51–51/51.

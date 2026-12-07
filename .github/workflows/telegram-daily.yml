@@ -33,8 +33,6 @@ on:
         options:
           - due-queue
           - reconcile-telegram
-          - defender-watch
-          - form-minutes-targets
           - vortex-captain
           - value-board
           - start-bench-board
@@ -278,6 +276,7 @@ jobs:
             state/scheduled_legacy_attempts.json
             state/telegram_spacing.json
             state/deliveries.json
+            state/sunday_position_watch.json
             state/news_deliveries.json
             state/migrated_report_deliveries.json
             output/autonomous-audit.json

@@ -19,6 +19,7 @@ from .editorial_inputs import RequiredInput,NoUpdate
 from .publishing_window import OPEN_MINUTE, allowed, window_end
 from .outbox import validate,run as publish_outbox,RECEIPTS,STATUS
 from .telegram_spacing import DeliveryDeferred
+from .schedule import POSITION_WATCH
 from .queue_retry import dated_caption, failure_reason, retry_source, verified_caption
 
 STATE_FILE=STATE/'autonomous_editions.json'
@@ -57,16 +58,13 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
         legacy_proof = read_proof(slot.edition, snapshot, now, evidence)
         if not legacy_proof:
             raise RequiredInput('Missing verified advance research for existing weekly edition')
-    if slot.edition == 'goalkeeper-striker-watch':
-        from .weekly_position_watch import restore_research
-        restore_research(snapshot, now, evidence)
     plan=retry_source(lambda: build(slot,snapshot,now,evidence,model,prices,research), required=True)
     recurring = not manual and not audit and slot in SLOTS and slot != SERIES
     day = now.astimezone(ET).date()
     base=ROOT/'output/autonomous-audit' if audit else ROOT
     output=base/'outbox/assets'/f'{now.astimezone(ET).date()}-{slot.edition}-GW{plan.gw}.png'
     pages=render(plan,snapshot,now,output,evidence.session)
-    if (slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS or plan.edition in ('four-midfielders', 'afternoon-rotation', 'scouting-rotation', 'passing-creators', 'goalkeeper-striker-watch')) and len(pages) != 1:
+    if (slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) + EVENING_WATCH_SLOTS or slot in SATURDAY_BOARDS or plan.edition in ('four-midfielders', 'afternoon-rotation', 'scouting-rotation', 'passing-creators')) and len(pages) != 1:
         raise RuntimeError(f'{plan.edition} requires exactly one graphic')
     for index, path in enumerate(pages):
         key = graphic_key(slot.edition, day.weekday(), slot.series_day, index)
@@ -113,7 +111,7 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
         record['facts']['publication_date'] = day.isoformat()
     if not manual and not audit:
         safe_caption = plan.caption if plan.kind == 'price_prediction' else verified_caption(plan.title, plan.caption)
-        if slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) or plan.kind in ('position_watch', 'combined_position_watch') or slot.edition in ('weekly-analysis', 'afternoon-rotation', 'scouting-rotation', 'passing-creators'):
+        if slot in (WILDCARD, VULNERABILITY, SHOT_QUALITY, CHIP_STRATEGY) or slot.edition in ('weekly-analysis', 'afternoon-rotation', 'scouting-rotation', 'passing-creators'):
             safe_caption = '\n'.join(line for line in safe_caption.splitlines() if line)
             if len(safe_caption.splitlines()) != 5:
                 raise RequiredInput('Watch editions require a five-line caption')
@@ -146,7 +144,9 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
         raise ValueError('Price prediction is available only through the API-clock due queue')
     if edition in RETIRED_EDITIONS:
         raise ValueError('This edition has been retired')
-    if manual and edition in ('afternoon-rotation', 'scouting-rotation', 'goalkeeper-striker-watch'):
+    if edition == POSITION_WATCH:
+        raise ValueError('Position Watch is available through the Sunday due queue only')
+    if manual and edition in ('afternoon-rotation', 'scouting-rotation'):
         raise ValueError('Scheduled rotations are available through the due queue only')
     if manual and not edition:
         raise ValueError('Manual delivery requires one explicitly selected edition')
@@ -187,16 +187,12 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
         # at the price slot instead of being absorbed by an earlier hourly run.
         write_state(STATE/'prices.json',price_snapshot(snapshot))
     for slot in slots:
-        if slot.edition in RETIRED_EDITIONS:
+        if slot.edition == POSITION_WATCH or slot.edition in RETIRED_EDITIONS:
             continue
         from .daily_cutover import KINDS, eligible as daily_eligible
         if slot.edition in KINDS and not audit:
             if manual or selected_slots is None or not daily_eligible(slot, snapshot, now, state):
                 rows.append({'edition': slot.edition, 'status': 'no-new-facts', 'reason': 'Daily research/window gate'})
-                continue
-        if slot.edition == 'goalkeeper-striker-watch' and not audit:
-            from .weekly_position_watch import publication_due
-            if not publication_due(now):
                 continue
         if slot.edition == 'positional-vulnerability' and not audit:
             from .weekly_wildcard_vulnerability import publication_due

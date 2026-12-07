@@ -15,6 +15,7 @@ from PIL import Image
 
 from .graphic_numbers import graphic_key, stamp
 from .autonomous_schedule import ET, RETIRED_EDITIONS
+from .schedule import POSITION_WATCH, RETIRED_POSITION_WATCHES
 from .bot import ROOT, STATE, read_state, write_state
 from .publishing_window import WINDOW_LABEL, assert_allowed, allowed
 from .syndication import NewsPost, DiscordWebhookClient, publish_shared
@@ -30,9 +31,8 @@ TASKS = {'task1', 'task2', 'three_daily', 'press_news', 'price_changes'}
 def retired_record(record):
     # Reject legacy/custom submissions from the former price_changes task,
     # regardless of which edition slug an external generator supplied.
-    return (record.get('edition') == 'striker-watch'
-            or (record.get('edition') == 'goalkeeper-striker-watch' and
-                not (record.get('facts') or {}).get('extra', {}).get('combined_weekly'))
+    # Position Watch #3 is delivered only by the frozen Sunday publisher.
+    return (record.get('edition') in {POSITION_WATCH, 'striker-watch'}
             or (record.get('edition') == 'positional-vulnerability' and
                 not (record.get('facts') or {}).get('extra', {}).get('combined_wildcard'))
             or (record.get('edition') == 'monday-defence-watch' and
@@ -45,7 +45,8 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
     now = now or datetime.now(timezone.utc)
     if record.get('task') not in TASKS or not re.fullmatch(r'[a-z0-9-]+', str(record.get('edition', ''))):
         raise ValueError('Unrecognized task or edition')
-    if record.get('edition') == 'confirmed-price-changes' or (record.get('task') == 'price_changes' and record.get('edition') != 'price-prediction'):
+    if (record.get('edition') in {POSITION_WATCH, 'confirmed-price-changes'} | RETIRED_POSITION_WATCHES
+            or (record.get('task') == 'price_changes' and record.get('edition') != 'price-prediction')):
         raise ValueError('Retired edition cannot publish')
     destination = record.get('delivery')
     if destination is not None and (destination != 'discord-only' or record.get('task') != 'press_news'):
@@ -127,13 +128,6 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
         raise ValueError('Discord-only press news requires one graphic and five caption lines with four hashtags')
     if record.get('edition') == 'four-midfielders' and len(images) != 1:
         raise ValueError('Four midfielders require ONE combined graphic and ONE caption')
-    if record.get('edition') == 'goalkeeper-striker-watch':
-        from .weekly_position_watch import publication_due
-        if (len(images) != 1 or not (record.get('facts') or {}).get('extra', {}).get('combined_weekly')
-                or (not preview and (allow_outside_window or not publication_due(now)
-                or not publication_due(publish_at)
-                or publish_at.astimezone(ET).date() != now.astimezone(ET).date()))):
-            raise ValueError('Combined weekly position watch requires one Monday graphic at or after 15:30 ET')
     if record.get('edition') == 'positional-vulnerability':
         from .weekly_wildcard_vulnerability import publication_due
         if (len(images) != 1 or not (record.get('facts') or {}).get('extra', {}).get('combined_wildcard')

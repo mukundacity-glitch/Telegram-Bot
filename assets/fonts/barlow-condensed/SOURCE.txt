@@ -1,0 +1,2 @@
+Source: https://github.com/google/fonts/tree/89f5431ff0db41bd2fe3f7ba21a723a01622428b/ofl/barlowcondensed
+Unmodified Barlow Condensed Bold, distributed with OFL.txt.

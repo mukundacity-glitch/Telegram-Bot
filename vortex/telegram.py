@@ -29,6 +29,10 @@ def rejection_code(status, payload):
     return {401: "invalid-bot-token", 403: "target-access-denied", 429: "rate-limited"}.get(status, f"http-{status}")
 
 
+SEND_METHODS = frozenset({"sendMessage", "sendPhoto", "sendMediaGroup", "sendDocument"})
+GUARDED_MEDIA_METHODS = SEND_METHODS | {"editMessageMedia"}
+
+
 class TelegramClient:
     def __init__(self, token: str | None = None, chat_id: str | None = None):
         self.token = token or os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -38,7 +42,7 @@ class TelegramClient:
         self.base_url = f"https://api.telegram.org/bot{self.token}"
 
     def _post(self, method: str, data: dict[str, Any], files: dict[str, Any] | None = None) -> dict[str, Any]:
-        if method in {"sendMessage", "sendPhoto", "sendMediaGroup"}:
+        if method in SEND_METHODS:
             from datetime import datetime, timezone
             from .publishing_window import assert_allowed, is_press_delivery
             from .telegram_spacing import IN_FLIGHT, checkpoint, enabled, require_ready
@@ -59,7 +63,7 @@ class TelegramClient:
         from .publishing_window import assert_allowed
         try:
             for attempt in range(3):
-                if method in ('sendPhoto', 'sendMessage', 'sendMediaGroup', 'editMessageMedia'):
+                if method in GUARDED_MEDIA_METHODS:
                     assert_allowed()  # A rate-limit retry can cross into quiet hour.
                 if files:
                     for part in files.values():
@@ -81,7 +85,7 @@ class TelegramClient:
                 status = getattr(response, "status_code", 200)
                 # An HTTP 5xx after a write may mean Telegram accepted the message.
                 # Only rate-limit rejections (429) may be retried for sends.
-                if (status == 429 or (method not in ('sendPhoto', 'sendMessage', 'sendMediaGroup', 'editMessageMedia') and status in (500, 502, 503, 504))) and attempt < 2:
+                if (status == 429 or (method not in GUARDED_MEDIA_METHODS and status in (500, 502, 503, 504))) and attempt < 2:
                     try:
                         delay = float(response.json().get("parameters", {}).get("retry_after", 2 ** (attempt + 1)))
                     except (ValueError, TypeError, AttributeError):
@@ -211,6 +215,32 @@ class TelegramClient:
                 {"photo": (image.name, source, "image/png")},
             )
         return int(data["result"]["message_id"])
+
+    def send_shared_document(self, image: Path, caption: str, title: str, gw: int) -> int:
+        """Preserve one full-resolution PNG instead of forcing photo compression."""
+        from .publishing_window import QuietHour
+
+        if not self.chat_id or not image.is_file() or image.suffix.lower() != ".png":
+            raise ValueError("Shared Telegram document needs a configured destination and PNG")
+        if not 500 <= image.stat().st_size <= 19_000_000 or not caption.strip() or len(caption) > 1024:
+            raise ValueError("Shared PNG attachment or caption exceeds delivery contract")
+        try:
+            with image.open("rb") as source:
+                payload = self._post("sendDocument",
+                    {"chat_id": self.chat_id, "caption": caption,
+                     "disable_content_type_detection": True},
+                    {"document": (image.name, source, "image/png")})
+        except QuietHour as exc:
+            denied = TelegramDeliveryError(str(exc))
+            denied.confirmed_rejection = True
+            raise denied from None
+        result = payload.get("result") or {}
+        message_id = result.get("message_id")
+        if type(message_id) is not int or message_id < 1 or not isinstance(result.get("document"), dict):
+            error = TelegramDeliveryError("Telegram PNG document acknowledgment incomplete")
+            error.delivery_uncertain = True
+            raise error
+        return message_id
 
     def send_album(self, images, caption):
         import json

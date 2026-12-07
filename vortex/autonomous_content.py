@@ -108,37 +108,6 @@ def _team_rows(feed, snapshot, team_id):
     return rows
 
 
-def _goalkeeper_striker_watch(slot, snapshot, now, evidence):
-    groups = (
-        ('goalkeeper', 1, 2),
-        ('striker', 4, 3),
-    )
-    players = []
-    pages = []
-    for position, position_id, required in groups:
-        candidates = sorted(evidence.qualified(24, position=position_id),
-                            key=evidence.rank, reverse=True)
-        selected = candidates[:required]
-        if len(selected) != required:
-            raise RequiredInput(f'Need {required} available {position}s who pass the form and minutes filter')
-        players.extend(selected)
-        pages.append({'position': position, 'ids': [player['id'] for player in selected]})
-
-    gw = snapshot.gameweek()
-    date = now.astimezone(ET).date().isoformat()
-    title = 'GOALKEEPER & STRIKER WATCH'
-    copy = (
-        f'GW{gw} • {title} | {date}\n'
-        f"FPL goalkeeper shortlist: {', '.join(snapshot.name(p) for p in players[:2])}.\n"
-        f"FPL striker shortlist: {', '.join(snapshot.name(p) for p in players[2:])}.\n"
-        "MONITOR • Compare recent minutes and the next five fixtures with your own squad before transferring.\n"
-        f'#FPL #GW{gw} #FPLTransfers #FPLVORTEX'
-    )
-    return Plan(slot.task, slot.edition, title, copy, gw, players, ['MONITOR'] * len(players),
-                'combined_position_watch', {'edition_date': date, 'groups': pages, 'combined_weekly': True,
-                                   'recent': {str(p['id']): evidence.recent(p) for p in players}})
-
-
 def build(slot, snapshot, now, evidence=None, model=None, prices=None, research=None, *, value_quotas=(3, 3, 3, 3)):
     e = evidence or Evidence(snapshot, now)
     gw = snapshot.gameweek()
@@ -218,8 +187,6 @@ def build(slot, snapshot, now, evidence=None, model=None, prices=None, research=
     if name == 'weekly-analysis':
         from .weekly_analysis import build_weekly_analysis
         return build_weekly_analysis(slot, snapshot, now, e.session)
-    if name == 'goalkeeper-striker-watch':
-        return _goalkeeper_striker_watch(slot, snapshot, now, e)
     if name == 'player-radar-comparison':
         from .radar_comparison import build_radar
         return build_radar(slot, snapshot, now, e)
@@ -354,9 +321,7 @@ def build(slot, snapshot, now, evidence=None, model=None, prices=None, research=
         return Plan(slot.task,name,'SQUAD SURGERY • TRANSFER STRATEGY',caption(snapshot,'squad decisions',players),gw,
                     players,labels,kind='surgery',extra={'research':question})
     else:
-        defenders = name == 'defender-watch'
-        qualified = e.qualified(24, position=2) if defenders else e.qualified(24)
-        pool = sorted(qualified, key=e.rank, reverse=True)
+        pool = sorted(e.qualified(24), key=e.rank, reverse=True)
         if name in ('vortex-captain','captain-differential','captaincy-comparison'):
             attack=[p for p in pool if p['element_type'] in (3,4)]
             if not attack: raise RequiredInput('No available reliable-minute captain candidate')
@@ -384,28 +349,6 @@ def build(slot, snapshot, now, evidence=None, model=None, prices=None, research=
                             extra={'eo':eo,'recent':{str(p['id']):e.recent(p) for p in players},
                                    'eo_disclosure':'EO N/A without verified GW-specific manager captaincy sample.'})
             if len(players)!=4: raise RequiredInput('Four verified fixture targets unavailable')
-        elif name in ('form-minutes-targets', 'defender-watch'):
-            position = 'defender' if defenders else 'midfielder'
-            players = (pool if defenders else [p for p in pool if p['element_type'] == 3])[:4]
-            if not players:
-                raise RequiredInput(f'No available {position}s passed the form and minutes filter')
-            lead = players[0]
-            minutes = [int(row['minutes']) for row in e.recent(lead)]
-            fixture = ' / '.join(f'{opponent} ({venue})'
-                                 for opponent, venue, _, _ in snapshot.fixtures_for_gameweek(lead))
-            title = f'{position.upper()} WATCH'
-            date = now.astimezone(ET).date().isoformat()
-            copy = (
-                f'GW{gw} • {title} | {date}\n'
-                f"FPL {'defender' if defenders else 'midfield'} transfer shortlist: {', '.join(snapshot.name(p) for p in players)}.\n"
-                f"Top-ranked {snapshot.name(lead)} ({snapshot.price(lead)}) • "
-                f"last three: {' / '.join(map(str, minutes))} min • next {fixture}.\n"
-                f"MONITOR • Compare the next five fixtures with your current {position} before spending a transfer.\n"
-                f'#FPL #GW{gw} #FPLTransfers #FPLVORTEX'
-            )
-            return Plan(slot.task, name, title, copy, gw, players, ['MONITOR'] * len(players),
-                        'position_watch', {'edition_date': date, 'position': position,
-                            'recent': {str(p['id']): e.recent(p) for p in players}})
         else:
             raise ValueError('Edition has no executable generator: '+name)
     if not players: raise RequiredInput('No verified players selected')

@@ -1,6 +1,7 @@
 """Ten fresh, sourced stories for the permanent Sunday stats board."""
 from __future__ import annotations
 
+from collections.abc import Set
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from math import isfinite
@@ -154,7 +155,7 @@ def _select(lists, previous_codes):
 
 
 def build(snapshot: FplSnapshot, now: datetime, source_gw: int, source: dict,
-          history: list[dict]) -> tuple[Content, dict]:
+          history: list[dict], *, excluded_media: Set[tuple[int, int]] = frozenset()) -> tuple[Content, dict]:
     """Select ten qualified distinct facts and return durable evidence metadata."""
     gw, fixtures = recent_settled_round(snapshot, now)
     if source_gw != gw:
@@ -183,7 +184,9 @@ def build(snapshot: FplSnapshot, now: datetime, source_gw: int, source: dict,
                     continue
             eligible.append((code, player, value, ownership))
         # Only recommend actual top-slice numbers, never pool-filling low values.
-        lists.append(sorted(eligible, key=lambda item: (-item[2], item[0]))[:18])
+        shortlist = sorted(eligible, key=lambda item: (-item[2], item[0]))[:18]
+        lists.append([row for row in shortlist
+                      if (row[0], snapshot.team_code(row[1])) not in excluded_media])
     selected = _select(lists, previous_codes)
     cards, facts = [], []
     for metric, (code, player, value, ownership) in zip(METRICS, selected, strict=True):

@@ -88,3 +88,115 @@ def render_daily_stats(content: Content, output: Path, session: requests.Session
     canvas.save(staging, "PNG", optimize=True)
     staging.replace(output)
     return output
+
+
+WEEKLY_SIZE = (7680, 4320)
+WEEKLY_MAX_BYTES = 19_000_000
+_WEEKLY_SCALE = 4
+
+
+def _weekly_font(size: int, *, bold: bool = True):
+    """Lato where provisioned, falling back to existing local type; never fetch fonts."""
+    from PIL import ImageFont
+    for name in (("Lato-Heavy.ttf", "DejaVuSans-Bold.ttf") if bold
+                 else ("Lato-Semibold.ttf", "DejaVuSans.ttf")):
+        try:
+            return ImageFont.truetype(name, size * _WEEKLY_SCALE)
+        except OSError:
+            continue
+    return font(size * _WEEKLY_SCALE, bold)
+
+
+def render_weekly_stats(content: Content, output: Path, media) -> Path:
+    """Native 8K type and cards; apply approved raster marks without recropping."""
+    from functools import lru_cache
+    from PIL.PngImagePlugin import PngInfo
+    from .graphic_numbers import graphic_label
+
+    photos = [(card.photo_code, card.team_code) for card in content.cards]
+    if len(photos) != 10 or len({code for code, _ in photos}) != 10 or any(
+        not code or not team or not media.get((code, team)) for code, team in photos
+    ):
+        raise ValueError("Ten distinct official portraits and current club crests required")
+    verify_exact_master()
+    with Image.open(MASTER) as master:
+        canvas = master.convert("RGB").resize(WEEKLY_SIZE, Image.Resampling.LANCZOS)
+    draw = ImageDraw.Draw(canvas)
+    rgba = _WEEKLY_SCALE
+
+    def xy(*values):
+        return tuple(int(value * rgba) for value in values)
+
+    @lru_cache(maxsize=None)
+    def face(size, bold, display):
+        if display:
+            from PIL import ImageFont
+            barlow = MASTER.parents[1] / "fonts" / "barlow-condensed" / "BarlowCondensed-Bold.ttf"
+            return ImageFont.truetype(str(barlow), size * _WEEKLY_SCALE)
+        return _weekly_font(size, bold=bold)
+
+    def write(value, x, y, max_width, size, floor, color, *, bold=True, anchor="mm", display=False):
+        value = str(value)
+        for current in range(size, floor - 1, -1):
+            chosen = face(current, bold, display)
+            if draw.textlength(value, font=chosen) <= max_width * rgba:
+                draw.text(xy(x,y), value, fill=color, font=chosen, anchor=anchor)
+                return
+        raise ValueError(f"Weekly Stats text overflow: {value}")
+
+    def inset(art, x, y, width, height):
+        art = ImageOps.contain(art.convert("RGBA"), xy(width, height), Image.Resampling.LANCZOS)
+        canvas.paste(art, (x * rgba + (width * rgba - art.width) // 2,
+                           y * rgba + (height * rgba - art.height) // 2), art)
+
+    white, quiet = "#F3F8FF", "#BDD1E8"
+    label = graphic_label("daily_stats")
+    write(content.title, 960, 39, 1080, 58, 44, white, display=True)
+    write(label, 1535, 41, 120, 33, 26, "#83EAF9", display=True)
+    draw.rounded_rectangle(xy(655, 101, 1265, 137), radius=14 * rgba,
+                           fill="#071D3D", outline="#3F739A", width=rgba)
+    write(content.kicker, 960, 118, 575, 24, 19, quiet, bold=False)
+
+    accents = {"Attack": "#8AF0FF", "Defence": "#FFD780", "FPL returns": "#C4CBFF"}
+    for index, card in enumerate(content.cards):
+        row, col = divmod(index, 5)
+        x, y = 64 + 362 * col, 153 + 419 * row
+        right, bottom = x + 344, y + 393
+        family = (card.metrics or {}).get("family")
+        if family not in accents:
+            raise ValueError("Unknown Weekly Stats family")
+        accent = accents[family]
+        draw.rounded_rectangle(xy(x,y,right,bottom), radius=19 * rgba,
+                               fill="#091A37", outline="#304F76", width=2 * rgba)
+        draw.rounded_rectangle(xy(x+18,y+15,x+62,y+48), radius=12 * rgba, fill=accent)
+        write(f"{index+1:02d}", x+40, y+31, 33, 21, 17, "#07162B")
+        write(card.label.upper(), x+75, y+31, 249, 25, 17, white, anchor="lm")
+        draw.line(xy(x+18,y+57,right-18,y+57), fill="#304F76", width=rgba)
+
+        portrait, crest = media[(card.photo_code, card.team_code)]
+        inset(portrait, x+31, y+63, 203, 131)
+        inset(crest, x+249, y+99, 66, 66)
+        write(card.headline, x+172, y+215, 311, 37, 25, white)
+        write(card.subtitle, x+172, y+245, 310, 23, 17, quiet, bold=False)
+
+        draw.rounded_rectangle(xy(x+18,y+267,right-18,y+375), radius=13 * rgba,
+                               fill="#11284B")
+        value, detail = card.fields
+        write(value, x+37, y+317, 129, 63, 42, accent, anchor="lm", display=True)
+        draw.line(xy(x+162,y+286,x+162,y+354), fill="#355279", width=rgba)
+        write(family.upper(), x+179, y+305, 133, 19, 16, accent, anchor="lm")
+        write(detail, x+179, y+334, 133, 19, 15, quiet, bold=False, anchor="lm")
+
+    social_footer(canvas, os.getenv("FPL_TELEGRAM_HANDLE", ""), os.getenv("FPL_DISCORD_HANDLE", ""))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    staging = output.with_suffix(".tmp.png")
+    metadata = PngInfo()
+    metadata.add_text("vortex_graphic_number", label)
+    try:
+        canvas.save(staging, "PNG", pnginfo=metadata, optimize=True)
+        if staging.stat().st_size > WEEKLY_MAX_BYTES:
+            raise ValueError("Weekly Stats 8K PNG exceeds the shared attachment limit")
+        staging.replace(output)
+    finally:
+        staging.unlink(missing_ok=True)
+    return output

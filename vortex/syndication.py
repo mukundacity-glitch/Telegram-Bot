@@ -41,6 +41,7 @@ class NewsPost:
     team_name: str = ""
     photo_code: int | None = None
     club_code: int | None = None
+    telegram_document: bool = False
 
 
 def load_journal(path: Path) -> dict[str, dict[str, Any]]:
@@ -276,6 +277,8 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
             if platform == "telegram":
                 if post.image is None:
                     message_id = telegram.send_text(post.caption)
+                elif post.telegram_document:
+                    message_id = telegram.send_shared_document(post.image, post.caption, post.title, post.gameweek)
                 else:
                     # Preserve legacy formatting for single-platform calls,
                     # but new unified delivery uses exact copy-ready captions.

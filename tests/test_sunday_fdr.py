@@ -27,7 +27,7 @@ def test_available_only_sunday_from_six(monkeypatch):
 
 def test_partial_does_not_need_to_render_a_different_photo(tmp_path: Path):
     path = tmp_path / "calendar.png"
-    with Image.new("RGB", (4800, 2700), "navy") as image:
+    with Image.new("RGB", fdr.SIZE, "navy") as image:
         metadata = PngImagePlugin.PngInfo()
         metadata.add_text("vortex_caption", fdr.caption([15]))
         metadata.add_text("vortex_graphic_number", fdr.number())

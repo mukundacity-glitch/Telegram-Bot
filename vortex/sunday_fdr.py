@@ -17,14 +17,13 @@ from .publishing_window import ZONE
 from .fdr_reference import assets, render, views
 from .fdr_reference.config import load
 
-REFERENCE_REVISION = "064c27981320b3cc86d8436c0cecea6f5e2d56b5"
-REFERENCE = ("https://raw.githubusercontent.com/mukundacity-glitch/FPL-VORTEX-YOUTUBE-POST/"
-             f"{REFERENCE_REVISION}/fpl_fdr/")
+ROOT = Path(__file__).resolve().parents[1]
 STATE = Path(__file__).resolve().parents[1] / "state/sunday_fdr_recent.json"
 TITLE = "ALL COMPETITIONS INTELLIGENCE"
 HASHTAGS = "#FPL #FantasyPremierLeague #FPLCommunity"
 X_LINK = "https://x.com/FPLVORTEXM"
-MAX_BYTES = 8_000_000
+SIZE = (7680, 4320)
+MAX_BYTES = 19_000_000
 
 
 def number() -> str:
@@ -54,10 +53,9 @@ def caption_from_png(path: Path) -> str:
     if path.stat().st_size > MAX_BYTES:
         raise ValueError("FDR image exceeds delivery size limit")
     with Image.open(path) as img:
-        width, height = img.size
         text = img.info.get("vortex_caption")
         if (img.format != "PNG" or img.info.get("vortex_graphic_number") != number()
-                or width * 9 != height * 16 or width < 4800 or width + height > 10_000
+                or img.size != SIZE
                 or not isinstance(text, str) or not _valid_caption(text)):
             raise ValueError("Invalid numbered All Competitions image or caption")
         img.verify()
@@ -69,19 +67,22 @@ def _artwork(client, cache: Path, teams: list[dict], config: dict) -> dict:
     name = config["background_template_name"]
     path = cache / name
     if not path.is_file():
-        # The unchanged, checksum-pinned master is static. This is not a
-        # download of an exported board and does not require an FDR workflow run.
-        data = client.request(REFERENCE + name, binary=True)
+        # The Telegram repo contains the identical approved FPL-FDR master.
+        # Never depend on the other repository's runtime or copy a dated board.
+        data = (ROOT / name).read_bytes()
         if hashlib.sha256(data).hexdigest() != config["background_template_sha256"]:
             raise ValueError("Approved FDR template checksum mismatch")
         path.write_bytes(data)
-    return assets.load(client, cache, teams, config)
+    artwork = assets.load(client, cache, teams, config)
+    if set(artwork["badges"]) != {str(team["id"]) for team in teams}:
+        raise ValueError("Hold All Competitions FDR until all 20 official club crests are verified")
+    return artwork
 
 
 def _capture(payload, weeks, artwork, config, target: Path):
     from playwright.sync_api import sync_playwright
     width, height = config["full_season_width"], config["full_season_height"]
-    if (width, height) != (7680, 4320):
+    if (width, height) != SIZE:
         raise ValueError("The approved reference must render on its native 8K canvas")
     if len(payload["teams"]) != 20 or len({r["id"] for r in payload["teams"]}) != 20:
         raise ValueError("All Competitions board must contain all 20 distinct clubs")
@@ -100,6 +101,11 @@ def _capture(payload, weeks, artwork, config, target: Path):
               .map(e => e.tagName + '.' + e.className).slice(0, 5)""")
             if overflow or tab.locator("tbody tr[data-team]").count() != 20:
                 raise ValueError("All Competitions board failed overflow or club coverage checks")
+            if (tab.locator("tbody tr[data-team] th.team img").count() != 20
+                    or tab.locator("tbody tr[data-team] td img").count() != 0
+                    or not tab.locator("tbody tr[data-team] th.team img").evaluate_all(
+                        "(images) => images.every(img => img.complete && img.naturalWidth > 0)")):
+                raise ValueError("Official club crests are required in the first column only")
             tab.screenshot(path=str(target), animations="disabled")
 
 
@@ -110,16 +116,13 @@ def encode_delivery(master: Path, target: Path, text: str) -> None:
     metadata.add_text("vortex_graphic_number", number())
     metadata.add_text("vortex_caption", text)
     with Image.open(master) as source:
-        if source.size != (7680, 4320):
+        if source.size != SIZE:
             raise ValueError("Expected native 8K All Competitions artwork")
-        # Telegram sendPhoto caps combined width + height at 10,000. Keep the
-        # entire 16:9 board, no split or extra post. Use largest safe PNG.
-        for size in ((6400, 3600), (5760, 3240), (5120, 2880), (4800, 2700)):
-            source.resize(size, Image.Resampling.LANCZOS).save(
-                target, format="PNG", pnginfo=metadata, optimize=True)
-            if target.stat().st_size <= MAX_BYTES:
-                return
-    raise ValueError("Full-board image cannot fit delivery constraints")
+        # Re-encode only to store the caption and number. Recipients get the
+        # original pixel dimensions using Telegram sendDocument and Discord.
+        source.save(target, format="PNG", pnginfo=metadata, optimize=True)
+    if target.stat().st_size > MAX_BYTES:
+        raise ValueError("The original 8K board exceeds the shared attachment cap")
 
 
 def generate(output: Path, *, preview: bool = False, payload_override: Path | None = None) -> str:
