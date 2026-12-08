@@ -94,3 +94,16 @@ def test_source_cache_and_withdrawn_competitions(tmp_path):
     assert fixture_competitions.read(data,at,tmp_path,fetch=fetch)==([at],"confirmed")
     assert fixture_competitions.read(data,at+timedelta(hours=1),tmp_path,fetch=fetch)==([at],"confirmed")
     assert len(calls)==1
+
+
+def test_due_fixture_without_dual_receipt_is_not_green(tmp_path, monkeypatch):
+    at = eastern_at(START, 8, 13)
+    monkeypatch.setattr(fixture_competitions, "read", lambda *args: ([], "test"))
+    checks = {}
+    report = fixture_dispatch.tick(snapshot(at), at, tmp_path, checks,
+                                   publish=lambda *args: 0,
+                                   save=lambda _: None, cooldown=lambda _: None)
+    assert report["status"] == "fixture-held"
+    assert report["new_posts"] == 0
+    assert report["exit"] == 1
+    assert next(iter(checks.values()))["status"] == "held"

@@ -201,4 +201,4 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown):
     save(checks)
     return {**base,"status":"fixture-published" if done else "fixture-held",
             "edition":key,"number":number,"posts_processed":1,"new_posts":int(done),
-            "reason":checks[retry]["error"],"exit":int(bool(status and not done))}
+            "reason":checks[retry]["error"],"exit":int(not done)}
