@@ -733,7 +733,7 @@ def main():
                     write_state(REPORT,result)
                     print("FIXTURE FINAL ODDS " + json.dumps(result,ensure_ascii=False))
                     return 0
-            if os.getenv("GITHUB_EVENT_NAME") == "schedule" and new_daily_prices():
+            if os.getenv("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch") and new_daily_prices():
                 from .daily_price_schedule import tick
                 from .daily_price_publisher import prepare, publish
                 outcome = tick(snapshot, now, root=STATE.parent, clock=lambda: datetime.now(timezone.utc),
