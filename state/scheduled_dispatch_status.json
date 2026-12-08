@@ -1,31 +1,11 @@
 {
-  "at": "2026-12-08T16:37:03.739494+00:00",
-  "edition": "notebook-xg",
+  "at": "2026-12-08T20:50:41.218039+00:00",
+  "edition": "notebook-defcon",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "new_posts": 1,
-  "number": 4,
+  "number": 5,
   "pending": [
-    {
-      "at": "2026-12-08T12:00:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "notebook-defcon",
-      "label": "5/32",
-      "note": "",
-      "number": 5,
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-08T17:15:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "notebook-game-state",
-      "label": "6/32",
-      "note": "",
-      "number": 6,
-      "status": "planned"
-    },
     {
       "at": "2026-12-08T19:00:00-05:00",
       "edition": "weekly",

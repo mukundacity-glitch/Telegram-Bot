@@ -5,6 +5,12 @@
     "error": null,
     "status": "sent"
   },
+  "2026-12-08:notebook-defcon": {
+    "at": "2026-12-08T20:50:41.218039+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent"
+  },
   "2026-12-08:notebook-xg": {
     "at": "2026-12-08T16:37:03.739494+00:00",
     "attempts": 1,
