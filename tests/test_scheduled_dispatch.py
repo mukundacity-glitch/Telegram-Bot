@@ -383,3 +383,40 @@ def test_manual_due_queue_uses_daily_price_recovery(monkeypatch):
     monkeypatch.setattr(dispatcher, "write_state", lambda *args: None)
     assert dispatcher.main() == 0
     assert calls == [source]
+
+
+def test_fixture_followup_uses_numbered_pending_plan_and_cooldown():
+    from datetime import timedelta
+    now = datetime(2026, 12, 8, 11, 37, tzinfo=dispatcher.ET)
+    report = {
+        "at": now.isoformat(), "status": "fixture-published", "queue_enumerated": True,
+        "pending": [
+            {"number": 5, "status": "planned", "at": (now + timedelta(minutes=23)).isoformat()},
+            {"number": 6, "status": "planned", "at": (now + timedelta(hours=4)).isoformat()},
+        ],
+    }
+    cooldown = now + timedelta(minutes=45)
+    assert dispatcher.followup_wait(report, now, now, cooldown) == 2701
+    assert dispatcher.followup_wait(report, now, now) == 1381
+    assert dispatcher.followup_wait(report, now, now + timedelta(seconds=1), cooldown) == 0
+    assert dispatcher.followup_wait({**report, "queue_enumerated": False}, now, now, cooldown) == 0
+
+
+def test_fixture_followup_ignores_unusable_and_out_of_day_rows():
+    from datetime import timedelta
+    now = datetime(2026, 12, 8, 19, 0, tzinfo=dispatcher.ET)
+    report = {
+        "at": now.isoformat(), "status": "fixture-published", "queue_enumerated": True,
+        "pending": [
+            {"status": "planned", "at": "bad"},
+            {"status": "planned", "at": "2026-12-08T19:30:00"},
+            {"status": "planned", "at": None},
+            {"status": "sent", "at": (now + timedelta(minutes=10)).isoformat()},
+            {"status": "planned", "reason": "Delivery needs reconciliation",
+             "at": (now + timedelta(minutes=15)).isoformat()},
+            {"status": "planned", "at": (now + timedelta(days=1)).isoformat()},
+        ],
+    }
+    assert dispatcher.followup_wait(report, now, now) == 0
+    report["pending"].append({"status": "planned", "at": (now + timedelta(hours=2)).isoformat()})
+    assert dispatcher.followup_wait(report, now, now) == 0
