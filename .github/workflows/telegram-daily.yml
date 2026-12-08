@@ -370,6 +370,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           FPL_FDR_SCHEDULE_URL: ${{ vars.FPL_FDR_SCHEDULE_URL }}
           FPL_TELEGRAM_SPACING: 'true'
+          FPL_OFFICIAL_NEWS_ENABLED: ${{ vars.FPL_OFFICIAL_NEWS_ENABLED || 'true' }}
           FPL_NEW_DAILY_PRICES_ENABLED: 'true'
           FPL_WEDNESDAY_REFRESHED: 'true'
           FPL_THURSDAY_REFRESHED: 'true'
