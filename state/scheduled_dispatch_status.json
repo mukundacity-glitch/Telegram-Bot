@@ -1,12 +1,11 @@
 {
-  "at": "2026-12-08T00:30:13.780628+00:00",
-  "eastern_at": "2026-12-07T19:30:13.780628-05:00",
+  "at": "2026-12-08T03:40:20.088108+00:00",
+  "eastern_at": "2026-12-07T22:40:20.088108-05:00",
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "display_name": "Monday FPL Intelligence: Five Picks, Defence & Shot Origins",
-    "post": "monday-defence-watch",
-    "trigger": "2026-12-07T20:00:00-05:00"
+    "post": "form-minutes-targets",
+    "trigger": "2026-12-08T07:00:00-05:00"
   },
   "next_telegram_at": null,
   "pending_triggers": [],
@@ -22,7 +21,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "43 * * * *",
+  "scheduled_cron": "28 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
