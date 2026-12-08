@@ -43,3 +43,16 @@ class DailyPriceGraphic(unittest.TestCase):
             with self.assertRaises(RequiredInput):
                 render(dict(self.payload,edition="daily-price-confirmed",rises=[row]),self.snapshot,output,session=object())
             self.assertFalse(output.exists())
+
+
+    def test_dated_history_renders_under_current_rows(self):
+        self.snapshot.players.append(dict(code=12,id=2,web_name="Older Name",now_cost=51))
+        current = dict(code=11,name="Test Name",from_tenths=45,to_tenths=46)
+        older = dict(code=12,name="Older Name",from_tenths=50,to_tenths=51,
+                     observed_at="2026-12-07T00:00:00+00:00")
+        with tempfile.TemporaryDirectory() as tmp, patch("vortex.daily_price_graphic._portrait",return_value=self.picture), patch("vortex.daily_price_graphic._media",return_value=self.picture):
+            output=Path(tmp)/"history.png"
+            render(dict(self.payload,edition="daily-price-confirmed",rises=[current],older_rises=[older]),self.snapshot,output,session=object())
+            with Image.open(output) as result:
+                self.assertEqual(result.size,(7680,4320))
+                result.verify()
