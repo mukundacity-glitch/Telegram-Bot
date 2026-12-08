@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-08T20:50:41.218039+00:00",
-  "edition": "notebook-defcon",
-  "exit": 0,
+  "at": "2026-12-08T20:54:20.463156+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
-  "new_posts": 1,
-  "number": 5,
+  "new_posts": 0,
+  "next_due": {
+    "trigger": "2026-12-08T21:35:57.411862+00:00"
+  },
   "pending": [
     {
       "at": "2026-12-08T19:00:00-05:00",
@@ -227,8 +227,7 @@
       "status": "planned"
     }
   ],
-  "posts_processed": 1,
+  "posts_processed": 0,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published"
+  "status": "fixture-spacing"
 }
