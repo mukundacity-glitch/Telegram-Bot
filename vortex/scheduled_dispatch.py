@@ -602,7 +602,26 @@ def followup_wait(report, now, started_at, cooldown=None):
     else:
         timestamp = report.get('at')
         next_due = (report.get('next_due') or {}).get('trigger')
-        if not timestamp or not next_due or datetime.fromisoformat(timestamp) < started_at:
+        if not timestamp or datetime.fromisoformat(timestamp) < started_at:
+            return 0
+        # The fixture dispatcher reports the remaining numbered editions as
+        # pending rows rather than the legacy next_due field. Use that existing
+        # plan only to wake the runner; the next pass revalidates every send.
+        if not next_due and report.get('status') == 'fixture-published' and report.get('queue_enumerated'):
+            candidates = []
+            for item in report.get('pending', []):
+                if item.get('status') != 'planned' or item.get('reason') or not item.get('at'):
+                    continue
+                try:
+                    planned = datetime.fromisoformat(item['at'])
+                except (TypeError, ValueError):
+                    continue
+                if planned.tzinfo is None or planned.astimezone(ET).date() != local.date():
+                    continue
+                candidates.append(planned)
+            if candidates:
+                next_due = min(candidates).isoformat()
+        if not next_due:
             return 0
         target = max(datetime.fromisoformat(next_due), cooldown or now)
     delay = (target.astimezone(timezone.utc) - now.astimezone(timezone.utc)).total_seconds()

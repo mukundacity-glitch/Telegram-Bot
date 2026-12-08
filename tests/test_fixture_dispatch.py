@@ -107,3 +107,12 @@ def test_due_fixture_without_dual_receipt_is_not_green(tmp_path, monkeypatch):
     assert report["new_posts"] == 0
     assert report["exit"] == 1
     assert next(iter(checks.values()))["status"] == "held"
+
+
+def test_multiple_overdue_editions_remain_visible_for_next_heartbeat(tmp_path):
+    at = eastern_at(START, 12, 15)
+    chosen, pending, _ = fixture_dispatch.select(snapshot(at), at, tmp_path)
+    assert chosen[3] == "form-minutes-targets"
+    assert any(row["key"] == "notebook-xg" and row["status"] == "planned" for row in pending)
+    assert any(row["key"] == "notebook-defcon" and row["status"] == "planned" for row in pending)
+    assert not any(row.get("key") == chosen[3] for row in pending)

@@ -104,6 +104,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
                    for (n,_),at in completed.items())
     remaining=[]
     candidates=[]
+    due_items=[]
     for item in plan["items"]:
         n=item["number"]
         if n in ANCHORED or item["status"]=="sent":
@@ -155,9 +156,15 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
         if n == 24 and local.date()!=planned.date():
             remaining.append({**item,"reason":"Approved one-off date passed"})
             continue
-        candidates.append((PRIORITY.get(n,3),planned,n,key,deadline))
+        candidate = (PRIORITY.get(n,3),planned,n,key,deadline)
+        candidates.append(candidate)
+        due_items.append((candidate,item))
 
-    return min(candidates,default=None),remaining,end
+    chosen = min(candidates,default=None)
+    # Report every eligible edition that was not selected, so the next
+    # heartbeat can wake after the shared cooldown without waiting for cron.
+    remaining.extend(item for candidate,item in due_items if candidate != chosen)
+    return chosen,remaining,end
 
 
 def tick(snapshot, now, state, checks, *, publish, save, cooldown):
