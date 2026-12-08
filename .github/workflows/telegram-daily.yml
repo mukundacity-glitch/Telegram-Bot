@@ -359,6 +359,7 @@ jobs:
           FPL_SEMANTIC_DEDUP_ENABLED: 'true'
           UNIFIED_NEWS_ENABLED: 'true'
           MAX_NEWS_PER_RUN: '1'
+          FPL_X_MIRROR_EXPORT_DIR: ${{ vars.FPL_X_MIRROR_EXPORT == 'true' && 'output/x-mirror' || '' }}
           FPL_TELEGRAM_HANDLE: ${{ vars.FPL_TELEGRAM_HANDLE || '@FPLVortexDailyBot' }}
           FPL_DISCORD_HANDLE: ${{ vars.FPL_DISCORD_HANDLE || '@fplvortex' }}
           FPL_YOUTUBE_HANDLE: ${{ vars.FPL_YOUTUBE_HANDLE || 'FPLVORTEX' }}
@@ -447,3 +448,12 @@ jobs:
             output/fixture-plan.json
           if-no-files-found: ignore
           retention-days: 30
+      - name: Archive confirmed numbered editions for the separate X mirror
+        if: always() && github.event_name == 'schedule' && vars.FPL_X_MIRROR_EXPORT == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: x-mirror-${{ github.run_id }}
+          path: output/x-mirror/
+          if-no-files-found: ignore
+          retention-days: 2
