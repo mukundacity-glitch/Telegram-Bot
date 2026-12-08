@@ -29,3 +29,17 @@ def test_baseline_is_held_and_refreshes_verified_changes_without_a_publisher(tmp
     assert verified["before"] == before
     assert [x["code"] for x in verified["confirmed_preview"]["rises"]] == [1]
     assert [x["code"] for x in verified["confirmed_preview"]["falls"]] == [2]
+
+
+def test_verified_history_survives_next_daily_update(tmp_path):
+    path = tmp_path / "daily.json"
+    for offset, before_cost, after_cost in ((0,50,51),(1,51,52)):
+        deadline = DEADLINE + timedelta(days=offset)
+        before = deadline-timedelta(minutes=12)
+        after = deadline+timedelta(minutes=20)
+        observe(snapshot(before,deadline,[before_cost,60,70]),before,path)
+        observe(snapshot(after,deadline+timedelta(days=1),[after_cost,60,70]),after,path)
+    data = load_journal(path)
+    assert len(data["confirmed_history"]) == 2
+    assert data["confirmed_history"][DEADLINE.isoformat()]["rises"][0]["to_tenths"] == 51
+    assert data["confirmed_preview"]["rises"][0]["to_tenths"] == 52
