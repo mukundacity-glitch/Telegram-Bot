@@ -33,16 +33,17 @@ def test_emoji_and_unbroken_tokens_cannot_bypass_the_limit():
 
 def test_price_editions_have_short_preferred_copy_and_unchanged_source():
     payload = dict(update_at="2026-12-08T00:00:00Z", source_updated_at="2026-12-07T22:35:00Z",
-                   rises=[{}] * 10, falls=[{}] * 10)
-    for kind, number in [("warning", 12), ("confirmed", 11)]:
+                   rises=[dict(name="Player A",price_tenths=50,to_tenths=50)] * 10,
+                   falls=[dict(name="Player B",price_tenths=60,to_tenths=60)] * 10)
+    for kind, heading in [("warning", "FPL PRICE WATCH"), ("confirmed", "FPL PRICE CHANGES | LAST 24H")]:
         copy = _telegram_copy(kind, payload)
-        assert character_count(copy) <= LIMIT and copy.startswith(f"{number}/32")
-        assert copy.count("#") == 3 and "https://x.com/FPLVORTEXM" in copy
+        assert character_count(copy) <= LIMIT and copy.startswith(heading)
+        assert copy.count("#") == 3 and "https://" not in copy
+        assert copy == _caption(kind, payload)
     warning = _telegram_copy("warning", payload)
-    assert "10 possible rises, 10 possible falls" in warning
-    assert "08 Dec, 00:00 UK" in warning and "5:35 PM ET" in warning
-    assert "not odds" in warning
-    assert "Follow https://x.com/FPLVORTEXM for FPL updates." in _caption("warning", payload)
+    assert "10 rise, 10 fall candidates" in warning
+    assert "threshold progress is not probability" in warning
+    assert "10 rises, 10 falls confirmed" in _telegram_copy("confirmed", payload)
 
 
 def test_outbound_text_is_one_limited_message_without_link_preview(monkeypatch):
