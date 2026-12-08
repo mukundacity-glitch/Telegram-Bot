@@ -68,24 +68,6 @@
     "trigger": "2026-11-23T15:30:00-05:00",
     "type": "positional-vulnerability"
   },
-  "2026-11-23:task2:scouting-rotation": {
-    "attempts": 1,
-    "completed_at": "2026-11-24T00:10:46.461103+00:00",
-    "confirmed_telegram_message_ids": [
-      573
-    ],
-    "display_name": "FPL Player Performance Comparisons",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-23:task2:scouting-rotation",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      573
-    ],
-    "timestamp": "2026-11-24T00:10:41.468855+00:00",
-    "trigger": "2026-11-23T14:30:00-05:00",
-    "type": "scouting-rotation"
-  },
   "2026-11-23:three_daily:vortex-captain:GW12": {
     "attempts": 1,
     "completed_at": "2026-11-24T03:56:21.869121+00:00",
@@ -362,30 +344,6 @@
     "timestamp": "2026-11-25T03:12:31.371866+00:00",
     "trigger": "2026-11-24T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-24T00:10:41.468855+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-24T00:10:46.461103+00:00",
-        "confirmed_telegram_message_ids": [
-          573
-        ],
-        "display_name": "FPL Player Performance Comparisons",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-23:task2:scouting-rotation",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          573
-        ],
-        "timestamp": "2026-11-24T00:10:41.468855+00:00",
-        "trigger": "2026-11-23T14:30:00-05:00",
-        "type": "scouting-rotation"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-24T00:10:41.468855+00:00"
   },
   "2026-11-24T00:55:48.878076+00:00": {
     "posts": [
@@ -9817,6 +9775,11 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-07T23:45:06.627733+00:00"
+  },
+  "2026-12-08T00:30:13.780628+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-08T00:30:13.780628+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day1": {
     "attempts": 1,

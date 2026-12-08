@@ -2722,6 +2722,67 @@
     },
     "season": "2026-27"
   },
+  "confirmed_preview": {
+    "compared_players": 679,
+    "edition": "daily-price-confirmed",
+    "falls": [
+      {
+        "code": 88894,
+        "from_tenths": 49,
+        "name": "Barkley",
+        "to_tenths": 48
+      },
+      {
+        "code": 169528,
+        "from_tenths": 44,
+        "name": "Robinson",
+        "to_tenths": 43
+      },
+      {
+        "code": 198869,
+        "from_tenths": 53,
+        "name": "White",
+        "to_tenths": 52
+      },
+      {
+        "code": 226965,
+        "from_tenths": 53,
+        "name": "Torp",
+        "to_tenths": 52
+      },
+      {
+        "code": 532529,
+        "from_tenths": 59,
+        "name": "Hinshelwood",
+        "to_tenths": 58
+      },
+      {
+        "code": 539142,
+        "from_tenths": 39,
+        "name": "Amenda",
+        "to_tenths": 38
+      },
+      {
+        "code": 551466,
+        "from_tenths": 57,
+        "name": "Gonzalo",
+        "to_tenths": 56
+      }
+    ],
+    "first_after": "2026-12-08T00:30:13.758127+00:00",
+    "last_before": "2026-12-07T23:45:06.604321+00:00",
+    "rises": [
+      {
+        "code": 222531,
+        "from_tenths": 79,
+        "name": "Gibbs-White",
+        "to_tenths": 80
+      }
+    ],
+    "season": "2026-27",
+    "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "update_at": "2026-12-08T00:00:00+00:00"
+  },
   "forecast_preview": {
     "edition": "daily-price-warning",
     "falls": [
