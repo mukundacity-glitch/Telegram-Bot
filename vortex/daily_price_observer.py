@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta, timezone
 
 from .autonomous_schedule import season_id
-from .daily_price_data import _clock, confirmed_preview, forecast_preview, observation
+from .daily_price_data import HISTORY_DAYS, _clock, confirmed_preview, forecast_preview, observation
 from .price_prediction_board import RequiredInput
 from .syndication import load_journal, save_journal
 
@@ -53,6 +53,12 @@ def observe(snapshot, now, journal):
                 except (RequiredInput, KeyError, TypeError, ValueError):
                     result = None
                 if result:
+                    history = dict(state.get("confirmed_history", {}))
+                    for item in (checked, result):
+                        if item and item.get("update_at"):
+                            history[item["update_at"]] = item
+                    state["confirmed_history"] = {key: value for key, value in history.items()
+                        if timedelta(0) <= stamp - _parse(key) <= timedelta(days=HISTORY_DAYS+1)}
                     state["confirmed_preview"] = result
     if state != old:
         save_journal(journal, state)

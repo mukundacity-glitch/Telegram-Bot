@@ -58,3 +58,28 @@ class DailyPrices(unittest.TestCase):
         self.s.players[1]["code"]=self.s.players[0]["code"]
         with self.assertRaises(RequiredInput):
             observation(self.s,self.warn,"26/27")
+
+
+def test_older_rows_fill_eight_without_inflating_latest_counts():
+    from vortex.daily_price_data import with_recent_history, SOURCE
+    cutoff = datetime.fromisoformat("2026-12-08T00:00:00+00:00")
+    def row(code, old, new):
+        return dict(code=code, name=f"P{code}", from_tenths=old, to_tenths=new)
+    def edition(at, rises, falls, season="2026-27"):
+        return dict(edition="daily-price-confirmed",source=SOURCE,season=season,
+                    update_at=at.isoformat(),last_before=(at-timedelta(minutes=30)).isoformat(),
+                    first_after=(at+timedelta(minutes=30)).isoformat(),compared_players=679,
+                    rises=rises,falls=falls)
+    current = edition(cutoff,[row(1,49,50)],[row(i,51,50) for i in range(11,18)])
+    previous = edition(cutoff-timedelta(days=1),[row(i,49,50) for i in range(1,11)],
+                       [row(18,51,50),row(19,51,50)])
+    older = edition(cutoff-timedelta(days=2),[row(20,49,50)],[])
+    future = edition(cutoff+timedelta(days=1),[row(21,49,50)],[])
+    roster = [dict(code=i,web_name=f"P{i}",now_cost=50) for i in range(1,22)]
+    result = with_recent_history(current,[older,previous,future,previous],roster)
+    assert result["rises"] == current["rises"] and result["falls"] == current["falls"]
+    assert len(result["older_rises"]) == 7 and len(result["older_falls"]) == 1
+    assert all(r["observed_at"] == previous["update_at"] for r in result["older_rises"]+result["older_falls"])
+    codes = [r["code"] for side in ("rises","falls","older_rises","older_falls") for r in result[side]]
+    assert len(codes) == len(set(codes)) == 16
+    assert with_recent_history(current,[],roster)["older_rises"] == []

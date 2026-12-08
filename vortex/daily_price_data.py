@@ -80,3 +80,45 @@ def confirmed_preview(before, after):
             "update_at": cutoff.isoformat(), "last_before": at.isoformat(), "first_after": later.isoformat(), "compared_players": len(overlap),
             "rises": [r for r in changes if r["to_tenths"] > r["from_tenths"]],
             "falls": [r for r in changes if r["to_tenths"] < r["from_tenths"]]}
+
+
+HISTORY_DAYS = 14
+DISPLAY_TARGET = 8
+
+
+def with_recent_history(current, history, players):
+    """Fill only missing display rows with dated, verified older official moves."""
+    cutoff = datetime.fromisoformat(current["update_at"])
+    roster = {p["code"]: p for p in players if type(p.get("code")) is int}
+    used = {r["code"] for side in ("rises", "falls") for r in current[side]}
+    result = dict(current, older_rises=[], older_falls=[])
+    candidates = []
+    for previous in history:
+        try:
+            when = datetime.fromisoformat(previous["update_at"])
+            before = datetime.fromisoformat(previous["last_before"])
+            after = datetime.fromisoformat(previous["first_after"])
+            if (previous.get("edition") != "daily-price-confirmed" or previous.get("source") != SOURCE
+                    or previous.get("season") != current["season"] or not previous.get("compared_players")
+                    or not timedelta(hours=0) < cutoff - when <= timedelta(days=HISTORY_DAYS)
+                    or not before < when <= after <= cutoff
+                    or when-before > timedelta(hours=2) or after-when > timedelta(hours=2)):
+                continue
+            for side, direction in (("rises", 1), ("falls", -1)):
+                for row in previous[side]:
+                    code, old, new = row["code"], row["from_tenths"], row["to_tenths"]
+                    p = roster.get(code, {})
+                    if (type(code) is int and type(old) is int and type(new) is int and old > 0 and new > 0
+                            and direction*(new-old) > 0 and p.get("now_cost") == new
+                            and p.get("web_name") == row["name"]):
+                        candidates.append((when, code, side, row))
+        except (KeyError, ValueError, TypeError, AttributeError):
+            continue
+    for when, code, side, row in sorted(candidates, key=lambda x: (-x[0].timestamp(), x[1], x[2])):
+        if code in used:
+            continue
+        used.add(code)
+        older = result["older_" + side]
+        if len(current[side]) + len(older) < DISPLAY_TARGET:
+            older.append(dict(row, observed_at=when.isoformat()))
+    return result

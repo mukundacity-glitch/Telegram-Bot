@@ -27,7 +27,7 @@ def render(p,s,path):
 def test_warmup_and_hard_window(tmp_path):
     pre=W-10*M; s=snapshot(pre)
     m=prepare("warning",s,pre,root=tmp_path,renderer=render)["manifest"]
-    assert m["caption"].startswith("12/32") and m["payload"]["falls"][0]["likelihood_band"]==-4
+    assert m["caption"].startswith("FPL PRICE WATCH") and m["payload"]["falls"][0]["likelihood_band"]==-4
     never=lambda *args: (_ for _ in ()).throw(AssertionError())
     for n,t in ((pre,pre),(W,W+M),(W+M,W+M)):
         assert publish("warning",s,n,root=tmp_path,clock=lambda:t,sender=never,renderer=never)["status"]=="skipped"
@@ -71,7 +71,7 @@ def test_confirmed_requires_matching_dated_evidence(tmp_path):
     p=confirmed_preview(before,after)
     save_journal(tmp_path/"state/daily_price_evidence.json",{"confirmed_preview":p})
     m=prepare("confirmed",s,t,root=tmp_path,renderer=render)["manifest"]
-    assert m["caption"].startswith("11/32") and not "forecast" in m["caption"]
+    assert m["caption"].startswith("FPL PRICE CHANGES | LAST 24H") and not "forecast" in m["caption"]
     assert m["payload"]["falls"][0]["to_tenths"]==59
     t+=timedelta(days=1); s=snapshot(t,upcoming+timedelta(days=1))
     assert prepare("confirmed",s,t,root=tmp_path,renderer=render)["status"]=="skipped"
@@ -113,3 +113,29 @@ def test_delayed_morning_sends_once_with_original_identity_and_fresh_evidence(tm
     expired = due + 120*M
     assert publish("confirmed", snapshot(expired, deadline, 46, 59), expired, **args)["status"] == "skipped"
     assert len(calls) == 1
+
+
+def test_price_caption_is_copy_ready_and_only_counts_current_moves():
+    from vortex.daily_price_publisher import _caption, _telegram_copy
+    from vortex.telegram_copy import character_count
+    p = {"rises":[{"name":"Gibbs-White","to_tenths":80}],
+         "falls":[{"name":"Barkley","to_tenths":48}]*7,
+         "older_rises":[{"name":"Old","to_tenths":50}]*7}
+    caption = _caption("confirmed",p)
+    assert caption == _telegram_copy("confirmed",p)
+    assert "1 rise, 7 falls confirmed" in caption
+    assert "Gibbs-White rises to £8.0m" in caption
+    assert "transfer budget" in caption
+    assert "Old" not in caption and "https://" not in caption and "11/32" not in caption
+    assert caption.count("#") == 3 and character_count(caption) <= 280
+    assert caption.endswith("#FPL #FPLPriceChanges #FantasyPremierLeague")
+
+
+def test_warning_copy_distinguishes_threshold_progress_from_probability():
+    from vortex.daily_price_publisher import _caption
+    p = {"rises":[{"name":"P1","price_tenths":50}],
+         "falls":[{"name":"P2","price_tenths":60}]}
+    caption = _caption("warning",p)
+    assert "could rise" in caption and "could fall" in caption
+    assert "threshold progress is not probability" in caption
+    assert caption.count("#") == 3

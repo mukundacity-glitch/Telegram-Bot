@@ -42,7 +42,7 @@ def _prices(item, confirmed, direction, player):
         old, new = item["from_tenths"], item["to_tenths"]
         if any(type(x) is not int or x <= 0 for x in (old,new)) or direction*(new-old) <= 0:
             raise RequiredInput("Official confirmed prices inconsistent")
-        return f"£{old/10:.1f}m → £{new/10:.1f}m", "MOVE", f"{'+' if direction > 0 else '−'}£{abs(new-old)/10:.1f}m"
+        return f"£{old/10:.1f}m to £{new/10:.1f}m", "MOVE", f"{'+' if direction > 0 else '−'}£{abs(new-old)/10:.1f}m"
     cost, band, progress = item["price_tenths"], item["likelihood_band"], item["projected_threshold_progress_percent"]
     if (type(cost) is not int or cost <= 0 or player.get("now_cost") != cost or
             type(band) is not int or not -5 <= band <= 5 or type(progress) not in (int,float) or
@@ -79,7 +79,7 @@ def render(payload, snapshot, output, *, session=None):
     draw.rectangle((1610,25,6070,545),fill="#091636")
     label("CONFIRMED PRICE CHANGES" if confirmed else "PRICE CHANGE WATCH",1610,32,4460,245,white,True)
     when = update.astimezone(UK).strftime("%d %b %Y  •  %H:%M UK")
-    label(("OBSERVED CHANGE  •  " if confirmed else "EXPECTED UPDATE  •  ")+when,1650,337,4380,102,cyan,True)
+    label(("LAST 24H  •  " if confirmed else "EXPECTED UPDATE  •  ")+when,1650,337,4380,102,cyan,True)
     draw.rounded_rectangle((5500,405,6020,527),radius=48,fill="#193458",outline=cyan,width=4)
     label(number,5510,408,500,75,white,True)
     if not payload["rises"] and not payload["falls"] and not (confirmed and payload.get("compared_players")):
@@ -92,24 +92,29 @@ def render(payload, snapshot, output, *, session=None):
         identified[p[key]] = p
     cache, seen = {}, set()
 
-    def side(rows, x, accent, dark, heading, direction, client):
+    def side(rows, x, accent, dark, heading, direction, client, older=()):
         if confirmed:
             rows = sorted(rows,key=lambda r: (-abs(r["to_tenths"]-r["from_tenths"]),r["code"]))
         panel = 3570
         draw.rounded_rectangle((x,665,x+panel,3695),radius=75,fill="#0b1732",outline=accent,width=9)
         draw.rounded_rectangle((x+16,684,x+panel-16,910),radius=55,fill=dark)
-        label(heading,x+100,691,2050,156,accent)
+        label(f"{heading}  |  {len(rows)} NEW" if confirmed else heading,x+100,691,2050,156,accent)
         label(("PRICE CHANGE" if confirmed else "LIKELIHOOD / TARGET %"),x+2200,748,1210,76,white,True)
-        if not rows:
-            label("No confirmed changes" if confirmed else "No verified candidates",x+90,1045,panel-180,110,muted,True)
+        display = [(r, False) for r in rows[:10]] + [(r, True) for r in older[:max(0, 10-len(rows))]]
+        if not display:
+            label("No verified movements" if confirmed else "No verified candidates",x+90,1045,panel-180,110,muted,True)
         if len(rows) > 10:
-            label(f"Showing 10 of {len(rows)}",x+80,3565,panel-160,65,muted,True)
-        for i, item in enumerate(rows[:10]):
+            label(f"Showing 10 of {len(rows)} new moves",x+80,3565,panel-160,65,muted,True)
+        elif confirmed and len(display) < 8:
+            label("No more verified recent moves",x+80,3565,panel-160,65,muted,True)
+        for i, (item, historical) in enumerate(display):
             player = identified.get(item[key])
             if not player or item[key] in seen or player.get("web_name") != item.get("name"):
                 raise RequiredInput("Official price row could not be matched uniquely")
             seen.add(item[key])
             current, tag, metric = _prices(item,confirmed,direction,player)
+            if confirmed:
+                tag = datetime.fromisoformat(item["observed_at"]).astimezone(UK).strftime("%d %b").upper()+" OLD" if historical else "24H MOVE"
             code = snapshot.photo_code(player)
             if ("photo",code) not in cache:
                 cache["photo",code] = _portrait(client,code)
@@ -118,8 +123,8 @@ def render(payload, snapshot, output, *, session=None):
             if crest is None or not crest.getbbox():
                 raise RequiredInput(f"Official club crest missing for player {player['id']}")
             y = 939 + i*262
-            draw.rounded_rectangle((x+30,y,x+panel-30,y+240),radius=43,fill="#132646")
-            draw.rounded_rectangle((x+30,y+31,x+44,y+209),radius=7,fill=accent)
+            draw.rounded_rectangle((x+30,y,x+panel-30,y+240),radius=43,fill="#102036" if historical else "#132646")
+            draw.rounded_rectangle((x+30,y+31,x+44,y+209),radius=7,fill=muted if historical else accent)
             if picture is not None and picture.getbbox():
                 contain(canvas,picture,(x+71,y+8,232,229),bottom=True,crop_alpha=True)
             else:
@@ -132,14 +137,14 @@ def render(payload, snapshot, output, *, session=None):
             label(metric,x+2680,y+101,800,92,accent,True)
 
     def layout(client):
-        side(payload["rises"],200,"#63f0ad","#123d39","PRICE RISES",1,client)
-        side(payload["falls"],3910,"#ff879d","#4b203e","PRICE DROPS",-1,client)
+        side(payload["rises"],200,"#63f0ad","#123d39","PRICE RISES",1,client,payload.get("older_rises",()))
+        side(payload["falls"],3910,"#ff879d","#4b203e","PRICE DROPS",-1,client,payload.get("older_falls",()))
     if session is None:
         with requests.Session() as client:
             layout(client)
     else:
         layout(session)
-    note = ("Official FPL prices observed before and after the update"
+    note = ("Official FPL  •  24H MOVE = latest update  •  OLD = earlier verified change (dated)"
             if confirmed else "Official FPL forecast  •  Target progress is not probability  •  Moves are not guaranteed")
     label(note,270,3740,7140,76,muted,True)
     approved_social_footer(canvas)
