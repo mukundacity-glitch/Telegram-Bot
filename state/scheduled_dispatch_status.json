@@ -1,9 +1,15 @@
 {
-  "at": "2026-12-08T21:35:58.471050+00:00",
+  "at": "2026-12-08T21:38:05.815624+00:00",
+  "eastern_at": "2026-12-08T16:38:05.815624-05:00",
   "edition": "notebook-game-state",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
-  "new_posts": 1,
+  "new_posts": 0,
+  "next_due": {
+    "post": "due-queue",
+    "trigger": "2026-12-08T22:22:28.292257+00:00"
+  },
+  "next_telegram_at": "2026-12-08T22:22:28.292257+00:00",
   "number": 6,
   "pending": [
     {
@@ -227,8 +233,17 @@
       "status": "planned"
     }
   ],
-  "posts_processed": 1,
-  "queue_enumerated": true,
+  "posts_due": null,
+  "posts_failed": 0,
+  "posts_generated": 0,
+  "posts_processed": 0,
+  "posts_retried": 0,
+  "posts_retry_pending": 0,
+  "queue_enumerated": false,
+  "queue_items_unprocessed": null,
   "reason": null,
-  "status": "fixture-published"
+  "scheduled_cron": "0,30 0-3,9-23 * * *",
+  "source_error": null,
+  "status": "deferred-telegram-spacing",
+  "telegram_messages_sent": 0
 }
