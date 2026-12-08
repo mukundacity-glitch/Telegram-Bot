@@ -2836,6 +2836,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-07T23:45:06.627733+00:00"
   },
+  "2026-12-08:form-minutes-targets": {
+    "caption_sha256": "ad9aa5381b55916a55db0a1b0c1d7b167e4556f54c4849f3a7134e598e4d97a4",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-08T14:58:28.419873+00:00",
+    "discord_message_id": "1579874811642122300",
+    "gameweek": 15,
+    "manager_copy": "GW15 FORM & MINUTES WATCH\n\n⚽ GW15 | SUNDAY POSITION WATCH MID: Barnes, O.Dango, Gibbs-White, B.Fernandes DEF: Thiaw, Hume, Ajer, Ajayi GK: Verbruggen, Kelleher Prioritise secure minutes before chasing form.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-08T14:58:25.332145+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 782,
+    "telegram_photo_message_id": 782,
+    "telegram_text_message_id": 783,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-08T14:58:00.541782+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
