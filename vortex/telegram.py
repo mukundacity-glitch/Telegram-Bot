@@ -11,6 +11,8 @@ from typing import Any
 
 import requests
 
+from .telegram_copy import fit_copy
+
 
 class TelegramDeliveryError(RuntimeError):
     """Safe diagnostic code; never includes token, chat ID or API response."""
@@ -193,7 +195,7 @@ class TelegramClient:
     def send_text(self, text: str) -> int:
         if not self.chat_id:
             raise ValueError("TELEGRAM_CHAT_ID secret is not configured")
-        payload = self._post("sendMessage", {"chat_id": self.chat_id, "text": text[:4000]})
+        payload = self._post("sendMessage", {"chat_id": self.chat_id, "text": fit_copy(text)})
         return int(payload["result"]["message_id"])
 
     @staticmethod
@@ -246,7 +248,7 @@ class TelegramClient:
         """Complete an already-receipted photo's delivery as a separate message."""
         # The photo reserved the editorial slot. Do not apply a second 45-minute
         # delay to its companion, but still enforce publishing/deadline checks.
-        payload = self._request("sendMessage", {"chat_id": self.chat_id, "text": text,
+        payload = self._request("sendMessage", {"chat_id": self.chat_id, "text": fit_copy(text),
                                 "link_preview_options": json.dumps({"is_disabled": True})})
         return self._board_message_id(payload, "text")
 
@@ -270,8 +272,12 @@ class TelegramClient:
             raise ValueError("TELEGRAM_CHAT_ID secret is not configured")
         if not image.is_file() or image.stat().st_size < 500:
             raise ValueError("Shared PNG is missing or unexpectedly small")
-        if not caption.strip() or len(caption) > 1024:
-            raise ValueError("Shared Telegram caption must fit in 1024 characters")
+        if not caption.strip():
+            raise ValueError("Shared Telegram caption is empty")
+        shortened = fit_copy(caption)
+        if shortened != caption:
+            entities = None  # Precomputed offsets no longer describe this text.
+        caption = shortened
         with image.open("rb") as source:
             data = self._post(
                 "sendPhoto",
@@ -287,8 +293,12 @@ class TelegramClient:
 
         if not self.chat_id or not image.is_file() or image.suffix.lower() != ".png":
             raise ValueError("Shared Telegram document needs a configured destination and PNG")
-        if not 500 <= image.stat().st_size <= 19_000_000 or not caption.strip() or len(caption) > 1024:
-            raise ValueError("Shared PNG attachment or caption exceeds delivery contract")
+        if not 500 <= image.stat().st_size <= 19_000_000 or not caption.strip():
+            raise ValueError("Invalid shared PNG attachment or caption")
+        shortened = fit_copy(caption)
+        if shortened != caption:
+            entities = None
+        caption = shortened
         try:
             with image.open("rb") as source:
                 payload = self._post("sendDocument",
@@ -311,8 +321,9 @@ class TelegramClient:
     def send_album(self, images, caption):
         import json
         from contextlib import ExitStack
-        if not 2 <= len(images) <= 10 or len(caption)>1024:
+        if not 2 <= len(images) <= 10:
             raise ValueError('Invalid shared album size/caption')
+        caption = fit_copy(caption)
         with ExitStack() as stack:
             files={f'photo{i}':(path.name,stack.enter_context(path.open('rb')),'image/png') for i,path in enumerate(images)}
             media=[{'type':'photo','media':f'attach://photo{i}',**({'caption':caption} if i==0 else {})} for i in range(len(images))]
@@ -386,12 +397,13 @@ class TelegramClient:
         message = f"{header}\n\n{body}"
         if hashtags:
             message += f"\n\n{html.escape(hashtags)}"
-        if len(message) > 1024:
-            raise ValueError("Telegram photo caption exceeds 1024 characters")
+        visible = html.unescape(message.replace("<b>", "").replace("</b>", ""))
+        shortened = fit_copy(visible)
+        formatted = {"caption": message, "parse_mode": "HTML"} if shortened == visible else {"caption": shortened}
         with image.open("rb") as file_handle:
             payload = self._post(
                 "sendPhoto",
-                {"chat_id": self.chat_id, "caption": message, "parse_mode": "HTML"},
+                {"chat_id": self.chat_id, **formatted},
                 {"photo": (image.name, file_handle, "image/png")},
             )
         return int(payload["result"]["message_id"])
