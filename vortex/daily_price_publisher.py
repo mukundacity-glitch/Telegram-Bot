@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from .daily_price_data import _clock
+from .daily_price_schedule import CONFIRMED_WINDOW, WARNING_WINDOW
 from .graphic_numbers import updated_label
 from .price_prediction_board import RequiredInput, SOURCE, UK, select_rows
 from .syndication import NewsPost, publish_shared, load_journal, save_journal
@@ -112,7 +113,7 @@ def prepare(kind,snapshot,now,*,root=Path("."),renderer=None):
     root = Path(root)
     try:
         upcoming, target = window(kind,snapshot,now)
-        if not target - 10*MIN <= now < target + (MIN if kind=="warning" else 60*MIN):
+        if not target - 10*MIN <= now < target + (WARNING_WINDOW if kind=="warning" else CONFIRMED_WINDOW):
             return dict(status="skipped",reason="outside preparation window")
         identity = f"daily-price-{kind}-{target:%Y%m%dT%H%MZ}"
         path = root/"state/daily_price_manifests.json"
@@ -159,7 +160,7 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
         _,target=window(kind,snapshot,now)
     except RequiredInput as exc:
         return dict(status="skipped",reason=str(exc))
-    end=target+(MIN if kind=="warning" else 60*MIN)
+    end=target+(WARNING_WINDOW if kind=="warning" else CONFIRMED_WINDOW)
     if not target <= now < end:
         return dict(status="skipped",reason="not due")
     identity = f"daily-price-{kind}-{target:%Y%m%dT%H%MZ}"

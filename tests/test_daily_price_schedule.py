@@ -50,3 +50,16 @@ def test_no_confirmed_receipts_does_not_starve_old_heartbeat(tmp_path):
     result=tick(snapshot(at,next_day),at,root=tmp_path,clock=lambda:at,
                 prepare=lambda *a,**k: None, publish=lambda *a,**k:{"status":"already-sent"},cooldown=lambda _:None)
     assert result is None
+
+
+def test_confirmed_can_recover_a_missed_hour_without_moving_the_target(monkeypatch):
+    from vortex import fixture_dispatch
+
+    monkeypatch.setattr(fixture_dispatch, "live_enabled", lambda _: True)
+    morning = datetime(2026, 12, 8, 7, tzinfo=ET)
+    deadline = ZERO + timedelta(days=1)
+    delayed = morning + timedelta(minutes=75)
+    assert phase(snapshot(morning, deadline), morning) == ("confirmed", morning)
+    assert phase(snapshot(delayed, deadline), delayed) == ("confirmed", morning)
+    expired = morning + timedelta(hours=2)
+    assert phase(snapshot(expired, deadline), expired) is None
