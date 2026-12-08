@@ -783,9 +783,28 @@ def main():
     result = run(cron=os.getenv('SCHEDULED_CRON') or None, snapshot=snapshot)
     if snapshot is not None and os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'push', 'workflow_dispatch'):
         now = datetime.now(timezone.utc)
+        prepared = False
         if allowed(now) and weekly_catchup_safe(result, now):
-            _, failed = prepare_weekly_research(snapshot, now)
+            prepared, failed = prepare_weekly_research(snapshot, now)
             press_error = press_error or failed
+        if (not prepared and not press_error and not protected_research_due(now)
+                and os.getenv("GITHUB_EVENT_NAME") == "schedule"
+                and os.getenv("GITHUB_REF") == "refs/heads/main"
+                and os.getenv("FPL_OFFICIAL_NEWS_ENABLED", "").lower() == "true"):
+            from .official_news_alerts import tick as news_tick
+            try:
+                outcome = news_tick(snapshot, now, result, STATE.parent,
+                                    clock=lambda: datetime.now(timezone.utc),
+                                    cooldown=blocked_until, telegram_factory=TelegramClient)
+                if outcome:
+                    result.update(outcome)
+                    write_state(REPORT, result)
+                    print("OFFICIAL NEWS REPORT " + json.dumps(outcome))
+            except (RuntimeError, ValueError, OSError, KeyError, TypeError, DeliveryDeferred) as error:
+                print("Official news held: " + failure_reason(error))
+                result["official_news_error"] = failure_reason(error)
+                write_state(REPORT, result)
+                press_error = True
     return int(bool(press_error or result.get('source_error') or result.get('posts_failed') or
                     result.get('posts_retry_pending')))
 
