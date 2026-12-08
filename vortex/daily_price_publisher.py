@@ -87,6 +87,19 @@ def _caption(kind,p):
     return f"{updated_label(KEYS[kind])} | {text}{checked}\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague"
 
 
+def _telegram_copy(kind, p):
+    when = _dt(p["update_at"]).astimezone(UK).strftime("%d %b, %H:%M UK")
+    n, m = len(p["rises"]), len(p["falls"])
+    if kind == "warning":
+        snapshot = _dt(p["source_updated_at"]).astimezone(ET).strftime("%I:%M %p ET").lstrip("0")
+        body = (f"Price watch: {n} possible rises, {m} possible falls by {when}. "
+                f"% = progress to the price threshold, not odds. Snapshot: {snapshot}.")
+    else:
+        body = f"Price changes ({when}): {n} rises and {m} falls confirmed by FPL."
+    return (f"{updated_label(KEYS[kind])} | {body}\n\nhttps://x.com/FPLVORTEXM"
+            "\n#FPL #FPLPriceChanges #FantasyPremierLeague")
+
+
 def _asset(root, m):
     image = root/"outbox/assets"/(m["identity"]+".png")
     if not image.exists() or sha256(image.read_bytes()).hexdigest() != m["sha256"]:
@@ -176,7 +189,8 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
             return dict(status="skipped",reason="Prepared warning no longer matches official current prices")
     title="Price Change Watch" if kind=="warning" else "Confirmed Price Changes"
     post=NewsPost(identity=m["identity"],title=title,caption=m["caption"],gameweek=m["gameweek"],
-                  source="Official FPL",source_url=SOURCE,image=_asset(root,m),telegram_document=True)
+                  source="Official FPL",source_url=SOURCE,image=_asset(root,m),telegram_document=True,
+                  telegram_copy=_telegram_copy(kind,m["payload"]))
     path=root/"state/deliveries.json"
     if sender is None:
         from .delivery_preflight import assert_dual_destinations

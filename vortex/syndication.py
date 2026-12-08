@@ -42,6 +42,7 @@ class NewsPost:
     photo_code: int | None = None
     club_code: int | None = None
     telegram_document: bool = False
+    telegram_copy: str | None = None
 
 
 def load_journal(path: Path) -> dict[str, dict[str, Any]]:
@@ -302,11 +303,11 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
                         entry["telegram_pending_part"] = "text"
                         journal[post.identity] = entry
                         save_journal(journal_path, journal)
-                    entry["telegram_text_message_id"] = telegram.send_board_copy(post.caption)
+                    entry["telegram_text_message_id"] = telegram.send_board_copy(post.telegram_copy or post.caption)
                     entry.pop("telegram_pending_part", None)
                     message_id = photo_id
                 elif post.image is None:
-                    message_id = telegram.send_text(post.caption)
+                    message_id = telegram.send_text(post.telegram_copy or post.caption)
                 elif post.telegram_document:
                     message_id = telegram.send_shared_document(post.image, post.caption, post.title, post.gameweek)
                 else:
