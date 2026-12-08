@@ -19,6 +19,8 @@ from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
+from .x_mirror_export import export_confirmed
+
 
 class DeliveryUncertain(RuntimeError):
     """An external platform may have accepted a send without a receipt."""
@@ -358,6 +360,8 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
                       "source": post.source, "source_url": post.source_url})
         journal[post.identity] = entry
         save_journal(journal_path, journal)
+        if platform == "telegram" and live_transport and post.image is not None:
+            export_confirmed(post.identity, [post.image], post.telegram_copy or post.caption, [entry])
     if errors:
         raise RuntimeError("Partial delivery; retained successful receipts: " + ", ".join(errors))
     # Also record a skipped duplicate identity without sending a second copy.
@@ -445,6 +449,8 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
                 row['timestamp']=now_iso;row['caption_once_album']=True
                 row['album_caption_sha256']=digest;journal[key]=row
             save_journal(journal_path,journal)
+            if platform == "telegram" and split:
+                export_confirmed(identity, images, caption, rows)
         except (RuntimeError,ValueError,OSError,requests.RequestException) as exc:
             if isinstance(exc,DeliveryRejected) or getattr(exc,'confirmed_rejection',False):
                 for key,row in zip(keys,rows):
