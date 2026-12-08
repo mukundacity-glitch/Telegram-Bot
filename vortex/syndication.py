@@ -11,7 +11,7 @@ import time
 import fcntl
 import hashlib
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -258,6 +258,17 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
     if (entry.get("telegram_photo_message_id") and not entry.get("delivered")
             and original_digest != digest):
         raise RuntimeError("Telegram graphic already sent; retry must use its original copy")
+    # Keep the original source digest for duplicate and retry contracts.
+    # Freeze the outbound text separately before any transport call.
+    if os.getenv("FPL_REFRESHED_ONLY", "").lower() == "true" and os.getenv("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"):
+        from .numbered_copy import manager_copy
+        frozen = entry.get("manager_copy")
+        if frozen is None and not entry:
+            candidate = manager_copy(post.identity, post.caption, post.gameweek)
+            if candidate != post.caption:
+                frozen = entry["manager_copy"] = candidate
+        if frozen is not None:
+            post = replace(post, caption=frozen, telegram_copy=frozen)
     entry["caption_sha256"] = digest
     errors: list[str] = []
     for platform, enabled in (("telegram", send_telegram), ("discord", send_discord)):
@@ -390,6 +401,17 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
                     old.get("telegram_album_pending") or old.get("discord_album_pending") or
                     old.get("telegram_photo_message_id")):
                 raise RuntimeError("Equivalent album already published/pending; refusing duplicate")
+    if os.getenv("FPL_REFRESHED_ONLY", "").lower() == "true" and os.getenv("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"):
+        from .numbered_copy import manager_copy
+        frozen = next((row.get("manager_copy") for row in rows if row.get("manager_copy")), None)
+        if frozen is None and not any(rows):
+            candidate = manager_copy(identity, caption)
+            if candidate != caption:
+                frozen = candidate
+        if frozen is not None:
+            caption = frozen
+            for row in rows:
+                row["manager_copy"] = frozen
     for platform in ('telegram', 'discord') if discord is not None else ('telegram',):
         flag='delivered' if platform=='telegram' else 'discord_delivered'
         if all(row.get(flag) for row in rows):continue
