@@ -356,3 +356,30 @@ def test_transport_rechecks_window_after_rate_limit_sleep(monkeypatch):
         telegram.TelegramClient(token="offline-stub", chat_id="offline-stub")._request("sendPhoto", {})
     assert reject.value.confirmed_rejection
     assert calls == ["attempt"]
+
+
+def test_manual_due_queue_uses_daily_price_recovery(monkeypatch):
+    from types import SimpleNamespace
+    from vortex import daily_price_observer, daily_price_schedule, fixture_dispatch
+    from vortex import deadline_market
+
+    source = SimpleNamespace()
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
+    monkeypatch.delenv("FPL_FIXTURE_PLAN_SHADOW", raising=False)
+    monkeypatch.setattr(dispatcher, "collect_snapshot", lambda: source)
+    monkeypatch.setattr(dispatcher, "retry_source", lambda fn: fn())
+    monkeypatch.setattr(dispatcher, "refreshed_only", lambda: True)
+    monkeypatch.setattr(dispatcher, "new_daily_prices", lambda: True)
+    monkeypatch.setattr(fixture_dispatch, "live_enabled", lambda _: True)
+    monkeypatch.setattr(deadline_market, "fixture_hours", lambda _: False)
+    monkeypatch.setattr(daily_price_observer, "observe", lambda *args: None)
+    result = {"status": "price-reserved", "new_posts": 1}
+    calls = []
+    def tick(snapshot, now, **kwargs):
+        calls.append(snapshot)
+        return result
+    monkeypatch.setattr(daily_price_schedule, "tick", tick)
+    monkeypatch.setattr(dispatcher, "write_state", lambda *args: None)
+    assert dispatcher.main() == 0
+    assert calls == [source]
