@@ -7,6 +7,14 @@
     "report": "DEFCON",
     "sha256": "f277dd50f70f0be3e88d4e6bbfcc112c25eeb1fd56e6cbf45c4271bc531073d1"
   },
+  "2026-12-08:notebook-game-state": {
+    "caption": "6/32 • FPL Game State • 08 Dec 2026\n\nGW14 game state: Bournemouth have led for 46% of regulation time, Fulham have been level for 67%, and Ipswich Town have trailed for 50%. Context matters when picking FPL players.\n\n#FPL #PremierLeague #FPLStats",
+    "gw": 14,
+    "image": "2026-12-08-notebook-game-state.png",
+    "number": "6/32",
+    "report": "GAME_STATE",
+    "sha256": "c5037728e647fc74c69f7526197190807820d9f8c7ea7ab5b81aef67c41dd9ef"
+  },
   "2026-12-08:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 08 Dec 2026\n\nGW14 xG check: Man City lead with 26.7 xG. Chelsea are +6.3 against xG, while Nott'm Forest are -9.1. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 14,

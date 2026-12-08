@@ -2872,6 +2872,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-08T20:50:41.218039+00:00"
   },
+  "2026-12-08:notebook-game-state": {
+    "caption_sha256": "1550cc1fda1e8246040bf72ab613375e80915718b95ce469f93d0d87b7692b45",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-08T21:37:30.582733+00:00",
+    "discord_message_id": "1579975232096309339",
+    "gameweek": 14,
+    "manager_copy": "GW14 GAME STATE\n\nGW14 game state: Bournemouth have led for 46% of regulation time, Fulham have been level for 67%, and Ipswich Town have trailed for 50%. Context matters when picking FPL players. Use game-state context when comparing players.\n\n#FPL #FPLStats #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-08T21:37:28.916548+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 788,
+    "telegram_photo_message_id": 788,
+    "telegram_text_message_id": 789,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-08T21:35:58.471050+00:00"
+  },
   "2026-12-08:notebook-xg": {
     "caption_sha256": "d14ca9907268b66310f7081f31abc1ed32f6aba05bc437ec99558086cd508b1f",
     "delivered": true,

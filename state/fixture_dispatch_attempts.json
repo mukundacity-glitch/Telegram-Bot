@@ -11,6 +11,12 @@
     "error": null,
     "status": "sent"
   },
+  "2026-12-08:notebook-game-state": {
+    "at": "2026-12-08T21:35:58.471050+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent"
+  },
   "2026-12-08:notebook-xg": {
     "at": "2026-12-08T16:37:03.739494+00:00",
     "attempts": 1,
