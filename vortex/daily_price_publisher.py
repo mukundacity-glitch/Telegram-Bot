@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from .daily_price_data import _clock
+from .daily_price_data import _clock, with_recent_history
 from .daily_price_schedule import CONFIRMED_WINDOW, WARNING_WINDOW
 from .graphic_numbers import updated_label
 from .price_prediction_board import RequiredInput, SOURCE, UK, select_rows
@@ -16,6 +16,7 @@ from .syndication import NewsPost, publish_shared, load_journal, save_journal
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
 MIN = timedelta(minutes=1)
+COPY_VERSION = 2
 KEYS = {"warning":"price-prediction", "confirmed":"migrated-confirmed-price"}
 
 
@@ -62,7 +63,8 @@ def _payload(kind, snapshot, now, root, upcoming, target):
         return dict(edition="daily-price-warning",source=SOURCE,update_at=upcoming.isoformat(),
                     target_at=target.isoformat(),source_updated_at=updated.isoformat(),
                     rises=pack(rises),falls=pack(falls))
-    p = load_journal(root/"state/daily_price_evidence.json").get("confirmed_preview", {})
+    evidence = load_journal(root/"state/daily_price_evidence.json")
+    p = evidence.get("confirmed_preview", {})
     if p.get("edition") != "daily-price-confirmed" or p.get("source") != SOURCE:
         raise RequiredInput("No verified overnight price changes")
     before, update, after = (_dt(p[k]) for k in ("last_before","update_at","first_after"))
@@ -72,33 +74,45 @@ def _payload(kind, snapshot, now, root, upcoming, target):
             or (upcoming.astimezone(UK).date()-update.astimezone(UK).date()).days != 1
             or (not (p["rises"] or p["falls"]) and not p.get("compared_players"))):
         raise RequiredInput("No verified changes for this morning")
-    return p
+    history = list(evidence.get("confirmed_history", {}).values())
+    history.extend(m.get("payload", {}) for m in load_journal(root/"state/daily_price_manifests.json").values())
+    return with_recent_history(p, history, snapshot.players)
 
 
-def _caption(kind,p):
-    when = _dt(p["update_at"]).astimezone(UK).strftime("%d %b %Y, %H:%M UK")
-    n, m = len(p["rises"]),len(p["falls"])
-    checked = (f" FPL snapshot: {_dt(p['source_updated_at']).astimezone(ET):%I:%M %p} Eastern."
-               if kind == "warning" else "")
-    text = (f"Price watch: {n} rise candidates, {m} fall candidates before the {when} update. "
-            "The % shows projected progress toward the price threshold, not the chance of a move."
-            if kind=="warning" else
-            f"Overnight price check ({when}): {n} rises and {m} falls confirmed from official FPL prices. "
-            "Check the old and new prices before making your transfer.")
-    return f"{updated_label(KEYS[kind])} | {text}{checked}\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague"
+def _caption(kind, p):
+    """One self-contained, manager-focused X-ready caption for both channels."""
+    from .telegram_copy import fit_copy
+    rises, falls = p["rises"], p["falls"]
+    n, m = len(rises), len(falls)
+    if kind == "confirmed":
+        headline = "FPL PRICE CHANGES | LAST 24H"
+        highlights = []
+        for rows, verb in ((rises, "rises"), (falls, "falls")):
+            if rows:
+                row = rows[0]
+                highlights.append(f"{row['name']} {verb} to £{row['to_tenths']/10:.1f}m.")
+        count = f"{n} {'rise' if n == 1 else 'rises'}, {m} {'fall' if m == 1 else 'falls'} confirmed."
+        takeaway = "Recheck your transfer budget; don't sell on price alone."
+    else:
+        headline = "FPL PRICE WATCH"
+        highlights = []
+        for rows, verb in ((rises, "rise"), (falls, "fall")):
+            if rows:
+                row = rows[0]
+                highlights.append(f"{row['name']} (£{row['price_tenths']/10:.1f}m) could {verb}.")
+        count = f"{n} rise, {m} fall candidates."
+        takeaway = "Check team news first; threshold progress is not probability."
+    body = " ".join([*highlights, count, takeaway])
+    tags = "#FPL #FPLPriceChanges #FantasyPremierLeague"
+    text = f"{headline}\n\n{body}\n\n{tags}"
+    # Keep the actionable takeaway and forecast caveat even for very long names.
+    if len(text.encode("utf-16-le")) // 2 > 280:
+        text = f"{headline}\n\n{count} {takeaway}\n\n{tags}"
+    return fit_copy(text)
 
 
 def _telegram_copy(kind, p):
-    when = _dt(p["update_at"]).astimezone(UK).strftime("%d %b, %H:%M UK")
-    n, m = len(p["rises"]), len(p["falls"])
-    if kind == "warning":
-        snapshot = _dt(p["source_updated_at"]).astimezone(ET).strftime("%I:%M %p ET").lstrip("0")
-        body = (f"Price watch: {n} possible rises, {m} possible falls by {when}. "
-                f"% = progress to the price threshold, not odds. Snapshot: {snapshot}.")
-    else:
-        body = f"Price changes ({when}): {n} rises and {m} falls confirmed by FPL."
-    return (f"{updated_label(KEYS[kind])} | {body}\n\nhttps://x.com/FPLVORTEXM"
-            "\n#FPL #FPLPriceChanges #FantasyPremierLeague")
+    return _caption(kind, p)
 
 
 def _asset(root, m):
@@ -123,10 +137,15 @@ def prepare(kind,snapshot,now,*,root=Path("."),renderer=None):
         if m:
             _asset(root,m)
             # If the official rows have changed, never send the outdated warm-up.
-            if not any(m["payload"].get(k) != p.get(k) for k in ("update_at","rises","falls")):
+            core_changed = any(m["payload"].get(k) != p.get(k) for k in ("update_at","rises","falls"))
+            prior = load_journal(root/"state/deliveries.json").get(identity)
+            if prior:
+                if core_changed:
+                    raise RequiredInput("Delivered/pending edition no longer matches current data")
                 return dict(status="prepared",manifest=m)
-            if load_journal(root/"state/deliveries.json").get(identity):
-                raise RequiredInput("Delivered/pending edition no longer matches current data")
+            if (not core_changed and m.get("copy_version") == COPY_VERSION
+                    and all(m["payload"].get(k) == p.get(k) for k in ("older_rises","older_falls"))):
+                return dict(status="prepared",manifest=m)
             # No channel was attempted. It is safe to replace an unsent warm-up.
         if renderer is None:
             from .daily_price_graphic import render as renderer
@@ -144,7 +163,7 @@ def prepare(kind,snapshot,now,*,root=Path("."),renderer=None):
             digest = sha256(temp.read_bytes()).hexdigest()
             temp.replace(folder/(identity+".png"))
         m = dict(identity=identity,target_at=target.isoformat(),gameweek=snapshot.gameweek(),
-                 prepared_at=now.isoformat(),sha256=digest,payload=p,caption=_caption(kind,p))
+                 prepared_at=now.isoformat(),sha256=digest,payload=p,caption=_caption(kind,p),copy_version=COPY_VERSION)
         manifests[identity]=m
         save_journal(path,manifests)
         return dict(status="prepared",manifest=m)
@@ -191,7 +210,7 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
     title="Price Change Watch" if kind=="warning" else "Confirmed Price Changes"
     post=NewsPost(identity=m["identity"],title=title,caption=m["caption"],gameweek=m["gameweek"],
                   source="Official FPL",source_url=SOURCE,image=_asset(root,m),telegram_document=True,
-                  telegram_copy=_telegram_copy(kind,m["payload"]))
+                  telegram_copy=m["caption"] if m.get("copy_version") == COPY_VERSION else _telegram_copy(kind,m["payload"]))
     path=root/"state/deliveries.json"
     if sender is None:
         from .delivery_preflight import assert_dual_destinations
