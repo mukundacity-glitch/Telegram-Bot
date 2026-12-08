@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import html
+from io import BytesIO
 import os
 import time
 from pathlib import Path
@@ -194,6 +195,70 @@ class TelegramClient:
             raise ValueError("TELEGRAM_CHAT_ID secret is not configured")
         payload = self._post("sendMessage", {"chat_id": self.chat_id, "text": text[:4000]})
         return int(payload["result"]["message_id"])
+
+    @staticmethod
+    def _board_preview(image: Path) -> BytesIO:
+        """Prepare an inline, forwardable photo; keep the master untouched."""
+        from PIL import Image
+        try:
+            with Image.open(image) as master:
+                preview = master.convert("RGB")
+            if max(preview.size) > 20 * min(preview.size):
+                raise ValueError("Photo aspect ratio exceeds Telegram limits")
+            preview.thumbnail((4096, 4096), Image.Resampling.LANCZOS)
+            data = BytesIO()
+            for quality in (96, 90, 82):
+                data.seek(0)
+                data.truncate()
+                preview.save(data, format="JPEG", quality=quality, subsampling=0)
+                if data.tell() <= 9_500_000:
+                    break
+            else:
+                raise ValueError("Photo preview exceeds Telegram size limit")
+            data.seek(0)
+        except (OSError, ValueError, Image.DecompressionBombError):
+            error = TelegramDeliveryError("Telegram inline board could not be prepared")
+            error.confirmed_rejection = True
+            raise error from None
+        return data
+
+    def send_inline_board(self, image: Path) -> int:
+        with self._board_preview(image) as data:
+            payload = self._post("sendPhoto", {"chat_id": self.chat_id},
+                                 {"photo": (image.stem + ".jpg", data, "image/jpeg")})
+        return self._board_message_id(payload, "photo")
+
+    def send_inline_album(self, images: list[Path]) -> list[int]:
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            files = {f"photo{i}": (path.stem + ".jpg", stack.enter_context(self._board_preview(path)), "image/jpeg")
+                     for i, path in enumerate(images)}
+            media = [{"type": "photo", "media": f"attach://{key}"} for key in files]
+            payload = self._post("sendMediaGroup", {"chat_id": self.chat_id, "media": json.dumps(media)}, files)
+        rows = payload.get("result")
+        if not isinstance(rows, list) or len(rows) != len(images):
+            error = TelegramDeliveryError("Telegram album acknowledgment incomplete")
+            error.delivery_uncertain = True
+            raise error
+        return [self._board_message_id({"result": row}, "photo") for row in rows]
+
+    def send_board_copy(self, text: str) -> int:
+        """Complete an already-receipted photo's delivery as a separate message."""
+        # The photo reserved the editorial slot. Do not apply a second 45-minute
+        # delay to its companion, but still enforce publishing/deadline checks.
+        payload = self._request("sendMessage", {"chat_id": self.chat_id, "text": text,
+                                "link_preview_options": json.dumps({"is_disabled": True})})
+        return self._board_message_id(payload, "text")
+
+    @staticmethod
+    def _board_message_id(payload, field):
+        result = payload.get("result")
+        if (not isinstance(result, dict) or type(result.get("message_id")) is not int
+                or result["message_id"] <= 0 or not result.get(field)):
+            error = TelegramDeliveryError("Telegram board acknowledgment incomplete")
+            error.delivery_uncertain = True
+            raise error
+        return result["message_id"]
 
     def send_shared_png(self, image: Path, caption: str, title: str, gw: int, *, entities=None) -> int:
         """Send exact copy-ready caption in Telegram; identical to Discord text.

@@ -23,6 +23,8 @@ def reconcile(post_id, *, observed_at, message_id=None, delivered_at=None, resen
             if message_id is not None and message_id != entry["telegram_message_id"]:
                 raise ValueError("Ledger already confirms a different Telegram message ID")
             return entry["telegram_message_id"]
+        if entry.get("telegram_delivery_format") == "inline-photo-and-text":
+            raise ValueError("Split Telegram delivery requires separate photo and text reconciliation")
         if not entry.get("telegram_send_pending") or entry.get("telegram_message_id"):
             raise ValueError("Reconciliation requires a pending photo with no Telegram message ID")
         checked_at = datetime.fromisoformat(observed_at)

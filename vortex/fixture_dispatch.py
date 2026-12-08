@@ -67,7 +67,7 @@ def claim(entries, start, today, key, *, gameweek=None, preparations=None):
                 return "done"
             if row.get("telegram_send_pending") or row.get("discord_send_pending"):
                 return "uncertain"
-            if row.get("delivered") or row.get("discord_delivered"):
+            if row.get("delivered") or row.get("discord_delivered") or row.get("telegram_photo_message_id"):
                 return "partial" if day == today else "uncertain"
     return None
 
