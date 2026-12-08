@@ -1,4 +1,73 @@
 {
+  "daily-price-confirmed-20261208T1200Z": {
+    "caption": "11/32 | Overnight price check (08 Dec 2026, 00:00 UK): 1 rises and 7 falls confirmed from official FPL prices. Check the old and new prices before making your transfer.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "gameweek": 15,
+    "identity": "daily-price-confirmed-20261208T1200Z",
+    "payload": {
+      "compared_players": 679,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 88894,
+          "from_tenths": 49,
+          "name": "Barkley",
+          "to_tenths": 48
+        },
+        {
+          "code": 169528,
+          "from_tenths": 44,
+          "name": "Robinson",
+          "to_tenths": 43
+        },
+        {
+          "code": 198869,
+          "from_tenths": 53,
+          "name": "White",
+          "to_tenths": 52
+        },
+        {
+          "code": 226965,
+          "from_tenths": 53,
+          "name": "Torp",
+          "to_tenths": 52
+        },
+        {
+          "code": 532529,
+          "from_tenths": 59,
+          "name": "Hinshelwood",
+          "to_tenths": 58
+        },
+        {
+          "code": 539142,
+          "from_tenths": 39,
+          "name": "Amenda",
+          "to_tenths": 38
+        },
+        {
+          "code": 551466,
+          "from_tenths": 57,
+          "name": "Gonzalo",
+          "to_tenths": 56
+        }
+      ],
+      "first_after": "2026-12-08T00:30:13.758127+00:00",
+      "last_before": "2026-12-07T23:45:06.604321+00:00",
+      "rises": [
+        {
+          "code": 222531,
+          "from_tenths": 79,
+          "name": "Gibbs-White",
+          "to_tenths": 80
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-08T00:00:00+00:00"
+    },
+    "prepared_at": "2026-12-08T12:22:03.428476+00:00",
+    "sha256": "bcff12b90994f07162cdb387ee5923ea30b18f1995cba3f23eec1abf97c0fca3",
+    "target_at": "2026-12-08T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
