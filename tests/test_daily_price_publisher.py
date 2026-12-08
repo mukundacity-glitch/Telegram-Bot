@@ -84,3 +84,32 @@ def test_morning_clock_is_independent_of_stale_forecast_timestamp():
     s = snapshot(t,upcoming)
     s.game_config["status"]["price_change_last_updated"]=(t-timedelta(hours=4)).isoformat()
     assert window("confirmed",s,t)==(upcoming,t)
+
+
+def test_delayed_morning_sends_once_with_original_identity_and_fresh_evidence(tmp_path, monkeypatch):
+    from vortex import fixture_dispatch
+
+    monkeypatch.setattr(fixture_dispatch, "live_enabled", lambda _: True)
+    due = D + timedelta(hours=12)
+    delayed = due + 75*M
+    deadline = D + timedelta(days=1)
+    after_at = D + 20*M
+    before = observation(snapshot(W), W, "26/27")
+    after = observation(snapshot(after_at, deadline, 46, 59), after_at, "26/27")
+    save_journal(tmp_path/"state/daily_price_evidence.json", {"confirmed_preview": confirmed_preview(before, after)})
+    calls = []
+
+    def send(post, path, at):
+        calls.append(post.identity)
+        receipt = {"delivered": True, "discord_delivered": True,
+                   "telegram_message_id": 41, "discord_message_id": 42}
+        save_journal(path, {post.identity: receipt})
+        return receipt
+
+    args = dict(root=tmp_path, clock=lambda: delayed, sender=send, renderer=render)
+    assert publish("confirmed", snapshot(delayed, deadline, 46, 59), delayed, **args)["status"] == "sent"
+    assert publish("confirmed", snapshot(delayed, deadline, 46, 59), delayed, **args)["status"] == "already-sent"
+    assert calls == ["daily-price-confirmed-20261208T1200Z"]
+    expired = due + 120*M
+    assert publish("confirmed", snapshot(expired, deadline, 46, 59), expired, **args)["status"] == "skipped"
+    assert len(calls) == 1

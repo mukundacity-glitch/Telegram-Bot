@@ -10,6 +10,8 @@ WARNING_LEAD = timedelta(hours=1)
 PREPARE_LEAD = timedelta(minutes=10)
 RESERVE = timedelta(minutes=46)  # Leave a full 45-minute gap before the target minute.
 WARNING_WINDOW = timedelta(minutes=1)
+# Keep the scheduled time unchanged; let the next delayed heartbeat recover an unsent board.
+CONFIRMED_WINDOW = timedelta(hours=2)
 
 
 def enabled():
@@ -23,7 +25,7 @@ def phase(snapshot, now):
     morning = local.replace(hour=7 if live_enabled(now) else 5, minute=0, second=0, microsecond=0)
     if morning-timedelta(minutes=10) <= local < morning:
         return "confirmed-prepare", morning
-    if morning <= local < morning+timedelta(hours=1):
+    if morning <= local < morning+CONFIRMED_WINDOW:
         return "confirmed", morning
     try:
         deadline, _ = _clock(snapshot, now)
