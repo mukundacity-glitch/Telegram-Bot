@@ -1,1 +1,15 @@
-{"initialized": true}
+{
+  "initialized": true,
+  "research": {
+    "checked_at": "2026-12-09T14:27:22.025823+00:00",
+    "club_ids": [
+      1,
+      3,
+      6,
+      19
+    ],
+    "date": "2026-12-09",
+    "gw": 15,
+    "season": "2026-27"
+  }
+}
