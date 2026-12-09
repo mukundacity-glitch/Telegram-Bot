@@ -2962,6 +2962,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-09T15:12:49.953823+00:00"
   },
+  "2026-12-09:wed-most-sold": {
+    "caption_sha256": "4736de98756d0a1c6f8cfda84a1c46db9f40b6f4ab30533c4d66e43fdf2fdd60",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-09T21:40:57.630728+00:00",
+    "discord_message_id": "1580338487893299240",
+    "gameweek": 15,
+    "manager_copy": "GW15 MOST SOLD PLAYERS\n\nGW15 | Most Sold • Hold or Sell N.Jackson has been sold by 225,591 managers. Check the fixtures before following the crowd.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-09T21:40:56.022570+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 798,
+    "telegram_photo_message_id": 798,
+    "telegram_text_message_id": 799,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-09T21:40:52.227940+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

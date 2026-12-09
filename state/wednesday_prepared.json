@@ -6,5 +6,13 @@
     "semantic": "1dc0b601439e1409ddbf875fa56f691339377d7a9943dedb344c227eb4123b23",
     "sha256": "dbd24ace85dab2858b4a3881634104cb7a525a5edb747b7058b9165a9ac63db0",
     "title": "FPL Gameweek 15 Fixture Guide"
+  },
+  "2026-12-09:wed-most-sold": {
+    "built_at": "2026-12-09T21:40:38.084299+00:00",
+    "caption": "16/32 • GW15 | Most Sold • Hold or Sell\nN.Jackson has been sold by 225,591 managers. Check the fixtures before following the crowd. Follow @FPLVORTEXM on X for more.\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "gw": 15,
+    "semantic": "f81f9002b195e95186da78f1a0dbc30f718e95a499a22cd2ff1c23273f1034ae",
+    "sha256": "0e20dfb9b06254597c0040b7b62893f00116cd8967e9ab4a68e6970d044f1589",
+    "title": "Most Sold • Hold or Sell"
   }
 }
