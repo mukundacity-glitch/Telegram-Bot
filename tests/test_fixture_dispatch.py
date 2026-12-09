@@ -188,3 +188,66 @@ def test_flexible_match_traffic_grace_then_retry(tmp_path, monkeypatch):
     for n in (9, 10, 24, 31):
         assert fixture_dispatch.delivery_allowed(fixture_dispatch.UPDATED_POSTS[n-1],
                                                  eastern_at(START, 20, 30))
+
+
+def test_tolerance_all_32_catalogue_identities(tmp_path, monkeypatch):
+    day = START+timedelta(days=1)
+    planned = eastern_at(day, 10)
+    for number,key in enumerate(fixture_dispatch.UPDATED_POSTS,1):
+        item = {"number":number,"key":key,"at":planned.isoformat(),
+                "status":"planned","gameweek":None}
+        monkeypatch.setattr(fixture_dispatch,"plan_cycle",lambda *a, **kw: {"items":[item]})
+        early = number not in fixture_dispatch.EXACT_OR_DEADLINE
+        for minutes in (-61,-60,-1,0,60,61):
+            at=planned+timedelta(minutes=minutes)
+            chosen,pending,_=fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True)
+            if number in fixture_dispatch.ANCHORED or number in (9,10):
+                assert chosen is None
+            else:
+                assert bool(chosen)==(minutes>=0 or (early and minutes>=-60)), (number,minutes,pending)
+        if early:
+            at=planned-timedelta(minutes=60)
+            chosen,_,_=fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True,
+                                               protected_at=at+timedelta(minutes=79))
+            assert chosen is None
+            chosen,_,_=fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True,
+                                               protected_at=at+timedelta(minutes=80))
+            assert chosen is not None
+
+
+def test_early_tolerance_preserves_same_day_and_pending_receipt(tmp_path,monkeypatch):
+    day=START+timedelta(days=1)
+    planned=eastern_at(day,0,15)
+    item={"number":8,"key":"notebook-chip-strategy","at":planned.isoformat(),
+          "status":"planned","gameweek":None}
+    monkeypatch.setattr(fixture_dispatch,"plan_cycle",lambda *a, **kw: {"items":[item]})
+    at=eastern_at(START,23,45)
+    assert fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True)[0] is None
+    at=eastern_at(day,0,1)
+    assert fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True)[0] is not None
+    (tmp_path/"deliveries.json").write_text(json.dumps({
+        f"{START}:{item['key']}":{"telegram_send_pending":True}}))
+    assert fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True)[0] is None
+
+
+def test_tolerance_report_keeps_actual_nominal_and_receipt(tmp_path,monkeypatch):
+    at=eastern_at(START,7,30)
+    planned=eastern_at(START,8)
+    item={"number":3,"key":"form-minutes-targets","at":planned.isoformat(),
+          "status":"planned","gameweek":None}
+    monkeypatch.setattr(fixture_dispatch,"plan_cycle",lambda *a, **kw: {"items":[item]})
+    monkeypatch.setattr(fixture_competitions,"read",lambda *a:([],"test"))
+    def publish(key,source,now,audit):
+        audit["generated"]=True
+        accepted=now+timedelta(minutes=5)
+        (tmp_path/"deliveries.json").write_text(json.dumps({
+            f"{START}:{key}":{"delivered":True,"discord_delivered":True,
+            "telegram_message_id":12,"discord_message_id":"13",
+            "telegram_delivered_at":accepted.isoformat(),"discord_delivered_at":accepted.isoformat()}}))
+        return 0
+    report=fixture_dispatch.tick(snapshot(at),at,tmp_path,{},publish=publish,
+                               save=lambda _:None,cooldown=lambda _:None,advance=True)
+    assert report["new_posts"]==report["posts_generated"]==1
+    assert report["timing"]["scheduled_at"]==planned.isoformat()
+    assert report["timing"]["delivery_offset_seconds"]==-1500
+    assert report["timing"]["delivery_within_tolerance"]

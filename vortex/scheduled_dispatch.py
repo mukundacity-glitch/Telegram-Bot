@@ -887,7 +887,8 @@ def main():
                 record = STATE / "fixture_dispatch_attempts.json"
                 result = fixture_tick(snapshot, live_at, STATE, read_state(record),
                                       publish=publish_native, save=lambda rows:write_state(record,rows),
-                                      cooldown=blocked_until)
+                                      cooldown=blocked_until, advance=True,
+                                      protected_at=next_protected_check(snapshot, live_at))
                 if result["status"] != "fixture-queue-clear":
                     with_protected_wake(result, snapshot, live_at)
                     write_state(REPORT, result)
