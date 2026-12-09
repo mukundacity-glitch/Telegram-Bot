@@ -43,13 +43,13 @@ def test_heartbeat_covers_every_eastern_editorial_day_including_dst_days():
         ticks = _eastern_ticks(local_day)
         accepted = [t for t in ticks if dispatcher.allowed(t)]
         rejected = [(t.hour, t.minute) for t in ticks if not dispatcher.allowed(t)]
-        assert rejected == [(4, 13), (4, 28), (4, 43), (4, 58)]
+        assert rejected == [(4, 13), (4, 27), (4, 43), (4, 58)]
         assert len(accepted) == count
         assert (accepted[0].hour, accepted[0].minute) == (0, 13)
         assert (accepted[-1].hour, accepted[-1].minute) == (23, 58)
         utc = [t.astimezone(timezone.utc) for t in accepted]
-        assert all((right - left) in (timedelta(minutes=15), timedelta(minutes=75))
-                   for left, right in zip(utc, utc[1:]))
+        assert all( timedelta(minutes=14) <= right - left <= timedelta(minutes=75)
+                    for left, right in zip(utc, utc[1:]))
 
 
 def test_posting_window_overnight_across_dst():
@@ -420,3 +420,62 @@ def test_fixture_followup_ignores_unusable_and_out_of_day_rows():
     assert dispatcher.followup_wait(report, now, now) == 0
     report["pending"].append({"status": "planned", "at": (now + timedelta(hours=2)).isoformat()})
     assert dispatcher.followup_wait(report, now, now) == 0
+
+
+def test_production_heartbeat_bridges_actual_december_ninth_gap():
+    from datetime import timedelta
+    now = datetime(2026, 12, 9, 6, 41, 39, tzinfo=dispatcher.ET)
+    due = now.replace(hour=8, minute=0, second=0)
+    cooldown = now.replace(hour=7, minute=26, second=37)
+    report = {"at": now.isoformat(), "status": "fixture-published",
+              "fixture_pending_count": 21, "queue_enumerated": True,
+              "next_due": {"trigger": due.isoformat()}}
+    assert dispatcher.followup_wait(report, now, now, cooldown) == 0
+    assert dispatcher.production_followup_wait(report, now, now, cooldown) == 900
+    report["next_protected_check"] = now.replace(hour=6, minute=50, second=0).isoformat()
+    assert dispatcher.production_followup_wait(report, now, now, cooldown) == 502
+
+
+@pytest.mark.parametrize("day", range(7))
+@pytest.mark.parametrize("month", (7, 12))
+def test_production_heartbeat_works_every_weekday_in_est_and_edt(day, month):
+    from datetime import timedelta
+    now = datetime(2026, month, 7+day, 12, 0, tzinfo=dispatcher.ET)
+    report = {"at": now.isoformat(), "status": "fixture-published",
+              "fixture_pending_count": 2,
+              "next_due": {"trigger": (now+timedelta(minutes=79)).isoformat()}}
+    for minutes in (0, 15, 30, 45, 60, 75):
+        current = now+timedelta(minutes=minutes)
+        report["at"] = current.isoformat()
+        wait = dispatcher.production_followup_wait(report, current, current)
+        assert 0 < wait <= 900
+    assert dispatcher.production_followup_wait(report, current, current) == 241
+
+
+def test_production_heartbeat_preserves_protected_price_wake_despite_cooldown():
+    from datetime import timedelta
+    now = datetime(2026, 12, 9, 6, 56, tzinfo=dispatcher.ET)
+    due = now.replace(hour=7, minute=0)
+    report = {"at": now.isoformat(), "status": "price-reserved",
+              "next_due": {"trigger": due.isoformat()}}
+    assert dispatcher.production_followup_wait(report, now, now, due+timedelta(minutes=26)) == 241
+
+
+def test_production_heartbeat_stale_report_horizon_and_quiet_hour():
+    from datetime import timedelta
+    now = datetime(2026, 12, 9, 8, 0, tzinfo=dispatcher.ET)
+    report = {"at": now.isoformat(), "status": "fixture-published",
+              "fixture_pending_count": 2,
+              "next_due": {"trigger": (now+timedelta(minutes=79)).isoformat()}}
+    assert dispatcher.production_followup_wait(report, now, now+timedelta(seconds=1)) == 0
+    far = {**report, "next_due": {"trigger": (now+timedelta(minutes=101)).isoformat()}}
+    assert dispatcher.production_followup_wait(far, now, now) == 0
+    overdue = {**report, "next_due": {"trigger": (now-timedelta(minutes=1)).isoformat()}}
+    assert dispatcher.production_followup_wait(overdue, now, now) == 301
+    assert dispatcher.production_followup_wait({**overdue, "fixture_pending_count": 0}, now, now) == 0
+    closing = now.replace(hour=3, minute=50)
+    closed = {"at": closing.isoformat(), "fixture_pending_count": 1,
+              "next_due": {"trigger": closing.replace(hour=4, minute=0).isoformat()}}
+    assert dispatcher.production_followup_wait(closed, closing, closing) == 0
+    quiet = now.replace(hour=4, minute=30)
+    assert dispatcher.production_followup_wait({}, quiet, quiet) == 1801

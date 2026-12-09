@@ -2,7 +2,7 @@
 
 ## Automatic schedule
 
-The Telegram workflow has a 24-hour heartbeat at :13, :28, :43, and :58
+The Telegram workflow has a 24-hour heartbeat at :13, :27, :43, and :58
 plus exact checks for fixed editions. Its runtime guard uses
 `America/New_York` and allows delivery from **05:00 through 03:59 the next
 morning**. No Telegram send or press edit is started during 04:00–05:00 ET.
@@ -15,8 +15,14 @@ with an enforced 45-minute Telegram cooldown between new sends. The numbered
 editions keep their permanent IDs. Weekly, gameweek, price and press criteria
 and source deadlines still apply.
 
-GitHub scheduled runs are best-effort and may arrive late or be dropped. Missing a
-specific cron occurrence is recovered at the next run using the current local time,
+GitHub scheduled runs are best-effort and may arrive late or be dropped. A live
+worker with a fresh next-due report within the existing 100-minute polling budget
+rechecks at most every 15 minutes, or sooner for a known protected clock.
+This bridges the former 65-minute early exit on widely spaced editions every day.
+These wakeups do not override source availability, the cooldown, deadlines,
+or the quiet hour. A missing cron trigger cannot be repaired by Python if no
+runner starts. Missing a specific cron occurrence is recovered at the next run
+using the current local time,
 eligible edition slots, confirmed FPL evidence, and existing delivery receipts.
 The numbered fixture planner retains its 07:00–20:00 nominal grid. Already-due
 ordinary numbered editions can recover in the existing 05:00–04:00 transport
