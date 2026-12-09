@@ -2944,6 +2944,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-09T11:41:22.453151+00:00"
   },
+  "2026-12-09:wed-fixture-guide": {
+    "caption_sha256": "bb11bf5a4f22ec1bf08949c2d6f555f7b548e03fe816417753dff0416bf9d99c",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-09T15:12:56.772085+00:00",
+    "discord_message_id": "1580240839941292163",
+    "gameweek": 15,
+    "manager_copy": "GW15 FIXTURE GUIDE\n\nArsenal have the easiest run on average (2.67 FDR); Spurs have the toughest (3.50). Check each home and away fixture before using a transfer.\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-09T15:12:54.463802+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 794,
+    "telegram_photo_message_id": 794,
+    "telegram_text_message_id": 795,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-09T15:12:49.953823+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
