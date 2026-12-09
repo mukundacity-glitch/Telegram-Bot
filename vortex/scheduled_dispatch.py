@@ -632,6 +632,106 @@ def followup_wait(report, now, started_at, cooldown=None):
     return 0
 
 
+# The workflow already has a 100-minute elapsed-time polling budget.
+# Recheck source-sensitive lanes while waiting for ordinary editions rather
+# than exiting merely because their planned times are more than an hour apart.
+HEARTBEAT_GAP = timedelta(minutes=15)
+HEARTBEAT_HORIZON = timedelta(minutes=100)
+
+
+def next_protected_check(snapshot, now):
+    """Only calculate wakeups; the existing protected publishers authorize sends."""
+    from .daily_price_schedule import WARNING_LEAD, PREPARE_LEAD, RESERVE
+    from .daily_price_data import _clock
+    from .price_prediction_board import RequiredInput
+    from .fixture_dispatch import live_enabled
+    from .fpl import upcoming_deadline
+    targets = []
+    local = now.astimezone(ET)
+    if new_daily_prices():
+        morning = local.replace(hour=7 if live_enabled(now) else 5,
+                                minute=0, second=0, microsecond=0)
+        targets.extend((morning-timedelta(minutes=10), morning))
+        try:
+            cutoff, _ = _clock(snapshot, now)
+            warning = cutoff-WARNING_LEAD
+            targets.extend((warning-RESERVE, warning-PREPARE_LEAD, warning))
+        except (RequiredInput, AttributeError, TypeError, ValueError, KeyError):
+            pass  # Missing clock data never authorizes a send.
+    if refreshed_only() and live_enabled(now):
+        try:
+            deadline = upcoming_deadline(snapshot)
+            if deadline is not None:
+                targets.extend((deadline-timedelta(minutes=105),
+                                deadline-timedelta(minutes=60)))
+        except (AttributeError, TypeError, ValueError, KeyError):
+            pass
+    return min((t for t in targets if t > now and allowed(t)), default=None)
+
+
+def with_protected_wake(report, snapshot, now):
+    target = next_protected_check(snapshot, now)
+    if target is not None:
+        report["next_protected_check"] = target.isoformat()
+    return report
+
+
+def production_followup_wait(report, now, started_at, cooldown=None):
+    """Bounded wakeups across the whole week; no changes to delivery eligibility."""
+    if not allowed(now):
+        return followup_wait(report, now, started_at, cooldown)
+    try:
+        stamp = datetime.fromisoformat(report.get("at") or "")
+    except (TypeError, ValueError):
+        return 0
+    if stamp.tzinfo is None or stamp < started_at:
+        return 0
+
+    # Preparation and reservation are not sends. Wake at the protected clock
+    # even during the send cooldown; the publisher retains its own fence.
+    protected = report.get("status") in (
+        "price-reserved", "fixture-final-odds-reserved")
+    candidates = []
+    raw = (report.get("next_due") or {}).get("trigger")
+    if raw:
+        try:
+            due = datetime.fromisoformat(raw)
+            if due.tzinfo is not None:
+                candidates.append(max(due, cooldown or now) if not protected else due)
+        except (TypeError, ValueError):
+            pass
+    else:
+        try:
+            delay = followup_wait(report, now, started_at, None if protected else cooldown)
+        except (TypeError, ValueError):
+            delay = 0
+        if delay:
+            candidates.append(now+timedelta(seconds=delay-1))
+    raw = report.get("next_protected_check")
+    if raw:
+        try:
+            target = datetime.fromisoformat(raw)
+            if target.tzinfo is not None and target > now:
+                candidates.append(target)
+        except (TypeError, ValueError):
+            pass
+    targets = [t for t in candidates
+               if t-now <= HEARTBEAT_HORIZON and publishing_date(t) == publishing_date(now)
+               and allowed(t)]
+    if not targets:
+        return 0
+    target = min(targets)
+    if target <= now:
+        # The previous attempt overran a wakeup or an ordinary slot is overdue.
+        # Never busy-loop; another fresh pass can revalidate the queue.
+        if not (report.get("fixture_pending_count") or protected):
+            return 0
+        target = now+timedelta(minutes=5)
+    if not allowed(target):
+        return 0
+    return min(int((target-now).total_seconds())+1, int(HEARTBEAT_GAP.total_seconds()))
+
+
 def prepare_weekly_research(snapshot, now, *, clock=None):
     """Read-only catch-up; isolate failures and never displace a due post."""
     from . import monday_intelligence
@@ -694,7 +794,7 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--followup-wait':
         now = datetime.now(timezone.utc)
         started = datetime.fromtimestamp(int(sys.argv[2]), timezone.utc)
-        print(followup_wait(read_state(REPORT), now, started, blocked_until(now)))
+        print(production_followup_wait(read_state(REPORT), now, started, blocked_until(now)))
         return 0
     snapshot = None
     fixture_report = None
@@ -750,6 +850,7 @@ def main():
                     if not result:
                         result={"status":"fixture-final-odds-reserved","at":now.isoformat(),
                                 "new_posts":0,"next_due":{"trigger":(end-timedelta(hours=1)).isoformat()}}
+                    with_protected_wake(result, snapshot, now)
                     write_state(REPORT,result)
                     print("FIXTURE FINAL ODDS " + json.dumps(result,ensure_ascii=False))
                     return 0
@@ -759,6 +860,7 @@ def main():
                 outcome = tick(snapshot, now, root=STATE.parent, clock=lambda: datetime.now(timezone.utc),
                                prepare=prepare, publish=publish, cooldown=blocked_until)
                 if outcome is not None:
+                    with_protected_wake(outcome, snapshot, now)
                     write_state(REPORT, outcome)
                     print("SCHEDULED PUBLISH REPORT " + json.dumps(outcome, ensure_ascii=False))
                     return 0
@@ -770,6 +872,7 @@ def main():
                         print(name + " held: " + failure_reason(error))
                         continue
                     if outcome is not None:
+                        with_protected_wake(outcome, snapshot, datetime.now(timezone.utc))
                         write_state(REPORT, outcome)
                         return 0
             from .fixture_dispatch import tick as fixture_tick, live_enabled
@@ -786,6 +889,7 @@ def main():
                                       publish=publish_native, save=lambda rows:write_state(record,rows),
                                       cooldown=blocked_until)
                 if result["status"] != "fixture-queue-clear":
+                    with_protected_wake(result, snapshot, live_at)
                     write_state(REPORT, result)
                     print("FIXTURE DISPATCH REPORT " + json.dumps(result, ensure_ascii=False))
                     return result.get("exit",0)
@@ -812,6 +916,7 @@ def main():
             result["next_due"] = fixture_due
         if result.get("status") == "no-new-verified-content" and result["fixture_overdue"]:
             result["status"] = "fixture-backlog"
+        with_protected_wake(result, snapshot, datetime.now(timezone.utc))
         write_state(REPORT, result)
         print("FIXTURE QUEUE REPORT " + json.dumps(result, ensure_ascii=False))
     if snapshot is not None and os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'push', 'workflow_dispatch'):
