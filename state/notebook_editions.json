@@ -23,6 +23,14 @@
     "report": "xG",
     "sha256": "6674ca6a1e66e28f34eaa7b328540ab2a020768c25f11e531cf1d5c606c0a007"
   },
+  "2026-12-09:notebook-chip-strategy": {
+    "caption": "8/32 • FPL Chip Strategy • 09 Dec 2026\n\nGW15–19 chip watch: Bench Boost GW18 (+12.1) if all four play; Wildcard GW16 (+5.9); Free Hit GW15 (+10.9); Triple Captain GW19 (+6.6). These are reference-squad estimates, so check your own team before playing a chip.\n\n#FPL #FPLChips #PremierLeague",
+    "gw": 14,
+    "image": "2026-12-09-notebook-chip-strategy.png",
+    "number": "8/32",
+    "report": "CHIP_STRATEGY",
+    "sha256": "0df1db36b73e6d65dc69e011b1f3f92443e97cafea3e848ff9314d0bedad8d50"
+  },
   "2026-12-09:notebook-opponent-exploit": {
     "caption": "7/32 • Opponent Exploit Matrix • 09 Dec 2026\n\nGW15 fixture watch: Davis, Mbeumo, Barry stand out in the positional attacking screen. The matrix shows which defences allow chances to each position, split by venue.\n\n#FPL #FPLTransfers #PremierLeague",
     "gw": 14,

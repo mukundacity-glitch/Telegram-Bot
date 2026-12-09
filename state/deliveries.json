@@ -2908,6 +2908,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-08T16:37:03.739494+00:00"
   },
+  "2026-12-09:notebook-chip-strategy": {
+    "caption_sha256": "02cfac44f4240cf60dcf01ba9973f8f2eb491a7fee1c1becd293cc50de92c165",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-09T13:42:23.236556+00:00",
+    "discord_message_id": "1580218051888943115",
+    "gameweek": 14,
+    "manager_copy": "GW15 CHIP STRATEGY\n\nGW15–19 chip watch: Bench Boost GW18 (+12.1) if all four play; Wildcard GW16 (+5.9); Free Hit GW15 (+10.9); Triple Captain GW19 (+6.6). These are reference-squad estimates, so check your own team before playing a chip.\n\n#FPL #FPLChips #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-09T13:42:21.094660+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 792,
+    "telegram_photo_message_id": 792,
+    "telegram_text_message_id": 793,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-09T13:42:11.640448+00:00"
+  },
   "2026-12-09:notebook-opponent-exploit": {
     "caption_sha256": "57b693b0563f55cd50e43debd21f0c9567c6ec0087eb452a6a2f3a052251e083",
     "delivered": true,

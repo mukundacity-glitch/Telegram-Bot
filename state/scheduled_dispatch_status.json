@@ -1,20 +1,10 @@
 {
-  "at": "2026-12-09T11:41:22.453151+00:00",
-  "edition": "notebook-opponent-exploit",
+  "at": "2026-12-09T13:42:11.640448+00:00",
+  "edition": "notebook-chip-strategy",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [],
   "fixture_pending": [
-    {
-      "at": "2026-12-09T08:00:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "notebook-chip-strategy",
-      "label": "8/32",
-      "note": "",
-      "number": 8,
-      "status": "planned"
-    },
     {
       "at": "2026-12-09T10:00:00-05:00",
       "edition": "weekly",
@@ -216,24 +206,15 @@
       "status": "planned"
     }
   ],
-  "fixture_pending_count": 21,
+  "fixture_pending_count": 20,
   "new_posts": 1,
   "next_due": {
-    "post": "notebook-chip-strategy",
-    "trigger": "2026-12-09T08:00:00-05:00"
+    "post": "wed-fixture-guide",
+    "trigger": "2026-12-09T10:00:00-05:00"
   },
-  "number": 7,
+  "next_protected_check": "2026-12-09T22:14:00+00:00",
+  "number": 8,
   "pending": [
-    {
-      "at": "2026-12-09T08:00:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "notebook-chip-strategy",
-      "label": "8/32",
-      "note": "",
-      "number": 8,
-      "status": "planned"
-    },
     {
       "at": "2026-12-09T10:00:00-05:00",
       "edition": "weekly",
