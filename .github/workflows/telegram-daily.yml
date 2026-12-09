@@ -383,7 +383,9 @@ jobs:
           elif [ "$GITHUB_EVENT_NAME" = 'schedule' ]; then
             result=0
             fdr_setup_attempted=0
-            for pass in 1 2 3; do
+            for pass in 1 2 3 4 5 6 7 8; do
+              # Bound runner occupancy by elapsed time, not a three-check cap.
+              if (( SECONDS >= 100 * 60 )); then break; fi
               if [[ "$fdr_setup_attempted" == 0 ]] && python -m vortex.sunday_fdr --needs-runtime; then
                 fdr_setup_attempted=1
                 if ! (python -m pip install 'playwright>=1.46,<2' && python -m playwright install --with-deps chromium); then
@@ -393,7 +395,7 @@ jobs:
               started=$(date +%s)
               timeout --kill-after=30s 35m python -m vortex.scheduled_dispatch || result=$?
               bash .github/scripts/persist-publishing-receipts.sh
-              if [ "$pass" -eq 3 ]; then break; fi
+              if [ "$pass" -eq 8 ]; then break; fi
               wait_seconds=$(python -m vortex.scheduled_dispatch --followup-wait "$started")
               if (( wait_seconds == 0 || SECONDS + wait_seconds > 100 * 60 )); then break; fi
               echo "Next publishing check in ${wait_seconds}s"
@@ -417,7 +419,8 @@ jobs:
               print("### Latest due-queue report")
               print()
               for field in ("eastern_at", "posts_due", "posts_generated", "new_posts",
-                            "posts_retry_pending", "posts_failed", "next_due", "next_telegram_at"):
+                            "posts_retry_pending", "posts_failed", "fixture_overdue", "fixture_pending_count",
+                            "next_due", "next_telegram_at", "status"):
                   if field in result:
                       print(f"- **{field.replace('_', ' ').title()}** {result[field]}")
           PY

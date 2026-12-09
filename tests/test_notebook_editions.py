@@ -127,3 +127,12 @@ def test_goal_archive_is_reusable_but_matches_are_revalidated(tmp_path):
     timeline = _verified_fotmob_fixture({"id": 22, "kickoff_time": row["kickoff"]},
                                         "Home", "Away", (1, 0), {}, {}, next_dir)
     assert (timeline["drawing"], timeline["winning"], timeline["losing"]) == (30, 60, 0)
+
+
+def test_retired_fotmob_cannot_be_selected_even_by_old_override(monkeypatch):
+    from vortex import notebook_reports as reports
+    monkeypatch.setattr(reports, "_secret", lambda *args: "FotMob,FBref,ESPN")
+    assert reports._goal_source_order()[0] == "ESPN"
+    assert "FotMob" not in reports._goal_source_order()
+    assert "FotMob" not in reports._GOAL_PROVIDERS
+    assert "FotMob" in reports.ARCHIVED_GOAL_SOURCES

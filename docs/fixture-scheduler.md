@@ -25,3 +25,17 @@ ordinary runs.
 - #29 keeps its official one-hour deadline floor and uses the first safe
   post-match morning when its early edition falls outside publishing hours.
   Confirmed news, verified data and valid platform receipts are required.
+
+
+## Missed-slot recovery and source policy
+
+The scheduled publisher keeps the 45-minute Telegram spacing, 07:00–20:00
+fixture release window and exact official deadlines. An overdue regular edition
+is visible in `fixture_overdue`, remains eligible on the next safe day in its
+Tuesday–Monday cycle, and cannot displace an expired editorial deadline or replay
+an uncertain delivery. The bounded heartbeat can run up to eight passes within
+its existing time budget. A green workflow without a new receipt is not proof of
+delivery. Game-state match retrieval prefers ESPN and existing independently
+verified fallbacks; live FotMob API calls and credential reads are disabled.
+Historical score-verified goal archives remain valid. The existing Odds API
+secret bindings and official FPL sources are unchanged.

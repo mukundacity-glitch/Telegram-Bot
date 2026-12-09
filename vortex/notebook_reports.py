@@ -32,9 +32,7 @@ def _secret(name, default=""):
     return os.environ.get(name, default)
 
 
-# Optional. Sent ONLY to FotMob, never to FPL/Understat/badge requests.
-FOTMOB_KEY = _secret("FOTMOB_API_KEY")
-FOTMOB_KEY_HEADER = _secret("FOTMOB_KEY_HEADER", "x-api-key")
+# Historical FotMob archives remain readable; live FotMob authentication is retired.
 
 CHANNEL = "FPL VORTEX"
 X_HANDLE = "@FPLVORTEXM"
@@ -848,18 +846,7 @@ def _fotmob_team_name(raw: Any, mapping: dict[str, str]) -> str:
 
 
 def _fotmob_fetch(path: str, params: dict[str, str]) -> dict:
-    headers = dict(HEADERS)
-    if FOTMOB_KEY:
-        headers[FOTMOB_KEY_HEADER] = FOTMOB_KEY
-    response = requests.get(FOTMOB_API + path, params=params, headers=headers, timeout=30)
-    if response.status_code in (401, 403):
-        raise RuntimeError(f"FotMob rejected the request (HTTP {response.status_code}). "
-                           "Check Colab Secrets FOTMOB_API_KEY and FOTMOB_KEY_HEADER.")
-    response.raise_for_status()
-    payload = response.json()
-    if not isinstance(payload, dict):
-        raise ValueError(f"Invalid FotMob JSON for {path}")
-    return payload
+    raise RuntimeError("Live FotMob requests are disabled; use verified ESPN match data.")
 
 
 def _fotmob_utc(value: str) -> dt.datetime:
@@ -1013,17 +1000,18 @@ def _timeline_from_verified_goals(goals: list[dict], expected: tuple[int, int]) 
     return totals
 
 
-GOAL_SOURCES = ("FotMob", "ESPN", "Understat", "FBref")
+GOAL_SOURCES = ("ESPN", "Understat", "FBref")
+ARCHIVED_GOAL_SOURCES = (*GOAL_SOURCES, "FotMob")
 ESPN_API = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1"
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/124.0 Safari/537.36")
 
 
 def _goal_source_order() -> list[str]:
-    """Default order: FotMob, ESPN, Understat, FBref, Website. Override with Colab Secret GOAL_SOURCE_ORDER."""
+    """Prefer ESPN, then existing verified non-FotMob fallbacks. Ignore retired provider overrides."""
     wanted = [item.strip() for item in _secret("GOAL_SOURCE_ORDER", "").split(",") if item.strip()]
     order = [source for item in wanted for source in GOAL_SOURCES if source.lower() == item.lower()]
-    return list(dict.fromkeys(order + list(GOAL_SOURCES)))
+    return list(dict.fromkeys(["ESPN"] + order + list(GOAL_SOURCES)))
 
 
 def _minute_from_text(raw: Any) -> float:
@@ -1276,8 +1264,7 @@ def _goals_fbref(fixture, home, away, expected, names, ctx):
     return _resolve_goal_sides(_fbref_goal_items(_fbref_get(url, ctx)), expected)
 
 
-_GOAL_PROVIDERS = {"ESPN": _goals_espn, "Understat": _goals_understat, "FotMob": _goals_fotmob,
-                   "FBref": _goals_fbref}
+_GOAL_PROVIDERS = {"ESPN": _goals_espn, "Understat": _goals_understat, "FBref": _goals_fbref}
 
 
 def _verified_fotmob_fixture(fixture: dict, home: str, away: str, expected: tuple[int, int],
@@ -1305,7 +1292,7 @@ def _verified_fotmob_fixture(fixture: dict, home: str, away: str, expected: tupl
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
             if (cached.get("fixture_id") == fixture_id and cached.get("home") == home and cached.get("away") == away
                     and tuple(cached.get("score", [])) == expected and cached.get("kickoff") == fixture.get("kickoff_time")
-                    and cached.get("provider") in GOAL_SOURCES and cached.get("schema_version") == 2):
+                    and cached.get("provider") in ARCHIVED_GOAL_SOURCES and cached.get("schema_version") == 2):
                 minutes = _timeline_from_verified_goals(cached["goals"], expected)
                 used.add(str(cached["provider"]))
                 return minutes
@@ -1343,7 +1330,7 @@ def _verified_fotmob_fixture(fixture: dict, home: str, away: str, expected: tupl
 
 
 def load_game_state_data(boot, gw, cache_dir, fixtures=None):
-    """Live FPL fixtures + goal minutes from ESPN -> Understat -> FotMob -> FBref -> live website.
+    """Live FPL fixtures + goal minutes from ESPN, then verified Understat/FBref fallbacks.
     Every match is verified against the official FPL score and stored permanently."""
     requested = _finished_fpl_fixtures(boot, gw, fixtures)
     names = _fotmob_name_map(boot)
@@ -1417,7 +1404,7 @@ def game_state_main(argv=None):
         df = load_game_state_data(boot, gw, asset_dir / "gamestate_match_cache", period["fixtures"])
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, requests.RequestException) as error:
         print(f"GAME STATE not regenerated: {error}")
-        print("Prior images are archives only; no current output is returned. Re-run once FPL/FotMob data is available.")
+        print("Prior images are archives only; no current output is returned. Re-run once official FPL and verified match data are available.")
         (out_dir / "status.json").write_text(json.dumps({"current": False,
             "requested_range": period["range"], "error": str(error)}, indent=2), encoding="utf-8")
         return None

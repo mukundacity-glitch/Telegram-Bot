@@ -82,8 +82,6 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
     preparations=load_journal(Path(state)/"wednesday_prepared.json")
     evidence=evidence or {}
     checks=checks or {}
-    if not OPEN <= local.time() <= CLOSE:
-        return None,[],start
     if not timedelta(seconds=-2) <= now-snapshot.fetched_at <= timedelta(minutes=20):
         return None,[{"reason":"Official FPL snapshot stale"}],start
     days,weeks,tbd=official_calendar(snapshot.events,snapshot.fixtures)
@@ -138,11 +136,20 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
                 remaining.append({**item,"reason":"Official gameweek changed or kickoff pending"})
                 continue
             deadline=min(deadline,wk.deadline-timedelta(minutes=LEAD.get(n,0)))
-        if local >= deadline:
-            remaining.append({**item,"reason":"Publishing window closed"})
+        if item["gameweek"] is not None and local >= wk.deadline-timedelta(minutes=LEAD.get(n,0)):
+            remaining.append({**item,"reason":"Editorial deadline passed"})
+            continue
+        if n == 24 and local.date()!=planned.date():
+            if planned <= local:
+                remaining.append({**item,"reason":"Approved one-off date passed"})
+            else:
+                remaining.append(item)
             continue
         if planned > local:
             remaining.append(item)
+            continue
+        if not OPEN <= local.time() < CLOSE or local >= deadline:
+            remaining.append({**item,"reason":"Publishing window closed"})
             continue
         if prior!="partial" and n not in PRIORITY and (
                 during or (len(league_matches)>=4 and (opening or regular_already(local.date())))):
@@ -153,9 +160,6 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
             if not prepared_for(key,now,Path(state)):
                 remaining.append({**item,"reason":"Waiting for original WC/FH pitch preparation"})
                 continue
-        if n == 24 and local.date()!=planned.date():
-            remaining.append({**item,"reason":"Approved one-off date passed"})
-            continue
         candidate = (PRIORITY.get(n,3),planned,n,key,deadline)
         candidates.append(candidate)
         due_items.append((candidate,item))
@@ -165,6 +169,38 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
     # heartbeat can wake after the shared cooldown without waiting for cron.
     remaining.extend(item for candidate,item in due_items if candidate != chosen)
     return chosen,remaining,end
+
+
+def pending_summary(pending, now):
+    """Expose the outstanding numbered queue even when no send is eligible."""
+    local = now.astimezone(EAST)
+    overdue = []
+    candidates = []
+    for item in pending:
+        if item.get("status") != "planned" or not item.get("at"):
+            continue
+        planned = clock(item["at"])
+        reason = item.get("reason")
+        if planned <= local:
+            overdue.append({"number":item["number"], "key":item["key"],
+                            "at":item["at"], "reason":reason or "Awaiting next eligible send"})
+        if reason not in (None, "Publishing window closed", "Retry interval", "Retry limit for today"):
+            continue
+        target = max(planned, local+timedelta(minutes=1))
+        if reason == "Retry interval":
+            target = max(target, local+timedelta(minutes=20))
+        if reason == "Retry limit for today" or target.time() >= CLOSE:
+            target = eastern_at(target.date()+timedelta(days=1), OPEN.hour, OPEN.minute)
+        elif target.time() < OPEN:
+            target = eastern_at(target.date(), OPEN.hour, OPEN.minute)
+        if target.date() < cycle_start(local)+timedelta(days=7):
+            candidates.append((target, item["key"]))
+    report = {"fixture_pending":pending, "fixture_pending_count":len(pending),
+              "fixture_overdue":overdue}
+    if candidates:
+        target, key = min(candidates)
+        report["next_due"] = {"post":key,"trigger":target.isoformat()}
+    return report
 
 
 def tick(snapshot, now, state, checks, *, publish, save, cooldown):
@@ -180,7 +216,8 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown):
     chosen,remaining,_=select(snapshot,now,state,checks=checks,
                               evidence={"supplemental_kickoffs":fixture_times})
     base={"at":now.isoformat(),"queue_enumerated":True,
-          "new_posts":0,"posts_processed":0,"pending":remaining,"fixture_coverage":coverage}
+          "new_posts":0,"posts_processed":0,"pending":remaining,"fixture_coverage":coverage,
+          **pending_summary(remaining,now)}
     if not chosen:
         return {"status":"fixture-queue-clear",**base}
     if until:=cooldown(now):
@@ -206,6 +243,12 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown):
                    "status":"sent" if done else "held",
                    "error":audit.get("error") or ("No dual receipt" if not done else None)}
     save(checks)
-    return {**base,"status":"fixture-published" if done else "fixture-held",
+    if not done:
+        remaining = [*remaining, {"number":number,"key":key,"label":f"{number}/32",
+                                 "at":now.isoformat(),"status":"planned",
+                                 "reason":"Retry interval" if attempts+1<3 else "Retry limit for today"}]
+    return {**base, **pending_summary(remaining,now),
+            "pending":remaining,"status":"fixture-published" if done else "fixture-held",
             "edition":key,"number":number,"posts_processed":1,"new_posts":int(done),
+            "posts_failed":int(not done),"posts_generated":int(done),
             "reason":checks[retry]["error"],"exit":int(not done)}
