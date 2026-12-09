@@ -35,6 +35,23 @@
     "error": null,
     "status": "sent"
   },
+  "2026-12-09:sun-defcon-attack": {
+    "at": "2026-12-09T23:45:06.261268+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -885.857,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-09T18:45:15.806986-05:00",
+      "dispatch_elapsed_seconds": 9.512,
+      "dispatch_finished_at": "2026-12-09T23:45:15.810415+00:00",
+      "dispatch_started_at": "2026-12-09T23:45:06.261268+00:00",
+      "scheduled_at": "2026-12-09T19:00:00-05:00",
+      "start_offset_seconds": -893.739,
+      "telegram_delivered_at": "2026-12-09T18:45:14.143021-05:00"
+    }
+  },
   "2026-12-09:wed-fixture-guide": {
     "at": "2026-12-09T15:12:33.256929+00:00",
     "attempts": 1,

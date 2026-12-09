@@ -2944,6 +2944,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-09T11:41:22.453151+00:00"
   },
+  "2026-12-09:sun-defcon-attack": {
+    "caption_sha256": "c1a636f7227cb32cb1ac9dc38e09bd7860f4fed72349f5d7f617a16282d91330",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-09T23:45:15.806986+00:00",
+    "discord_message_id": "1580369770287726774",
+    "gameweek": 15,
+    "manager_copy": "GW15 DEFCON & ATTACK\n\nDEFCON vs Attacking Threat De Cuyper leads this group for attacking involvement (0.47 xGI/90); Hill sets the defensive pace (12.1 actions/90). Compare attacking and defensive routes to points.\n\n#FPL #FPLDefenders #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-09T23:45:14.143021+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 802,
+    "telegram_photo_message_id": 802,
+    "telegram_text_message_id": 803,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-09T23:45:10.502556+00:00"
+  },
   "2026-12-09:wed-fixture-guide": {
     "caption_sha256": "bb11bf5a4f22ec1bf08949c2d6f555f7b548e03fe816417753dff0416bf9d99c",
     "delivered": true,
