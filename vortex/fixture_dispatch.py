@@ -7,12 +7,13 @@ from datetime import timedelta
 import os
 from pathlib import Path
 
-from .fixture_schedule import (EAST, STEP, OPEN, CLOSE, clock, cycle_start,
+from .fixture_schedule import (EAST, STEP, clock, cycle_start,
     eastern_at, official_calendar, plan_cycle, received_from_journals)
 from .graphic_numbers import UPDATED_POSTS
 from .queue_retry import failure_reason
 from .syndication import load_journal
 from .telegram_spacing import DeliveryDeferred
+from .publishing_window import allowed, window_end, OPEN_MINUTE
 
 # Retain their isolated preparation and publication paths until those paths
 # have been moved as well. Alert lanes still run before ordinary fixture jobs.
@@ -48,7 +49,7 @@ def active_for(key, now):
         return False
     local = now.astimezone(EAST)
     return (current[0] == key and local.date() == current[1] and
-            OPEN <= local.time() <= CLOSE and local < current[2])
+            allowed(now) and local < current[2])
 
 
 def current_receipts(entries, day, key):
@@ -95,7 +96,10 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
     # Plan against a stable weekly anchor. Using 'now' as the first valid grid
     # minute at every heartbeat can make a delayed cron chase the next slot.
     plan=plan_cycle(snapshot.events,snapshot.fixtures,start,confirmed_sent=completed,**evidence)
-    cutoff=eastern_at(local.date(),20)
+    # Keep the planner's 07:00–20:00 nominal grid. Already-due editions
+    # may catch up anywhere in the established transport window, without
+    # crossing a receipt's calendar-day identity or an editorial deadline.
+    cutoff=min(window_end(now), eastern_at(local.date()+timedelta(days=1),0))
 
     def regular_already(today):
         return any(n not in ANCHORED and n not in PRIORITY and at.date()==today
@@ -148,7 +152,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
         if planned > local:
             remaining.append(item)
             continue
-        if not OPEN <= local.time() < CLOSE or local >= deadline:
+        if not allowed(now) or local >= deadline:
             remaining.append({**item,"reason":"Publishing window closed"})
             continue
         if prior!="partial" and n not in PRIORITY and (
@@ -189,10 +193,11 @@ def pending_summary(pending, now):
         target = max(planned, local+timedelta(minutes=1))
         if reason == "Retry interval":
             target = max(target, local+timedelta(minutes=20))
-        if reason == "Retry limit for today" or target.time() >= CLOSE:
-            target = eastern_at(target.date()+timedelta(days=1), OPEN.hour, OPEN.minute)
-        elif target.time() < OPEN:
-            target = eastern_at(target.date(), OPEN.hour, OPEN.minute)
+        hour, minute = divmod(OPEN_MINUTE, 60)
+        if reason == "Retry limit for today":
+            target = max(target, eastern_at(local.date()+timedelta(days=1), hour, minute))
+        if not allowed(target):
+            target = eastern_at(target.date(), hour, minute)
         if target.date() < cycle_start(local)+timedelta(days=7):
             candidates.append((target, item["key"]))
     report = {"fixture_pending":pending, "fixture_pending_count":len(pending),

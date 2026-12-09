@@ -18,6 +18,10 @@ and source deadlines still apply.
 GitHub scheduled runs are best-effort and may arrive late or be dropped. Missing a
 specific cron occurrence is recovered at the next run using the current local time,
 eligible edition slots, confirmed FPL evidence, and existing delivery receipts.
+The numbered fixture planner retains its 07:00–20:00 nominal grid. Already-due
+numbered editions can recover in the existing 05:00–04:00 transport window;
+no future slot is advanced, and the 45-minute cooldown, match-traffic policy,
+editorial deadlines, receipt reconciliation and Tuesday cycle boundary still apply.
 
 `python -m vortex.scheduled_dispatch` is the sole scheduled entrypoint. It
 processes time-due autonomous editions, eligible special editions, the verified

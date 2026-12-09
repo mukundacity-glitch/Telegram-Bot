@@ -121,13 +121,42 @@ def test_multiple_overdue_editions_remain_visible_for_next_heartbeat(tmp_path):
 def test_missed_board_visible_after_close_and_recovered_next_day(tmp_path):
     from vortex.fixture_dispatch import pending_summary
     from datetime import timedelta
-    evening = eastern_at(START,20,10)
+    evening = eastern_at(START+timedelta(days=1),4,10)
     selected,pending,_ = fixture_dispatch.select(snapshot(evening),evening,tmp_path)
     assert selected is None
     report = pending_summary(pending,evening)
     assert any(row["key"] == "notebook-opponent-exploit" for row in report["fixture_overdue"])
-    assert report["next_due"]["trigger"] == eastern_at(START+timedelta(days=1),7).isoformat()
+    assert report["next_due"]["trigger"] == eastern_at(START+timedelta(days=1),5).isoformat()
     morning = eastern_at(START+timedelta(days=1),10)
     selected,_,_ = fixture_dispatch.select(snapshot(morning),morning,tmp_path)
     assert selected is not None
     assert selected[3] == "form-minutes-targets"
+
+
+def test_overdue_numbered_board_recovers_outside_nominal_grid(tmp_path, monkeypatch):
+    # Reproduce the missed Tuesday 19:00 #7 board, without changing the
+    # nominal plan or making any external transport calls.
+    item = {"number": 7, "key": "notebook-opponent-exploit",
+            "at": eastern_at(START, 19).isoformat(),
+            "status": "planned", "gameweek": None}
+    monkeypatch.setattr(fixture_dispatch, "plan_cycle", lambda *a, **kw: {"items": [item]})
+    for day, hour, minute in [(START, 20, 10),
+                              (START+timedelta(days=1), 2, 0),
+                              (START+timedelta(days=1), 5, 0)]:
+        at = eastern_at(day, hour, minute)
+        chosen, _, _ = fixture_dispatch.select(snapshot(at), at, tmp_path)
+        assert chosen is not None and chosen[3] == item["key"]
+        assert chosen[4] > at
+        with fixture_dispatch.release(item["key"], day, chosen[4]):
+            assert fixture_dispatch.active_for(item["key"], at)
+            assert not fixture_dispatch.active_for(item["key"], chosen[4])
+    quiet = eastern_at(START+timedelta(days=1), 4, 30)
+    chosen, pending, _ = fixture_dispatch.select(snapshot(quiet), quiet, tmp_path)
+    assert chosen is None
+    assert fixture_dispatch.pending_summary(pending, quiet)["next_due"]["trigger"] == (
+        eastern_at(START+timedelta(days=1), 5).isoformat())
+    # Confirmed or uncertain receipts must never be replayed on a new day.
+    (tmp_path/"deliveries.json").write_text(json.dumps({
+        f"{START}:{item['key']}": {"telegram_send_pending": True}}))
+    at = eastern_at(START+timedelta(days=1), 5, 1)
+    assert fixture_dispatch.select(snapshot(at), at, tmp_path)[0] is None
