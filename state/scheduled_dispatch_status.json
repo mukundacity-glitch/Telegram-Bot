@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-09T15:57:55.414755+00:00",
-  "eastern_at": "2026-12-09T10:57:55.414755-05:00",
+  "at": "2026-12-09T16:00:01.644172+00:00",
+  "eastern_at": "2026-12-09T11:00:01.644172-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -236,8 +236,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "wed-fixture-guide",
-    "trigger": "2026-12-09T11:00:00-05:00"
+    "post": "rotation-planner",
+    "trigger": "2026-12-09T13:00:00-05:00"
   },
   "next_protected_check": "2026-12-09T22:14:00+00:00",
   "next_telegram_at": null,
