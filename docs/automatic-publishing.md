@@ -18,6 +18,15 @@ and source deadlines still apply.
 GitHub scheduled runs are best-effort and may arrive late or be dropped. Missing a
 specific cron occurrence is recovered at the next run using the current local time,
 eligible edition slots, confirmed FPL evidence, and existing delivery receipts.
+The numbered fixture planner retains its 07:00–20:00 nominal grid. Already-due
+ordinary numbered editions can recover in the existing 05:00–04:00 transport
+window. Press/injury #21 and Decision Desk/Value #17 retain their prior
+restricted delivery windows; anchored Odds and price lanes remain unchanged.
+No future slot is advanced. After a 45-minute match-traffic grace period an
+overdue ordinary edition can recover even on a busy matchday. The shared
+45-minute cooldown, source freshness, editorial deadlines, approved one-off
+dates, WC/FH preparation requirements, receipt reconciliation and Tuesday
+cycle boundary still apply.
 
 `python -m vortex.scheduled_dispatch` is the sole scheduled entrypoint. It
 processes time-due autonomous editions, eligible special editions, the verified

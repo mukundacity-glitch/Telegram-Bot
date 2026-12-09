@@ -13,12 +13,24 @@ from .graphic_numbers import UPDATED_POSTS
 from .queue_retry import failure_reason
 from .syndication import load_journal
 from .telegram_spacing import DeliveryDeferred
+from .publishing_window import allowed, window_end, OPEN_MINUTE
 
 # Retain their isolated preparation and publication paths until those paths
 # have been moved as well. Alert lanes still run before ordinary fixture jobs.
 ANCHORED = frozenset({11,12,13,25,28,29})
 PRIORITY = {31:0, 21:1, 17:2}
 LEAD = {31:90, 21:150, 17:105}
+# Preserve the existing Press and Value Board windows. Prices and Odds
+# have their own anchored dispatchers. Other editions still enforce their
+# own source freshness, editorial deadlines and approved one-off dates.
+PROTECTED = frozenset({17, 21})
+MATCH_GRACE = timedelta(minutes=45)
+PROTECTED_KEYS = frozenset(UPDATED_POSTS[n-1] for n in PROTECTED)
+
+
+def delivery_allowed(key, now):
+    local = now.astimezone(EAST)
+    return allowed(now) and (key not in PROTECTED_KEYS or OPEN <= local.time() < CLOSE)
 _ACTIVE = ContextVar("active_fixture_release",default=None)
 
 
@@ -48,7 +60,7 @@ def active_for(key, now):
         return False
     local = now.astimezone(EAST)
     return (current[0] == key and local.date() == current[1] and
-            OPEN <= local.time() <= CLOSE and local < current[2])
+            delivery_allowed(key, now) and local < current[2])
 
 
 def current_receipts(entries, day, key):
@@ -95,7 +107,10 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
     # Plan against a stable weekly anchor. Using 'now' as the first valid grid
     # minute at every heartbeat can make a delayed cron chase the next slot.
     plan=plan_cycle(snapshot.events,snapshot.fixtures,start,confirmed_sent=completed,**evidence)
-    cutoff=eastern_at(local.date(),20)
+    # Keep the planner's 07:00–20:00 nominal grid. Already-due editions
+    # may catch up anywhere in the established transport window, without
+    # crossing a receipt's calendar-day identity or an editorial deadline.
+    cutoff=min(window_end(now), eastern_at(local.date()+timedelta(days=1),0))
 
     def regular_already(today):
         return any(n not in ANCHORED and n not in PRIORITY and at.date()==today
@@ -129,7 +144,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
             remaining.append(item)
             continue
         planned=clock(item["at"])
-        deadline=cutoff
+        deadline=min(cutoff,eastern_at(local.date(),20)) if n in PROTECTED else cutoff
         if item["gameweek"] is not None:
             wk=next((w for w in weeks if w.number==item["gameweek"]),None)
             if not wk or wk.number in tbd or wk.number!=snapshot.gameweek():
@@ -148,10 +163,10 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
         if planned > local:
             remaining.append(item)
             continue
-        if not OPEN <= local.time() < CLOSE or local >= deadline:
+        if not delivery_allowed(key, now) or local >= deadline:
             remaining.append({**item,"reason":"Publishing window closed"})
             continue
-        if prior!="partial" and n not in PRIORITY and (
+        if prior!="partial" and n not in PRIORITY and local-planned < MATCH_GRACE and (
                 during or (len(league_matches)>=4 and (opening or regular_already(local.date())))):
             remaining.append({**item,"reason":"Requeue after match traffic"})
             continue
@@ -184,15 +199,24 @@ def pending_summary(pending, now):
         if planned <= local:
             overdue.append({"number":item["number"], "key":item["key"],
                             "at":item["at"], "reason":reason or "Awaiting next eligible send"})
-        if reason not in (None, "Publishing window closed", "Retry interval", "Retry limit for today"):
+        if reason not in (None, "Publishing window closed", "Retry interval", "Retry limit for today", "Requeue after match traffic"):
             continue
         target = max(planned, local+timedelta(minutes=1))
         if reason == "Retry interval":
             target = max(target, local+timedelta(minutes=20))
-        if reason == "Retry limit for today" or target.time() >= CLOSE:
-            target = eastern_at(target.date()+timedelta(days=1), OPEN.hour, OPEN.minute)
-        elif target.time() < OPEN:
-            target = eastern_at(target.date(), OPEN.hour, OPEN.minute)
+        elif reason == "Requeue after match traffic":
+            target = max(target, planned+MATCH_GRACE)
+        if item["number"] in PROTECTED:
+            if reason == "Retry limit for today" or target.time() >= CLOSE:
+                target = eastern_at(target.date()+timedelta(days=1), OPEN.hour, OPEN.minute)
+            elif target.time() < OPEN:
+                target = eastern_at(target.date(), OPEN.hour, OPEN.minute)
+        else:
+            hour, minute = divmod(OPEN_MINUTE, 60)
+            if reason == "Retry limit for today":
+                target = max(target, eastern_at(local.date()+timedelta(days=1), hour, minute))
+            if not allowed(target):
+                target = eastern_at(target.date(), hour, minute)
         if target.date() < cycle_start(local)+timedelta(days=7):
             candidates.append((target, item["key"]))
     report = {"fixture_pending":pending, "fixture_pending_count":len(pending),
