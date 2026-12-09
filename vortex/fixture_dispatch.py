@@ -20,8 +20,11 @@ from .publishing_window import allowed, window_end, OPEN_MINUTE
 ANCHORED = frozenset({11,12,13,25,28,29})
 PRIORITY = {31:0, 21:1, 17:2}
 LEAD = {31:90, 21:150, 17:105}
-# Preserve existing protected editorial and explicitly approved timed editions.
-PROTECTED = frozenset({9, 10, 17, 21, 24, 31})
+# Preserve the existing Press and Value Board windows. Prices and Odds
+# have their own anchored dispatchers. Other editions still enforce their
+# own source freshness, editorial deadlines and approved one-off dates.
+PROTECTED = frozenset({17, 21})
+MATCH_GRACE = timedelta(minutes=45)
 PROTECTED_KEYS = frozenset(UPDATED_POSTS[n-1] for n in PROTECTED)
 
 
@@ -163,7 +166,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
         if not delivery_allowed(key, now) or local >= deadline:
             remaining.append({**item,"reason":"Publishing window closed"})
             continue
-        if prior!="partial" and n not in PRIORITY and (
+        if prior!="partial" and n not in PRIORITY and local-planned < MATCH_GRACE and (
                 during or (len(league_matches)>=4 and (opening or regular_already(local.date())))):
             remaining.append({**item,"reason":"Requeue after match traffic"})
             continue
@@ -196,11 +199,13 @@ def pending_summary(pending, now):
         if planned <= local:
             overdue.append({"number":item["number"], "key":item["key"],
                             "at":item["at"], "reason":reason or "Awaiting next eligible send"})
-        if reason not in (None, "Publishing window closed", "Retry interval", "Retry limit for today"):
+        if reason not in (None, "Publishing window closed", "Retry interval", "Retry limit for today", "Requeue after match traffic"):
             continue
         target = max(planned, local+timedelta(minutes=1))
         if reason == "Retry interval":
             target = max(target, local+timedelta(minutes=20))
+        elif reason == "Requeue after match traffic":
+            target = max(target, planned+MATCH_GRACE)
         if item["number"] in PROTECTED:
             if reason == "Retry limit for today" or target.time() >= CLOSE:
                 target = eastern_at(target.date()+timedelta(days=1), OPEN.hour, OPEN.minute)

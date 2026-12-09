@@ -57,11 +57,11 @@ def test_backup_fdr_windows_do_not_replace_fpl_deadline():
     assert next(i for i in plan["items"] if i["number"]==4)["at"] != at.isoformat()
 
 
-def test_busy_opening_matchday_parks_unserved_regular(tmp_path):
+def test_busy_opening_matchday_allows_overdue_recovery(tmp_path):
     at=eastern_at(date(2026,12,12),12)
     row,remaining,_=fixture_dispatch.select(snapshot(at),at,tmp_path)
-    assert row is None
-    assert any(r.get("reason")=="Requeue after match traffic" for r in remaining)
+    assert row is not None
+    assert row[1] <= at-timedelta(minutes=45)
 
 
 def test_club_news_optional_and_value_append_to_the_same_number():
@@ -163,10 +163,28 @@ def test_overdue_numbered_board_recovers_outside_nominal_grid(tmp_path, monkeypa
 
 
 def test_protected_editorial_and_approved_slots_keep_existing_window():
-    for number in (9, 10, 17, 21, 24, 31):
+    for number in (17, 21):
         key = fixture_dispatch.UPDATED_POSTS[number-1]
         assert fixture_dispatch.delivery_allowed(key, eastern_at(START, 7))
         assert not fixture_dispatch.delivery_allowed(key, eastern_at(START, 20))
         assert not fixture_dispatch.delivery_allowed(key, eastern_at(START, 5))
         assert not fixture_dispatch.delivery_allowed(key, eastern_at(START, 2))
     assert fixture_dispatch.delivery_allowed("notebook-opponent-exploit", eastern_at(START, 20))
+
+
+def test_flexible_match_traffic_grace_then_retry(tmp_path, monkeypatch):
+    day = date(2026, 12, 12)
+    planned = eastern_at(day, 10)
+    item = {"number": 7, "key": "notebook-opponent-exploit",
+            "at": planned.isoformat(), "status": "planned", "gameweek": None}
+    monkeypatch.setattr(fixture_dispatch, "plan_cycle", lambda *a, **kw: {"items": [item]})
+    at = planned+timedelta(minutes=10)
+    chosen, pending, _ = fixture_dispatch.select(snapshot(at), at, tmp_path)
+    assert chosen is None
+    assert fixture_dispatch.pending_summary(pending, at)["next_due"]["trigger"] == (
+        planned+timedelta(minutes=45)).isoformat()
+    at = planned+timedelta(minutes=45)
+    assert fixture_dispatch.select(snapshot(at), at, tmp_path)[0][3] == item["key"]
+    for n in (9, 10, 24, 31):
+        assert fixture_dispatch.delivery_allowed(fixture_dispatch.UPDATED_POSTS[n-1],
+                                                 eastern_at(START, 20, 30))
