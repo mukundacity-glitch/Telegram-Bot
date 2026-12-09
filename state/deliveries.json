@@ -2908,6 +2908,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-08T16:37:03.739494+00:00"
   },
+  "2026-12-09:notebook-opponent-exploit": {
+    "caption_sha256": "57b693b0563f55cd50e43debd21f0c9567c6ec0087eb452a6a2f3a052251e083",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-09T11:41:38.834315+00:00",
+    "discord_message_id": "1580187667088543864",
+    "gameweek": 14,
+    "manager_copy": "GW15 OPPONENT EXPLOIT MATRIX\n\nGW15 fixture watch: Davis, Mbeumo, Barry stand out in the positional attacking screen. Check opponents and minutes before transferring.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-09T11:41:37.792142+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 790,
+    "telegram_photo_message_id": 790,
+    "telegram_text_message_id": 791,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-09T11:41:22.453151+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

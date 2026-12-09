@@ -22,5 +22,13 @@
     "number": "4/32",
     "report": "xG",
     "sha256": "6674ca6a1e66e28f34eaa7b328540ab2a020768c25f11e531cf1d5c606c0a007"
+  },
+  "2026-12-09:notebook-opponent-exploit": {
+    "caption": "7/32 • Opponent Exploit Matrix • 09 Dec 2026\n\nGW15 fixture watch: Davis, Mbeumo, Barry stand out in the positional attacking screen. The matrix shows which defences allow chances to each position, split by venue.\n\n#FPL #FPLTransfers #PremierLeague",
+    "gw": 14,
+    "image": "2026-12-09-notebook-opponent-exploit.png",
+    "number": "7/32",
+    "report": "OPPONENT_EXPLOIT",
+    "sha256": "01e3b44b7cc7dc25a417e649fda03f5b03c8200c0963cb6129660cb17504d6b4"
   }
 }
