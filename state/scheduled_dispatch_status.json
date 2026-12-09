@@ -1,18 +1,28 @@
 {
-  "at": "2026-12-08T22:50:01.645947+00:00",
-  "daily_prices": {
-    "status": "prepared"
-  },
-  "eastern_at": "2026-12-08T17:50:01.645947-05:00",
+  "at": "2026-12-09T01:10:41.785036+00:00",
+  "eastern_at": "2026-12-08T20:10:41.785036-05:00",
+  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "daily-price-warning",
-    "trigger": "2026-12-08T23:00:00+00:00"
+    "post": "vortex-captain",
+    "trigger": "2026-12-08T21:00:00-05:00"
   },
+  "next_telegram_at": null,
+  "pending_triggers": [],
+  "posts_due": 0,
   "posts_failed": 0,
+  "posts_generated": 0,
+  "posts_pending_trigger": 0,
   "posts_processed": 0,
+  "posts_retried": 0,
   "posts_retry_pending": 0,
-  "price_mode": "warning-prepare",
-  "queue_enumerated": false,
-  "status": "price-reserved"
+  "price_prediction": {
+    "status": "unavailable"
+  },
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 0,
+  "scheduled_cron": "58 * * * *",
+  "source_error": null,
+  "status": "no-new-verified-content",
+  "telegram_messages_sent": 0
 }
