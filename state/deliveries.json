@@ -3103,6 +3103,23 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-07T23:00:01.404709+00:00"
   },
+  "daily-price-warning-20261209T2300Z": {
+    "caption_sha256": "b2cf08bbf5c360721773c557f37d1d2e71d2ab9222518abe2566d9146bdcd4ae",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-09T23:00:07.426551+00:00",
+    "discord_message_id": "1580358407578325133",
+    "gameweek": 15,
+    "source": "Official FPL",
+    "source_url": "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "telegram_delivered_at": "2026-12-09T23:00:05.059127+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 800,
+    "telegram_photo_message_id": 800,
+    "telegram_text_message_id": 801,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-09T23:00:01.299280+00:00"
+  },
   "recovery:manual-run41582362577:duplicate166": {
     "duplicate_of": 165,
     "removed": true,

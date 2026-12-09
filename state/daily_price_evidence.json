@@ -2787,151 +2787,151 @@
     "edition": "daily-price-warning",
     "falls": [
       {
-        "id": 10,
+        "id": 8,
         "likelihood_band": -5,
-        "name": "White",
-        "price_tenths": 53,
-        "projected_threshold_progress_percent": -103.8
-      },
-      {
-        "id": 569,
-        "likelihood_band": -5,
-        "name": "Gonzalo",
+        "name": "Calafiori",
         "price_tenths": 57,
-        "projected_threshold_progress_percent": -102.3
-      },
-      {
-        "id": 182,
-        "likelihood_band": -5,
-        "name": "Amenda",
-        "price_tenths": 39,
-        "projected_threshold_progress_percent": -101.4
-      },
-      {
-        "id": 254,
-        "likelihood_band": -5,
-        "name": "Robinson",
-        "price_tenths": 44,
-        "projected_threshold_progress_percent": -101.1
-      },
-      {
-        "id": 123,
-        "likelihood_band": -5,
-        "name": "Hinshelwood",
-        "price_tenths": 59,
-        "projected_threshold_progress_percent": -100.8
-      },
-      {
-        "id": 46,
-        "likelihood_band": -5,
-        "name": "Barkley",
-        "price_tenths": 49,
-        "projected_threshold_progress_percent": -100.6
-      },
-      {
-        "id": 188,
-        "likelihood_band": -5,
-        "name": "Torp",
-        "price_tenths": 53,
-        "projected_threshold_progress_percent": -100.3
+        "projected_threshold_progress_percent": -110.6
       },
       {
         "id": 243,
-        "likelihood_band": -4,
+        "likelihood_band": -5,
         "name": "Alcaraz",
         "price_tenths": 48,
-        "projected_threshold_progress_percent": -99.1
+        "projected_threshold_progress_percent": -101.4
+      },
+      {
+        "id": 199,
+        "likelihood_band": -5,
+        "name": "Benitez",
+        "price_tenths": 45,
+        "projected_threshold_progress_percent": -100.8
       },
       {
         "id": 231,
-        "likelihood_band": -4,
+        "likelihood_band": -5,
         "name": "Keane",
         "price_tenths": 47,
+        "projected_threshold_progress_percent": -100.1
+      },
+      {
+        "id": 144,
+        "likelihood_band": -4,
+        "name": "Gusto",
+        "price_tenths": 48,
+        "projected_threshold_progress_percent": -99.4
+      },
+      {
+        "id": 202,
+        "likelihood_band": -4,
+        "name": "Richards",
+        "price_tenths": 49,
+        "projected_threshold_progress_percent": -98.6
+      },
+      {
+        "id": 11,
+        "likelihood_band": -4,
+        "name": "Mosquera",
+        "price_tenths": 51,
+        "projected_threshold_progress_percent": -98.4
+      },
+      {
+        "id": 556,
+        "likelihood_band": -4,
+        "name": "Targett",
+        "price_tenths": 39,
         "projected_threshold_progress_percent": -98.1
       },
       {
-        "id": 3,
+        "id": 111,
         "likelihood_band": -4,
-        "name": "Meslier",
-        "price_tenths": 49,
-        "projected_threshold_progress_percent": -97.9
+        "name": "Steele",
+        "price_tenths": 39,
+        "projected_threshold_progress_percent": -97.1
+      },
+      {
+        "id": 247,
+        "likelihood_band": -4,
+        "name": "Hackney",
+        "price_tenths": 53,
+        "projected_threshold_progress_percent": -97.1
       }
     ],
     "rises": [
-      {
-        "id": 480,
-        "likelihood_band": 5,
-        "name": "Gibbs-White",
-        "price_tenths": 79,
-        "projected_threshold_progress_percent": 107.3
-      },
-      {
-        "id": 86,
-        "likelihood_band": 4,
-        "name": "Lewis-Potter",
-        "price_tenths": 55,
-        "projected_threshold_progress_percent": 98.4
-      },
       {
         "id": 5,
         "likelihood_band": 3,
         "name": "J.Timber",
         "price_tenths": 65,
-        "projected_threshold_progress_percent": 91.2
-      },
-      {
-        "id": 170,
-        "likelihood_band": 3,
-        "name": "Emegha",
-        "price_tenths": 49,
-        "projected_threshold_progress_percent": 87.6
+        "projected_threshold_progress_percent": 92.1
       },
       {
         "id": 109,
         "likelihood_band": 3,
         "name": "Verbruggen",
         "price_tenths": 48,
-        "projected_threshold_progress_percent": 83.9
+        "projected_threshold_progress_percent": 91.8
+      },
+      {
+        "id": 170,
+        "likelihood_band": 3,
+        "name": "Emegha",
+        "price_tenths": 49,
+        "projected_threshold_progress_percent": 90.4
       },
       {
         "id": 515,
         "likelihood_band": 3,
         "name": "Maddison",
         "price_tenths": 62,
-        "projected_threshold_progress_percent": 82.9
-      },
-      {
-        "id": 60,
-        "likelihood_band": 3,
-        "name": "Hill",
-        "price_tenths": 58,
-        "projected_threshold_progress_percent": 73.7
-      },
-      {
-        "id": 597,
-        "likelihood_band": 3,
-        "name": "Suzuki",
-        "price_tenths": 51,
-        "projected_threshold_progress_percent": 68.8
+        "projected_threshold_progress_percent": 85.2
       },
       {
         "id": 428,
         "likelihood_band": 3,
         "name": "Cunha",
         "price_tenths": 77,
-        "projected_threshold_progress_percent": 65.3
+        "projected_threshold_progress_percent": 79.7
+      },
+      {
+        "id": 60,
+        "likelihood_band": 3,
+        "name": "Hill",
+        "price_tenths": 58,
+        "projected_threshold_progress_percent": 72.1
+      },
+      {
+        "id": 504,
+        "likelihood_band": 3,
+        "name": "Vuskovic",
+        "price_tenths": 54,
+        "projected_threshold_progress_percent": 69.1
+      },
+      {
+        "id": 597,
+        "likelihood_band": 3,
+        "name": "Suzuki",
+        "price_tenths": 51,
+        "projected_threshold_progress_percent": 67.7
       },
       {
         "id": 502,
         "likelihood_band": 3,
         "name": "Robertson",
         "price_tenths": 43,
-        "projected_threshold_progress_percent": 63.8
+        "projected_threshold_progress_percent": 66.6
+      },
+      {
+        "id": 57,
+        "likelihood_band": 3,
+        "name": "Petrović",
+        "price_tenths": 45,
+        "projected_threshold_progress_percent": 62.5
       }
     ],
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "source_updated_at": "2026-12-07T22:50:11.605784+00:00",
-    "target_at": "2026-12-07T23:00:00+00:00",
-    "update_at": "2026-12-08T00:00:00+00:00"
+    "source_updated_at": "2026-12-09T22:50:12.466445+00:00",
+    "target_at": "2026-12-09T23:00:00+00:00",
+    "update_at": "2026-12-10T00:00:00+00:00"
   }
 }
