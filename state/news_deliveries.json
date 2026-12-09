@@ -761,6 +761,24 @@
     "telegram_message_id": 580,
     "telegram_verification_source": "telegram-bot-api"
   },
+  "rotation:2026-12-09:GW15": {
+    "caption_sha256": "b3558afff615f2306b0dae8a15c14342d7f38a1543140bd5f88f10c4359857ad",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-09T18:00:10.762892+00:00",
+    "discord_message_id": "1580282926430683270",
+    "gameweek": 15,
+    "manager_copy": "GW15 ROTATION PLANNER\n\nComparing ARS, BOU, CHE, TOT over future FPL fixtures. Green is easier FDR, red harder. Home/away, blanks and doubles are marked. Check home and away fixtures before rotating.\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "https://fantasy.premierleague.com/",
+    "telegram_delivered_at": "2026-12-09T18:00:08.584301+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 796,
+    "telegram_photo_message_id": 796,
+    "telegram_text_message_id": 797,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-09T18:00:04.015259+00:00"
+  },
   "rss:1602937a0e4f297b51add2dc": {
     "caption_sha256": "32e0180c7958b56e02c3ca487eefd8958ebffaf394af25839415993b68fa4f50",
     "delivered": true,
