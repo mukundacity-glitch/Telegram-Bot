@@ -697,6 +697,7 @@ def main():
         print(followup_wait(read_state(REPORT), now, started, blocked_until(now)))
         return 0
     snapshot = None
+    fixture_report = None
     press_error = False
     if os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'push', 'workflow_dispatch'):
         from .matchday_press import run as press_run
@@ -788,6 +789,7 @@ def main():
                     write_state(REPORT, result)
                     print("FIXTURE DISPATCH REPORT " + json.dumps(result, ensure_ascii=False))
                     return result.get("exit",0)
+                fixture_report = result
             # Keep overnight advance research independent of publishing.
             # A matching cached result must not short-circuit the dispatcher.
             if not allowed(now) and not protected_research_due(now):
@@ -800,6 +802,18 @@ def main():
             print('Matchday press check: ' + failure_reason(error))
             press_error = True
     result = run(cron=os.getenv('SCHEDULED_CRON') or None, snapshot=snapshot)
+    if fixture_report is not None:
+        for field in ("fixture_pending", "fixture_pending_count", "fixture_overdue"):
+            result[field] = fixture_report[field]
+        fixture_due = fixture_report.get("next_due")
+        legacy_due = result.get("next_due")
+        if fixture_due and (not legacy_due or not legacy_due.get("trigger") or
+                datetime.fromisoformat(fixture_due["trigger"]) < datetime.fromisoformat(legacy_due["trigger"])):
+            result["next_due"] = fixture_due
+        if result.get("status") == "no-new-verified-content" and result["fixture_overdue"]:
+            result["status"] = "fixture-backlog"
+        write_state(REPORT, result)
+        print("FIXTURE QUEUE REPORT " + json.dumps(result, ensure_ascii=False))
     if snapshot is not None and os.getenv('GITHUB_EVENT_NAME') in ('schedule', 'push', 'workflow_dispatch'):
         now = datetime.now(timezone.utc)
         prepared = False

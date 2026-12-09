@@ -116,3 +116,18 @@ def test_multiple_overdue_editions_remain_visible_for_next_heartbeat(tmp_path):
     assert any(row["key"] == "notebook-xg" and row["status"] == "planned" for row in pending)
     assert any(row["key"] == "notebook-defcon" and row["status"] == "planned" for row in pending)
     assert not any(row.get("key") == chosen[3] for row in pending)
+
+
+def test_missed_board_visible_after_close_and_recovered_next_day(tmp_path):
+    from vortex.fixture_dispatch import pending_summary
+    from datetime import timedelta
+    evening = eastern_at(START,20,10)
+    selected,pending,_ = fixture_dispatch.select(snapshot(evening),evening,tmp_path)
+    assert selected is None
+    report = pending_summary(pending,evening)
+    assert any(row["key"] == "notebook-opponent-exploit" for row in report["fixture_overdue"])
+    assert report["next_due"]["trigger"] == eastern_at(START+timedelta(days=1),7).isoformat()
+    morning = eastern_at(START+timedelta(days=1),10)
+    selected,_,_ = fixture_dispatch.select(snapshot(morning),morning,tmp_path)
+    assert selected is not None
+    assert selected[3] == "form-minutes-targets"
