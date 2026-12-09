@@ -7,7 +7,7 @@ from datetime import timedelta
 import os
 from pathlib import Path
 
-from .fixture_schedule import (EAST, STEP, clock, cycle_start,
+from .fixture_schedule import (EAST, STEP, OPEN, CLOSE, clock, cycle_start,
     eastern_at, official_calendar, plan_cycle, received_from_journals)
 from .graphic_numbers import UPDATED_POSTS
 from .queue_retry import failure_reason
@@ -20,6 +20,14 @@ from .publishing_window import allowed, window_end, OPEN_MINUTE
 ANCHORED = frozenset({11,12,13,25,28,29})
 PRIORITY = {31:0, 21:1, 17:2}
 LEAD = {31:90, 21:150, 17:105}
+# Preserve existing protected editorial and explicitly approved timed editions.
+PROTECTED = frozenset({9, 10, 17, 21, 24, 31})
+PROTECTED_KEYS = frozenset(UPDATED_POSTS[n-1] for n in PROTECTED)
+
+
+def delivery_allowed(key, now):
+    local = now.astimezone(EAST)
+    return allowed(now) and (key not in PROTECTED_KEYS or OPEN <= local.time() < CLOSE)
 _ACTIVE = ContextVar("active_fixture_release",default=None)
 
 
@@ -49,7 +57,7 @@ def active_for(key, now):
         return False
     local = now.astimezone(EAST)
     return (current[0] == key and local.date() == current[1] and
-            allowed(now) and local < current[2])
+            delivery_allowed(key, now) and local < current[2])
 
 
 def current_receipts(entries, day, key):
@@ -133,7 +141,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
             remaining.append(item)
             continue
         planned=clock(item["at"])
-        deadline=cutoff
+        deadline=min(cutoff,eastern_at(local.date(),20)) if n in PROTECTED else cutoff
         if item["gameweek"] is not None:
             wk=next((w for w in weeks if w.number==item["gameweek"]),None)
             if not wk or wk.number in tbd or wk.number!=snapshot.gameweek():
@@ -152,7 +160,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
         if planned > local:
             remaining.append(item)
             continue
-        if not allowed(now) or local >= deadline:
+        if not delivery_allowed(key, now) or local >= deadline:
             remaining.append({**item,"reason":"Publishing window closed"})
             continue
         if prior!="partial" and n not in PRIORITY and (
@@ -193,11 +201,17 @@ def pending_summary(pending, now):
         target = max(planned, local+timedelta(minutes=1))
         if reason == "Retry interval":
             target = max(target, local+timedelta(minutes=20))
-        hour, minute = divmod(OPEN_MINUTE, 60)
-        if reason == "Retry limit for today":
-            target = max(target, eastern_at(local.date()+timedelta(days=1), hour, minute))
-        if not allowed(target):
-            target = eastern_at(target.date(), hour, minute)
+        if item["number"] in PROTECTED:
+            if reason == "Retry limit for today" or target.time() >= CLOSE:
+                target = eastern_at(target.date()+timedelta(days=1), OPEN.hour, OPEN.minute)
+            elif target.time() < OPEN:
+                target = eastern_at(target.date(), OPEN.hour, OPEN.minute)
+        else:
+            hour, minute = divmod(OPEN_MINUTE, 60)
+            if reason == "Retry limit for today":
+                target = max(target, eastern_at(local.date()+timedelta(days=1), hour, minute))
+            if not allowed(target):
+                target = eastern_at(target.date(), hour, minute)
         if target.date() < cycle_start(local)+timedelta(days=7):
             candidates.append((target, item["key"]))
     report = {"fixture_pending":pending, "fixture_pending_count":len(pending),

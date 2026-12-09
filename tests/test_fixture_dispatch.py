@@ -160,3 +160,13 @@ def test_overdue_numbered_board_recovers_outside_nominal_grid(tmp_path, monkeypa
         f"{START}:{item['key']}": {"telegram_send_pending": True}}))
     at = eastern_at(START+timedelta(days=1), 5, 1)
     assert fixture_dispatch.select(snapshot(at), at, tmp_path)[0] is None
+
+
+def test_protected_editorial_and_approved_slots_keep_existing_window():
+    for number in (9, 10, 17, 21, 24, 31):
+        key = fixture_dispatch.UPDATED_POSTS[number-1]
+        assert fixture_dispatch.delivery_allowed(key, eastern_at(START, 7))
+        assert not fixture_dispatch.delivery_allowed(key, eastern_at(START, 20))
+        assert not fixture_dispatch.delivery_allowed(key, eastern_at(START, 5))
+        assert not fixture_dispatch.delivery_allowed(key, eastern_at(START, 2))
+    assert fixture_dispatch.delivery_allowed("notebook-opponent-exploit", eastern_at(START, 20))
