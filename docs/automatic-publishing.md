@@ -112,3 +112,19 @@ If access to history is missing or the result is inconclusive, keep the record
 pending. If the reconciliation send itself fails, check history again before
 taking any action. The workflow records the one-time attempt before contacting
 Telegram and leaves the receipt unresolved until it has a valid message ID.
+
+
+### Ordinary production tolerance
+
+The numbered dispatcher may start an ordinary non-deadline edition within 60
+minutes before its allocated Eastern slot, provided that it is the same local
+date, no earlier due item is waiting, and no known protected opportunity is
+within the 35-minute production allowance plus the 45-minute transport gap.
+The native render and validated upload run together; there is no second
+publishing queue. The +60-minute target is an observability threshold,
+not a deletion deadline: delayed ordinary editions remain eligible for
+catch-up under the weekly cycle, freshness rules and receipt guards.
+Time-sensitive and isolated-preparation routes keep their existing triggers.
+The dispatch journal separately records nominal time, actual dispatch start/end,
+elapsed seconds, Telegram/Discord acceptance timestamps and tolerance outcome.
+A generated image is not evidence of a sent post.

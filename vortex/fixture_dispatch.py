@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from contextvars import ContextVar
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
+from time import monotonic
 import os
 from pathlib import Path
 
@@ -25,6 +26,15 @@ LEAD = {31:90, 21:150, 17:105}
 # own source freshness, editorial deadlines and approved one-off dates.
 PROTECTED = frozenset({17, 21})
 MATCH_GRACE = timedelta(minutes=45)
+TOLERANCE = timedelta(hours=1)
+# Existing 35-minute production allowance plus 45-minute send gap.
+EARLY_PRIORITY_RESERVE = timedelta(minutes=80)
+EXACT_OR_DEADLINE = frozenset({9, 10, 24, *PRIORITY, *ANCHORED})
+
+
+def early_eligible(number, item):
+    return number not in EXACT_OR_DEADLINE and item.get("gameweek") is None
+
 PROTECTED_KEYS = frozenset(UPDATED_POSTS[n-1] for n in PROTECTED)
 
 
@@ -84,7 +94,7 @@ def claim(entries, start, today, key, *, gameweek=None, preparations=None):
     return None
 
 
-def select(snapshot, now, state, *, evidence=None, checks=None):
+def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, protected_at=None):
     """Select at most one due item; absent data cannot enable the old queue."""
     local=now.astimezone(EAST)
     start=cycle_start(local)
@@ -118,6 +128,12 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
     remaining=[]
     candidates=[]
     due_items=[]
+    priority_times = [clock(row["at"]) for row in plan["items"]
+                      if row["number"] in PROTECTED and row.get("at")
+                      and row.get("status") == "planned" and clock(row["at"]) > local]
+    if protected_at is not None and protected_at > local:
+        priority_times.append(protected_at)
+    next_priority = min(priority_times, default=None)
     for item in plan["items"]:
         n=item["number"]
         if n in ANCHORED or item["status"]=="sent":
@@ -144,6 +160,14 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
             remaining.append(item)
             continue
         planned=clock(item["at"])
+        eligible = planned
+        early = advance and early_eligible(n, item)
+        if early:
+            earliest = max(planned-TOLERANCE, eastern_at(planned.date(),0))
+            if next_priority is None or next_priority-local >= EARLY_PRIORITY_RESERVE:
+                eligible = earliest
+        item = {**item, "eligible_at": eligible.isoformat(),
+                "tolerance_end": (planned+TOLERANCE).isoformat() if early else None}
         deadline=min(cutoff,eastern_at(local.date(),20)) if n in PROTECTED else cutoff
         if item["gameweek"] is not None:
             wk=next((w for w in weeks if w.number==item["gameweek"]),None)
@@ -160,7 +184,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None):
             else:
                 remaining.append(item)
             continue
-        if planned > local:
+        if eligible > local:
             remaining.append(item)
             continue
         if not delivery_allowed(key, now) or local >= deadline:
@@ -201,7 +225,8 @@ def pending_summary(pending, now):
                             "at":item["at"], "reason":reason or "Awaiting next eligible send"})
         if reason not in (None, "Publishing window closed", "Retry interval", "Retry limit for today", "Requeue after match traffic"):
             continue
-        target = max(planned, local+timedelta(minutes=1))
+        eligible = clock(item["eligible_at"]) if item.get("eligible_at") else planned
+        target = max(eligible, local+timedelta(minutes=1))
         if reason == "Retry interval":
             target = max(target, local+timedelta(minutes=20))
         elif reason == "Requeue after match traffic":
@@ -227,7 +252,7 @@ def pending_summary(pending, now):
     return report
 
 
-def tick(snapshot, now, state, checks, *, publish, save, cooldown):
+def tick(snapshot, now, state, checks, *, publish, save, cooldown, advance=False, protected_at=None):
     """Use the existing publisher, never a standalone send or stale fallback."""
     from .fixture_competitions import read
     fixture_times, coverage = read(snapshot,now,state)
@@ -238,7 +263,8 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown):
     except (RuntimeError,ValueError,TypeError,KeyError,OSError) as exc:
         print("Fixture dispatch preview held: "+failure_reason(exc))
     chosen,remaining,_=select(snapshot,now,state,checks=checks,
-                              evidence={"supplemental_kickoffs":fixture_times})
+                              evidence={"supplemental_kickoffs":fixture_times},
+                              advance=advance, protected_at=protected_at)
     base={"at":now.isoformat(),"queue_enumerated":True,
           "new_posts":0,"posts_processed":0,"pending":remaining,"fixture_coverage":coverage,
           **pending_summary(remaining,now)}
@@ -246,7 +272,11 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown):
         return {"status":"fixture-queue-clear",**base}
     if until:=cooldown(now):
         return {"status":"fixture-spacing",**base,"next_due":{"trigger":until.isoformat()}}
-    _,_,number,key,deadline=chosen
+    _,planned,number,key,deadline=chosen
+    started = monotonic()
+    timing = {"scheduled_at":planned.isoformat(),
+              "dispatch_started_at":now.isoformat(),
+              "start_offset_seconds":round((now-planned).total_seconds(),3)}
     receipts=Path(state)/"deliveries.json"
     day=now.astimezone(EAST).date()
     retry=f"{day}:{key}"
@@ -263,16 +293,31 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown):
         audit["error"]=failure_reason(exc)
     rows=current_receipts(load_journal(receipts),day,key)
     done=any(r.get("delivered") and r.get("discord_delivered") for r in rows)
-    checks[retry]={"attempts":attempts+1,"at":now.isoformat(),
+    timing["dispatch_elapsed_seconds"] = round(monotonic()-started,3)
+    timing["dispatch_finished_at"] = datetime.now(timezone.utc).isoformat()
+    for field in ("telegram_delivered_at", "discord_delivered_at"):
+        stamps = []
+        for row in rows:
+            try:
+                stamps.append(clock(row.get(field)))
+            except (ValueError, TypeError):
+                continue
+        if stamps:
+            accepted = max(stamps)
+            timing[field] = accepted.isoformat()
+            if field == "telegram_delivered_at":
+                timing["delivery_offset_seconds"] = round((accepted-planned).total_seconds(),3)
+                timing["delivery_within_tolerance"] = abs(accepted-planned) <= TOLERANCE
+    checks[retry]={"attempts":attempts+1,"at":now.isoformat(),"timing":timing,
                    "status":"sent" if done else "held",
                    "error":audit.get("error") or ("No dual receipt" if not done else None)}
     save(checks)
     if not done:
         remaining = [*remaining, {"number":number,"key":key,"label":f"{number}/32",
-                                 "at":now.isoformat(),"status":"planned",
+                                 "at":planned.isoformat(),"status":"planned",
                                  "reason":"Retry interval" if attempts+1<3 else "Retry limit for today"}]
     return {**base, **pending_summary(remaining,now),
             "pending":remaining,"status":"fixture-published" if done else "fixture-held",
             "edition":key,"number":number,"posts_processed":1,"new_posts":int(done),
-            "posts_failed":int(not done),"posts_generated":int(done),
-            "reason":checks[retry]["error"],"exit":int(not done)}
+            "posts_failed":int(not done),"posts_generated":int(bool(audit.get("generated"))),
+            "timing":timing,"reason":checks[retry]["error"],"exit":int(not done)}
