@@ -3052,6 +3052,22 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-10T16:00:15.723110+00:00"
   },
+  "2026-12-10:thu-transfer-decisions": {
+    "caption_sha256": "b44e57053d813acb84fca00369b6ccc9739cb6e3626454de81d64881812a674b",
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-10T20:23:07.336983+00:00",
+    "discord_message_id": "1580681287159783427",
+    "gameweek": 15,
+    "manager_copy": "GW15 TRANSFER DECISIONS\n\nWirtz leads the shortlist; McBurnie is the differential at 3.3% ownership. Compare price, minutes and the fixture run before you move.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_pending_part": "photo",
+    "telegram_send_pending": true,
+    "telegram_uncertain_at": "2026-12-10T20:23:01.426995+00:00",
+    "telegram_verification_required": true,
+    "timestamp": "2026-12-10T20:23:01.426995+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

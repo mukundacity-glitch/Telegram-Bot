@@ -136,5 +136,19 @@
       "start_offset_seconds": -3589.775,
       "telegram_delivered_at": "2026-12-10T11:00:19.358667-05:00"
     }
+  },
+  "2026-12-10:thu-transfer-decisions": {
+    "at": "2026-12-10T20:22:45.038487+00:00",
+    "attempts": 1,
+    "error": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
+    "status": "held",
+    "timing": {
+      "discord_delivered_at": "2026-12-10T15:23:07.336983-05:00",
+      "dispatch_elapsed_seconds": 13.149,
+      "dispatch_finished_at": "2026-12-10T20:23:07.341394+00:00",
+      "dispatch_started_at": "2026-12-10T20:22:45.038487+00:00",
+      "scheduled_at": "2026-12-10T15:00:00-05:00",
+      "start_offset_seconds": 1365.038
+    }
   }
 }

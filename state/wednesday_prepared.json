@@ -46,5 +46,13 @@
     "semantic": "128b581e7d514a58ae1103701782404b4c93da043603e5a9e5ba1bc793a622bf",
     "sha256": "5d5a9fd4c92293b542296d42378718c6f0201932af3c171dec228770c5b43d58",
     "title": "Goalkeeper Fixture Difficulty"
+  },
+  "2026-12-10:thu-transfer-decisions": {
+    "built_at": "2026-12-10T20:22:45.038487+00:00",
+    "caption": "22/32 · Availability & Transfer Decisions | GW15\nWirtz leads the shortlist; McBurnie is the differential at 3.3% ownership. Compare price, minutes and the fixture run before you move. Follow FPL Vortex on X for updates. #FPL #FantasyPremierLeague #FPLTransfers",
+    "gw": 15,
+    "semantic": "c7dec850ba2ff14ff3e628dd2c6965071c405448066bc10127907e3434b48fca",
+    "sha256": "0b6df35c1860b0bef74fb841d0778bd2badd87a038c61fc96a716d4d3a963f5c",
+    "title": "Availability & Transfer Decisions"
   }
 }

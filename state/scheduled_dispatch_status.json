@@ -1,21 +1,28 @@
 {
-  "at": "2026-12-10T16:00:10.224522+00:00",
-  "edition": "thu-goalkeepers",
-  "exit": 0,
+  "at": "2026-12-10T20:22:45.038487+00:00",
+  "edition": "thu-transfer-decisions",
+  "exit": 1,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
-  "fixture_overdue": [],
+  "fixture_overdue": [
+    {
+      "at": "2026-12-10T15:00:00-05:00",
+      "key": "thu-transfer-decisions",
+      "number": 22,
+      "reason": "Retry interval"
+    }
+  ],
   "fixture_pending": [
     {
-      "at": "2026-12-10T17:15:00-05:00",
+      "at": "2026-12-10T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-10T16:15:00-05:00",
+      "eligible_at": "2026-12-10T15:45:00-05:00",
       "gameweek": null,
-      "key": "thu-transfer-decisions",
-      "label": "22/32",
+      "key": "fri-fixture-run",
+      "label": "26/32",
       "note": "",
-      "number": 22,
+      "number": 26,
       "status": "planned",
-      "tolerance_end": "2026-12-10T18:15:00-05:00"
+      "tolerance_end": "2026-12-10T17:45:00-05:00"
     },
     {
       "at": "2026-12-10T19:00:00-05:00",
@@ -28,18 +35,6 @@
       "number": 9,
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-10T19:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-10T18:45:00-05:00",
-      "gameweek": null,
-      "key": "fri-fixture-run",
-      "label": "26/32",
-      "note": "",
-      "number": 26,
-      "status": "planned",
-      "tolerance_end": "2026-12-10T20:45:00-05:00"
     },
     {
       "at": "2026-12-11T08:00:00-05:00",
@@ -172,28 +167,36 @@
       "number": 2,
       "status": "planned",
       "tolerance_end": "2026-12-14T20:00:00-05:00"
+    },
+    {
+      "at": "2026-12-10T15:00:00-05:00",
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
+      "number": 22,
+      "reason": "Retry interval",
+      "status": "planned"
     }
   ],
   "fixture_pending_count": 14,
-  "new_posts": 1,
+  "new_posts": 0,
   "next_due": {
     "post": "thu-transfer-decisions",
-    "trigger": "2026-12-10T16:15:00-05:00"
+    "trigger": "2026-12-10T15:42:45.038487-05:00"
   },
   "next_protected_check": "2026-12-10T22:14:00+00:00",
-  "number": 20,
+  "number": 22,
   "pending": [
     {
-      "at": "2026-12-10T17:15:00-05:00",
+      "at": "2026-12-10T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-10T16:15:00-05:00",
+      "eligible_at": "2026-12-10T15:45:00-05:00",
       "gameweek": null,
-      "key": "thu-transfer-decisions",
-      "label": "22/32",
+      "key": "fri-fixture-run",
+      "label": "26/32",
       "note": "",
-      "number": 22,
+      "number": 26,
       "status": "planned",
-      "tolerance_end": "2026-12-10T18:15:00-05:00"
+      "tolerance_end": "2026-12-10T17:45:00-05:00"
     },
     {
       "at": "2026-12-10T19:00:00-05:00",
@@ -206,18 +209,6 @@
       "number": 9,
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-10T19:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-10T18:45:00-05:00",
-      "gameweek": null,
-      "key": "fri-fixture-run",
-      "label": "26/32",
-      "note": "",
-      "number": 26,
-      "status": "planned",
-      "tolerance_end": "2026-12-10T20:45:00-05:00"
     },
     {
       "at": "2026-12-11T08:00:00-05:00",
@@ -350,23 +341,28 @@
       "number": 2,
       "status": "planned",
       "tolerance_end": "2026-12-14T20:00:00-05:00"
+    },
+    {
+      "at": "2026-12-10T15:00:00-05:00",
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
+      "number": 22,
+      "reason": "Retry interval",
+      "status": "planned"
     }
   ],
-  "posts_failed": 0,
+  "posts_failed": 1,
   "posts_generated": 1,
   "posts_processed": 1,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published",
+  "reason": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
+  "status": "fixture-held",
   "timing": {
-    "delivery_offset_seconds": -3580.641,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-10T11:00:21.363823-05:00",
-    "dispatch_elapsed_seconds": 11.11,
-    "dispatch_finished_at": "2026-12-10T16:00:21.367461+00:00",
-    "dispatch_started_at": "2026-12-10T16:00:10.224522+00:00",
-    "scheduled_at": "2026-12-10T12:00:00-05:00",
-    "start_offset_seconds": -3589.775,
-    "telegram_delivered_at": "2026-12-10T11:00:19.358667-05:00"
+    "discord_delivered_at": "2026-12-10T15:23:07.336983-05:00",
+    "dispatch_elapsed_seconds": 13.149,
+    "dispatch_finished_at": "2026-12-10T20:23:07.341394+00:00",
+    "dispatch_started_at": "2026-12-10T20:22:45.038487+00:00",
+    "scheduled_at": "2026-12-10T15:00:00-05:00",
+    "start_offset_seconds": 1365.038
   }
 }
