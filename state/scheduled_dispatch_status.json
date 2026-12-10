@@ -1,5 +1,7 @@
 {
-  "at": "2026-12-10T14:21:11.540412+00:00",
+  "at": "2026-12-10T14:36:02.219637+00:00",
+  "edition": "thu-bonus",
+  "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [],
   "fixture_pending": [
@@ -185,11 +187,13 @@
     }
   ],
   "fixture_pending_count": 15,
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "trigger": "2026-12-10T14:36:00.414048+00:00"
+    "post": "thu-goalkeepers",
+    "trigger": "2026-12-10T11:00:00-05:00"
   },
   "next_protected_check": "2026-12-10T22:14:00+00:00",
+  "number": 19,
   "pending": [
     {
       "at": "2026-12-10T12:00:00-05:00",
@@ -372,7 +376,21 @@
       "tolerance_end": "2026-12-14T20:00:00-05:00"
     }
   ],
-  "posts_processed": 0,
+  "posts_failed": 0,
+  "posts_generated": 1,
+  "posts_processed": 1,
   "queue_enumerated": true,
-  "status": "fixture-spacing"
+  "reason": null,
+  "status": "fixture-published",
+  "timing": {
+    "delivery_offset_seconds": -1430.023,
+    "delivery_within_tolerance": true,
+    "discord_delivered_at": "2026-12-10T09:36:11.752282-05:00",
+    "dispatch_elapsed_seconds": 9.504,
+    "dispatch_finished_at": "2026-12-10T14:36:11.755906+00:00",
+    "dispatch_started_at": "2026-12-10T14:36:02.219637+00:00",
+    "scheduled_at": "2026-12-10T10:00:00-05:00",
+    "start_offset_seconds": -1437.78,
+    "telegram_delivered_at": "2026-12-10T09:36:09.976737-05:00"
+  }
 }

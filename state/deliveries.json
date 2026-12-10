@@ -3016,6 +3016,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-10T13:50:57.272695+00:00"
   },
+  "2026-12-10:thu-bonus": {
+    "caption_sha256": "b3a4732991c1ed481f532cf6900e3846aa7baee24bc2bf608888c42532c5c9a2",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-10T14:36:11.752282+00:00",
+    "discord_message_id": "1580593980301910057",
+    "gameweek": 15,
+    "manager_copy": "GW1 BONUS MAGNETS\n\nHaaland ranks first with 19 awarded bonus points. Bonus history is not a guarantee of future bonus.\n\n#FPL #FPLBonus #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-10T14:36:09.976737+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 808,
+    "telegram_photo_message_id": 808,
+    "telegram_text_message_id": 809,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-10T14:36:06.232599+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
