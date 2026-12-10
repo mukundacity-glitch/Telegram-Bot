@@ -38,5 +38,13 @@
     "semantic": "8d25f4e570b90d3719d0efc5878f124334286beb1e5885cac0adc572302d5981",
     "sha256": "18054d8a3e1f62b640a842ad77574c7075095d08c4ba26694ff31993d8806e44",
     "title": "FPL Bonus Magnets"
+  },
+  "2026-12-10:thu-goalkeepers": {
+    "built_at": "2026-12-10T16:00:10.224522+00:00",
+    "caption": "20/32 · Goalkeeper Fixture Difficulty\nShopping for a keeper? Raya starts at £6.2m with a 2.57 average fixture difficulty across the GW15–21 window. Compare four starters' saves, clean sheets and opponents before you spend a transfer. Follow FPL Vortex on X for the next shortlist. #FPL #FantasyPremierLeague #FPLGoalkeepers",
+    "gw": 15,
+    "semantic": "128b581e7d514a58ae1103701782404b4c93da043603e5a9e5ba1bc793a622bf",
+    "sha256": "5d5a9fd4c92293b542296d42378718c6f0201932af3c171dec228770c5b43d58",
+    "title": "Goalkeeper Fixture Difficulty"
   }
 }
