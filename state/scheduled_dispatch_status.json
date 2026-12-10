@@ -1,15 +1,12 @@
 {
-  "at": "2026-12-10T20:38:13.328213+00:00",
-  "eastern_at": "2026-12-10T15:38:13.328213-05:00",
-  "edition": "thu-transfer-decisions",
-  "exit": 1,
+  "at": "2026-12-10T20:53:16.271220+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
       "at": "2026-12-10T15:00:00-05:00",
       "key": "thu-transfer-decisions",
       "number": 22,
-      "reason": "Retry interval"
+      "reason": "Delivery needs reconciliation"
     }
   ],
   "fixture_pending": [
@@ -21,20 +18,8 @@
       "label": "22/32",
       "note": "",
       "number": 22,
-      "reason": "Retry interval",
+      "reason": "Delivery needs reconciliation",
       "status": "planned"
-    },
-    {
-      "at": "2026-12-10T16:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-10T15:45:00-05:00",
-      "gameweek": null,
-      "key": "fri-fixture-run",
-      "label": "26/32",
-      "note": "",
-      "number": 26,
-      "status": "planned",
-      "tolerance_end": "2026-12-10T17:45:00-05:00"
     },
     {
       "at": "2026-12-10T19:00:00-05:00",
@@ -181,27 +166,23 @@
       "tolerance_end": "2026-12-14T20:00:00-05:00"
     }
   ],
-  "fixture_pending_count": 14,
+  "fixture_pending_count": 13,
   "new_posts": 0,
   "next_due": {
-    "post": "fri-fixture-run",
-    "trigger": "2026-12-10T15:45:00-05:00"
+    "trigger": "2026-12-10T21:08:02.828200+00:00"
   },
   "next_protected_check": "2026-12-10T22:14:00+00:00",
-  "next_telegram_at": "2026-12-10T21:08:02.828200+00:00",
-  "number": 22,
   "pending": [
     {
-      "at": "2026-12-10T16:45:00-05:00",
+      "at": "2026-12-10T15:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-10T15:45:00-05:00",
       "gameweek": null,
-      "key": "fri-fixture-run",
-      "label": "26/32",
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
       "note": "",
-      "number": 26,
-      "status": "planned",
-      "tolerance_end": "2026-12-10T17:45:00-05:00"
+      "number": 22,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
     },
     {
       "at": "2026-12-10T19:00:00-05:00",
@@ -346,35 +327,9 @@
       "number": 2,
       "status": "planned",
       "tolerance_end": "2026-12-14T20:00:00-05:00"
-    },
-    {
-      "at": "2026-12-10T15:00:00-05:00",
-      "key": "thu-transfer-decisions",
-      "label": "22/32",
-      "number": 22,
-      "reason": "Retry interval",
-      "status": "planned"
     }
   ],
-  "posts_due": null,
-  "posts_failed": 0,
-  "posts_generated": 0,
   "posts_processed": 0,
-  "posts_retried": 0,
-  "posts_retry_pending": 0,
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
-  "reason": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
-  "scheduled_cron": "58 * * * *",
-  "source_error": null,
-  "status": "deferred-telegram-spacing",
-  "telegram_messages_sent": 0,
-  "timing": {
-    "discord_delivered_at": "2026-12-10T15:23:07.336983-05:00",
-    "dispatch_elapsed_seconds": 13.149,
-    "dispatch_finished_at": "2026-12-10T20:23:07.341394+00:00",
-    "dispatch_started_at": "2026-12-10T20:22:45.038487+00:00",
-    "scheduled_at": "2026-12-10T15:00:00-05:00",
-    "start_offset_seconds": 1365.038
-  }
+  "queue_enumerated": true,
+  "status": "fixture-spacing"
 }
