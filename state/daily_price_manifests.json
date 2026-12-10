@@ -68,6 +68,90 @@
     "sha256": "bcff12b90994f07162cdb387ee5923ea30b18f1995cba3f23eec1abf97c0fca3",
     "target_at": "2026-12-08T12:00:00+00:00"
   },
+  "daily-price-confirmed-20261210T1200Z": {
+    "caption": "FPL PRICE CHANGES | LAST 24H\n\nKeane falls to £4.6m. 0 rises, 4 falls confirmed. Recheck your transfer budget; don't sell on price alone.\n\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "copy_version": 2,
+    "gameweek": 15,
+    "identity": "daily-price-confirmed-20261210T1200Z",
+    "payload": {
+      "compared_players": 679,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 106611,
+          "from_tenths": 47,
+          "name": "Keane",
+          "to_tenths": 46
+        },
+        {
+          "code": 121709,
+          "from_tenths": 45,
+          "name": "Benitez",
+          "to_tenths": 44
+        },
+        {
+          "code": 466075,
+          "from_tenths": 57,
+          "name": "Calafiori",
+          "to_tenths": 56
+        },
+        {
+          "code": 502697,
+          "from_tenths": 48,
+          "name": "Alcaraz",
+          "to_tenths": 47
+        }
+      ],
+      "first_after": "2026-12-10T01:30:35.798332+00:00",
+      "last_before": "2026-12-09T23:55:06.586330+00:00",
+      "older_falls": [
+        {
+          "code": 88894,
+          "from_tenths": 49,
+          "name": "Barkley",
+          "observed_at": "2026-12-08T00:00:00+00:00",
+          "to_tenths": 48
+        },
+        {
+          "code": 169528,
+          "from_tenths": 44,
+          "name": "Robinson",
+          "observed_at": "2026-12-08T00:00:00+00:00",
+          "to_tenths": 43
+        },
+        {
+          "code": 198869,
+          "from_tenths": 53,
+          "name": "White",
+          "observed_at": "2026-12-08T00:00:00+00:00",
+          "to_tenths": 52
+        },
+        {
+          "code": 226965,
+          "from_tenths": 53,
+          "name": "Torp",
+          "observed_at": "2026-12-08T00:00:00+00:00",
+          "to_tenths": 52
+        }
+      ],
+      "older_rises": [
+        {
+          "code": 222531,
+          "from_tenths": 79,
+          "name": "Gibbs-White",
+          "observed_at": "2026-12-08T00:00:00+00:00",
+          "to_tenths": 80
+        }
+      ],
+      "rises": [],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-10T00:00:00+00:00"
+    },
+    "prepared_at": "2026-12-10T13:05:45.498737+00:00",
+    "sha256": "d0b41e48190fb225544790b2a3a58a930dd401cee74737e3648cd9120048cd38",
+    "target_at": "2026-12-10T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
