@@ -2998,6 +2998,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-09T21:40:52.227940+00:00"
   },
+  "2026-12-10:thu-ball-box": {
+    "caption_sha256": "75e021823e645db60b0491ca56f3c2bb707ef072de6a4f65022852235eb5a770",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-10T13:51:05.116146+00:00",
+    "discord_message_id": "1580582627235078164",
+    "gameweek": 15,
+    "manager_copy": "GW14 BALL & BOX ANALYSIS\n\nThrough GW14, Estêvão tops the combined ranking among 160 qualifying midfielders. Compare attacking involvement and minutes.\n\n#FPL #FPLMidfielders #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-10T13:51:00.910792+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 806,
+    "telegram_photo_message_id": 806,
+    "telegram_text_message_id": 807,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-10T13:50:57.272695+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
