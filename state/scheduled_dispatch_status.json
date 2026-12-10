@@ -1,19 +1,20 @@
 {
-  "at": "2026-12-10T22:50:00.961241+00:00",
+  "at": "2026-12-10T23:00:01.011582+00:00",
   "daily_prices": {
-    "status": "prepared"
+    "identity": "daily-price-warning-20261210T2300Z",
+    "status": "sent"
   },
-  "eastern_at": "2026-12-10T17:50:00.961241-05:00",
-  "new_posts": 0,
+  "eastern_at": "2026-12-10T18:00:01.011582-05:00",
+  "new_posts": 1,
   "next_due": {
     "post": "daily-price-warning",
-    "trigger": "2026-12-10T23:00:00+00:00"
+    "trigger": "2026-12-10T23:01:00+00:00"
   },
-  "next_protected_check": "2026-12-10T23:00:00+00:00",
+  "next_protected_check": "2026-12-12T11:45:00+00:00",
   "posts_failed": 0,
   "posts_processed": 0,
   "posts_retry_pending": 0,
-  "price_mode": "warning-prepare",
+  "price_mode": "warning",
   "queue_enumerated": false,
   "status": "price-reserved"
 }
