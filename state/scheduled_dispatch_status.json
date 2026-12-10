@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-09T23:55:06.658130+00:00",
-  "eastern_at": "2026-12-09T18:55:06.658130-05:00",
+  "at": "2026-12-10T00:10:09.948582+00:00",
+  "eastern_at": "2026-12-09T19:10:09.948582-05:00",
   "edition": "sun-defcon-attack",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -217,7 +217,7 @@
     "post": "due-queue",
     "trigger": "2026-12-10T00:30:13.627774+00:00"
   },
-  "next_protected_check": "2026-12-12T11:45:00+00:00",
+  "next_protected_check": "2026-12-10T22:14:00+00:00",
   "next_telegram_at": "2026-12-10T00:30:13.627774+00:00",
   "number": 30,
   "pending": [
