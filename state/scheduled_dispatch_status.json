@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-10T01:30:35.863381+00:00",
-  "eastern_at": "2026-12-09T20:30:35.863381-05:00",
+  "at": "2026-12-10T04:44:47.833251+00:00",
+  "eastern_at": "2026-12-09T23:44:47.833251-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -212,8 +212,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "wed-team-desk",
-    "trigger": "2026-12-09T21:00:00-05:00"
+    "post": "thu-ball-box",
+    "trigger": "2026-12-10T07:00:00-05:00"
   },
   "next_protected_check": "2026-12-10T22:14:00+00:00",
   "next_telegram_at": null,
@@ -230,7 +230,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "0,30 0-3,9-23 * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
