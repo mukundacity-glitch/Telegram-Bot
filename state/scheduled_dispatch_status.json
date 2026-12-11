@@ -1,8 +1,6 @@
 {
-  "at": "2026-12-11T07:45:09.458416+00:00",
-  "edition": "fri-fixture-run",
-  "exit": 1,
-  "fixture_coverage": "ESPN cup/Europe listings from FDR",
+  "at": "2026-12-11T10:15:40.659680+00:00",
+  "eastern_at": "2026-12-11T05:15:40.659680-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -49,6 +47,17 @@
       "tolerance_end": null
     },
     {
+      "at": "2026-12-10T19:45:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "fri-fixture-run",
+      "label": "26/32",
+      "note": "",
+      "number": 26,
+      "reason": "Retry limit for today",
+      "status": "planned"
+    },
+    {
       "at": "2026-12-11T08:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-11T07:00:00-05:00",
@@ -179,201 +188,32 @@
       "number": 2,
       "status": "planned",
       "tolerance_end": "2026-12-14T20:00:00-05:00"
-    },
-    {
-      "at": "2026-12-10T19:45:00-05:00",
-      "key": "fri-fixture-run",
-      "label": "26/32",
-      "number": 26,
-      "reason": "Retry limit for today",
-      "status": "planned"
     }
   ],
   "fixture_pending_count": 14,
+  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
     "post": "fri-season-against",
     "trigger": "2026-12-11T07:00:00-05:00"
   },
   "next_protected_check": "2026-12-11T06:50:00-05:00",
-  "number": 26,
-  "pending": [
-    {
-      "at": "2026-12-10T17:15:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "thu-transfer-decisions",
-      "label": "22/32",
-      "note": "",
-      "number": 22,
-      "reason": "Delivery needs reconciliation",
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-10T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-10T19:00:00-05:00",
-      "gameweek": 15,
-      "key": "wildcard-pitch",
-      "label": "9/32",
-      "note": "Approved timed edition",
-      "number": 9,
-      "reason": "Waiting for original WC/FH pitch preparation",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T08:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T07:00:00-05:00",
-      "gameweek": null,
-      "key": "fri-season-against",
-      "label": "23/32",
-      "note": "",
-      "number": 23,
-      "status": "planned",
-      "tolerance_end": "2026-12-11T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-11T11:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T11:00:00-05:00",
-      "gameweek": 15,
-      "key": "fri-fh-spotlight",
-      "label": "24/32",
-      "note": "Approved timed edition",
-      "number": 24,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T12:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T12:45:00-05:00",
-      "gameweek": 15,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T14:30:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T14:30:00-05:00",
-      "gameweek": 15,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T16:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T16:00:00-05:00",
-      "gameweek": 15,
-      "key": "wed-team-desk",
-      "label": "17/32",
-      "note": "Decision Desk / Value Board",
-      "number": 17,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T19:00:00-05:00",
-      "gameweek": 15,
-      "key": "free-hit-pitch",
-      "label": "10/32",
-      "note": "Approved timed edition",
-      "number": 10,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-13T07:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-13T06:45:00-05:00",
-      "gameweek": null,
-      "key": "sun-rank-climb",
-      "label": "32/32",
-      "note": "",
-      "number": 32,
-      "status": "planned",
-      "tolerance_end": "2026-12-13T08:45:00-05:00"
-    },
-    {
-      "at": "2026-12-14T08:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-14T07:00:00-05:00",
-      "gameweek": null,
-      "key": "elite",
-      "label": "1/32",
-      "note": "",
-      "number": 1,
-      "status": "planned",
-      "tolerance_end": "2026-12-14T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-14T10:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-14T09:00:00-05:00",
-      "gameweek": null,
-      "key": "fri-keeper-spotlight",
-      "label": "27/32",
-      "note": "",
-      "number": 27,
-      "status": "planned",
-      "tolerance_end": "2026-12-14T11:00:00-05:00"
-    },
-    {
-      "at": "2026-12-14T12:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-14T11:00:00-05:00",
-      "gameweek": null,
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "note": "",
-      "number": 14,
-      "status": "planned",
-      "tolerance_end": "2026-12-14T13:00:00-05:00"
-    },
-    {
-      "at": "2026-12-14T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-14T18:00:00-05:00",
-      "gameweek": null,
-      "key": "daily_stats",
-      "label": "2/32",
-      "note": "",
-      "number": 2,
-      "status": "planned",
-      "tolerance_end": "2026-12-14T20:00:00-05:00"
-    },
-    {
-      "at": "2026-12-10T19:45:00-05:00",
-      "key": "fri-fixture-run",
-      "label": "26/32",
-      "number": 26,
-      "reason": "Retry limit for today",
-      "status": "planned"
-    }
-  ],
-  "posts_failed": 1,
+  "next_telegram_at": null,
+  "pending_triggers": [],
+  "posts_due": 0,
+  "posts_failed": 0,
   "posts_generated": 0,
-  "posts_processed": 1,
+  "posts_pending_trigger": 0,
+  "posts_processed": 0,
+  "posts_retried": 0,
+  "posts_retry_pending": 0,
+  "price_prediction": {
+    "status": "unavailable"
+  },
   "queue_enumerated": true,
-  "reason": "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed",
-  "status": "fixture-held",
-  "timing": {
-    "dispatch_elapsed_seconds": 0.004,
-    "dispatch_finished_at": "2026-12-11T07:45:09.491568+00:00",
-    "dispatch_started_at": "2026-12-11T07:45:09.458416+00:00",
-    "scheduled_at": "2026-12-10T19:45:00-05:00",
-    "start_offset_seconds": 25209.458
-  }
+  "queue_items_unprocessed": 0,
+  "scheduled_cron": "15 0,20,21,23 * * *",
+  "source_error": null,
+  "status": "fixture-backlog",
+  "telegram_messages_sent": 0
 }
