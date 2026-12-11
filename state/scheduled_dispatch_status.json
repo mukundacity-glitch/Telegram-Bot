@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-11T22:14:01.633538+00:00",
+  "at": "2026-12-11T22:29:04.094522+00:00",
   "daily_prices": {
     "status": "reserved"
   },
-  "eastern_at": "2026-12-11T17:14:01.633538-05:00",
+  "eastern_at": "2026-12-11T17:29:04.094522-05:00",
   "new_posts": 0,
   "next_due": {
     "post": "daily-price-reserve",
