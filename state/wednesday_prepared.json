@@ -70,5 +70,13 @@
     "semantic": "25deb1ed6ada7e9a9cfacd859b56b85ca59c535c19b210eac4de92b9fe5c5527",
     "sha256": "cd172a81c36f0962fdc016c3f60c40b04f928f519ff25ed0ba4b269253d3afc3",
     "title": "Season to Date • DC Awards and FPL Points Against"
+  },
+  "2026-12-11:sun-suspension-watch": {
+    "built_at": "2026-12-11T17:45:00.897916+00:00",
+    "caption": "31/32 • GW15 suspension check: Chema Andres, Calvin Bassey, Alexis Mac Allister, Bradley Barcola, Amar Dedic, Thomas Meunier miss league action. A player one booking away is not banned. Check your bench before locking in. #FPL #PremierLeague #FPLVortex",
+    "gw": 15,
+    "semantic": "aed0294ef1a0a8750e010dc21d9fd865ac3f04c907cc7da8698e3aba7bb50ce2",
+    "sha256": "6b8ae4e9cee82df05011c423e6e071f68a6d72e1cad1e1e1aa4327f2416be51c",
+    "title": "Suspension Watch"
   }
 }

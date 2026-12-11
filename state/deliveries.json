@@ -3103,6 +3103,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-11T12:45:13.198150+00:00"
   },
+  "2026-12-11:sun-suspension-watch": {
+    "caption_sha256": "f3313f4feab1bfcbbf29665db871c7769f3ba0229c902d8fb0577cc8419d8ace",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-11T17:45:12.633946+00:00",
+    "discord_message_id": "1581003933961289780",
+    "gameweek": 15,
+    "manager_copy": "GW15 SUSPENSION WATCH\n\nGW15 suspension check: Chema Andres, Calvin Bassey, Alexis Mac Allister, Bradley Barcola, Amar Dedic, Thomas Meunier miss league action. A player one booking away is not banned. Check your bench before locking in.\n\n#FPL #FPLTeamNews #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-11T17:45:10.576356+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 820,
+    "telegram_photo_message_id": 820,
+    "telegram_text_message_id": 821,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-11T17:45:06.330439+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
