@@ -2819,6 +2819,30 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-10T00:00:00+00:00"
+    },
+    "2026-12-11T00:00:00+00:00": {
+      "compared_players": 679,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 427623,
+          "from_tenths": 49,
+          "name": "Richards",
+          "to_tenths": 48
+        },
+        {
+          "code": 482609,
+          "from_tenths": 48,
+          "name": "Gusto",
+          "to_tenths": 47
+        }
+      ],
+      "first_after": "2026-12-11T00:16:11.882741+00:00",
+      "last_before": "2026-12-10T23:16:04.057659+00:00",
+      "rises": [],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-11T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -2826,36 +2850,24 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 106611,
-        "from_tenths": 47,
-        "name": "Keane",
-        "to_tenths": 46
+        "code": 427623,
+        "from_tenths": 49,
+        "name": "Richards",
+        "to_tenths": 48
       },
       {
-        "code": 121709,
-        "from_tenths": 45,
-        "name": "Benitez",
-        "to_tenths": 44
-      },
-      {
-        "code": 466075,
-        "from_tenths": 57,
-        "name": "Calafiori",
-        "to_tenths": 56
-      },
-      {
-        "code": 502697,
+        "code": 482609,
         "from_tenths": 48,
-        "name": "Alcaraz",
+        "name": "Gusto",
         "to_tenths": 47
       }
     ],
-    "first_after": "2026-12-10T01:30:35.798332+00:00",
-    "last_before": "2026-12-09T23:55:06.586330+00:00",
+    "first_after": "2026-12-11T00:16:11.882741+00:00",
+    "last_before": "2026-12-10T23:16:04.057659+00:00",
     "rises": [],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-10T00:00:00+00:00"
+    "update_at": "2026-12-11T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
