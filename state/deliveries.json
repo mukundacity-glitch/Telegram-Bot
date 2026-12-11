@@ -3068,6 +3068,24 @@
     "telegram_verification_required": true,
     "timestamp": "2026-12-10T20:23:01.426995+00:00"
   },
+  "2026-12-11:fri-season-against": {
+    "caption_sha256": "a96069fb1ab72894c282d4c20e45af1a0b103d55d38e82c94273563c8e853db0",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-11T12:45:19.492919+00:00",
+    "discord_message_id": "1580928466503733401",
+    "gameweek": 15,
+    "manager_copy": "GW14 OPPOSITION ANALYSIS\n\nSeason to Date • DC Awards and FPL Points Against Through GW14, opponents earned 40 defensive-contribution awards against Spurs. Use historical concessions as context, not a guarantee.\n\n#FPL #FPLStats #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-11T12:45:17.458656+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 816,
+    "telegram_photo_message_id": 816,
+    "telegram_text_message_id": 817,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-11T12:45:13.198150+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

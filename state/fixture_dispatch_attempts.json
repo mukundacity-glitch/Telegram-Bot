@@ -176,5 +176,22 @@
       "scheduled_at": "2026-12-10T19:45:00-05:00",
       "start_offset_seconds": 25209.458
     }
+  },
+  "2026-12-11:fri-season-against": {
+    "at": "2026-12-11T12:45:07.546876+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -882.541,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-11T07:45:19.492919-05:00",
+      "dispatch_elapsed_seconds": 11.91,
+      "dispatch_finished_at": "2026-12-11T12:45:19.498155+00:00",
+      "dispatch_started_at": "2026-12-11T12:45:07.546876+00:00",
+      "scheduled_at": "2026-12-11T08:00:00-05:00",
+      "start_offset_seconds": -892.453,
+      "telegram_delivered_at": "2026-12-11T07:45:17.458656-05:00"
+    }
   }
 }
