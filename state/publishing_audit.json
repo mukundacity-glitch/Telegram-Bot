@@ -16,23 +16,6 @@
     "trigger": "2026-11-27T07:30:00-05:00",
     "type": "daily_stats"
   },
-  "2026-11-27:elite": {
-    "attempts": 1,
-    "completed_at": "2026-11-27T11:31:23.379896+00:00",
-    "confirmed_telegram_message_ids": [
-      644
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-27:elite",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      644
-    ],
-    "timestamp": "2026-11-27T11:31:18.373624+00:00",
-    "trigger": "2026-11-27T06:30:00-05:00",
-    "type": "elite"
-  },
   "2026-11-27:review": {
     "attempts": 1,
     "completed_at": "2026-11-27T22:48:20.631305+00:00",
@@ -186,29 +169,6 @@
     "timestamp": "2026-11-28T02:00:01.254533+00:00",
     "trigger": "2026-11-27T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-27T11:31:18.373624+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-27T11:31:23.379896+00:00",
-        "confirmed_telegram_message_ids": [
-          644
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-27:elite",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          644
-        ],
-        "timestamp": "2026-11-27T11:31:18.373624+00:00",
-        "trigger": "2026-11-27T06:30:00-05:00",
-        "type": "elite"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-27T11:31:18.373624+00:00"
   },
   "2026-11-27T12:16:29.777530+00:00": {
     "posts": [
@@ -7398,6 +7358,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-11T11:30:56.670601+00:00"
+  },
+  "2026-12-11T11:45:59.594196+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-11T11:45:59.594196+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day4": {
     "attempts": 1,
