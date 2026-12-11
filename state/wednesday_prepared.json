@@ -78,5 +78,13 @@
     "semantic": "aed0294ef1a0a8750e010dc21d9fd865ac3f04c907cc7da8698e3aba7bb50ce2",
     "sha256": "6b8ae4e9cee82df05011c423e6e071f68a6d72e1cad1e1e1aa4327f2416be51c",
     "title": "Suspension Watch"
+  },
+  "2026-12-11:thu-injuries": {
+    "built_at": "2026-12-11T21:23:38.134903+00:00",
+    "caption": "21/32 • GW15 | Injury & Availability Update\nCheck the official flags before making a transfer. Haaland started all three of their club’s last league matches. That’s evidence of a role, not a confirmed lineup. Follow @FPLVORTEXM on X for FPL updates.\n#FPL #FPLTeamNews #FantasyPremierLeague",
+    "gw": 15,
+    "semantic": "66b6793ee5e2c8caa9e515f9fa052782f18b75d7163f3029f149c0173cb3cb99",
+    "sha256": "938a3f6bc59beb3f4d6262a1a26852d3c613e80df2151e6959c5e9a263fac52e",
+    "title": "Injury & Availability Update"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-11T17:45:00.897916+00:00",
-  "edition": "sun-suspension-watch",
+  "at": "2026-12-11T21:23:38.134903+00:00",
+  "edition": "thu-injuries",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
@@ -21,6 +21,12 @@
       "key": "fri-fixture-run",
       "number": 26,
       "reason": "Retry limit for today"
+    },
+    {
+      "at": "2026-12-11T16:00:00-05:00",
+      "key": "wed-team-desk",
+      "number": 17,
+      "reason": "Awaiting next eligible send"
     }
   ],
   "fixture_pending": [
@@ -60,30 +66,6 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-11T14:30:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T14:30:00-05:00",
-      "gameweek": 15,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T16:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T16:00:00-05:00",
-      "gameweek": 15,
-      "key": "wed-team-desk",
-      "label": "17/32",
-      "note": "Decision Desk / Value Board",
-      "number": 17,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
       "at": "2026-12-11T19:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-11T19:00:00-05:00",
@@ -98,7 +80,7 @@
     {
       "at": "2026-12-13T07:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-13T06:45:00-05:00",
+      "eligible_at": "2026-12-13T07:45:00-05:00",
       "gameweek": null,
       "key": "sun-rank-climb",
       "label": "32/32",
@@ -110,7 +92,7 @@
     {
       "at": "2026-12-14T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T07:00:00-05:00",
+      "eligible_at": "2026-12-14T08:00:00-05:00",
       "gameweek": null,
       "key": "elite",
       "label": "1/32",
@@ -122,7 +104,7 @@
     {
       "at": "2026-12-14T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T09:00:00-05:00",
+      "eligible_at": "2026-12-14T10:00:00-05:00",
       "gameweek": null,
       "key": "fri-keeper-spotlight",
       "label": "27/32",
@@ -134,7 +116,7 @@
     {
       "at": "2026-12-14T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T11:00:00-05:00",
+      "eligible_at": "2026-12-14T12:00:00-05:00",
       "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
@@ -146,7 +128,7 @@
     {
       "at": "2026-12-14T19:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T18:00:00-05:00",
+      "eligible_at": "2026-12-14T19:00:00-05:00",
       "gameweek": null,
       "key": "daily_stats",
       "label": "2/32",
@@ -154,16 +136,28 @@
       "number": 2,
       "status": "planned",
       "tolerance_end": "2026-12-14T20:00:00-05:00"
+    },
+    {
+      "at": "2026-12-11T16:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-11T16:00:00-05:00",
+      "gameweek": 15,
+      "key": "wed-team-desk",
+      "label": "17/32",
+      "note": "Decision Desk / Value Board",
+      "number": 17,
+      "status": "planned",
+      "tolerance_end": null
     }
   ],
-  "fixture_pending_count": 11,
+  "fixture_pending_count": 10,
   "new_posts": 1,
   "next_due": {
-    "post": "thu-injuries",
-    "trigger": "2026-12-11T14:30:00-05:00"
+    "post": "wed-team-desk",
+    "trigger": "2026-12-11T16:24:38.134903-05:00"
   },
   "next_protected_check": "2026-12-11T22:14:00+00:00",
-  "number": 31,
+  "number": 21,
   "pending": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -201,30 +195,6 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-11T14:30:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T14:30:00-05:00",
-      "gameweek": 15,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T16:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T16:00:00-05:00",
-      "gameweek": 15,
-      "key": "wed-team-desk",
-      "label": "17/32",
-      "note": "Decision Desk / Value Board",
-      "number": 17,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
       "at": "2026-12-11T19:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-11T19:00:00-05:00",
@@ -239,7 +209,7 @@
     {
       "at": "2026-12-13T07:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-13T06:45:00-05:00",
+      "eligible_at": "2026-12-13T07:45:00-05:00",
       "gameweek": null,
       "key": "sun-rank-climb",
       "label": "32/32",
@@ -251,7 +221,7 @@
     {
       "at": "2026-12-14T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T07:00:00-05:00",
+      "eligible_at": "2026-12-14T08:00:00-05:00",
       "gameweek": null,
       "key": "elite",
       "label": "1/32",
@@ -263,7 +233,7 @@
     {
       "at": "2026-12-14T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T09:00:00-05:00",
+      "eligible_at": "2026-12-14T10:00:00-05:00",
       "gameweek": null,
       "key": "fri-keeper-spotlight",
       "label": "27/32",
@@ -275,7 +245,7 @@
     {
       "at": "2026-12-14T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T11:00:00-05:00",
+      "eligible_at": "2026-12-14T12:00:00-05:00",
       "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
@@ -287,7 +257,7 @@
     {
       "at": "2026-12-14T19:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-14T18:00:00-05:00",
+      "eligible_at": "2026-12-14T19:00:00-05:00",
       "gameweek": null,
       "key": "daily_stats",
       "label": "2/32",
@@ -295,6 +265,18 @@
       "number": 2,
       "status": "planned",
       "tolerance_end": "2026-12-14T20:00:00-05:00"
+    },
+    {
+      "at": "2026-12-11T16:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-11T16:00:00-05:00",
+      "gameweek": 15,
+      "key": "wed-team-desk",
+      "label": "17/32",
+      "note": "Decision Desk / Value Board",
+      "number": 17,
+      "status": "planned",
+      "tolerance_end": null
     }
   ],
   "posts_failed": 0,
@@ -304,14 +286,14 @@
   "reason": null,
   "status": "fixture-published",
   "timing": {
-    "delivery_offset_seconds": 10.576,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-11T12:45:12.633946-05:00",
-    "dispatch_elapsed_seconds": 11.709,
-    "dispatch_finished_at": "2026-12-11T17:45:12.638182+00:00",
-    "dispatch_started_at": "2026-12-11T17:45:00.897916+00:00",
-    "scheduled_at": "2026-12-11T12:45:00-05:00",
-    "start_offset_seconds": 0.898,
-    "telegram_delivered_at": "2026-12-11T12:45:10.576356-05:00"
+    "delivery_offset_seconds": 6896.131,
+    "delivery_within_tolerance": false,
+    "discord_delivered_at": "2026-12-11T16:24:58.699118-05:00",
+    "dispatch_elapsed_seconds": 71.48,
+    "dispatch_finished_at": "2026-12-11T21:24:58.704666+00:00",
+    "dispatch_started_at": "2026-12-11T21:23:38.134903+00:00",
+    "scheduled_at": "2026-12-11T14:30:00-05:00",
+    "start_offset_seconds": 6818.135,
+    "telegram_delivered_at": "2026-12-11T16:24:56.130680-05:00"
   }
 }
