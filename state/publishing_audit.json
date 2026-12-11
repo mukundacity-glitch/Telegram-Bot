@@ -1,22 +1,4 @@
 {
-  "2026-11-26:task2:thursday-attacking-zones": {
-    "attempts": 1,
-    "completed_at": "2026-11-27T01:31:40.701572+00:00",
-    "confirmed_telegram_message_ids": [
-      639
-    ],
-    "display_name": "Attacking Zones • Shot Origins",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-26:task2:thursday-attacking-zones",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      639
-    ],
-    "timestamp": "2026-11-27T01:31:35.438429+00:00",
-    "trigger": "2026-11-26T20:00:00-05:00",
-    "type": "thursday-attacking-zones"
-  },
   "2026-11-26:three_daily:vortex-captain:GW12": {
     "attempts": 1,
     "completed_at": "2026-11-27T03:47:53.850333+00:00",
@@ -221,66 +203,6 @@
     "timestamp": "2026-11-28T02:00:01.254533+00:00",
     "trigger": "2026-11-27T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-27T00:45:17.076427+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "generated": true,
-        "post_id": "rss:c0195bcba373fe3859534970",
-        "status": "POSTED",
-        "telegram_message_id": 638,
-        "telegram_message_ids": [
-          638
-        ],
-        "timestamp": "2026-11-27T00:45:17.076427+00:00",
-        "trigger": "2026-11-27T00:45:17.076427+00:00",
-        "type": "news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-27T00:45:17.076427+00:00"
-  },
-  "2026-11-27T00:45:17.076427+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-27T00:45:27.058314+00:00",
-    "confirmed_telegram_message_ids": [
-      638
-    ],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-27T00:45:17.076427+00:00:news",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      638
-    ],
-    "timestamp": "2026-11-27T00:45:17.076427+00:00",
-    "trigger": "2026-11-27T00:45:17.076427+00:00",
-    "type": "2026-11-27T00:45:17.076427+00:00:news"
-  },
-  "2026-11-27T01:31:35.438429+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-27T01:31:40.701572+00:00",
-        "confirmed_telegram_message_ids": [
-          639
-        ],
-        "display_name": "Attacking Zones • Shot Origins",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-26:task2:thursday-attacking-zones",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          639
-        ],
-        "timestamp": "2026-11-27T01:31:35.438429+00:00",
-        "trigger": "2026-11-26T20:00:00-05:00",
-        "type": "thursday-attacking-zones"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-27T01:31:35.438429+00:00"
   },
   "2026-11-27T02:16:45.613433+00:00": {
     "posts": [
@@ -7569,6 +7491,11 @@
     "status": "RUN",
     "timestamp": "2026-12-11T00:16:11.935245+00:00"
   },
+  "2026-12-11T02:02:23.889692+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-11T02:02:23.889692+00:00"
+  },
   "2026-27:GW11:task2:weekly-analysis:day4": {
     "attempts": 1,
     "completed_at": "2026-11-27T20:26:18.234385+00:00",
@@ -8016,19 +7943,6 @@
       640
     ],
     "timestamp": "2026-11-27T02:16:45.613433+00:00",
-    "trigger": "2026-11-27T00:45:17.076427+00:00",
-    "type": "news"
-  },
-  "rss:c0195bcba373fe3859534970": {
-    "attempts": 1,
-    "generated": true,
-    "post_id": "rss:c0195bcba373fe3859534970",
-    "status": "POSTED",
-    "telegram_message_id": 638,
-    "telegram_message_ids": [
-      638
-    ],
-    "timestamp": "2026-11-27T00:45:17.076427+00:00",
     "trigger": "2026-11-27T00:45:17.076427+00:00",
     "type": "news"
   },
