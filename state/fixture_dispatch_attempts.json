@@ -163,5 +163,18 @@
       "scheduled_at": "2026-12-10T15:00:00-05:00",
       "start_offset_seconds": 1365.038
     }
+  },
+  "2026-12-11:fri-fixture-run": {
+    "at": "2026-12-11T06:44:49.295499+00:00",
+    "attempts": 1,
+    "error": "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed",
+    "status": "held",
+    "timing": {
+      "dispatch_elapsed_seconds": 0.022,
+      "dispatch_finished_at": "2026-12-11T06:44:49.347417+00:00",
+      "dispatch_started_at": "2026-12-11T06:44:49.295499+00:00",
+      "scheduled_at": "2026-12-10T19:45:00-05:00",
+      "start_offset_seconds": 21589.295
+    }
   }
 }
