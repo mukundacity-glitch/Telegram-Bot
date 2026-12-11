@@ -1,5 +1,6 @@
 {
-  "at": "2026-12-11T12:45:07.546876+00:00",
+  "at": "2026-12-11T12:46:01.275111+00:00",
+  "eastern_at": "2026-12-11T07:46:01.275111-05:00",
   "edition": "fri-season-against",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -181,12 +182,13 @@
     }
   ],
   "fixture_pending_count": 13,
-  "new_posts": 1,
+  "new_posts": 0,
   "next_due": {
-    "post": "fri-fh-spotlight",
-    "trigger": "2026-12-11T11:00:00-05:00"
+    "post": "due-queue",
+    "trigger": "2026-12-11T13:30:16.896445+00:00"
   },
   "next_protected_check": "2026-12-11T22:14:00+00:00",
+  "next_telegram_at": "2026-12-11T13:30:16.896445+00:00",
   "number": 23,
   "pending": [
     {
@@ -345,12 +347,19 @@
       "tolerance_end": "2026-12-14T20:00:00-05:00"
     }
   ],
+  "posts_due": null,
   "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
-  "queue_enumerated": true,
+  "posts_generated": 0,
+  "posts_processed": 0,
+  "posts_retried": 0,
+  "posts_retry_pending": 0,
+  "queue_enumerated": false,
+  "queue_items_unprocessed": null,
   "reason": null,
-  "status": "fixture-published",
+  "scheduled_cron": "27 * * * *",
+  "source_error": null,
+  "status": "deferred-telegram-spacing",
+  "telegram_messages_sent": 0,
   "timing": {
     "delivery_offset_seconds": -882.541,
     "delivery_within_tolerance": true,
