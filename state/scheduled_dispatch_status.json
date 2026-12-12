@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-12T12:50:09.164809+00:00",
-  "eastern_at": "2026-12-12T07:50:09.164809-05:00",
+  "at": "2026-12-12T16:06:52.185396+00:00",
+  "eastern_at": "2026-12-12T11:06:52.185396-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -12,7 +12,7 @@
       "at": "2026-12-10T19:00:00-05:00",
       "key": "wildcard-pitch",
       "number": 9,
-      "reason": "Waiting for original WC/FH pitch preparation"
+      "reason": "Official gameweek changed or kickoff pending"
     },
     {
       "at": "2026-12-10T19:45:00-05:00",
@@ -24,13 +24,13 @@
       "at": "2026-12-11T17:15:00-05:00",
       "key": "wed-team-desk",
       "number": 17,
-      "reason": "Editorial deadline passed"
+      "reason": "Official gameweek changed or kickoff pending"
     },
     {
       "at": "2026-12-11T19:00:00-05:00",
       "key": "free-hit-pitch",
       "number": 10,
-      "reason": "Waiting for original WC/FH pitch preparation"
+      "reason": "Official gameweek changed or kickoff pending"
     }
   ],
   "fixture_pending": [
@@ -54,7 +54,7 @@
       "label": "9/32",
       "note": "Approved timed edition",
       "number": 9,
-      "reason": "Waiting for original WC/FH pitch preparation",
+      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -78,7 +78,7 @@
       "label": "17/32",
       "note": "Decision Desk / Value Board",
       "number": 17,
-      "reason": "Editorial deadline passed",
+      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -91,7 +91,7 @@
       "label": "10/32",
       "note": "Approved timed edition",
       "number": 10,
-      "reason": "Waiting for original WC/FH pitch preparation",
+      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -178,7 +178,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "43 * * * *",
+  "scheduled_cron": "45 1,2 * * *",
   "source_error": null,
   "status": "fixture-backlog",
   "telegram_messages_sent": 0
