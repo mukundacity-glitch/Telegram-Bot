@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-12T11:32:58.421022+00:00",
-  "eastern_at": "2026-12-12T06:32:58.421022-05:00",
+  "at": "2026-12-12T11:45:01.448047+00:00",
+  "eastern_at": "2026-12-12T06:45:01.448047-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -24,7 +24,7 @@
       "at": "2026-12-11T17:15:00-05:00",
       "key": "wed-team-desk",
       "number": 17,
-      "reason": "Publishing window closed"
+      "reason": "Editorial deadline passed"
     },
     {
       "at": "2026-12-11T19:00:00-05:00",
@@ -78,7 +78,7 @@
       "label": "17/32",
       "note": "Decision Desk / Value Board",
       "number": 17,
-      "reason": "Publishing window closed",
+      "reason": "Editorial deadline passed",
       "status": "planned",
       "tolerance_end": null
     },
@@ -160,10 +160,10 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "wed-team-desk",
-    "trigger": "2026-12-12T07:00:00-05:00"
+    "post": "weekly-analysis",
+    "trigger": "2026-12-12T12:30:00-05:00"
   },
-  "next_protected_check": "2026-12-12T11:45:00+00:00",
+  "next_protected_check": "2026-12-12T06:50:00-05:00",
   "next_telegram_at": null,
   "pending_triggers": [],
   "posts_due": 0,
