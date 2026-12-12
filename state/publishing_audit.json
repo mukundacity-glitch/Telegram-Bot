@@ -33,24 +33,6 @@
     "trigger": "2026-11-28T18:30:00-05:00",
     "type": "sell"
   },
-  "2026-11-28:task2:bonus-magnets": {
-    "attempts": 1,
-    "completed_at": "2026-11-28T21:50:47.902208+00:00",
-    "confirmed_telegram_message_ids": [
-      666
-    ],
-    "display_name": "FPL Bonus Magnets",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-28:task2:bonus-magnets",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      666
-    ],
-    "timestamp": "2026-11-28T21:50:42.474686+00:00",
-    "trigger": "2026-11-28T16:15:00-05:00",
-    "type": "bonus-magnets"
-  },
   "2026-11-28:task2:top-100k-ownership": {
     "attempts": 1,
     "completed_at": "2026-11-29T03:31:19.234021+00:00",
@@ -85,30 +67,6 @@
     "timestamp": "2026-11-29T02:01:08.267026+00:00",
     "trigger": "2026-11-28T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-28T21:50:42.474686+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-28T21:50:47.902208+00:00",
-        "confirmed_telegram_message_ids": [
-          666
-        ],
-        "display_name": "FPL Bonus Magnets",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-28:task2:bonus-magnets",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          666
-        ],
-        "timestamp": "2026-11-28T21:50:42.474686+00:00",
-        "trigger": "2026-11-28T16:15:00-05:00",
-        "type": "bonus-magnets"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-28T21:50:42.474686+00:00"
   },
   "2026-11-28T22:35:50.155167+00:00": {
     "posts": [
@@ -6544,6 +6502,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-12T21:45:03.453909+00:00"
+  },
+  "2026-12-12T22:00:05.828220+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-12T22:00:05.828220+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day6": {
     "attempts": 1,
