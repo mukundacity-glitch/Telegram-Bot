@@ -1,20 +1,12 @@
 {
-  "at": "2026-12-12T11:50:00.504584+00:00",
-  "daily_prices": {
-    "reason": "No verified changes for this morning",
-    "status": "skipped"
-  },
-  "eastern_at": "2026-12-12T06:50:00.504584-05:00",
-  "new_posts": 0,
+  "at": "2026-12-12T12:00:08.116893+00:00",
+  "eastern_at": "2026-12-12T07:00:08.116893-05:00",
+  "new_posts": 1,
   "next_due": {
-    "post": "daily-price-confirmed",
-    "trigger": "2026-12-12T12:00:00+00:00"
+    "post": "regular-queue",
+    "trigger": "2026-12-12T12:45:08.116893+00:00"
   },
-  "next_protected_check": "2026-12-12T07:00:00-05:00",
-  "posts_failed": 0,
-  "posts_processed": 0,
-  "posts_retry_pending": 0,
-  "price_mode": "confirmed-prepare",
+  "next_protected_check": "2026-12-12T12:30:00+00:00",
   "queue_enumerated": false,
-  "status": "price-reserved"
+  "status": "vortex-market-final"
 }

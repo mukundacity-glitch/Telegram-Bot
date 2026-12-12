@@ -1,0 +1,20 @@
+{
+  "market-vortex:2026-27:GW15:final": {
+    "caption_sha256": "29c1c892866428c9013a5abc049dc7751584f2b8c502b3ca2f99d41d62ce95e1",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-12T12:00:08.115722+00:00",
+    "discord_message_id": "1581279480977039522",
+    "gameweek": 15,
+    "manager_copy": "GW15 DEADLINE MARKET FORECAST\n\nGW15 Final Market Odds NFO leads for modeled clean sheets (40%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n\n#FPL #FPLPredictions #FantasyPremierLeague",
+    "source": "The Odds API / Solio Analytics / VORTEX",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-12T12:00:06.193398+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 824,
+    "telegram_photo_message_id": 824,
+    "telegram_text_message_id": 825,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-12T12:00:02.257092+00:00"
+  }
+}
