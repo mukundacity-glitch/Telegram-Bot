@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-12T19:16:08.193345+00:00",
-  "eastern_at": "2026-12-12T14:16:08.193345-05:00",
+  "at": "2026-12-12T19:30:01.781034+00:00",
+  "eastern_at": "2026-12-12T14:30:01.781034-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -160,9 +160,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "display_name": "FPL Player Performance Comparisons",
-    "post": "scouting-rotation",
-    "trigger": "2026-12-12T14:30:00-05:00"
+    "post": "team-decision-desk",
+    "trigger": "2026-12-12T15:30:00-05:00"
   },
   "next_protected_check": "2026-12-12T22:14:00+00:00",
   "next_telegram_at": null,
