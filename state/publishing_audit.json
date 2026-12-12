@@ -1,38 +1,4 @@
 {
-  "2026-11-27:review": {
-    "attempts": 1,
-    "completed_at": "2026-11-27T22:48:20.631305+00:00",
-    "confirmed_telegram_message_ids": [
-      656
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-27:review",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      656
-    ],
-    "timestamp": "2026-11-27T22:48:15.513026+00:00",
-    "trigger": "2026-11-27T17:30:00-05:00",
-    "type": "review"
-  },
-  "2026-11-27:sell": {
-    "attempts": 1,
-    "completed_at": "2026-11-27T23:33:51.737150+00:00",
-    "confirmed_telegram_message_ids": [
-      657
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-27:sell",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      657
-    ],
-    "timestamp": "2026-11-27T23:33:46.875572+00:00",
-    "trigger": "2026-11-27T18:30:00-05:00",
-    "type": "sell"
-  },
   "2026-11-27:three_daily:vortex-captain:GW13": {
     "attempts": 1,
     "completed_at": "2026-11-28T02:00:09.074910+00:00",
@@ -49,52 +15,6 @@
     "timestamp": "2026-11-28T02:00:01.254533+00:00",
     "trigger": "2026-11-27T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-27T22:48:15.513026+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-27T22:48:20.631305+00:00",
-        "confirmed_telegram_message_ids": [
-          656
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-27:review",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          656
-        ],
-        "timestamp": "2026-11-27T22:48:15.513026+00:00",
-        "trigger": "2026-11-27T17:30:00-05:00",
-        "type": "review"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-27T22:48:15.513026+00:00"
-  },
-  "2026-11-27T23:33:46.875572+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-11-27T23:33:51.737150+00:00",
-        "confirmed_telegram_message_ids": [
-          657
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-27:sell",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          657
-        ],
-        "timestamp": "2026-11-27T23:33:46.875572+00:00",
-        "trigger": "2026-11-27T18:30:00-05:00",
-        "type": "sell"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-27T23:33:46.875572+00:00"
   },
   "2026-11-28:daily_stats": {
     "attempts": 1,
@@ -285,48 +205,6 @@
     "timestamp": "2026-11-29T02:01:08.267026+00:00",
     "trigger": "2026-11-28T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-11-28T00:18:53.374328+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-11-28T00:18:53.488675+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-11-28T00:18:53.374328+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-11-28T00:18:53.374328+00:00",
-        "trigger": "2026-11-28T00:18:53.374328+00:00",
-        "type": "2026-11-28T00:18:53.374328+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-11-28T00:18:53.374328+00:00"
-  },
-  "2026-11-28T00:18:53.374328+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-11-28T00:18:53.488675+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-11-28T00:18:53.374328+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-11-28T00:18:53.374328+00:00",
-    "trigger": "2026-11-28T00:18:53.374328+00:00",
-    "type": "2026-11-28T00:18:53.374328+00:00:news"
-  },
-  "2026-11-28T00:19:32.170300+00:00": {
-    "posts": [],
-    "status": "RUN",
-    "timestamp": "2026-11-28T00:19:32.170300+00:00"
-  },
-  "2026-11-28T00:21:27.897273+00:00": {
-    "posts": [],
-    "status": "RUN",
-    "timestamp": "2026-11-28T00:21:27.897273+00:00"
   },
   "2026-11-28T01:56:42.456798+00:00": {
     "posts": [
@@ -7020,6 +6898,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-11T22:09:56.908813+00:00"
+  },
+  "2026-12-12T01:56:34.567608+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-12T01:56:34.567608+00:00"
   },
   "2026-27:GW11:task2:weekly-analysis:day5": {
     "attempts": 1,
