@@ -259,16 +259,16 @@
     }
   },
   "2026-12-13:fri-fixture-run": {
-    "at": "2026-12-13T07:00:24.802245+00:00",
-    "attempts": 1,
+    "at": "2026-12-13T07:30:39.721301+00:00",
+    "attempts": 2,
     "error": "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 0.026,
-      "dispatch_finished_at": "2026-12-13T07:00:33.931296+00:00",
-      "dispatch_started_at": "2026-12-13T07:00:24.802245+00:00",
+      "dispatch_elapsed_seconds": 0.006,
+      "dispatch_finished_at": "2026-12-13T07:30:39.762935+00:00",
+      "dispatch_started_at": "2026-12-13T07:30:39.721301+00:00",
       "scheduled_at": "2026-12-10T19:45:00-05:00",
-      "start_offset_seconds": 195324.802
+      "start_offset_seconds": 197139.721
     }
   }
 }
