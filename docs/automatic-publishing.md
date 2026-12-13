@@ -108,6 +108,21 @@ time including its offset in `history_checked_at`, and one outcome:
   is the configured Telegram destination. The workflow validates the original
   edition and graphic before sending it once. Discord is not sent again.
 
+A split Telegram edition has one photo and one separate text message. For a
+numbered edition, use its exact key from `state/deliveries.json` as `post_id`
+and set `journal` to `numbered`; for a split outbox edition use `outbox`.
+Verify the configured channel and match the original graphic and frozen copy:
+
+- `"outcome": "split-found"` records `photo_message_id` and
+  `text_message_id` with the text message's actual `delivered_at`. It sends
+  nothing and preserves the Discord receipt.
+- `"outcome": "split-photo-found"` records a verified `photo_message_id`
+  with the photo's `delivered_at`. It is allowed only when the saved
+  checkpoint was still on the photo, before the text request. It sends
+  nothing; an otherwise eligible same-day numbered slot may finish its
+  original copy without repeating the photo. An old slot or an uncertain
+  text request is not cleared for automatic replay.
+
 If access to history is missing or the result is inconclusive, keep the record
 pending. If the reconciliation send itself fails, check history again before
 taking any action. The workflow records the one-time attempt before contacting
@@ -128,3 +143,4 @@ Time-sensitive and isolated-preparation routes keep their existing triggers.
 The dispatch journal separately records nominal time, actual dispatch start/end,
 elapsed seconds, Telegram/Discord acceptance timestamps and tolerance outcome.
 A generated image is not evidence of a sent post.
+

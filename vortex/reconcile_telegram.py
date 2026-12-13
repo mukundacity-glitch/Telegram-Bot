@@ -53,6 +53,61 @@ def reconcile(post_id, *, observed_at, message_id=None, delivered_at=None, resen
         return message_id
 
 
+def reconcile_split_found(post_id, *, observed_at, photo_id, text_id, delivered_at,
+                          journal_path):
+    """Record verified split receipts. Never send or edit Telegram here."""
+    if type(photo_id) is not int or photo_id <= 0:
+        raise ValueError("Provide a positive Telegram photo message ID")
+    if text_id is not None and (type(text_id) is not int or text_id <= photo_id):
+        raise ValueError("Provide distinct positive Telegram IDs in photo-then-text order")
+    checked_at = datetime.fromisoformat(observed_at)
+    posted_at = datetime.fromisoformat(delivered_at)
+    if (checked_at.tzinfo is None or posted_at.tzinfo is None
+            or not posted_at <= checked_at <= datetime.now(timezone.utc)):
+        raise ValueError("Delivery and history check must be ordered and include timezones")
+
+    with _receipt_lock(journal_path):
+        journal = load_journal(journal_path)
+        entry = journal.get(post_id, {})
+        if entry.get("telegram_delivery_format") != "inline-photo-and-text":
+            raise ValueError("This delivery is not a split Telegram graphic and text")
+        for field, expected in (("telegram_message_id", photo_id),
+                                ("telegram_photo_message_id", photo_id),
+                                ("telegram_text_message_id", text_id)):
+            if entry.get(field) is not None and entry[field] != expected:
+                raise ValueError("History evidence conflicts with a confirmed receipt")
+        if entry.get("delivered"):
+            if entry.get("telegram_photo_message_id") == photo_id and entry.get("telegram_text_message_id") == text_id:
+                return photo_id
+            raise ValueError("Existing delivery does not confirm both split receipts")
+        if not entry.get("telegram_send_pending"):
+            if (text_id is None and entry.get("telegram_photo_message_id") == photo_id
+                    and entry.get("telegram_photo_verified_at")):
+                return photo_id
+            raise ValueError("No pending Telegram acceptance to reconcile")
+        if text_id is None and entry.get("telegram_pending_part") != "photo":
+            raise ValueError("Text acceptance is uncertain; photo evidence alone cannot clear it")
+        uncertain_at = datetime.fromisoformat(entry["telegram_uncertain_at"])
+        if uncertain_at.tzinfo is None or posted_at < uncertain_at.replace(microsecond=0):
+            raise ValueError("History evidence must cover the original uncertain send")
+        entry.update(telegram_photo_message_id=photo_id, telegram_history_checked_at=observed_at)
+        entry.pop("telegram_pending_part", None)
+        if text_id is not None:
+            entry["telegram_text_message_id"] = text_id
+            record_telegram_receipt(entry, photo_id, delivered_at=delivered_at,
+                                    verification_source="operator-verified-telegram-history")
+        else:
+            # The live sender persists a photo ID before attempting text. Since
+            # the checkpoint was still on the photo, normal eligibility can
+            # safely resume the frozen copy only, never repeat the photo.
+            entry["telegram_photo_verified_at"] = observed_at
+            for field in ("telegram_send_pending", "telegram_uncertain_at",
+                          "telegram_verification_required"):
+                entry.pop(field, None)
+        save_journal(journal_path, journal)
+        return photo_id
+
+
 def archived_photo(root, revision, filename, post_id):
     if not re.fullmatch(r"[0-9a-f]{40}", revision) or not re.fullmatch(r"[a-z0-9-]+\.json", filename):
         raise ValueError("Use a full commit SHA and a single outbox JSON filename")
@@ -83,6 +138,20 @@ def main():
     if evidence["outcome"] == "found":
         message_id = reconcile(post_id, observed_at=checked_at,
                                message_id=evidence["message_id"], delivered_at=evidence["delivered_at"])
+    elif evidence["outcome"] in {"split-found", "split-photo-found"}:
+        # Only the two known production journals are available; do not accept a
+        # filesystem path or perform an outbound send for split findings.
+        journals = {"numbered": Path("state/deliveries.json"), "outbox": RECEIPTS}
+        journal = journals.get(evidence.get("journal"))
+        if journal is None:
+            raise ValueError("Split reconciliation requires journal numbered or outbox")
+        if evidence["outcome"] == "split-found" and type(evidence["text_message_id"]) is not int:
+            raise ValueError("Split reconciliation requires a confirmed text message ID")
+        message_id = reconcile_split_found(
+            post_id, observed_at=checked_at, photo_id=evidence["photo_message_id"],
+            text_id=(evidence["text_message_id"] if evidence["outcome"] == "split-found" else None),
+            delivered_at=evidence["delivered_at"],
+            journal_path=journal)
     elif evidence["outcome"] == "absent":
         with TemporaryDirectory() as archive:
             record, image = archived_photo(Path(archive), evidence["revision"], evidence["outbox_file"], post_id)
@@ -95,9 +164,10 @@ def main():
 
             message_id = reconcile(post_id, observed_at=checked_at, resend=resend)
     else:
-        raise ValueError("Telegram history outcome must be found or absent")
+        raise ValueError("Telegram history outcome must be found, split-found, split-photo-found, or absent")
     print(f"Confirmed Telegram message ID {message_id}")
 
 
 if __name__ == "__main__":
     main()
+
