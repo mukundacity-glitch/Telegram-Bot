@@ -170,7 +170,7 @@ def render_weekly_stats(content: Content, output: Path, media) -> Path:
                                fill="#091A37", outline="#304F76", width=2 * rgba)
         draw.rounded_rectangle(xy(x+18,y+15,x+62,y+48), radius=12 * rgba, fill=accent)
         write(f"{index+1:02d}", x+40, y+31, 33, 21, 17, "#07162B")
-        write(card.label.upper(), x+75, y+31, 249, 25, 17, white, anchor="lm")
+        write(card.label.upper(), x+75, y+31, 249, 30, 17, white, anchor="lm", display=True)
         draw.line(xy(x+18,y+57,right-18,y+57), fill="#304F76", width=rgba)
 
         portrait, crest = media[(card.photo_code, card.team_code)]
