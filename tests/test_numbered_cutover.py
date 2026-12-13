@@ -18,7 +18,7 @@ def test_all_kept_edition_numbers_are_permanent():
     ]
     assert set(WEEKLY_TIMES) == set(UPDATED_POSTS) - {
         "migrated-confirmed-price", "price-prediction", "news-rotation-planner",
-        "fri-transfer-radar", "confirmed-transfer-desk", "deadline-market-forecast",
+        "confirmed-transfer-desk", "deadline-market-forecast",
     }
 
 

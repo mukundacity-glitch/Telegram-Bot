@@ -425,6 +425,7 @@ jobs:
                   if field in result:
                       print(f"- **{field.replace('_', ' ').title()}** {result[field]}")
           PY
+          python -m vortex.edition_audit >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve both-platform delivery receipts before any retry
         if: always()
         run: bash .github/scripts/persist-publishing-receipts.sh

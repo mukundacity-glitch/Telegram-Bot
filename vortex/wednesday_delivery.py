@@ -125,8 +125,15 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
             raise ValueError("Old/uncertain Wednesday delivery needs original media and reconciliation")
     else:
         if build is None or render is None:
-            module = import_module(f".{ALL_MODULES[key]}", __package__)
-            build = build or getattr(module, "delivery_board", module.build)
+            from .friday_slots import GW15_SPOTLIGHT_DATE
+            if key == "fri-transfer-radar" or (key == "fri-fh-spotlight"
+                    and now.astimezone(ET).date() > GW15_SPOTLIGHT_DATE):
+                from functools import partial
+                from . import friday_decisions as module
+                build = build or partial(module.build_for, key)
+            else:
+                module = import_module(f".{ALL_MODULES[key]}", __package__)
+                build = build or getattr(module, "delivery_board", module.build)
             render = render or module.render
         board = build(snapshot,now)
         from .fixture_dispatch import active_for

@@ -112,18 +112,18 @@ def render(board, snapshot, path):
         for j,c in enumerate(clubs):
             y=1350+j*820
             contain(im,crests[j],(x+85,y,190,190),crop_alpha=True)
-            text(f"{c['club']}   •   {c['blocks'][i]:.2f} FDR",x+330,y+102,1930,133)
+            text(f"{c['club']}   •   {c['blocks'][i]:.2f} FDR",x+330,y+102,1930,151)
             for t in range(2):
                 w=2*i+t
                 games = c["weeks"][w]
                 top = y + 260 + t*190
-                text(f"GW{weeks[w]}", x+100, top+80, 450, 114, "#DCEBF4")
+                text(f"GW{weeks[w]}", x+100, top+80, 450, 130, "#DCEBF4")
                 width = 1650 // len(games)
                 for index, (_, opp, side, rating) in enumerate(games):
                     left = x + 600 + index*width
                     bg, fg = FDR[rating]
                     box(left, top, width-24, 160, bg)
-                    text(f"{opp} ({side})  •  {rating}", left+42, top+80, width-108, 111, fg)
+                    text(f"{opp} ({side})  •  {rating}", left+42, top+80, width-108, 132, fg)
         if i == 0 and portrait is not None:
             contain(im, portrait, (x+85, 2855, 210, 210), crop_alpha=True)
             text(f"{hero['name']}  /  CLUB SPOTLIGHT",x+330, 2970,1960,98,"#AFC6D7")
