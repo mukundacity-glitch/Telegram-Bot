@@ -128,7 +128,7 @@ def build(output: Path, cache: Path, previous: dict):
     previous = previous if previous.get('season') == season else {}
     inputs = cache/season
     inputs.mkdir(exist_ok=True)
-    model = module(client, inputs, config['source'])
+    model = module(client, config['source'])
     stage('Verify VORTEX source and match coverage')
     base, raw = collect(model, client, boot, fixture_rows, inputs, now)
     training = matches(model.PHASE1_FPL_CORE_ROOT, model, boot)
