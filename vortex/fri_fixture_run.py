@@ -11,7 +11,7 @@ from PIL.PngImagePlugin import PngInfo
 
 from .brand_footer import MASTER, approved_social_footer, verify_exact_master
 from .comparison_board import contain
-from .editorial_inputs import RequiredInput, verified_feed
+from .editorial_inputs import RequiredInput, player_feed_configured, verified_player_feed
 from .fpl import upcoming_deadline
 from .fri_season_against import _official
 from .graphic_numbers import updated_label
@@ -150,7 +150,7 @@ def fixture_window(snapshot, now):
 
 def delivery_board(snapshot, now, *, model_payload=None, load_history=None):
     """Prefer verified projections; missing evidence never creates model picks."""
-    if model_payload is not None or os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip():
+    if model_payload is not None or player_feed_configured():
         try:
             return build(snapshot, now, model_payload=model_payload, load_history=load_history)
         except (RequiredInput, OSError):
@@ -179,9 +179,9 @@ def delivery_board(snapshot, now, *, model_payload=None, load_history=None):
 def build(snapshot, now, *, model_payload=None, load_history=None):
     weeks, clubs = fixture_window(snapshot, now)
     gw = weeks[0]
-    if model_payload is None and not os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip():
+    if model_payload is None and not player_feed_configured():
         raise RequiredInput("Friday Fixture Watch needs the verified VORTEX player projection feed")
-    feed = verified_feed(snapshot, now, payload=model_payload)
+    feed = verified_player_feed(snapshot, now, payload=model_payload)
     if (not feed.get("players") or feed.get("research_only") is True or feed.get("publishable") is False
             or "research" in str(feed.get("output_mode", "")).lower()
             or "ep_next" in str(feed["model_version"]).lower()):

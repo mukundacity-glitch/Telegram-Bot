@@ -134,7 +134,7 @@ def test_official_delivery_without_model(monkeypatch, tmp_path):
     monkeypatch.delenv("FPL_EDITORIAL_MODEL_URL", raising=False)
     def no_network(*args, **kwargs):
         pytest.fail("Official-only fallback must not fetch model, history, or graphics")
-    monkeypatch.setattr(fri_fixture_run, "verified_feed", no_network)
+    monkeypatch.setattr(fri_fixture_run, "verified_player_feed", no_network)
     monkeypatch.setattr(fri_fixture_run, "_official", no_network)
     monkeypatch.setattr(fri_fixture_run, "_asset", no_network)
     snap = data()

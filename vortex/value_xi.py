@@ -6,7 +6,7 @@ from os import getenv
 from requests import RequestException
 
 from .autonomous_content import Plan
-from .editorial_inputs import RequiredInput, verified_feed
+from .editorial_inputs import RequiredInput, player_feed_configured, verified_player_feed
 from .fpl import upcoming_deadline
 from .publication_rules import fetch_verified_xpts
 from .wildcard import QUOTAS, POSITION_LABEL, BUDGET, solve, number
@@ -67,9 +67,9 @@ def build(slot, snapshot, now, evidence, *, model=None):
     # Use the same verified editorial forecast when configured. Never force a
     # five-week model computation after Press when official GW projections exist.
     feed, independent = {}, {}
-    if model is not None or getenv("FPL_EDITORIAL_MODEL_URL"):
+    if model is not None or player_feed_configured():
         try:
-            feed = verified_feed(snapshot, now, evidence.session, payload=model)
+            feed = verified_player_feed(snapshot, now, evidence.session, payload=model)
         except (RequiredInput, ValueError, RequestException):
             pass
     if not feed.get("players"):
@@ -147,8 +147,8 @@ def build(slot, snapshot, now, evidence, *, model=None):
         trends[str(pos)]=pool[i][0]["id"]
     sources=[]
     if method==MODEL_LABEL:
-        if feed.get("players") and getenv("FPL_EDITORIAL_MODEL_URL"):
-            sources.append(getenv("FPL_EDITORIAL_MODEL_URL"))
+        if feed.get("players") and feed.get("methodology_url") and not feed.get("private_edition"):
+            sources.append(feed["methodology_url"])
         elif independent and getenv("FPL_XPTS_SNAPSHOT_URL"):
             sources.append(getenv("FPL_XPTS_SNAPSHOT_URL"))
     title=f"GW{gw} VALUE BOARD • RECOMMENDED XI"
