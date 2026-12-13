@@ -270,5 +270,22 @@
       "scheduled_at": "2026-12-10T19:45:00-05:00",
       "start_offset_seconds": 198944.869
     }
+  },
+  "2026-12-13:sun-rank-climb": {
+    "at": "2026-12-13T13:17:05.649115+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 1948.65,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-13T08:17:30.097769-05:00",
+      "dispatch_elapsed_seconds": 15.338,
+      "dispatch_finished_at": "2026-12-13T13:17:30.102195+00:00",
+      "dispatch_started_at": "2026-12-13T13:17:05.649115+00:00",
+      "scheduled_at": "2026-12-13T07:45:00-05:00",
+      "start_offset_seconds": 1925.649,
+      "telegram_delivered_at": "2026-12-13T08:17:28.649796-05:00"
+    }
   }
 }

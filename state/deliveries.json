@@ -3139,6 +3139,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-11T21:24:52.332010+00:00"
   },
+  "2026-12-13:sun-rank-climb": {
+    "caption_sha256": "fe738dc714923e29cc306d78877ce91d456e14b6d639629276b5308b50f551b0",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-13T13:17:30.097769+00:00",
+    "discord_message_id": "1581661339577749526",
+    "gameweek": 16,
+    "manager_copy": "GW16 RANK CLIMB\n\nGW16–21 | CHE have the lowest average difficulty among clubs playing every week (2.33 FDR). Use fixtures to plan your next transfer.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-13T13:17:28.649796+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 826,
+    "telegram_photo_message_id": 826,
+    "telegram_text_message_id": 827,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-13T13:17:19.010083+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
