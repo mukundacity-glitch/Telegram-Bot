@@ -18,19 +18,18 @@ from .temporal import safe_match_frame, replay_bootstrap, instant, Snapshots
 from .forecast_compat import install_forecast_source, install_team_aliases
 
 
-def module(client, root: Path, config: dict) -> ModuleType:
-    """Load only checksum-verified model code, without executing a notebook or video cell."""
-    path = root / "vortex_fixture_model.py"
-    expected = config["vortex_sha256"]
-    data = path.read_bytes() if path.exists() else b""
-    if hashlib.sha256(data).hexdigest() != expected:
-        data = client.request(config["vortex_url"], binary=True)
-        if hashlib.sha256(data).hexdigest() != expected:
-            raise ValueError("VORTEX model checksum mismatch")
-        path.write_bytes(data)
-    spec = importlib.util.spec_from_file_location("fpl_fdr_vortex_baseline", path)
+BUNDLED_MODEL = Path(__file__).resolve().parents[1] / "day3_fixture_forecast.py"
+
+
+def module(client, config: dict) -> ModuleType:
+    """Load the bundled, checksum-pinned baseline without fetching remote code."""
+    data = BUNDLED_MODEL.read_bytes()
+    if hashlib.sha256(data).hexdigest() != config["vortex_sha256"]:
+        raise ValueError("Bundled VORTEX model checksum mismatch")
+    spec = importlib.util.spec_from_file_location("fpl_fdr_vortex_baseline", BUNDLED_MODEL)
     model = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(model)
+    # Execute only the bytes just verified, never an unverified cached .pyc.
+    exec(compile(data, str(BUNDLED_MODEL), "exec"), model.__dict__)
     install_team_aliases(model)
     install_forecast_source(model)
     # The original parallel CSV reader also goes through the shared courtesy limiter.

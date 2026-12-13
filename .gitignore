@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 output/
 .env
+
+# Private .gz and receipt copies are runtime data, never repository content.
+.fpl-data/

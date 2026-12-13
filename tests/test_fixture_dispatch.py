@@ -251,3 +251,21 @@ def test_tolerance_report_keeps_actual_nominal_and_receipt(tmp_path,monkeypatch)
     assert report["timing"]["scheduled_at"]==planned.isoformat()
     assert report["timing"]["delivery_offset_seconds"]==-1500
     assert report["timing"]["delivery_within_tolerance"]
+
+
+def test_single_recovery_for_obsolete_missing_feed_preserves_pending_receipts(tmp_path,monkeypatch):
+    at = eastern_at(START,10,15)
+    key = "fri-fixture-run"
+    item = dict(key=key, number=26, status="planned", at=eastern_at(START,8).isoformat(),
+                gameweek=None)
+    monkeypatch.setattr(fixture_dispatch,"plan_cycle",lambda *a, **kw: {"items":[item]})
+    attempt = dict(status="held", attempts=3, at=eastern_at(START,9).isoformat(),
+                   error="RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed")
+    def chosen(**changes):
+        checks = {f"{START}:{key}":dict(attempt,**changes)}
+        return fixture_dispatch.select(snapshot(at),at,tmp_path,checks=checks)[0]
+    assert chosen()[3] == key
+    assert chosen(attempts=4) is None
+    assert chosen(error="TelegramDeliveryError") is None
+    (tmp_path/"deliveries.json").write_text(json.dumps({f"{START}:{key}":{"telegram_send_pending":True}}))
+    assert chosen() is None

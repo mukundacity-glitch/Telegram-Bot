@@ -4,14 +4,13 @@ from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from math import isfinite
 from pathlib import Path
-import os
 
 from PIL import Image, ImageDraw
 from PIL.PngImagePlugin import PngInfo
 
 from .brand_footer import MASTER, approved_social_footer, verify_exact_master
 from .comparison_board import contain
-from .editorial_inputs import RequiredInput, verified_feed
+from .editorial_inputs import RequiredInput, player_feed_configured, verified_player_feed
 from .fpl import upcoming_deadline
 from .fri_season_against import _official
 from .graphic_numbers import updated_label
@@ -148,11 +147,12 @@ def fixture_window(snapshot, now):
     return weeks, rank_clubs(snapshot, weeks)
 
 
-def delivery_board(snapshot, now):
-    """Keep the player model strict. With no feed configured, publish only FPL facts."""
+def delivery_board(snapshot, now, *, model_payload=None, load_history=None):
+    """Prefer verified projections; missing evidence never creates model picks."""
     from . import my_fpl_data
+    from .local_projection import configured
     weeks, clubs = fixture_window(snapshot, now)
-    edition = my_fpl_data.load(snapshot, now, weeks)
+    edition = None if model_payload is not None or configured() else my_fpl_data.load(snapshot, now, weeks)
     if edition:
         for club in clubs:
             for field in ("attack", "defence", "overall"):
@@ -166,7 +166,7 @@ def delivery_board(snapshot, now):
             club.update(rank=rank, average=f"{club['overall']:.2f}")
         lead = clubs[0]
         try:
-            picks = shortlist(snapshot, lead, edition, lambda pid: _official(f"element-summary/{pid}/"))
+            picks = shortlist(snapshot, lead, edition, load_history or (lambda pid: _official(f"element-summary/{pid}/")))
         except (RequiredInput, OSError, ValueError, KeyError, TypeError):
             picks = []
         advice = ("Check starts before buying " + " or ".join(
@@ -179,36 +179,38 @@ def delivery_board(snapshot, now):
         return dict(title=TITLE, caption=caption, facts=dict(
             weeks=weeks, clubs=clubs, picks=picks, tied=clubs[1]["rank"] == 1,
             advice=advice, model_version=edition["model_version"], digest=edition["digest"]))
-    if os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip():
+    if model_payload is not None or player_feed_configured():
         try:
-            return build(snapshot, now)
+            return build(snapshot, now, model_payload=model_payload, load_history=load_history)
         except (RequiredInput, OSError):
-            print("::warning::Player projections unavailable. Using official fixtures only.")
+            print("::warning::Fixture Watch player projections unavailable; using official FPL fixture ratings only.")
+    weeks, clubs = fixture_window(snapshot, now)
     lead = clubs[0]
     tied = clubs[1]["rank"] == 1
     games = lead["fixtures"]
-    easy = sum(m[-1] <= 2 for m in games)
-    blanks = [w for w in weeks if not any(m[0] == w for m in games)]
+    easy = sum(rating <= 2 for _, _, _, _, rating in games)
+    blanks = [week for week in weeks if not any(match[0] == week for match in games)]
     if blanks:
-        advice = f"Check bench cover for the GW{blanks[0]} blank before buying."
+        advice = f"Check bench cover for the GW{blanks[0]} blank."
     else:
-        tough = next((m for m in games if m[-1] >= 4), None)
-        advice = (f"Check cover for {tough[2]} ({tough[3]}) in GW{tough[0]} before buying."
+        tough = next((match for match in games if match[-1] >= 4), None)
+        advice = (f"Check cover for {tough[2]} ({tough[3]}) in GW{tough[0]}."
                   if tough else "Check recent starts before spending a transfer.")
     caption = (f"{updated_label(KEY)} • GW{weeks[0]}–{weeks[-1]} | {lead['short']} "
-               f"{'joint ' if tied else ''}lowest average FDR ({lead['average']} per match). "
+               f"{'joint ' if tied else ''}lowest official FDR ({lead['average']} per match). "
                f"{easy} of {len(games)} fixtures rated 1–2. {advice} "
-               "#FPL #FPLFixtures #FantasyPremierLeague")
-    return dict(title=TITLE, caption=caption, facts=dict(
-        weeks=weeks, clubs=clubs, picks=[], tied=tied, advice=advice))
+               "#FPL #FPLCommunity #FPLVortex")
+    return {"title": TITLE, "caption": caption,
+            "facts": {"weeks": weeks, "clubs": clubs, "picks": [], "tied": tied,
+                      "advice": advice}}
 
 
 def build(snapshot, now, *, model_payload=None, load_history=None):
     weeks, clubs = fixture_window(snapshot, now)
     gw = weeks[0]
-    if model_payload is None and not os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip():
+    if model_payload is None and not player_feed_configured():
         raise RequiredInput("Friday Fixture Watch needs the verified VORTEX player projection feed")
-    feed = verified_feed(snapshot, now, payload=model_payload)
+    feed = verified_player_feed(snapshot, now, payload=model_payload)
     if (not feed.get("players") or feed.get("research_only") is True or feed.get("publishable") is False
             or "research" in str(feed.get("output_mode", "")).lower()
             or "ep_next" in str(feed["model_version"]).lower()):

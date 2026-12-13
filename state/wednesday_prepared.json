@@ -86,5 +86,13 @@
     "semantic": "66b6793ee5e2c8caa9e515f9fa052782f18b75d7163f3029f149c0173cb3cb99",
     "sha256": "938a3f6bc59beb3f4d6262a1a26852d3c613e80df2151e6959c5e9a263fac52e",
     "title": "Injury & Availability Update"
+  },
+  "2026-12-13:sun-rank-climb": {
+    "built_at": "2026-12-13T13:17:05.649115+00:00",
+    "caption": "32/32 • GW16–21 | CHE have the lowest average difficulty among clubs playing every week (2.33 FDR). Which transfer would you save for later? Follow @FPLVORTEXM. #FPL #FPLCommunity #FPLVortex",
+    "gw": 16,
+    "semantic": "b0f40aee8095cc81b07c725e7a46014a928a80c131dd4a7f1b3ba23c9966f8f4",
+    "sha256": "b7957bc5d5721de35424d107c07971b012bdd7a7bb85513a3a01410e898f6f91",
+    "title": "Six-Gameweek Rank-Climb Plan"
   }
 }

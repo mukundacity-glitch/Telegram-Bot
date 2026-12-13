@@ -37,6 +37,9 @@ def align(doc, snapshot, weeks):
 
 
 def load(snapshot, now, weeks):
+    from ..local_projection import configured
+    if configured():
+        return None  # A private staged edition takes precedence over a remote one.
     token = os.getenv("FPL_DATA_READ_TOKEN", "").strip()
     if not token:
         return None

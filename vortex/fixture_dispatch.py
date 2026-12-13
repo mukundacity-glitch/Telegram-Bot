@@ -140,7 +140,12 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
             continue
         key=item["key"]
         attempt = checks.get(f"{local.date()}:{key}",{})
-        if attempt.get("attempts",0)>=3:
+        # The former projection requirement failed before rendering or sending.
+        # Permit one official-only rebuild after that exact legacy failure.
+        recovery = (key == "fri-fixture-run" and attempt.get("status") == "held"
+                    and attempt.get("attempts") == 3 and attempt.get("error") ==
+                    "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed")
+        if attempt.get("attempts",0)>=3 and not recovery:
             remaining.append({**item,"reason":"Retry limit for today"})
             continue
         try:

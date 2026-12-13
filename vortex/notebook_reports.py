@@ -2070,7 +2070,14 @@ def build_chip_strategy(slot,s,now,session):
     if not start: raise ValueError('No upcoming deadline')
     weeks=list(range(start,min(start+5,39))); windows=chip_windows(s.chips); players,fixtures,values=forecast_pool(s,weeks)
     from vortex import my_fpl_data
-    edition = my_fpl_data.load(s, now, weeks)
+    from vortex import local_projection
+    if local_projection.configured():
+        try:
+            edition = local_projection.editorial_payload(s, now)
+        except local_projection.UnusableLocalProjection:
+            edition = None
+    else:
+        edition = my_fpl_data.load(s, now, weeks)
     master = my_fpl_data.apply_points(edition, players, fixtures, weeks) if edition else None
     if master is not None:
         values = master

@@ -29,13 +29,18 @@ FIRST_RUN_NEWS_MINUTE = 43
 LEGACY_RECEIPTS = STATE / 'deliveries.json'
 
 
+def legacy_route_active(name, when):
+    """Match the real legacy publisher, leaving native editions to its queue."""
+    if name not in UPDATED_POSTS:
+        return not refreshed_only()
+    from .fixture_dispatch import ANCHORED, live_enabled
+    return not live_enabled(when) or UPDATED_POSTS.index(name)+1 in ANCHORED
+
+
 def legacy_jobs(now, ledger, checks):
     local = now.astimezone(ET)
     for name, (hour, minute) in legacy_slots(local).items():
-        if refreshed_only() and name not in UPDATED_POSTS:
-            continue
-        from .fixture_dispatch import ANCHORED, live_enabled
-        if name in UPDATED_POSTS and live_enabled(now) and UPDATED_POSTS.index(name)+1 not in ANCHORED:
+        if not legacy_route_active(name, now):
             continue
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         key = f'{local.date()}:{name}'
@@ -538,14 +543,18 @@ def run(now=None, cron=None, snapshot=None):
         rows.extend(news_rows or [row])
         print(json.dumps(row, ensure_ascii=False))
 
-    upcoming = [upcoming_editorial(slot, slot_start(slot, now))
-                for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
-                and eligible_on(slot, now)]
-    if refreshed_wed(now) or refreshed_thu(now) or refreshed_fri(now):
-        upcoming = []
+    # Wake only for candidates the active dispatcher can actually select.
+    # In numbered-only mode, legacy editorial slots would otherwise shadow
+    # the next native fixture or protected publisher with a no-op heartbeat.
+    numbered_only = refreshed_only()
+    upcoming = []
+    if not numbered_only and not (refreshed_wed(now) or refreshed_thu(now) or refreshed_fri(now)):
+        upcoming = [upcoming_editorial(slot, slot_start(slot, now))
+                    for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
+                    and eligible_on(slot, now)]
     for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
-        if trigger > now:
+        if trigger > now and legacy_route_active(name, trigger):
             upcoming.append({'post': name, 'trigger': trigger.isoformat()})
     retry_at = now + timedelta(minutes=15)
     if allowed(retry_at):
@@ -562,12 +571,14 @@ def run(now=None, cron=None, snapshot=None):
         upcoming.append({'post': 'rotation-planner', 'trigger': rotation_at.isoformat()})
     if not upcoming:
         tomorrow = local + timedelta(days=1)
-        upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
-                    for slot in SLOTS if slot_start(slot, tomorrow) > now
-                    and eligible_on(slot, tomorrow)]
-        upcoming.extend({'post': name, 'trigger': tomorrow.replace(
-            hour=hour, minute=minute, second=0, microsecond=0).isoformat()}
-            for name, (hour, minute) in legacy_slots(tomorrow).items())
+        if not numbered_only:
+            upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
+                        for slot in SLOTS if slot_start(slot, tomorrow) > now
+                        and eligible_on(slot, tomorrow)]
+        for name, (hour, minute) in legacy_slots(tomorrow).items():
+            trigger = tomorrow.replace(hour=hour, minute=minute, second=0, microsecond=0)
+            if legacy_route_active(name, trigger):
+                upcoming.append({'post': name, 'trigger': trigger.isoformat()})
     audit[run_key] = {'status': 'RUN', 'timestamp': run_key, 'posts': rows}
     write_state(AUDIT, audit)
     counts = Counter(row['status'] for row in rows)

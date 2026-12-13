@@ -111,7 +111,14 @@ def verified_xpts_snapshot(payload: Any, now: datetime,
 
 def fetch_verified_xpts(now: datetime, snapshot: Any,
                         session: requests.Session | None = None) -> dict:
-    """Only an explicit trusted HTTPS URL; never expose credentials or fabricate."""
+    """Use a verified private copy first, or the existing reviewed URL."""
+    from .local_projection import UnusableLocalProjection, configured, fixture_points
+
+    if configured():
+        try:
+            return fixture_points(snapshot, now)
+        except UnusableLocalProjection:
+            return {}
     url = os.getenv("FPL_XPTS_SNAPSHOT_URL", "").strip()
     if not url:
         return {}

@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-13T08:48:31.885610+00:00",
-  "eastern_at": "2026-12-13T03:48:31.885610-05:00",
+  "at": "2026-12-13T19:00:05.813305+00:00",
+  "eastern_at": "2026-12-13T14:00:05.813305-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -96,18 +96,6 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-13T07:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-13T06:45:00-05:00",
-      "gameweek": null,
-      "key": "sun-rank-climb",
-      "label": "32/32",
-      "note": "",
-      "number": 32,
-      "status": "planned",
-      "tolerance_end": "2026-12-13T08:45:00-05:00"
-    },
-    {
       "at": "2026-12-14T08:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-14T07:00:00-05:00",
@@ -156,14 +144,14 @@
       "tolerance_end": "2026-12-14T20:00:00-05:00"
     }
   ],
-  "fixture_pending_count": 10,
+  "fixture_pending_count": 9,
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "most-transferred-in",
-    "trigger": "2026-12-13T05:30:00-05:00"
+    "post": "review",
+    "trigger": "2026-12-13T17:30:00-05:00"
   },
-  "next_protected_check": "2026-12-13T06:50:00-05:00",
+  "next_protected_check": "2026-12-13T22:14:00+00:00",
   "next_telegram_at": null,
   "pending_triggers": [],
   "posts_due": 0,
@@ -178,7 +166,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "27 * * * *",
+  "scheduled_cron": "43 * * * *",
   "source_error": null,
   "status": "fixture-backlog",
   "telegram_messages_sent": 0
