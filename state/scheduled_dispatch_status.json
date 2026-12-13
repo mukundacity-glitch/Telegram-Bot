@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-13T00:45:38.520477+00:00",
-  "eastern_at": "2026-12-12T19:45:38.520477-05:00",
+  "at": "2026-12-13T01:00:00.978802+00:00",
+  "eastern_at": "2026-12-12T20:00:00.978802-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -160,9 +160,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "display_name": "Six-Gameweek FDR Grid",
-    "post": "saturday-fdr-grid",
-    "trigger": "2026-12-12T20:00:00-05:00"
+    "post": "vortex-captain",
+    "trigger": "2026-12-12T21:00:00-05:00"
   },
   "next_protected_check": "2026-12-13T22:14:00+00:00",
   "next_telegram_at": null,
