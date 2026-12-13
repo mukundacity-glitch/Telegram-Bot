@@ -137,7 +137,7 @@ def shortlist(snapshot, club, feed, load_history):
     return picks[:4]
 
 
-def build(snapshot, now, *, model_payload=None, load_history=None):
+def fixture_window(snapshot, now):
     gw = snapshot.gameweek()
     deadline = upcoming_deadline(snapshot)
     if deadline is None or deadline <= now:
@@ -145,7 +145,67 @@ def build(snapshot, now, *, model_payload=None, load_history=None):
     weeks = list(range(gw, gw + 5))
     if not set(weeks) <= {e["id"] for e in snapshot.events}:
         raise ValueError("Five official gameweeks are not available")
-    clubs = rank_clubs(snapshot, weeks)
+    return weeks, rank_clubs(snapshot, weeks)
+
+
+def delivery_board(snapshot, now):
+    """Keep the player model strict. With no feed configured, publish only FPL facts."""
+    from . import my_fpl_data
+    weeks, clubs = fixture_window(snapshot, now)
+    edition = my_fpl_data.load(snapshot, now, weeks)
+    if edition:
+        for club in clubs:
+            for field in ("attack", "defence", "overall"):
+                scores = [edition["teams"][fid][f"{field}_fdr_{'home' if side == 'H' else 'away'}"]
+                          for _, fid, _, side, _ in club["fixtures"]]
+                club[field] = sum(scores) / len(scores)
+        clubs.sort(key=lambda c: (c["overall"], c["club"]))
+        for index, club in enumerate(clubs):
+            if not index or club["overall"] != clubs[index-1]["overall"]:
+                rank = index + 1
+            club.update(rank=rank, average=f"{club['overall']:.2f}")
+        lead = clubs[0]
+        try:
+            picks = shortlist(snapshot, lead, edition, lambda pid: _official(f"element-summary/{pid}/"))
+        except (RequiredInput, OSError, ValueError, KeyError, TypeError):
+            picks = []
+        advice = ("Check starts before buying " + " or ".join(
+            f"{p['name']} ({p['xpts']:.1f} xPts)" for p in picks[:2]) + "."
+            if picks else "Check starts and blank weeks before buying.")
+        caption = (f"{updated_label(KEY)} • GW{weeks[0]}–{weeks[-1]} VORTEX estimates. "
+                   f"{lead['short']} average FDR {lead['average']} "
+                   f"(attack {lead['attack']:.2f}, defence {lead['defence']:.2f}). "
+                   f"{advice} #FPL #FPLFixtures #FantasyPremierLeague")
+        return dict(title=TITLE, caption=caption, facts=dict(
+            weeks=weeks, clubs=clubs, picks=picks, tied=clubs[1]["rank"] == 1,
+            advice=advice, model_version=edition["model_version"], digest=edition["digest"]))
+    if os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip():
+        try:
+            return build(snapshot, now)
+        except (RequiredInput, OSError):
+            print("::warning::Player projections unavailable. Using official fixtures only.")
+    lead = clubs[0]
+    tied = clubs[1]["rank"] == 1
+    games = lead["fixtures"]
+    easy = sum(m[-1] <= 2 for m in games)
+    blanks = [w for w in weeks if not any(m[0] == w for m in games)]
+    if blanks:
+        advice = f"Check bench cover for the GW{blanks[0]} blank before buying."
+    else:
+        tough = next((m for m in games if m[-1] >= 4), None)
+        advice = (f"Check cover for {tough[2]} ({tough[3]}) in GW{tough[0]} before buying."
+                  if tough else "Check recent starts before spending a transfer.")
+    caption = (f"{updated_label(KEY)} • GW{weeks[0]}–{weeks[-1]} | {lead['short']} "
+               f"{'joint ' if tied else ''}lowest average FDR ({lead['average']} per match). "
+               f"{easy} of {len(games)} fixtures rated 1–2. {advice} "
+               "#FPL #FPLFixtures #FantasyPremierLeague")
+    return dict(title=TITLE, caption=caption, facts=dict(
+        weeks=weeks, clubs=clubs, picks=[], tied=tied, advice=advice))
+
+
+def build(snapshot, now, *, model_payload=None, load_history=None):
+    weeks, clubs = fixture_window(snapshot, now)
+    gw = weeks[0]
     if model_payload is None and not os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip():
         raise RequiredInput("Friday Fixture Watch needs the verified VORTEX player projection feed")
     feed = verified_feed(snapshot, now, payload=model_payload)
@@ -180,9 +240,13 @@ def render(board, snapshot, path):
     verify_exact_master()
     facts = board["facts"]
     weeks, clubs, picks = facts["weeks"], facts["clubs"][:4], facts["picks"]
+    if not picks:
+        clubs = facts["clubs"][:8]
     media_keys = {("crest", c["crest"]) for c in clubs} | {("photo", p["photo"]) for p in picks}
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        media = dict(pool.map(_asset, sorted(media_keys)))
+    media = {}
+    if picks:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            media = dict(pool.map(_asset, sorted(media_keys)))
     with Image.open(MASTER) as master:
         canvas = master.convert("RGB").resize((7680, 4320), Image.Resampling.LANCZOS)
     d = ImageDraw.Draw(canvas)
@@ -199,14 +263,17 @@ def render(board, snapshot, path):
         d.text((x, y), s, font=_font(font), fill=color, anchor=anchor)
 
     label = updated_label(KEY)
+    model = "digest" in facts
+    subtitle = "VORTEX ESTIMATES  /  FPL FIXTURE TILES" if model else "OFFICIAL FIXTURE DIFFICULTY"
     box(1510, 26, 4660, 494)
     txt("FIVE-GAMEWEEK FIXTURE WATCH", 3840, 179, 4480, 224)
-    txt(f"{label}  •  GW{weeks[0]}–{weeks[-1]}  •  OFFICIAL FIXTURE DIFFICULTY",
+    txt(f"{label}  •  GW{weeks[0]}–{weeks[-1]}  •  {subtitle}",
         3840, 404, 4460, 113, cyan)
     box(96, 534, 7488, 3224, "#0B1932", 44)
     box(110, 550, 7460, 338, panel)
     lead = clubs[0]
-    contain(canvas, media["crest", lead["crest"]], (185, 592, 244, 240), crop_alpha=True)
+    if picks:
+        contain(canvas, media["crest", lead["crest"]], (185, 592, 244, 240), crop_alpha=True)
     txt(lead["club"].upper() + ("  •  JOINT EASIEST" if facts["tied"] else "  •  EASIEST RUN"),
         490, 709, 5330, 170, mint, "lm")
     txt(lead["average"] + " AVG FDR", 7298, 711, 1660, 165, white, "rm")
@@ -224,20 +291,26 @@ def render(board, snapshot, path):
         txt(f"{p['xmins']:.0f} next xMin  |  {p['transfers']:,} GW IN (#{p['transfer_rank']} club)",
             x+width/2, 2190, width-130, 73, cyan)
 
+    offset = 0 if picks else 1400
+    if not picks:
+        txt(facts["advice"], 3840, 3665, 7200, 115, "#F9CD72")
     columns = [1740+1025*i for i in range(5)]
-    box(110, 2315, 7460, 199, "#183E59")
-    txt("RUN COMPARISON", 155, 2409, 1450, 105, cyan, "lm")
+    box(110, 2315-offset, 7460, 199, "#183E59")
+    txt("RUN COMPARISON", 155, 2409-offset, 1450, 105, cyan, "lm")
     for x, gw in zip(columns, weeks):
-        txt(f"GW{gw}", x+485, 2409, 915, 115, cyan)
-    txt("AVG", 7240, 2409, 560, 113, cyan)
+        txt(f"GW{gw}", x+485, 2409-offset, 915, 115, cyan)
+    txt("AVG", 7240, 2409-offset, 560, 113, cyan)
 
     for index, club in enumerate(clubs):
-        y = 2550 + index*308
+        y = 2550 - offset + index*(308 if picks else 300)
         box(110, y, 7460, 286, panel if index % 2 == 0 else navy)
         txt(f"{club['rank']:02d}", 193, y+140, 150, 106, mint)
-        contain(canvas, media["crest", club["crest"]], (299, y+58, 171, 171), crop_alpha=True)
-        txt(club["club"], 507, y+112, 1170, 142, white, "lm")
-        txt(f"{len(club['fixtures'])} matches", 511, y+214, 990, 74, cyan, "lm")
+        if picks:
+            contain(canvas, media["crest", club["crest"]], (299, y+58, 171, 171), crop_alpha=True)
+        txt(club["club"] if picks else club["short"], 507, y+112, 1170, 142, white, "lm")
+        detail = (f"ATT {club['attack']:.2f}   DEF {club['defence']:.2f}" if model
+                  else f"{len(club['fixtures'])} matches")
+        txt(detail, 511, y+214, 1140, 85, cyan, "lm")
         txt(club["average"], 7240, y+140, 600, 159, mint)
         for x, gw in zip(columns, weeks):
             games = [m for m in club["fixtures"] if m[0] == gw]
@@ -252,8 +325,13 @@ def render(board, snapshot, path):
                 box(x, yy, 970, h-5, bg, min(27, h//4))
                 txt(f"{opp} ({side})  ·  {rating}", x+485, yy+(h-5)/2,
                     930, min(133, int(h*.62)), fg)
-    txt("FPL: 1 easiest, 5 hardest  •  H home / A away  •  VORTEX xPts  •  75+ next xMin and 3 of last 5 starts lasting 75+",
-        3840, 3888, 7320, 83, cyan)
+    legend = "FPL  1 easiest – 5 hardest  •  H home / A away  •  Average per match"
+    if model:
+        legend = "FPL tiles  •  1 easy to 5 hard  /  VORTEX average per match  •  ATT attack  /  DEF defence"
+    elif picks:
+        legend += "  •  VORTEX xPts  •  75+ next xMin and 3 of last 5 starts lasting 75+"
+    box(96, 3750, 7488, 175)
+    txt(legend, 3840, 3835, 7320, 112, cyan)
     approved_social_footer(canvas)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

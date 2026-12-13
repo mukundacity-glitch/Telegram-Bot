@@ -56,3 +56,20 @@ def test_featured_portrait_uses_available_player_from_featured_club(tmp_path):
         assert board["facts"]["hero"]==dict(name="Trusted",photo=1001)
         mod.render(board,s,tmp_path/"featured.png")
     media.assert_any_call(("photo",1001))
+
+
+def test_transfer_review_uses_earliest_best_pair():
+    from vortex.numbered_copy import manager_copy
+    board = mod.build(sample(), None)
+    copy = manager_copy(mod.KEY, board["caption"])
+    assert "5.00 → 2.00 → 2.00" in copy and "before GW3" in copy
+    assert len(copy) <= 280
+
+
+def test_each_fixture_counts_once_in_double():
+    s = sample()
+    s.fixtures.append(dict(id=99,event=1,team_h=1,team_a=3,
+                           team_h_difficulty=3,team_a_difficulty=5))
+    lead = mod.build(s,None)["facts"]["clubs"][0]
+    assert lead["mean"] == 15/7
+    assert lead["blocks"][0] == 7/3

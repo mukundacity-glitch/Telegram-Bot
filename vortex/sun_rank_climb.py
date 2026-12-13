@@ -8,7 +8,7 @@ from PIL.PngImagePlugin import PngInfo
 from .brand_footer import MASTER, approved_social_footer, verify_exact_master
 from .comparison_board import contain
 from .graphic_numbers import updated_label
-from .wed_most_sold import _asset, _font
+from .wed_most_sold import FDR, _asset, _font
 
 KEY = "sun-rank-climb"
 TITLE = "Six-Gameweek Rank-Climb Plan"
@@ -37,7 +37,8 @@ def build(snapshot, now):
     if not all(any(r[i] for r in runs.values()) for i in range(6)):
         raise ValueError("Upcoming fixture calendar incomplete")
     def avg(games):
-        return sum(Fraction(sum(m[3] for m in w), len(w)) for w in games) / len(games)
+        ratings = [match[3] for week in games for match in week]
+        return Fraction(sum(ratings), len(ratings))
     candidates = [k for k, r in runs.items() if all(r)]
     if len(candidates) < 2:
         raise ValueError("Need two clubs with fixtures every week")
@@ -51,9 +52,15 @@ def build(snapshot, now):
                              weeks=[sorted(w) for w in r], mean=float(avg(r)),
                              blocks=[float(avg(r[i:i+2])) for i in (0, 2, 4)]))
     label = updated_label(KEY)
-    caption = (f"{label} • GW{start}–{weeks[-1]} | {selected[0]['club']} have the lowest average difficulty "
-               f"among clubs playing every week ({selected[0]['mean']:.2f} FDR). "
-               "Which transfer would you save for later? Follow @FPLVORTEXM. #FPL #FPLCommunity #FPLVortex")
+    lead, watch = selected
+    opening, middle, closing = watch["blocks"]
+    best = min(range(3), key=watch["blocks"].__getitem__)
+    review = weeks[2 * best]
+    caption = (f"{label} • GW{start}–{weeks[-1]} | {lead['club']} lowest mean FDR "
+               f"({lead['mean']:.2f}, no blanks). "
+               f"{watch['club']} by two-week block: {opening:.2f} → {middle:.2f} → {closing:.2f}. "
+               f"Check starters before GW{review}, their easiest block. "
+               "#FPL #FPLTips #FantasyPremierLeague")
     hero_options = [
         p for p in getattr(snapshot, "players", ())
         if p.get("team") == first and p.get("status") == "a"
@@ -95,9 +102,9 @@ def render(board, snapshot, path):
             portrait = None  # A missing visual must not turn into an unverified substitute.
     crests = [_asset(("crest",c["crest"]))[1] for c in clubs]
     for i,(heading,action,detail) in enumerate([
-        ("Set your baseline","Compare your current XI before buying.","Bank a transfer if your starters are fit."),
-        ("Review the swing","Check starts, injuries and fixture changes.","Reassess transfers against your bench cover."),
-        ("Recheck chip timing","Check for confirmed blanks and doubles.","Use a chip only if it helps your own squad.")]):
+        ("Compare starters","Top row • Lowest six-week FDR","Check starts before buying."),
+        ("Review the swing","Bottom row • Best shift among rivals","Compare the first and last pairs."),
+        ("Plan ahead","Check for rotation and new blanks.","Keep cover for doubtful starters.")]):
         x=145+i*2470
         box(x,610,2390,3010,"#15314A")
         text(f"0{i+1}   /   GW{weeks[2*i]}–{weeks[2*i+1]}",x+85,820,2200,155,"#72E9CF")
@@ -108,15 +115,23 @@ def render(board, snapshot, path):
             text(f"{c['club']}   •   {c['blocks'][i]:.2f} FDR",x+330,y+102,1930,133)
             for t in range(2):
                 w=2*i+t
-                fixtures=" + ".join(f"{opp} ({side})" for _,opp,side,_ in c["weeks"][w])
-                text(f"GW{weeks[w]}   {fixtures}",x+100,y+342+t*170,2160,126,"#DCEBF4")
+                games = c["weeks"][w]
+                top = y + 260 + t*190
+                text(f"GW{weeks[w]}", x+100, top+80, 450, 114, "#DCEBF4")
+                width = 1650 // len(games)
+                for index, (_, opp, side, rating) in enumerate(games):
+                    left = x + 600 + index*width
+                    bg, fg = FDR[rating]
+                    box(left, top, width-24, 160, bg)
+                    text(f"{opp} ({side})  •  {rating}", left+42, top+80, width-108, 111, fg)
         if i == 0 and portrait is not None:
             contain(im, portrait, (x+85, 2855, 210, 210), crop_alpha=True)
             text(f"{hero['name']}  /  CLUB SPOTLIGHT",x+330, 2970,1960,98,"#AFC6D7")
         text(action,x+85,3170,2200,116,"#F9CD72")
         text(detail,x+85,3400,2200,116)
-    text("Top row: lowest six-week FDR. Bottom: strongest relative finish among remaining clubs.",200,3815,7250,100)
-    text("Official FPL difficulty: lower is easier. Each GW weighted equally. Clubs with blanks excluded; no rank gain guaranteed.",200,3920,7250,86)
+    box(100, 3750, 7480, 175, "#091B30")
+    text("FPL ratings  •  1 easy to 5 hard  /  Our averages count each match  /  Clubs with blanks excluded",
+         210, 3835, 7200, 112, "#DCEBF4")
     approved_social_footer(im)
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
     meta=PngInfo(); meta.add_text("vortex_graphic_number",label)

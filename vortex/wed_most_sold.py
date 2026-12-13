@@ -19,7 +19,10 @@ from .mini_league_graphic import _official_portrait, FONT
 
 TITLE = "Most Sold • Hold or Sell"
 VERDICTS = {"BUY": ("#64E89D", "#111111"), "HOLD": ("#FFD45C", "#111111"), "SELL": ("#C52A48", "#FFFFFF")}
-FDR = {1:("#48C78D","#111111"),2:("#9CE1B7","#111111"),3:("#B3C2DA","#111111"),4:("#E48DA4","#111111"),5:("#A62C53","#FFFFFF"),None:("#344667","#FFFFFF")}
+# MY-FPL-DATA 99bbd54 • design_system/premium_4k/tokens.json
+FDR = {1: ("#257D5A", "#FFFFFF"), 2: ("#00FF86", "#000000"),
+       3: ("#EBEBE4", "#000000"), 4: ("#FF005A", "#FFFFFF"),
+       5: ("#861D46", "#FFFFFF"), None: ("#344667", "#FFFFFF")}
 
 
 def build(snapshot, now):

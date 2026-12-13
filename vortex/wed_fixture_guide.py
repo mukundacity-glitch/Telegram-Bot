@@ -12,7 +12,7 @@ from .comparison_board import contain
 from .matchup import _media
 from .mini_league_graphic import _official_portrait
 from .rotation_u8 import SIZE, _font
-from .rotation_planner import FDR
+from .wed_most_sold import FDR
 
 PALETTE = {"BUY": ("#64E89D", "#111111"), "HOLD": ("#FFD45C", "#111111"),
            "SELL": ("#C52A48", "#FFFFFF")}
@@ -29,7 +29,7 @@ def build(snapshot, now):
         games = [m for group in grouped for m in group]
         if not games:
             continue
-        if any(m[2] not in FDR or m[0] == "TBD" for m in games):
+        if any(type(m[2]) is not int or m[2] not in FDR or m[0] == "TBD" for m in games):
             raise ValueError("Official fixture information incomplete")
         pool = [p for p in snapshot.players if p.get("team") == team_id and p.get("code")
                 and p.get("element_type") in (1, 2, 3, 4)]
@@ -55,10 +55,10 @@ def build(snapshot, now):
     easy = [t[1] for t in clubs[:3]]
     tough = [t[1] for t in reversed(clubs[-3:])]
     title = f"FPL Gameweek {gw} Fixture Guide"
-    caption = (f"{NUMBER} · {title}\n{easy[0]['name']} have the easiest run on average "
-               f"({easy[0]['avg']:.2f} FDR); {tough[0]['name']} have the toughest "
-               f"({tough[0]['avg']:.2f}). Check each home and away fixture before using a transfer. "
-               "Follow FPL Vortex on X for the next guide. #FPL #FantasyPremierLeague #FixtureGuide")
+    caption = (f"{NUMBER} · GW{gw}–{weeks[-1]} | Lowest average FDR per match: "
+               f"{easy[0]['name']} ({easy[0]['avg']:.2f}, {easy[0]['homes']} home). "
+               f"Highest: {tough[0]['name']} ({tough[0]['avg']:.2f}). "
+               "Check starts and blanks before switching. #FPL #FantasyPremierLeague #FixtureGuide")
     return {"title": title, "caption": caption, "facts": {"weeks": weeks, "easy": easy, "tough": tough}}
 
 

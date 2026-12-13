@@ -2069,6 +2069,11 @@ def build_chip_strategy(slot,s,now,session):
     start=s.gameweek()
     if not start: raise ValueError('No upcoming deadline')
     weeks=list(range(start,min(start+5,39))); windows=chip_windows(s.chips); players,fixtures,values=forecast_pool(s,weeks)
+    from vortex import my_fpl_data
+    edition = my_fpl_data.load(s, now, weeks)
+    master = my_fpl_data.apply_points(edition, players, fixtures, weeks) if edition else None
+    if master is not None:
+        values = master
     reference,_,_=solve(players,[[0.] for _ in players],time_limit=10,roster_priority=[number(p.get('selected_by_percent')) for p in players])
     active=[i for i,p in enumerate(players) if p.get('status') in ('a','d') and (number(p.get('minutes'))>0 or number(p.get('ep_next'))>0)]; candidates=[players[i] for i in active]
     if len(candidates)<15: raise ValueError('Insufficient active players')
@@ -2098,7 +2103,7 @@ def build_chip_strategy(slot,s,now,session):
     ranked=[{k:v for k,v in r.items() if k!='points'}|{'total':round(sum(sorted(r['points'],reverse=True)[:3]),1)} for r in by_fixture.values() if len(r['points'])>=3]; unique={}
     for r in sorted(ranked,key=lambda r:(-r['total'],r['gw'],r['club'])): unique.setdefault(r['club'],r)
     span=f'GW{start}–{weeks[-1]}' if len(weeks)>1 else f'GW{start}'
-    return SimpleNamespace(extra={'weeks':weeks,'span':span,'rows':rows,'cards':cards,'targets':list(unique.values())[:3],'forecast':'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES','data_date':s.fetched_at.astimezone(ET).strftime('%d %b %Y'),'sources':[RULES_URL,API]})
+    return SimpleNamespace(extra={'weeks':weeks,'span':span,'rows':rows,'cards':cards,'targets':list(unique.values())[:3],'forecast':my_fpl_data.LABEL if master is not None else 'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES','data_date':s.fetched_at.astimezone(ET).strftime('%d %b %Y'),'sources':[RULES_URL,API] + ([my_fpl_data.SOURCE] if master is not None else [])})
 
 
 def _telegram_modules():
@@ -2235,7 +2240,7 @@ def chip_main():
     _txt(d,'FORECAST METHOD',25,1515,1030,30,GOLD_PREMIUM,True,'center'); _txt(d,data['forecast'],25,1560,1030,25,NAVY,True,'center')
     for i,s in enumerate(['£100m reference squad · up to one free move/GW','BB = gross bench points before autosubs','One chip per GW · separate scenarios, not additive','* New chip set · check your own eligibility']): _txt(d,s,25,1610+i*43,1030,24,NAVY,False,'center')
     _footer(d,['FPL VORTEX | model estimates, not guaranteed points','Free Hit cannot be used in consecutive GWs.', eo_scope()])
-    cap=human_caption(f"{data['span']} chip watch: "+'; '.join(picks)+'. These are reference-squad estimates, so check your own team before playing a chip.',['FPL','FPLChips','PremierLeague'])
+    cap=human_caption(f"{data['span']} chip watch: "+'; '.join(picks)+'. VORTEX estimates for a reference squad. Check your own XI first.',['FPL','FPLChips','PremierLeague'])
     return _new_output('CHIP_STRATEGY',im,cap,period,{'report':'CHIP_STRATEGY','target_gw':snap.gameweek(),'forecast':data['forecast'],'cards':data['cards'],'sources':data['sources']},4)
 
 

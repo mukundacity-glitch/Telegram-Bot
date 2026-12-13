@@ -124,3 +124,44 @@ def test_holds_missing_stale_research_and_mismatched_model(monkeypatch):
     del model["players"]["1"]["fixtures"][0]["expected_minutes"]
     with pytest.raises(RuntimeError, match="cannot be verified"):
         board(data(), model)
+
+
+def test_official_delivery_without_model(monkeypatch, tmp_path):
+    from vortex.fri_fixture_run import delivery_board, render
+    from vortex.numbered_copy import manager_copy
+    from PIL import Image
+    monkeypatch.delenv("FPL_EDITORIAL_MODEL_URL", raising=False)
+    snap = data()
+    for fixture in snap.fixtures:
+        if fixture["id"] == 1501:
+            fixture.update(event=16, team_h_difficulty=4)
+    result = delivery_board(snap, NOW)
+    assert not result["facts"]["picks"]
+    copy = manager_copy(KEY, result["caption"])
+    assert "2.40 per match" in copy and "4 of 5" in copy and "GW15 blank" in copy
+    assert "xPts" not in copy and len(copy) <= 280
+    with Image.open(render(result, snap, tmp_path/"run.png")) as graphic:
+        assert graphic.size == (7680, 4320)
+    with pytest.raises(ValueError, match="deadline"):
+        delivery_board(snap, NOW + timedelta(days=2))
+
+
+def test_master_ranking_keeps_official_tiles(monkeypatch):
+    from vortex import my_fpl_data
+    from vortex.fri_fixture_run import delivery_board
+    snap = data()
+    teams = {}
+    for match in snap.fixtures:
+        row = {}
+        for side in ("home", "away"):
+            score = 1 if side == "away" and match["team_a"] == 11 else 3
+            row.update({f"attack_fdr_{side}": score, f"defence_fdr_{side}": score+1,
+                        f"overall_fdr_{side}": score+.5})
+        teams[match["id"]] = row
+    monkeypatch.setattr(my_fpl_data, "load", lambda *a: dict(
+        teams=teams, players={}, model_version=my_fpl_data.LABEL, digest="abc"))
+    board = delivery_board(snap, NOW)
+    lead = board["facts"]["clubs"][0]
+    assert lead["id"] == 11 and lead["average"] == "1.50"
+    assert lead["fixtures"][0][-1] == 4
+    assert "VORTEX estimates" in board["caption"]

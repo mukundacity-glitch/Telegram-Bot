@@ -126,7 +126,8 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
     else:
         if build is None or render is None:
             module = import_module(f".{ALL_MODULES[key]}", __package__)
-            build, render = build or module.build, render or module.render
+            build = build or getattr(module, "delivery_board", module.build)
+            render = render or module.render
         board = build(snapshot,now)
         from .fixture_dispatch import active_for
         if not preview and active_for(key,now):
