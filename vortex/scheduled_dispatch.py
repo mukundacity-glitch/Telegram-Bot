@@ -538,11 +538,15 @@ def run(now=None, cron=None, snapshot=None):
         rows.extend(news_rows or [row])
         print(json.dumps(row, ensure_ascii=False))
 
-    upcoming = [upcoming_editorial(slot, slot_start(slot, now))
-                for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
-                and eligible_on(slot, now)]
-    if refreshed_wed(now) or refreshed_thu(now) or refreshed_fri(now):
-        upcoming = []
+    # Wake only for candidates the active dispatcher can actually select.
+    # In numbered-only mode, legacy editorial slots would otherwise shadow
+    # the next native fixture or protected publisher with a no-op heartbeat.
+    numbered_only = refreshed_only()
+    upcoming = []
+    if not numbered_only and not (refreshed_wed(now) or refreshed_thu(now) or refreshed_fri(now)):
+        upcoming = [upcoming_editorial(slot, slot_start(slot, now))
+                    for slot in (*SLOTS, *daily_slots(now)) if slot_start(slot, now) > now
+                    and eligible_on(slot, now)]
     for name, (hour, minute) in legacy_slots(local).items():
         trigger = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if trigger > now:
@@ -562,9 +566,10 @@ def run(now=None, cron=None, snapshot=None):
         upcoming.append({'post': 'rotation-planner', 'trigger': rotation_at.isoformat()})
     if not upcoming:
         tomorrow = local + timedelta(days=1)
-        upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
-                    for slot in SLOTS if slot_start(slot, tomorrow) > now
-                    and eligible_on(slot, tomorrow)]
+        if not numbered_only:
+            upcoming = [upcoming_editorial(slot, slot_start(slot, tomorrow))
+                        for slot in SLOTS if slot_start(slot, tomorrow) > now
+                        and eligible_on(slot, tomorrow)]
         upcoming.extend({'post': name, 'trigger': tomorrow.replace(
             hour=hour, minute=minute, second=0, microsecond=0).isoformat()}
             for name, (hour, minute) in legacy_slots(tomorrow).items())

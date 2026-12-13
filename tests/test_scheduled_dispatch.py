@@ -479,3 +479,43 @@ def test_production_heartbeat_stale_report_horizon_and_quiet_hour():
     assert dispatcher.production_followup_wait(closed, closing, closing) == 0
     quiet = now.replace(hour=4, minute=30)
     assert dispatcher.production_followup_wait({}, quiet, quiet) == 1801
+
+
+@pytest.mark.parametrize("numbered_only", (False, True))
+@pytest.mark.parametrize("legacy_today", (False, True))
+def test_followup_does_not_schedule_disabled_editorial_slots(monkeypatch, tmp_path,
+                                                            numbered_only, legacy_today):
+    from datetime import timedelta
+    from types import SimpleNamespace
+    from vortex.autonomous_schedule import Slot
+    from vortex import daily_cutover, unified_runner
+
+    now = datetime(2026, 12, 13, 13, 45, tzinfo=dispatcher.ET)
+    for name in ('REPORT', 'AUDIT', 'LEGACY', 'LEGACY_RECEIPTS', 'STATE_FILE',
+                 'NEWS_PENDING', 'NEWS_RECEIPTS', 'OUTBOX_STATUS', 'RECEIPTS'):
+        monkeypatch.setattr(dispatcher, name, tmp_path / name)
+    monkeypatch.setattr(dispatcher, 'refreshed_only', lambda: numbered_only)
+    monkeypatch.setattr(dispatcher, 'spacing_enabled', lambda: False)
+    monkeypatch.setattr(dispatcher, 'blocked_until', lambda *_: None)
+    monkeypatch.setattr(dispatcher, 'SLOTS', (Slot('task2', 'scouting-rotation', 14, 30),))
+    monkeypatch.setattr(daily_cutover, 'slots', lambda *_: [])
+    monkeypatch.setattr(dispatcher, 'catchup_slots', lambda *a, **k: [])
+    monkeypatch.setattr(dispatcher, 'special_triggers', lambda *_: [])
+    monkeypatch.setattr(dispatcher, 'legacy_jobs', lambda *_: [])
+    monkeypatch.setattr(dispatcher, 'legacy_slots', lambda at:
+                        {'elite': (19, 0)} if legacy_today or at.date() > now.date() else {})
+    monkeypatch.setattr(dispatcher, 'queued_files', lambda *_: [])
+    monkeypatch.setattr(unified_runner, 'rotation_due', lambda *_: False)
+    monkeypatch.setattr(unified_runner, 'rotation_research_due', lambda *_: False)
+    monkeypatch.setattr(unified_runner, 'rotation_target', lambda *_: None)
+    monkeypatch.setattr(unified_runner, 'prepare_rotation_research', lambda *a, **k: None)
+    snapshot = SimpleNamespace(gameweek=lambda: 16, events=[], fixtures=[])
+    report = dispatcher.run(now=now, cron='43 * * * *', snapshot=snapshot)
+    if numbered_only:
+        target_day = now if legacy_today else now + timedelta(days=1)
+        assert report['next_due'] == {'post': 'elite',
+                                     'trigger': target_day.replace(hour=19, minute=0).isoformat()}
+    else:
+        assert report['next_due']['post'] == 'scouting-rotation'
+        assert report['next_due']['trigger'] == now.replace(hour=14, minute=30).isoformat()
+    assert report['telegram_messages_sent'] == 0
