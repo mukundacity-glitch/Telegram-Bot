@@ -259,16 +259,20 @@
     }
   },
   "2026-12-13:fri-fixture-run": {
-    "at": "2026-12-13T08:00:44.869357+00:00",
-    "attempts": 3,
-    "error": "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed",
-    "status": "held",
+    "at": "2026-12-13T21:16:41.568705+00:00",
+    "attempts": 4,
+    "error": null,
+    "status": "sent",
     "timing": {
-      "dispatch_elapsed_seconds": 0.006,
-      "dispatch_finished_at": "2026-12-13T08:00:44.911500+00:00",
-      "dispatch_started_at": "2026-12-13T08:00:44.869357+00:00",
+      "delivery_offset_seconds": 246718.431,
+      "delivery_within_tolerance": false,
+      "discord_delivered_at": "2026-12-13T16:17:00.144596-05:00",
+      "dispatch_elapsed_seconds": 9.451,
+      "dispatch_finished_at": "2026-12-13T21:17:00.148431+00:00",
+      "dispatch_started_at": "2026-12-13T21:16:41.568705+00:00",
       "scheduled_at": "2026-12-10T19:45:00-05:00",
-      "start_offset_seconds": 198944.869
+      "start_offset_seconds": 246701.569,
+      "telegram_delivered_at": "2026-12-13T16:16:58.430885-05:00"
     }
   },
   "2026-12-13:sun-rank-climb": {

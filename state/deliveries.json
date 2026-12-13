@@ -3139,6 +3139,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-11T21:24:52.332010+00:00"
   },
+  "2026-12-13:fri-fixture-run": {
+    "caption_sha256": "c58c7fe6a5446addc0edcffdc0d7e80b076fd29e4d1569731e2f039edc9f97c4",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-13T21:17:00.144596+00:00",
+    "discord_message_id": "1581782011235008622",
+    "gameweek": 16,
+    "manager_copy": "GW16 FIXTURE RUN\n\nGW16–20 | CHE lowest official FDR (2.40 per match). 3 of 5 fixtures rated 1–2. Check recent starts before spending a transfer.\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-13T21:16:58.430885+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 828,
+    "telegram_photo_message_id": 828,
+    "telegram_text_message_id": 829,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-13T21:16:54.067373+00:00"
+  },
   "2026-12-13:sun-rank-climb": {
     "caption_sha256": "fe738dc714923e29cc306d78877ce91d456e14b6d639629276b5308b50f551b0",
     "delivered": true,
