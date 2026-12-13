@@ -502,8 +502,11 @@ def test_followup_does_not_schedule_disabled_editorial_slots(monkeypatch, tmp_pa
     monkeypatch.setattr(dispatcher, 'catchup_slots', lambda *a, **k: [])
     monkeypatch.setattr(dispatcher, 'special_triggers', lambda *_: [])
     monkeypatch.setattr(dispatcher, 'legacy_jobs', lambda *_: [])
-    monkeypatch.setattr(dispatcher, 'legacy_slots', lambda at:
-                        {'elite': (19, 0)} if legacy_today or at.date() > now.date() else {})
+    monkeypatch.setattr(dispatcher, 'legacy_slots', lambda at: {
+        'review': (17, 30),
+        **({'elite': (19, 0)} if legacy_today or at.date() > now.date() else {}),
+    })
+    monkeypatch.setenv('FPL_FIXTURE_LIVE', 'false')
     monkeypatch.setattr(dispatcher, 'queued_files', lambda *_: [])
     monkeypatch.setattr(unified_runner, 'rotation_due', lambda *_: False)
     monkeypatch.setattr(unified_runner, 'rotation_research_due', lambda *_: False)
@@ -519,3 +522,15 @@ def test_followup_does_not_schedule_disabled_editorial_slots(monkeypatch, tmp_pa
         assert report['next_due']['post'] == 'scouting-rotation'
         assert report['next_due']['trigger'] == now.replace(hour=14, minute=30).isoformat()
     assert report['telegram_messages_sent'] == 0
+
+
+def test_legacy_wake_gate_respects_native_cutover_and_anchored_editions(monkeypatch):
+    monkeypatch.setenv('FPL_REFRESHED_ONLY', 'true')
+    monkeypatch.setenv('FPL_FIXTURE_LIVE', 'true')
+    monkeypatch.setenv('FPL_FIXTURE_LIVE_START', '2026-12-13T15:00:00-05:00')
+    before = datetime(2026, 12, 13, 14, 45, tzinfo=dispatcher.ET)
+    after = before.replace(hour=15)
+    assert dispatcher.legacy_route_active('elite', before)
+    assert not dispatcher.legacy_route_active('elite', after)
+    assert not dispatcher.legacy_route_active('review', before)
+    assert dispatcher.legacy_route_active('price-prediction', after)
