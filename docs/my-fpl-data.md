@@ -2,10 +2,10 @@
 
 The scheduled publisher reads the latest successful main run of
 [MY-FPL-DATA](https://github.com/mukundacity-glitch/MY-FPL-DATA/actions/workflows/live-math-forecast.yml)
-when Chip Strategy or Fixture Watch needs predictions. Set the Telegram-Bot Actions
-secret `FPL_DATA_READ_TOKEN` to a fine-grained token with Actions read access to
-MY-FPL-DATA only. The default GitHub token is scoped to Telegram-Bot. Keep the
-secret out of repository files and logs. No schedule changes are required.
+when Chip Strategy or Fixture Watch needs predictions. MY-FPL-DATA is public, so
+the publishing job uses its GitHub token to read the verified artifact. A
+dedicated `FPL_DATA_READ_TOKEN` secret remains an optional override. Keep any
+override out of repository files and logs. No schedule changes are required.
 
 The reader and validator in `vortex/my_fpl_data` come from
 `consumer/` at 99bbd5471c3224e43cb50a55d90f6d82e8aa65b6, with a package-relative
@@ -28,6 +28,6 @@ downloads. Never copy forecasts into the public receipt journal.
 * Wednesday and Sunday compare official FDR per match. Sunday excludes clubs
   with blanks. Friday shows blanks explicitly. All three use the same colour key.
 
-Run `python -m pytest -q` for offline checks. For a read-only check with the
-secret set, run `python -m vortex.my_fpl_data.current --output /tmp/fpl-edition`
+Run `python -m pytest -q` for offline checks. For a read-only check with a
+GitHub read token set, run `python -m vortex.my_fpl_data.current --output /tmp/fpl-edition`
 with a new private directory. This downloads private data and does not send a post.
