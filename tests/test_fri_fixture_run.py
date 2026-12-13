@@ -124,3 +124,63 @@ def test_holds_missing_stale_research_and_mismatched_model(monkeypatch):
     del model["players"]["1"]["fixtures"][0]["expected_minutes"]
     with pytest.raises(RuntimeError, match="cannot be verified"):
         board(data(), model)
+
+
+def test_official_delivery_without_model(monkeypatch, tmp_path):
+    from PIL import Image
+    from vortex import fri_fixture_run, wednesday_delivery
+    from vortex.numbered_copy import manager_copy
+
+    monkeypatch.delenv("FPL_EDITORIAL_MODEL_URL", raising=False)
+    def no_network(*args, **kwargs):
+        pytest.fail("Official-only fallback must not fetch model, history, or graphics")
+    monkeypatch.setattr(fri_fixture_run, "verified_feed", no_network)
+    monkeypatch.setattr(fri_fixture_run, "_official", no_network)
+    monkeypatch.setattr(fri_fixture_run, "_asset", no_network)
+    snap = data()
+    for fixture in snap.fixtures:
+        if fixture["id"] == 1501:
+            fixture.update(event=16, team_h_difficulty=4)
+    result = fri_fixture_run.delivery_board(snap, NOW)
+    assert result["facts"]["picks"] == []
+    assert "model_version" not in result["facts"]
+    copy = manager_copy(KEY, result["caption"])
+    assert "2.40 per match" in copy and "4 of 5" in copy and "GW15 blank" in copy
+    assert "official FDR" in copy and "xPts" not in copy and len(copy) <= 280
+
+    graphic = wednesday_delivery.publish(KEY, snap, NOW, journal=tmp_path / "unused.json",
+                                         assets=tmp_path, preview=True)
+    with Image.open(graphic) as image:
+        assert image.size == (7680, 4320)
+        assert image.info["vortex_graphic_number"] == "26/32"
+        assert image.format == "PNG"
+    assert not (tmp_path / "unused.json").exists()
+
+
+def test_delivery_prefers_verified_model_but_omits_stale_projections():
+    from vortex.fri_fixture_run import delivery_board
+
+    snap = data()
+    fresh = delivery_board(snap, NOW, model_payload=payload(), load_history=histories)
+    assert fresh == board(snap)
+    expired = {**payload(), "generated_at": (NOW - timedelta(hours=4)).isoformat()}
+
+    def no_history(player):
+        pytest.fail("A stale feed must be rejected before consulting player histories")
+
+    fallback = delivery_board(snap, NOW, model_payload=expired, load_history=no_history)
+    assert fallback["facts"]["picks"] == []
+    assert "model_version" not in fallback["facts"]
+    assert "official FDR" in fallback["caption"] and "xPts" not in fallback["caption"]
+
+
+def test_official_fallback_does_not_bypass_deadline_or_fixture_checks(monkeypatch):
+    from vortex.fri_fixture_run import delivery_board
+
+    monkeypatch.delenv("FPL_EDITORIAL_MODEL_URL", raising=False)
+    snap = data()
+    with pytest.raises(ValueError, match="deadline"):
+        delivery_board(snap, NOW + timedelta(days=2))
+    partial = replace(snap, fixtures=[m for m in snap.fixtures if m["event"] != 17])
+    with pytest.raises(ValueError, match="coverage"):
+        delivery_board(partial, NOW)
