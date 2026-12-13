@@ -18,7 +18,7 @@ from .publishing_window import allowed, window_end, OPEN_MINUTE
 
 # Retain their isolated preparation and publication paths until those paths
 # have been moved as well. Alert lanes still run before ordinary fixture jobs.
-ANCHORED = frozenset({11,12,13,25,28,29})
+ANCHORED = frozenset({11,12,13,28,29})
 PRIORITY = {31:0, 21:1, 17:2}
 LEAD = {31:90, 21:150, 17:105}
 # Preserve the existing Press and Value Board windows. Prices and Odds
@@ -140,7 +140,12 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
             continue
         key=item["key"]
         attempt = checks.get(f"{local.date()}:{key}",{})
-        if attempt.get("attempts",0)>=3:
+        # The former projection requirement failed before rendering or sending.
+        # Permit one official-only rebuild after that exact legacy failure.
+        recovery = (key == "fri-fixture-run" and attempt.get("status") == "held"
+                    and attempt.get("attempts") == 3 and attempt.get("error") ==
+                    "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed")
+        if attempt.get("attempts",0)>=3 and not recovery:
             remaining.append({**item,"reason":"Retry limit for today"})
             continue
         try:
@@ -178,7 +183,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
         if item["gameweek"] is not None and local >= wk.deadline-timedelta(minutes=LEAD.get(n,0)):
             remaining.append({**item,"reason":"Editorial deadline passed"})
             continue
-        if n == 24 and local.date()!=planned.date():
+        if n == 24 and item.get("note") != "Live Free Hit shortlist" and local.date()!=planned.date():
             if planned <= local:
                 remaining.append({**item,"reason":"Approved one-off date passed"})
             else:

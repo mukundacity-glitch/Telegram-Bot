@@ -57,7 +57,7 @@ def five_gw_fixtures(snapshot: Any, player: dict[str, Any],
             opp_id = fixture.get("team_a") if home else fixture.get("team_h")
             opponent = snapshot.teams.get(opp_id, {})
             fdr = fixture.get("team_h_difficulty" if home else "team_a_difficulty")
-            if (not opponent.get("short_name") or not isinstance(fdr, int)
+            if (not opponent.get("short_name") or type(fdr) is not int
                     or fdr not in FDR_COLORS or not isinstance(fixture.get("id"), int)
                     or not fixture.get("kickoff_time")):
                 raise ValueError("Incomplete official FPL future fixture metadata")

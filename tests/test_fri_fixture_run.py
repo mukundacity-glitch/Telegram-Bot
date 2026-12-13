@@ -184,3 +184,24 @@ def test_official_fallback_does_not_bypass_deadline_or_fixture_checks(monkeypatc
     partial = replace(snap, fixtures=[m for m in snap.fixtures if m["event"] != 17])
     with pytest.raises(ValueError, match="coverage"):
         delivery_board(partial, NOW)
+
+
+def test_master_ranking_keeps_official_tiles(monkeypatch):
+    from vortex import my_fpl_data
+    from vortex.fri_fixture_run import delivery_board
+    snap = data()
+    teams = {}
+    for match in snap.fixtures:
+        row = {}
+        for side in ("home", "away"):
+            score = 1 if side == "away" and match["team_a"] == 11 else 3
+            row.update({f"attack_fdr_{side}": score, f"defence_fdr_{side}": score+1,
+                        f"overall_fdr_{side}": score+.5})
+        teams[match["id"]] = row
+    monkeypatch.setattr(my_fpl_data, "load", lambda *a: dict(
+        teams=teams, players={}, model_version=my_fpl_data.LABEL, digest="abc"))
+    board = delivery_board(snap, NOW)
+    lead = board["facts"]["clubs"][0]
+    assert lead["id"] == 11 and lead["average"] == "1.50"
+    assert lead["fixtures"][0][-1] == 4
+    assert "VORTEX estimates" in board["caption"]

@@ -132,7 +132,7 @@ def render(board, snapshot, path):
                 crop_alpha=True, bottom=True)
         contain(im, media["crest", r["crest"]], (x+1280, 807, 218, 218), crop_alpha=True)
         txt(("JOINT " if r["tied"] else "") + heading, x+1280, 742, 2170, 109, accent)
-        txt(r["name"], x+1540, 904, 1980, 207)
+        txt(r["name"], x+1540, 904, 1980, 238)
         txt(f"{r['club']}   •   {r['price']}   •   {r['minutes']:,} MIN",
             x+1280, 1090, 2200, 110, muted)
         txt(f"{r[metric]:.2f}", x+1280, 1364, 1100, 350, accent)
@@ -152,7 +152,7 @@ def render(board, snapshot, path):
         y = 1958+i*row_height
         box(150,y,7360,row_height-11,card if i % 2 == 0 else "#102037",18)
         contain(im, media["crest",r["crest"]], (214,y+23,128,row_height-56), crop_alpha=True)
-        txt(r["name"], 387, y+(row_height-11)/2, 1730, min(130,int(row_height*.67)))
+        txt(r["name"], 387, y+(row_height-11)/2, 1730, min(154,int(row_height*.72)))
         for x, metric, _, accent in columns:
             bar_width = 1670
             bar_x, bar_y = x, y+int(row_height*.35)
@@ -164,7 +164,7 @@ def render(board, snapshot, path):
             mid = bar_x + round(bar_width * info["medians"][metric] / max_rate)
             if mid <= bar_x+bar_width:
                 draw.line((mid,bar_y-11,mid,bar_y+h+11), fill=white, width=6)
-            txt(f"{r[metric]:.2f}", x+2250, y+(row_height-11)/2, 495, 116, accent, "rm")
+            txt(f"{r[metric]:.2f}", x+2250, y+(row_height-11)/2, 495, 140, accent, "rm")
 
     txt(f"Official FPL season totals  •  {MIN_MINUTES}+ minutes  •  White ticks = eligible-keeper medians  •  Updated {info['date']} ET",
         3840, 3808, 7250, 91, muted, "mm")

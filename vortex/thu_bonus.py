@@ -55,7 +55,7 @@ def render(board, snapshot, path):
     d.rectangle((xmin,600,end,838),fill="#124357")
     txt("RANK   /   PLAYER",xmin,600,detail-xmin,238,103)
     for j,gw in enumerate(weeks):
-        txt(f"GW{gw}",detail+j*col,600,col,238,91)
+        txt(f"GW{gw}",detail+j*col,600,col,238,108)
     txt("SEASON",grid,600,end-grid,238,102,"#FFDD85")
     for i,r in enumerate(rows):
         y=850+i*294; h=286
@@ -63,13 +63,13 @@ def render(board, snapshot, path):
         txt(i+1,xmin,y,220,h,111,"#FFDC80")
         contain(im,assets["photo",r["photo_code"]],(335,y+7,292,h-14),bottom=True,crop_alpha=True)
         contain(im,assets["crest",r["team_code"]],(657,y+48,165,h-96),crop_alpha=True)
-        txt(r["name"],866,y,detail-888,h,126,left=True)
+        txt(r["name"],866,y,detail-888,h,145,left=True)
         for j,v in enumerate(r["timeline"]):
             x=detail+j*col
             if v:
                 d.rounded_rectangle((x+21,y+34,x+col-21,y+h-34),radius=30,fill="#116653")
-            txt("—" if v is None else v,x,y,col,h,126,"#A5B8C8" if v is None or v==0 else "#FFFFFF")
-        txt(r["total"],grid,y,end-grid,h,156,"#FFE29B")
+            txt("—" if v is None else v,x,y,col,h,145,"#A5B8C8" if v is None or v==0 else "#FFFFFF")
+        txt(r["total"],grid,y,end-grid,h,175,"#FFE29B")
     txt(f"Grid: GW{weeks[0]}–{weeks[-1]}  •  — no appearance  •  0 played, no bonus  •  Season totals: GW1–{data['through']}  •  Ties: FPL points",xmin,3801,end-xmin,140,77,"#EFFAFF")
     approved_social_footer(im)
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)

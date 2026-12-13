@@ -12,7 +12,7 @@ from .comparison_board import contain
 from .matchup import _media
 from .mini_league_graphic import _official_portrait
 from .rotation_u8 import SIZE, _font
-from .rotation_planner import FDR
+from .wed_most_sold import FDR
 
 PALETTE = {"BUY": ("#64E89D", "#111111"), "HOLD": ("#FFD45C", "#111111"),
            "SELL": ("#C52A48", "#FFFFFF")}
@@ -29,7 +29,7 @@ def build(snapshot, now):
         games = [m for group in grouped for m in group]
         if not games:
             continue
-        if any(m[2] not in FDR or m[0] == "TBD" for m in games):
+        if any(type(m[2]) is not int or m[2] not in FDR or m[0] == "TBD" for m in games):
             raise ValueError("Official fixture information incomplete")
         pool = [p for p in snapshot.players if p.get("team") == team_id and p.get("code")
                 and p.get("element_type") in (1, 2, 3, 4)]
@@ -55,10 +55,10 @@ def build(snapshot, now):
     easy = [t[1] for t in clubs[:3]]
     tough = [t[1] for t in reversed(clubs[-3:])]
     title = f"FPL Gameweek {gw} Fixture Guide"
-    caption = (f"{NUMBER} · {title}\n{easy[0]['name']} have the easiest run on average "
-               f"({easy[0]['avg']:.2f} FDR); {tough[0]['name']} have the toughest "
-               f"({tough[0]['avg']:.2f}). Check each home and away fixture before using a transfer. "
-               "Follow FPL Vortex on X for the next guide. #FPL #FantasyPremierLeague #FixtureGuide")
+    caption = (f"{NUMBER} · GW{gw}–{weeks[-1]} | Lowest average FDR per match: "
+               f"{easy[0]['name']} ({easy[0]['avg']:.2f}, {easy[0]['homes']} home). "
+               f"Highest: {tough[0]['name']} ({tough[0]['avg']:.2f}). "
+               "Check starts and blanks before switching. #FPL #FantasyPremierLeague #FixtureGuide")
     return {"title": title, "caption": caption, "facts": {"weeks": weeks, "easy": easy, "tough": tough}}
 
 
@@ -95,23 +95,23 @@ def render(board, snapshot, path):
                     raise ValueError(f"Missing official artwork: {r['name']} / {r['player']}")
                 contain(canvas,crest,(x+45,y+36,248,277),crop_alpha=True)
                 contain(canvas,photo,(x+3000,y+20,510,425),crop_alpha=True)
-                label(x+335,y+40,2430,r["name"].upper(),144)
-                label(x+335,y+220,2460,f'{r["player"]}  •  Form {r["form"]:.1f}  •  {r["points"]} pts',102)
+                label(x+335,y+40,2430,r["name"].upper(),162)
+                label(x+335,y+220,2460,f'{r["player"]}  •  Form {r["form"]:.1f}  •  {r["points"]} pts',118)
                 verdict = r["verdict"]
                 bg,ink = PALETTE[verdict]
                 panel((x+50,y+350,x+500,y+485),bg)
                 label(x+105,y+370,345,verdict,95,ink)
-                label(x+555,y+367,2290,f'Avg FDR {r["avg"]:.2f}  •  {r["homes"]} home / {r["count"]} fixtures',90,"#BFE3EE")
+                label(x+555,y+367,2290,f'Avg FDR {r["avg"]:.2f}  •  {r["homes"]} home / {r["count"]} fixtures',105,"#BFE3EE")
                 for i,(week,group) in enumerate(zip(weeks,r["weeks"])):
                     cx = x+50+i*590
-                    label(cx+15,y+506,560,f"GW{week}",60,"#B7CADC")
+                    label(cx+15,y+506,560,f"GW{week}",78,"#B7CADC")
                     cells = group or [("—","",None)]
                     for k,(opp,venue,fdr) in enumerate(cells):
                         h = 209//len(cells)
                         top = y+590+k*h
                         bg,ink = FDR[fdr] if fdr is not None else ("#263B51","#A9BECF")
                         d.rounded_rectangle((cx,top,cx+568,top+h-4),radius=min(30,h//4),fill=bg)
-                        label(cx+24,top+max(2,h//7),512,f"{opp} ({venue})" if venue else "—",
+                        label(cx+24,top+max(2,h//7),512,f"{opp} ({venue}) {fdr}" if venue else "BLANK",
                               min(110,max(30,int(h*.67))),ink)
     panel((170,3540,7500,3908),"#102547")
     label(260,3632,7040,f'FIXTURE EDGE   {facts["easy"][0]["name"]}   /   TOUGHEST RUN   {facts["tough"][0]["name"]}',128)

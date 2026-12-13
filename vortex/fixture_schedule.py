@@ -271,7 +271,9 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     for number in (9,10,24):
         offset,h,m=PREFERRED[number]
         target=eastern_at(dates[offset],h,m)
-        if number==24 and (not include_oneoff or not focus or focus.number!=15
+        if number == 24 and start > date(2026,12,11) and focus:
+            add(24,target,latest=focus.deadline,week=focus.number,note="Live Free Hit shortlist")
+        elif number==24 and (not include_oneoff or not focus or focus.number!=15
                            or date(2026,12,11) not in dates):
             items.append(Item(24,None,"one-off","Only the approved Dec 11, 2026 GW15 spotlight"))
         elif timed_week := next((w for w in weeks if w.deadline>target),None):
@@ -283,7 +285,7 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     for number,(offset,h,m) in PREFERRED.items():
         if number in (9,10,17,21,24):
             continue
-        if number == 25:
+        if number == 25 and (start <= date(2026,12,11) or not focus):
             items.append(Item(25,None,"held","Requires a publishable verified forecast"))
             continue
         target = eastern_at(dates[offset],h,m)

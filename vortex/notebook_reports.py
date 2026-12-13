@@ -2069,6 +2069,18 @@ def build_chip_strategy(slot,s,now,session):
     start=s.gameweek()
     if not start: raise ValueError('No upcoming deadline')
     weeks=list(range(start,min(start+5,39))); windows=chip_windows(s.chips); players,fixtures,values=forecast_pool(s,weeks)
+    from vortex import my_fpl_data
+    from vortex import local_projection
+    if local_projection.configured():
+        try:
+            edition = local_projection.editorial_payload(s, now)
+        except local_projection.UnusableLocalProjection:
+            edition = None
+    else:
+        edition = my_fpl_data.load(s, now, weeks)
+    master = my_fpl_data.apply_points(edition, players, fixtures, weeks) if edition else None
+    if master is not None:
+        values = master
     reference,_,_=solve(players,[[0.] for _ in players],time_limit=10,roster_priority=[number(p.get('selected_by_percent')) for p in players])
     active=[i for i,p in enumerate(players) if p.get('status') in ('a','d') and (number(p.get('minutes'))>0 or number(p.get('ep_next'))>0)]; candidates=[players[i] for i in active]
     if len(candidates)<15: raise ValueError('Insufficient active players')
@@ -2098,7 +2110,7 @@ def build_chip_strategy(slot,s,now,session):
     ranked=[{k:v for k,v in r.items() if k!='points'}|{'total':round(sum(sorted(r['points'],reverse=True)[:3]),1)} for r in by_fixture.values() if len(r['points'])>=3]; unique={}
     for r in sorted(ranked,key=lambda r:(-r['total'],r['gw'],r['club'])): unique.setdefault(r['club'],r)
     span=f'GW{start}–{weeks[-1]}' if len(weeks)>1 else f'GW{start}'
-    return SimpleNamespace(extra={'weeks':weeks,'span':span,'rows':rows,'cards':cards,'targets':list(unique.values())[:3],'forecast':'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES','data_date':s.fetched_at.astimezone(ET).strftime('%d %b %Y'),'sources':[RULES_URL,API]})
+    return SimpleNamespace(extra={'weeks':weeks,'span':span,'rows':rows,'cards':cards,'targets':list(unique.values())[:3],'forecast':my_fpl_data.LABEL if master is not None else 'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES','data_date':s.fetched_at.astimezone(ET).strftime('%d %b %Y'),'sources':[RULES_URL,API] + ([my_fpl_data.SOURCE] if master is not None else [])})
 
 
 def _telegram_modules():
@@ -2202,26 +2214,26 @@ def chip_main():
     for i,((chip,name),c) in enumerate(zip(names.items(),colors)):
         x=25+(i%2)*520; y=239+(i//2)*350; card=data['cards'][chip]; pick=card['pick']; peak=card['peak'];
         d.rounded_rectangle((x,y,x+510,y+335),radius=14,fill='#FAF7EF',outline=c,width=3); d.rounded_rectangle((x+4,y+4,x+506,y+60),radius=10,fill='white',outline=c)
-        _txt(d,name.upper(),x+12,y+14,486,30,c,True,'center'); usage=card['usage']; _txt(d,f'{usage:.1f}% entries used' if usage is not None else 'Usage unavailable',x+10,y+80,490,26,NAVY,True,'center'); _txt(d,f"Expiry GW{card['expires']}" if card['expires'] else 'No current chip set',x+12,y+115,239,20,NAVY,False,'center'); _txt(d,f"Usage through GW{card['through']}" if card['through'] else 'Usage scope N/A',x+260,y+115,238,20,NAVY,False,'center'); d.line((x+255,y+109,x+255,y+143),fill='#CBD5E1')
+        _txt(d,name.upper(),x+12,y+14,486,35,c,True,'center'); usage=card['usage']; _txt(d,f'{usage:.1f}% entries used' if usage is not None else 'Usage unavailable',x+10,y+80,490,30,NAVY,True,'center'); _txt(d,f"Expiry GW{card['expires']}" if card['expires'] else 'No current chip set',x+12,y+115,239,20,NAVY,False,'center'); _txt(d,f"Usage through GW{card['through']}" if card['through'] else 'Usage scope N/A',x+260,y+115,238,20,NAVY,False,'center'); d.line((x+255,y+109,x+255,y+143),fill='#CBD5E1')
         bg,fg=DIFFICULTY_PALETTE['medium' if pick and pick['conditional'] else 'easy' if pick else 'hard']
         d.rounded_rectangle((x+12,y+153,x+498,y+215),radius=8,fill=bg,outline=NAVY,width=2)
 
         if pick:
-            _txt(d,f"GW{pick['gw']}",x+15,y+164,235,33,fg,True,'center'); _txt(d,f"{pick['xpts']:+.1f} xPts",x+260,y+164,235,33,fg,True,'center'); d.line((x+255,y+156,x+255,y+211),fill='#CBD5E1')
+            _txt(d,f"GW{pick['gw']}",x+15,y+164,235,40,fg,True,'center'); _txt(d,f"{pick['xpts']:+.1f} xPts",x+260,y+164,235,40,fg,True,'center'); d.line((x+255,y+156,x+255,y+211),fill='#CBD5E1')
         else: _txt(d,'HOLD',x+15,y+164,480,33,NAVY,True,'center')
         detail=pick['detail'] if pick else 'Wait for an eligible gameweek.'; import textwrap
         for j,line in enumerate(_wrap_lines(d,detail,486,22,3)): _txt(d,line,x+12,y+230+j*25,486,22,NAVY,False,'center',minimum=14)
-        if peak: _txt(d,f"Standalone peak: GW{peak['gw']} {peak['xpts']:+.1f}",x+12,y+309,486,20,c,True,'center')
+        if peak: _txt(d,f"Standalone peak: GW{peak['gw']} {peak['xpts']:+.1f}",x+12,y+309,486,23,c,True,'center')
         if pick: picks.append(f"{name} GW{pick['gw']} ({pick['xpts']:+.1f})" + (' if all four play' if pick['conditional'] else ''))
     _txt(d,'CHIP UPLIFT MATRIX (xPts)',25,945,1030,34,GOLD_PREMIUM,True,'center'); weeks=data['weeks']; cw=800/len(weeks)
     d.rounded_rectangle((25,994,1055,1032),radius=5,fill=NAVY)
-    _header_cell(d,'CHIP',25,1000,215,24)
-    for j,week in enumerate(weeks): _header_cell(d,f'GW{week}',245+j*cw,1000,cw-5,24)
+    _header_cell(d,'CHIP',25,1000,215,27)
+    for j,week in enumerate(weeks): _header_cell(d,f'GW{week}',245+j*cw,1000,cw-5,27)
     for i,((chip,name),c) in enumerate(zip(names.items(),colors)):
-        y=1040+i*63; _txt(d,name,25,y+14,215,22,c,True); pick=data['cards'][chip]['pick']
+        y=1040+i*63; _txt(d,name,25,y+14,215,26,c,True); pick=data['cards'][chip]['pick']
         for j,r in enumerate(data['rows'][chip]):
             x=245+j*cw; selected=pick and pick['gw']==r['gw']; bg,fg=_chip_style(r['xpts'],[rr['xpts'] for rr in data['rows'][chip]]); d.rounded_rectangle((x,y,x+cw-5,y+58),radius=7,fill=bg,outline=NAVY if selected else '#CBD5E1',width=4 if selected else 1)
-            value=f"{r['xpts']:+.1f}" if r['xpts'] is not None else 'N/A'; expiry=data['cards'][chip]['expires']; value+='*' if expiry and r['gw']>expiry and r['xpts'] is not None else ''; _txt(d,value,x,y+14,cw-5,25,fg,True,'center')
+            value=f"{r['xpts']:+.1f}" if r['xpts'] is not None else 'N/A'; expiry=data['cards'][chip]['expires']; value+='*' if expiry and r['gw']>expiry and r['xpts'] is not None else ''; _txt(d,value,x,y+14,cw-5,31,fg,True,'center')
     _txt(d,'Uplift: green best · cyan higher · grey lower/zero · red negative',25,1298,1030,17,NAVY,True,'center',minimum=12)
     _txt(d,'ALL-CLUB FIXTURE TARGETS',25,1324,1030,30,GOLD_PREMIUM,True,'center')
     fixture_cols=[('GW',30,125),('CLUB',160,350),('OPPONENT',515,350),('xPts',870,180)]
@@ -2232,10 +2244,10 @@ def chip_main():
         for v,(_,x,w) in zip((f"GW{r['gw']}",r['club'],r['opponent'],f"{r['total']:.1f}"),fixture_cols): _txt(d,v,x,y,w,23,NAVY,True,'center',minimum=13)
     for x in (157,512,867): d.line((x,1360,x,1495),fill='#CBD5E1')
     if not data['targets']: _txt(d,'No qualifying fixtures',25,1370,1030,26,NAVY,False,'center')
-    _txt(d,'FORECAST METHOD',25,1515,1030,30,GOLD_PREMIUM,True,'center'); _txt(d,data['forecast'],25,1560,1030,25,NAVY,True,'center')
+    _txt(d,'FORECAST METHOD',25,1515,1030,30,GOLD_PREMIUM,True,'center'); _txt(d,data['forecast'],25,1560,1030,29,NAVY,True,'center')
     for i,s in enumerate(['£100m reference squad · up to one free move/GW','BB = gross bench points before autosubs','One chip per GW · separate scenarios, not additive','* New chip set · check your own eligibility']): _txt(d,s,25,1610+i*43,1030,24,NAVY,False,'center')
     _footer(d,['FPL VORTEX | model estimates, not guaranteed points','Free Hit cannot be used in consecutive GWs.', eo_scope()])
-    cap=human_caption(f"{data['span']} chip watch: "+'; '.join(picks)+'. These are reference-squad estimates, so check your own team before playing a chip.',['FPL','FPLChips','PremierLeague'])
+    cap=human_caption(f"{data['span']} chip watch: "+'; '.join(picks)+'. VORTEX estimates for a reference squad. Check your own XI first.',['FPL','FPLChips','PremierLeague'])
     return _new_output('CHIP_STRATEGY',im,cap,period,{'report':'CHIP_STRATEGY','target_gw':snap.gameweek(),'forecast':data['forecast'],'cards':data['cards'],'sources':data['sources']},4)
 
 

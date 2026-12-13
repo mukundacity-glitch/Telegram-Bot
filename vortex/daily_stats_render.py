@@ -176,13 +176,13 @@ def render_weekly_stats(content: Content, output: Path, media) -> Path:
         portrait, crest = media[(card.photo_code, card.team_code)]
         inset(portrait, x+31, y+63, 203, 131)
         inset(crest, x+249, y+99, 66, 66)
-        write(card.headline, x+172, y+215, 311, 37, 25, white)
+        write(card.headline, x+172, y+215, 311, 42, 25, white)
         write(card.subtitle, x+172, y+245, 310, 23, 17, quiet, bold=False)
 
         draw.rounded_rectangle(xy(x+18,y+267,right-18,y+375), radius=13 * rgba,
                                fill="#11284B")
         value, detail = card.fields
-        write(value, x+37, y+317, 129, 63, 42, accent, anchor="lm", display=True)
+        write(value, x+37, y+317, 129, 74, 42, accent, anchor="lm", display=True)
         draw.line(xy(x+162,y+286,x+162,y+354), fill="#355279", width=rgba)
         write(family.upper(), x+179, y+305, 133, 19, 16, accent, anchor="lm")
         write(detail, x+179, y+334, 133, 19, 15, quiet, bold=False, anchor="lm")
