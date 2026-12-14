@@ -20,7 +20,7 @@ from .publishing_window import allowed, window_end, OPEN_MINUTE
 # have been moved as well. Alert lanes still run before ordinary fixture jobs.
 ANCHORED = frozenset({11,12,13,28,29})
 PRIORITY = {31:0, 21:1, 17:2}
-LEAD = {31:90, 21:150, 17:105, 24:60}
+LEAD = {31:90, 21:150, 17:105, 24:60, 25:60}
 # Preserve the existing Press and Value Board windows. Prices and Odds
 # have their own anchored dispatchers. Other editions still enforce their
 # own source freshness, editorial deadlines and approved one-off dates.
@@ -192,6 +192,9 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
         if prior!="partial" and n not in PRIORITY and local-planned < MATCH_GRACE and (
                 during or (len(league_matches)>=4 and (opening or regular_already(local.date())))):
             remaining.append({**item,"reason":"Requeue after match traffic"})
+            continue
+        if n in (24,25) and next_priority is not None and next_priority-local < EARLY_PRIORITY_RESERVE:
+            remaining.append({**item,"reason":"Reserve protected publication headroom"})
             continue
         if n in (9,10):
             from .chip_pitch_delivery import prepared_for
