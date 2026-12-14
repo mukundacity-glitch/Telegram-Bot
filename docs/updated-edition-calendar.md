@@ -4,6 +4,17 @@ The permanent catalogue remains 1/32 through 32/32. #12 is retired, leaving
 31 distinct active categories. Daily #11, verified transfer batches and
 early/final #29 may repeat; physical delivery volume is not category coverage.
 
+**Production policy:** at least 32 distinct successful Telegram publications
+per complete Sunday–Saturday week, not a cap. Never suppress valid posts once
+32 is reached. Count a logical completed publication once (including a split
+photo/text pair or album), with positive Telegram acceptance receipts; aliases,
+retired editions, pending sends, and missing receipts do not count. Discord
+coverage remains independently audited. A closed week below 32 is a policy
+breach, not a reason to fabricate content or replay an uncertain send.
+The minimum is measured by actual acceptance dates in Eastern time. The
+five-day migration period and historical Tuesday weeks are reported but not
+judged against the new seven-day floor.
+
 ## Weekly scheduling (Eastern)
 
 From Sunday December 20, 2026, the accounting window is Sunday 00:00 through
@@ -27,6 +38,12 @@ Preferred weekday placements (not unconditional release times):
 The fixture planner allocates safe slots with 45-minute separation and heavy
 match-day throttling. Chip preparation cron follows the earlier Wednesday and
 Thursday slots. Actual sending retains independent Telegram/Discord receipts,
-source freshness and rendering prerequisites. The 31-category audit does not
-claim 32 distinct deliveries. Missing or ambiguous platform acceptance must
+source freshness and rendering prerequisites. The 31-category audit is independent of the receipt-based weekly publication
+floor. Each publishing run reports current and previous full-week attainment
+in its job summary. The read-only command
+`python -m vortex.edition_audit --require-closed-floor` exits nonzero if the
+latest full closed week has not met the minimum (or no eligible closed week
+exists). The planner audit independently checks at least 32 timed opportunities;
+capacity is not proof of completion. Unmet targets remain visible without
+blocking valid current-week sends. Missing or ambiguous platform acceptance must
 remain visible and must not be retried blindly. No historic message is replayed.

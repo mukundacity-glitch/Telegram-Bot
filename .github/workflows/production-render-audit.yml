@@ -165,6 +165,7 @@ jobs:
           plan = plan_cycle(snap.events, snap.fixtures, start)
           report = reconcile_plan(plan)
           assert report["days"] == 7 and start.weekday() == 6
+          assert report["timed_capacity_margin"] >= 0, "Planned timed capacity is below weekly Telegram floor"
           text = json.dumps(plan, indent=2)
           (folder / "next-week.json").write_text(text)
           (folder / "reconciliation.json").write_text(json.dumps(report, indent=2))
