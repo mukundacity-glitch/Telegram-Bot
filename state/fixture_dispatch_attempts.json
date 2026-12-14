@@ -293,16 +293,16 @@
     }
   },
   "2026-12-14:daily_stats": {
-    "at": "2026-12-14T23:00:01.489012+00:00",
-    "attempts": 1,
+    "at": "2026-12-14T23:30:06.522149+00:00",
+    "attempts": 2,
     "error": "ValueError: No recent, officially settled match data; hold this week's stats",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 0.011,
-      "dispatch_finished_at": "2026-12-14T23:00:01.513633+00:00",
-      "dispatch_started_at": "2026-12-14T23:00:01.489012+00:00",
+      "dispatch_elapsed_seconds": 0.005,
+      "dispatch_finished_at": "2026-12-14T23:30:06.541571+00:00",
+      "dispatch_started_at": "2026-12-14T23:30:06.522149+00:00",
       "scheduled_at": "2026-12-14T19:00:00-05:00",
-      "start_offset_seconds": -3598.511
+      "start_offset_seconds": -1793.478
     }
   },
   "2026-12-14:elite": {
