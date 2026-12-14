@@ -9,6 +9,11 @@ on:
       - 'vortex/syndication.py'
       - 'vortex/telegram_spacing.py'
       - 'tests/test_telegram_production_recovery.py'
+      - 'vortex/fixture_schedule.py'
+      - 'vortex/fixture_dispatch.py'
+      - 'vortex/daily_price_schedule.py'
+      - 'vortex/daily_price_publisher.py'
+      - 'vortex/deadline_market.py'
   workflow_dispatch:
 permissions:
   contents: read

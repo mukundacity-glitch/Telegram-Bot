@@ -82,9 +82,12 @@ def claim(entries, start, today, key, *, gameweek=None, preparations=None):
     for delta in range((today-start).days + 1):
         day = start + timedelta(days=delta)
         record=(preparations or {}).get(f"{day}:{key}",{})
-        if gameweek and record.get("gw") and record["gw"]!=gameweek:
-            continue
         for row in current_receipts(entries,day,key):
+            # Only an explicit different round on a previous day is a new
+            # edition. Never reuse today's immutable date-keyed identity.
+            prior_gw = row.get("gameweek") or record.get("gw")
+            if day != today and gameweek and prior_gw and prior_gw!=gameweek:
+                continue
             if row.get("delivered") and row.get("discord_delivered"):
                 return "done"
             if row.get("telegram_send_pending") or row.get("discord_send_pending"):
@@ -210,6 +213,23 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
     # heartbeat can wake after the shared cooldown without waiting for cron.
     remaining.extend(item for candidate,item in due_items if candidate != chosen)
     return chosen,remaining,end
+
+
+def protected_slots_clear(snapshot,now,state):
+    """A flexible recovery must not steal protected deadline headroom."""
+    if not timedelta(seconds=-2) <= now-snapshot.fetched_at <= timedelta(minutes=20):
+        return False
+    state = Path(state)
+    chosen, remaining, _ = select(snapshot,now,state,
+        checks=load_journal(state/"fixture_dispatch_attempts.json"),advance=False)
+    protected = set(PRIORITY) | {9,10,24,25}
+    if chosen and chosen[2] in protected:
+        return False
+    for row in remaining:
+        if row.get("number") in protected and row.get("status")=="planned" and row.get("at"):
+            if timedelta(minutes=-45) < clock(row["at"])-now < EARLY_PRIORITY_RESERVE:
+                return False
+    return True
 
 
 def pending_summary(pending, now):

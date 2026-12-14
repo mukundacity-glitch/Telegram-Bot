@@ -147,3 +147,85 @@ def test_rotation_priority_guard_preserves_due_and_upcoming_protected_board(monk
     assert not rotation.rotation_priority_clear(snapshot,wed,tmp_path)
     monkeypatch.setattr(fixture_dispatch,"select",lambda *a,**k:(None,[],None))
     assert rotation.rotation_priority_clear(snapshot,wed,tmp_path)
+
+
+def test_late_daily_price_recovery_respects_protected_slots_and_releases_failed_queue(monkeypatch,tmp_path):
+    from vortex import fixture_dispatch
+    from vortex.daily_price_schedule import tick
+    monkeypatch.setattr(fixture_dispatch,"live_enabled",lambda _:True)
+    at=datetime(2026,12,23,14,tzinfo=EAST)
+    snapshot=SimpleNamespace(fetched_at=at)
+    calls=[]
+    def publish(*args,**kwargs):
+        calls.append(True)
+        return {"status":"partial","new_telegram":False}
+    args=dict(root=tmp_path,clock=lambda:at,prepare=lambda *a,**k:None,
+              publish=publish,cooldown=lambda _:None)
+    monkeypatch.setattr(fixture_dispatch,"protected_slots_clear",lambda *_:False)
+    assert tick(snapshot,at,**args) is None and not calls
+    monkeypatch.setattr(fixture_dispatch,"protected_slots_clear",lambda *_:True)
+    assert tick(snapshot,at,**args) is None and calls==[True]
+    args["publish"]=lambda *a,**k:{"status":"partial","new_telegram":True}
+    assert tick(snapshot,at,**args)["status"]=="price-reserved"
+
+
+def test_round_specific_receipt_does_not_claim_next_gameweek(tmp_path):
+    from datetime import date
+    from vortex.fixture_schedule import received_from_journals,plan_cycle,eastern_at
+    from vortex.fixture_dispatch import claim
+    start=date(2026,12,20)
+    wed=date(2026,12,23)
+    friday=date(2026,12,25)
+    stamp=eastern_at(wed,12)
+    row={"delivered":True,"discord_delivered":True,"telegram_message_id":11,
+         "discord_message_id":"22","telegram_delivered_at":stamp.isoformat(),
+         "discord_delivered_at":stamp.isoformat(),"gameweek":16}
+    receipts={f"{wed}:wed-team-desk":row}
+    save_journal(tmp_path/"deliveries.json",receipts)
+    found=received_from_journals(tmp_path)
+    assert found[(17,"gw16")]==stamp
+    events=[{"id":16,"deadline_time":eastern_at(wed,18).isoformat()},
+            {"id":17,"deadline_time":eastern_at(date(2026,12,26),6).isoformat()}]
+    fixtures=[{"id":1,"event":16,"kickoff_time":eastern_at(wed,19).isoformat()},
+              {"id":2,"event":17,"kickoff_time":eastern_at(date(2026,12,26),10).isoformat()}]
+    plan=plan_cycle(events,fixtures,start,confirmed_sent=found)
+    items={r["gameweek"]:r for r in plan["items"] if r["number"]==17}
+    assert items[16]["status"]=="sent" and items[17]["status"]=="planned"
+    assert claim(receipts,start,friday,"wed-team-desk",gameweek=17) is None
+    assert claim(receipts,start,wed,"wed-team-desk",gameweek=17)=="done"
+
+
+def test_stale_market_manifest_rebuilds_only_if_no_receipt(monkeypatch,tmp_path):
+    from vortex import deadline_market as market
+    from hashlib import sha256
+    at=datetime(2026,12,23,14,tzinfo=EAST)
+    cutoff=at+timedelta(hours=3)
+    snapshot=SimpleNamespace(gameweek=lambda:17)
+    monkeypatch.setattr(market,"season_id",lambda *_:"2026-27")
+    monkeypatch.setattr(market,"publication_key",lambda *_:"value")
+    monkeypatch.setattr(market,"opportunities",lambda *a:[("early",at-timedelta(hours=3),cutoff)])
+    monkeypatch.setattr(market,"blocked_until",lambda _:None)
+    monkeypatch.setattr(market,"live_enabled_for_market",lambda _:True)
+    state=tmp_path/"state"
+    folder=tmp_path/"outbox/assets"
+    folder.mkdir(parents=True)
+    old=folder/"old.png"
+    old.write_bytes(b"old")
+    identity="market-vortex:2026-27:GW17:early"
+    manifest={"caption":"old","asset":old.name,"digest":sha256(old.read_bytes()).hexdigest(),
+              "name":"Early Market Odds","prepared":(at-timedelta(hours=3)).isoformat()}
+    path=state/"deadline_market_2026-27.json"
+    save_journal(path,{identity:manifest})
+    calls=[]
+    def forecast(_):
+        calls.append("forecast")
+        return ([{"team":"ARS","cs":40,"source":"M"}],1,1)
+    monkeypatch.setattr(market,"forecast",forecast)
+    monkeypatch.setattr("vortex.deadline_market_graphic.render",lambda rows,gw,name,asset,live:asset.write_bytes(b"fresh"))
+    monkeypatch.setattr(market,"publish_shared",lambda *a,**k:{"delivered":True,"discord_delivered":True})
+    report=market.tick(snapshot,at,tmp_path,{},lambda:None,lambda:None,clock=lambda:at)
+    assert report["new_posts"]==1 and calls==["forecast"]
+    save_journal(path,{identity:manifest})
+    save_journal(state/"deadline_market_receipts.json",{identity:{"delivered":True,"telegram_message_id":99}})
+    assert market.tick(snapshot,at,tmp_path,{},lambda:None,lambda:None,clock=lambda:at) is None
+    assert calls==["forecast"] and old.read_bytes()==b"old"

@@ -95,21 +95,8 @@ def rotation_retry_ready(row, now):
 
 
 def rotation_priority_clear(snapshot,now,state):
-    """A recovery edition must not steal the next protected publication slot."""
-    from .fixture_dispatch import select, PRIORITY, EARLY_PRIORITY_RESERVE
-    from .fixture_schedule import clock
-    state = Path(state)
-    chosen, remaining, _ = select(snapshot,now,state,
-        checks=load_journal(state/"fixture_dispatch_attempts.json"),advance=False)
-    protected = set(PRIORITY) | {9,10,24,25}
-    if chosen and chosen[2] in protected:
-        return False
-    for row in remaining:
-        if row["number"] in protected and row.get("status")=="planned" and row.get("at"):
-            if timedelta(minutes=-45) < clock(row["at"])-now < EARLY_PRIORITY_RESERVE:
-                return False
-    return True
-
+    from .fixture_dispatch import protected_slots_clear
+    return protected_slots_clear(snapshot,now,state)
 
 def rotation_action(snapshot, now):
     """Live catch-up is actionable only, so a completed #13 cannot starve other posts."""

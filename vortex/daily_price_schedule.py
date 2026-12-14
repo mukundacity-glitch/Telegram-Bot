@@ -14,6 +14,12 @@ WARNING_WINDOW = timedelta(minutes=1)
 CONFIRMED_WINDOW = timedelta(hours=3)
 
 
+def confirmed_window(now):
+    """Keep 07:00 preferred; recover the same verified date until 18:00 ET."""
+    from .fixture_dispatch import live_enabled
+    return timedelta(hours=11) if live_enabled(now) else CONFIRMED_WINDOW
+
+
 def enabled():
     return os.getenv("FPL_NEW_DAILY_PRICES_ENABLED", "").lower() == "true"
 
@@ -25,7 +31,7 @@ def phase(snapshot, now):
     morning = local.replace(hour=7 if live_enabled(now) else 5, minute=0, second=0, microsecond=0)
     if morning-timedelta(minutes=10) <= local < morning:
         return "confirmed-prepare", morning
-    if morning <= local < morning+CONFIRMED_WINDOW:
+    if morning <= local < morning+confirmed_window(now):
         return "confirmed", morning
     # #12 is retired. No warning preparation, reservation or send.
     return None
@@ -55,6 +61,11 @@ def tick(snapshot, now, *, root, clock, prepare, publish, cooldown):
                 return None
             result = {"status": "held", "reason": "shared send cooldown"}
         else:
+            if kind == "confirmed" and current >= next_at+CONFIRMED_WINDOW:
+                from .fixture_dispatch import protected_slots_clear
+                from pathlib import Path
+                if not protected_slots_clear(snapshot,current,Path(root)/"state"):
+                    return None
             try:
                 result = publish(kind, snapshot, now, root=root, clock=clock)
             except (ValueError, KeyError, TypeError, RuntimeError, OSError) as exc:
@@ -62,7 +73,10 @@ def tick(snapshot, now, *, root, clock, prepare, publish, cooldown):
                 result = {"status": "held", "reason": failure_reason(exc)}
         # A confirmed slot with no new, sendable evidence never traps the
         # routine queue. A warning always protects its own exact minute.
-        if kind == "confirmed" and result.get("status") not in {"sent", "partial"}:
+        if kind == "confirmed" and (result.get("status") not in {"sent", "partial"}
+                or (result.get("status") == "partial" and not result.get("new_telegram"))):
+            # Repeated rejected/uncertain or Discord-only retries cannot
+            # reserve the entire recovery window ahead of other editions.
             return None
         if kind == "confirmed":
             next_at = current + timedelta(minutes=45)

@@ -59,3 +59,11 @@ requires reconciliation, not replay. A completed rotation no longer holds the
 ordinary fixture dispatcher. Independent verified daily #11 editions may have
 identical captions on consecutive dates; same-day aliases still deduplicate.
 Cooldown recovery also reads the market and confirmed-transfer receipts.
+
+The daily confirmed-price board retains 07:00 ET as its preferred live slot,
+with verified same-date recovery until 18:00 ET or the official price cutoff,
+whichever is earlier. Late recovery yields to protected slots and no
+repeated uncertain/failed partial result can reserve the ordinary queue.
+Round-specific receipts distinguish midweek and weekend protected editions.
+Stale market art with no platform receipt may be refreshed before its cutoff;
+accepted or uncertain art is never replaced.
