@@ -13,11 +13,13 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .graphic_numbers import UPDATED_POSTS, updated_label
+from .graphic_numbers import UPDATED_POSTS, updated_label, ACTIVE_UPDATED_NUMBERS, RETIRED_UPDATED_NUMBERS
 
 EAST = ZoneInfo("America/New_York")
 GAP = timedelta(minutes=45)
 STEP = timedelta(minutes=15)
+# Complete the already-open historical cycle before changing the accounting boundary.
+SUNDAY_CUTOVER = date(2026, 12, 20)
 OPEN, CLOSE = time(7), time(20)
 HEAVY = 4
 # Price warning reserves the dispatcher 46 minutes before its exact send.
@@ -30,9 +32,9 @@ BRIEFING_NUMBERS = frozenset({17, 21, 31})
 PREFERRED = {
     3:(0,8,0), 4:(0,10,0), 5:(0,12,0), 6:(0,15,0), 7:(0,19,0),
     8:(1,8,0), 15:(1,10,0), 13:(1,13,0), 16:(1,15,0), 30:(1,19,0),
-    18:(2,8,0), 19:(2,10,0), 20:(2,12,0), 22:(2,15,0), 26:(2,16,45), 9:(2,19,0),
+    18:(2,8,0), 19:(2,10,0), 20:(2,12,0), 22:(2,15,0), 26:(2,16,45), 9:(1,19,0),
     23:(3,8,0), 24:(3,11,0), 25:(3,11,45), 21:(3,14,30),
-    17:(3,16,0), 10:(3,19,0), 32:(5,7,45),
+    17:(3,16,0), 10:(2,19,0), 32:(5,7,45),
     1:(6,8,0), 27:(6,10,0), 14:(6,12,0), 2:(6,19,0),
 }
 PRE_DEADLINE = frozenset({9, 10, 17, 21, 24, 25, 31})
@@ -71,7 +73,13 @@ def cycle_start(now: datetime) -> date:
     if now.tzinfo is None:
         raise ValueError("A timezone-aware clock is required")
     local = now.astimezone(EAST).date()
-    return local - timedelta(days=(local.weekday()-1) % 7)
+    anchor = 6 if local >= SUNDAY_CUTOVER else 1
+    return local - timedelta(days=(local.weekday()-anchor) % 7)
+
+
+def cycle_end(start: date) -> date:
+    end = start + timedelta(days=7)
+    return min(end, SUNDAY_CUTOVER) if start < SUNDAY_CUTOVER else end
 
 
 def clock(value):
@@ -118,7 +126,7 @@ def official_calendar(events, fixtures):
 
 def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
                price_warnings=None, confirmed_news=None, transfer_items=(),
-               early_odds_ready=None, include_oneoff=True, supplemental_kickoffs=()):
+               early_odds_ready=None, include_oneoff=True, supplemental_kickoffs=(), spotlight_now=None):
     """Replan unsent items only. No forecast or claim is invented by the planner.
 
     confirmed_sent: actual receipt timestamps, keyed by (number, edition).
@@ -127,14 +135,18 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     early_odds_ready: observed market readiness keyed by target gameweek, not
     estimated from kickoff. Inputs from transports must be supplied by caller.
     """
-    if start.weekday() != 1:
-        raise ValueError("The posting week starts on Tuesday Eastern")
+    anchor = 6 if start >= SUNDAY_CUTOVER else 1
+    if start.weekday() != anchor:
+        raise ValueError("Invalid Eastern cycle boundary for schedule version")
     if now is not None and now.tzinfo is None:
         raise ValueError("A timezone-aware clock is required")
     now = now.astimezone(EAST) if now else eastern_at(start,7)
     days, weeks, tbd = official_calendar(events, fixtures)
-    end = start + timedelta(days=7)
-    dates = [start + timedelta(days=i) for i in range(7)]
+    end = cycle_end(start)
+    dates = [start + timedelta(days=i) for i in range((end-start).days)]
+    # Preferred slots retain their weekday, not their old Tuesday-relative offset.
+    def preferred_date(offset):
+        return start + timedelta(days=(offset + 2) % 7 if anchor == 6 else offset)
     firsts = {wk.first_kickoff.date() for wk in weeks}
     supplemental = defaultdict(list)
     for at in supplemental_kickoffs:
@@ -149,18 +161,12 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     regular = defaultdict(int)
     items = []
     blocked = []
-    warning_map = dict(price_warnings or {})
     news = dict(confirmed_news or {})
-    price_blocks = []
 
     def available(t, ordinary, number):
         if not start <= t.date() < end or not OPEN <= t.time() <= CLOSE or t < now:
             return False
         if any(abs(t-r)<GAP for r in reserved):
-            return False
-        if number in BRIEFING_NUMBERS and any(
-                warning - BRIEFING_PRICE_HEADROOM <= t < warning + GAP
-                for warning in price_blocks):
             return False
         if not ordinary:
             return True
@@ -202,27 +208,8 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
         else:
             items.append(Item(number,None,"held",note+"; no safe slot",week,edition))
 
-    # Exact price warning is a real source clock when supplied; an estimated
-    # 6 pm hold is only a planning buffer, explicitly not authority to send.
-    for day in dates:
-        at = warning_map.get(day)
-        if at is None:
-            # London midnight minus one hour, including US/UK DST mismatch.
-            # This is a planning reservation only, never price-send authority.
-            estimate = (datetime.combine(day + timedelta(days=1), time(0),
-                        ZoneInfo("Europe/London")) - timedelta(hours=1)).astimezone(EAST)
-            price_blocks.append(estimate)
-            receipt = receipt_map.get((12,day.isoformat()))
-            if receipt is not None:
-                items.append(Item(12,receipt.astimezone(EAST),"sent","",None,day.isoformat()))
-                continue
-            if estimate >= now:
-                reserved.append(estimate)
-            items.append(Item(12,None,"awaiting-source","Verify official price clock",None,day.isoformat()))
-        else:
-            at = at.astimezone(EAST)
-            price_blocks.append(at)
-            add(12,at,edition=day.isoformat(),exact=True,note="Official price warning")
+    # #12 is permanently retired; no scheduled slot or evening reservation.
+    items.append(Item(12,None,"retired","Price Watch retired by owner; keep historical ID"))
 
     within = [wk for wk in weeks if start <= wk.first_kickoff.date() < end]
     upcoming = [wk for wk in weeks if wk.deadline >= now]
@@ -282,16 +269,28 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
 
     # These three approvals have isolated preparation or a fixed one-off;
     # reserve the published launch times before distributing movable boards.
+    def decision_round():
+        # Match FplSnapshot.gameweek(): use the earliest future official
+        # deadline. is_next can lag a deadline rollover while matches are live.
+        as_of = spotlight_now or now
+        finished = {e["id"] for e in events if e.get("finished") is True}
+        return next((w for w in weeks if w.deadline > as_of
+                     and w.number not in finished), None)
+
     for number in (9,10,24):
         offset,h,m=PREFERRED[number]
-        target=eastern_at(dates[offset],h,m)
-        if number == 24 and start > date(2026,12,11) and focus:
-            add(24,target,latest=focus.deadline,week=focus.number,note="Live Free Hit shortlist")
-        elif number==24 and (not include_oneoff or not focus or focus.number!=15
-                           or date(2026,12,11) not in dates):
-            items.append(Item(24,None,"one-off","Only the approved Dec 11, 2026 GW15 spotlight"))
+        target=eastern_at(preferred_date(offset),h,m)
+        if number == 24:
+            # Weekly recurring board; the actual next round can change while
+            # the rest of the cycle remains anchored to its original plan.
+            spot = decision_round()
+            if spot is None:
+                items.append(Item(24,None,"held","Await official upcoming gameweek"))
+            else:
+                add(24,target,latest=spot.deadline-timedelta(minutes=95),
+                    week=spot.number,note="Live Free Hit shortlist")
         elif timed_week := next((w for w in weeks if w.deadline>target),None):
-            add(number,target,latest=timed_week.deadline,exact=True,
+            add(number,target,latest=timed_week.deadline-timedelta(hours=1),exact=True,
                 week=timed_week.number,note="Approved timed edition")
         else:
             items.append(Item(number,None,"held","Official FPL deadline missing"))
@@ -299,14 +298,20 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     for number,(offset,h,m) in PREFERRED.items():
         if number in (9,10,17,21,24):
             continue
-        if number == 25 and (start <= date(2026,12,11) or not focus):
-            items.append(Item(25,None,"held","Requires a publishable verified forecast"))
+        if number == 25:
+            radar = decision_round()
+            if radar is None:
+                items.append(Item(25,None,"held","Await official upcoming round"))
+            else:
+                add(25,eastern_at(preferred_date(offset),h,m),ordinary=True,
+                    latest=radar.deadline-timedelta(minutes=95),week=radar.number,
+                    note="Verified forecast or official transfer trends")
             continue
-        target = eastern_at(dates[offset],h,m)
+        target = eastern_at(preferred_date(offset),h,m)
         limit = focus.deadline if focus and number in PRE_DEADLINE else None
         add(number,target,ordinary=True,latest=limit,week=focus.number if limit else None)
     allocated = {i.number for i in items}
-    if allocated != set(range(1,len(UPDATED_POSTS)+1)):
+    if allocated - RETIRED_UPDATED_NUMBERS != ACTIVE_UPDATED_NUMBERS:
         raise ValueError("Missing edition in fixture scheduler")
     for i in items:
         if i.status == "held": blocked.append(i.number)
@@ -389,7 +394,7 @@ def write_preview(snapshot, destination, *, now=None, start=None, **evidence):
 
 def main():
     parser=argparse.ArgumentParser(description="Read-only FPL fixture and Telegram posting calendar")
-    parser.add_argument("--week-of", type=date.fromisoformat, help="Tuesday date, Eastern")
+    parser.add_argument("--week-of", type=date.fromisoformat, help="Cycle start date (Sunday Eastern from 2026-12-20)")
     args=parser.parse_args()
     from .fpl import collect_snapshot
     snap=collect_snapshot()

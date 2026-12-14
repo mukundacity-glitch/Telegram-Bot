@@ -15,7 +15,12 @@ _before = ContextVar("editorial_cutoff", default=None)
 
 @contextmanager
 def before_cutoff(cutoff):
-    token = _before.set(cutoff)
+    # A nested renderer may impose a stricter cutoff, never extend the
+    # dispatcher's already-active editorial deadline.
+    previous = _before.get()
+    effective = min(previous, cutoff) if previous is not None and cutoff is not None else (
+        previous if cutoff is None else cutoff)
+    token = _before.set(effective)
     try:
         yield
     finally:

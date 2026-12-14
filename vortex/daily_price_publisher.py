@@ -30,9 +30,7 @@ def _dt(stamp):
 def window(kind, snapshot, now):
     """Return (official update, scheduled dispatch) as UTC-aware datetimes."""
     if kind == "warning":
-        upcoming, _ = _clock(snapshot, now)
-        upcoming = upcoming.astimezone(UTC)
-        return upcoming, upcoming - timedelta(hours=1)
+        raise RequiredInput("Edition #12 Price Watch is permanently retired")
     if kind != "confirmed":
         raise ValueError("Unknown daily price edition")
     try:

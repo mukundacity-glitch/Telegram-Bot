@@ -189,7 +189,89 @@ def safe_gap(now,snapshot):
     deadline=upcoming_deadline(snapshot)
     # Guard the two protected pre-deadline editions and their transport gap.
     return publishing_hours(now) and not blocked_until(now) and (
-        deadline is None or not timedelta(0)<deadline-now<=timedelta(hours=2,minutes=15))
+        deadline is None or not timedelta(0)<deadline-now<=timedelta(hours=3,minutes=15))
+
+
+def weekly_window(snapshot, now, state):
+    """The Saturday catch-up is tied to the same cycle as the receipt audit."""
+    from .fixture_dispatch import live_enabled
+    from .fixture_schedule import EAST, cycle_start, eastern_at
+    from .edition_audit import coverage
+    if not live_enabled(now):
+        return None
+    local = now.astimezone(EAST)
+    start = cycle_start(now)
+    saturday = start + timedelta(days=(5-start.weekday()) % 7)
+    if local < eastern_at(saturday,10) or 28 in coverage(state, now):
+        return None
+    if (len(snapshot.teams) != 20 or not snapshot.players
+            or not timedelta(0) <= now-snapshot.fetched_at <= timedelta(minutes=20)):
+        return None
+    return eastern_at(start,0)
+
+
+def priority_gap(now, snapshot, state):
+    from .fixture_dispatch import live_enabled
+    if not live_enabled(now):
+        return True
+    from .fixture_schedule import cycle_start, plan_cycle, received_from_journals, clock
+    plan = plan_cycle(snapshot.events,snapshot.fixtures,cycle_start(now),
+                      confirmed_sent=received_from_journals(state),spotlight_now=now)
+    for row in plan["items"]:
+        if row["number"] in (17,21,29,31) and row["status"] == "planned" and row["at"]:
+            delta = clock(row["at"])-now
+            if -GAP < delta < timedelta(minutes=80):
+                return False
+    return True
+
+
+def weekly_status(snapshot, now, root, since, journal, receipts, telegram_factory, discord_factory, clock):
+    """Freeze verified zero-news status and original media for idempotent delivery."""
+    state = Path(root)/"state"
+    batch = "transfer-desk:weekly-status:" + since.date().isoformat()
+    prior = receipts.get(batch,{})
+    if prior.get("telegram_send_pending") or prior.get("discord_send_pending"):
+        return None
+    if prior.get("delivered") and prior.get("discord_delivered"):
+        return None
+    # Never replace a real transaction awaiting delivery/reconciliation with a status.
+    if any(v.get("batch") and (receipts.get(v["batch"],{}).get("telegram_send_pending")
+                               or receipts.get(v["batch"],{}).get("discord_send_pending")
+                               or bool(receipts.get(v["batch"],{}).get("delivered"))
+                               != bool(receipts.get(v["batch"],{}).get("discord_delivered")))
+           for k,v in journal.items() if not k.startswith("_")):
+        return None
+    manifest = journal.get("_weekly_status",{}).get(batch)
+    media = Path(root)/"outbox/assets"/(batch.replace(":","-")+".png")
+    if manifest is None or not (prior.get("delivered") or prior.get("discord_delivered") or prior.get("telegram_photo_message_id")):
+        meta = journal.get("_source",{})
+        if (meta.get("weekly_since") != since.isoformat() or meta.get("last_error")
+                or meta.get("weekly_count") != 0 or not meta.get("checked")
+                or not timedelta(0) <= now-datetime.fromisoformat(meta["checked"]) <= timedelta(minutes=20)):
+            return None
+        checked = datetime.fromisoformat(meta["checked"])
+        text = (f"{EDITION} • Transfer Desk | No confirmed permanent or loan moves listed "
+                f"by FotMob since {since:%d %b}, checked {checked.astimezone(UK):%d %b %H:%M} UK. "
+                "Official FPL roster checked. #FPL #PremierLeague #TransferNews")
+        from .winter_transfer_graphic import render_status
+        media.parent.mkdir(parents=True,exist_ok=True)
+        render_status(media,since,checked)
+        manifest = {"caption":text,"sha256":sha256(media.read_bytes()).hexdigest(),
+                    "gw":snapshot.gameweek()}
+        journal.setdefault("_weekly_status",{})[batch]=manifest
+        save_journal(state/"transferdesk_confirmed.json",journal)
+    if not media.is_file() or sha256(media.read_bytes()).hexdigest()!=manifest["sha256"]:
+        raise ValueError("Original weekly transfer status media missing or changed")
+    live=clock()
+    if not safe_gap(live,snapshot) or not priority_gap(live,snapshot,state):
+        return None
+    if not (prior.get("delivered") or prior.get("discord_delivered") or prior.get("telegram_photo_message_id")) and live-checked > timedelta(minutes=20):
+        return None
+    post=NewsPost(batch,"Confirmed Transfer Desk",manifest["caption"],manifest["gw"],media,
+                  "FotMob Confirmed / Official FPL",FOTMOB,telegram_document=True)
+    result=publish_shared(post,state/"transferdesk_receipts.json",telegram_factory(),discord_factory(),now_iso=live.isoformat())
+    return {"status":"transfer-desk","at":live.isoformat(),"new_posts":int(bool(result.get("delivered") and result.get("discord_delivered"))),
+            "queue_enumerated":False,"next_due":{"post":"regular-queue","trigger":(live+GAP).isoformat()}}
 
 
 def caption(rows):
@@ -213,22 +295,36 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
     # Higher window-season polling catches breaking deals; overnight
     # discovery keeps late transactions ready for the next allowed morning.
     cadence=polling_interval(now)
-    if not meta.get("checked") or now-datetime.fromisoformat(meta["checked"])>=cadence:
+    since=weekly_window(snapshot,now,Path(root)/"state")
+    weekly_due = since is not None and (meta.get("weekly_since") != since.isoformat()
+        or not meta.get("checked") or now-datetime.fromisoformat(meta["checked"]) >= timedelta(minutes=20))
+    if weekly_due or not meta.get("checked") or now-datetime.fromisoformat(meta["checked"])>=cadence:
         try:
             root_list,page=source()
-            new=load_rows(root_list,page,now-MAX_STALE,now)
+            new=load_rows(root_list,page,since if since is not None else now-MAX_STALE,now)
+            if since is not None:
+                from .autonomous_schedule import season_id
+                if root_list.get("details",{}).get("selectedSeason") != season_id(snapshot,now).replace("-","/20"):
+                    raise ValueError("FotMob season does not match official FPL season")
             for ident,row in new.items():
                 journal.setdefault(ident,{"row":row,"seen":now.isoformat()})
             journal["_source"]={"checked":now.isoformat(),"url":page}
+            if since is not None:
+                journal["_source"].update(weekly_since=since.isoformat(),weekly_count=len(new))
             save_journal(journal_path,journal)
         except (requests.RequestException,TypeError,KeyError,ValueError) as exc:
             journal["_source"]={**meta,"checked":now.isoformat(),"last_error":type(exc).__name__}
             save_journal(journal_path,journal)
             print("Transfer desk: FotMob Confirmed feed not ready; regular posts unchanged")
-    if not safe_gap(clock(),snapshot):
+    if not safe_gap(clock(),snapshot) or not priority_gap(clock(),snapshot,Path(root)/"state"):
         return None
     transport=Path(root)/"state"/"transferdesk_receipts.json"
     receipts=load_journal(transport)
+    # Complete a known partial weekly status before opening another batch.
+    if since is not None:
+        partial = receipts.get("transfer-desk:weekly-status:"+since.date().isoformat(),{})
+        if partial.get("delivered") or partial.get("discord_delivered") or partial.get("telegram_photo_message_id"):
+            return weekly_status(snapshot,now,root,since,journal,receipts,telegram_factory,discord_factory,clock)
     # Authoritative per-destination deduplication lives in publish_shared. A
     # previously frozen batch cannot change contents after a partial send.
     chosen=[]
@@ -236,7 +332,7 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
     for ident, val in sorted((pair for pair in journal.items() if not pair[0].startswith("_")),
                              key=lambda pair: pair[1]["seen"]):
         batch=val.get("batch")
-        if not batch and now-datetime.fromisoformat(val["row"]["published"])>timedelta(hours=48):
+        if not batch and now-datetime.fromisoformat(val["row"]["published"])>timedelta(hours=48) and (since is None or datetime.fromisoformat(val["row"]["published"]) < since):
             continue
         if batch:
             prior=receipts.get(batch,{})
@@ -254,7 +350,7 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
             if len(chosen)==MAX_BATCH:
                 break
     if not chosen:
-        return None
+        return weekly_status(snapshot,now,root,since,journal,receipts,telegram_factory,discord_factory,clock) if since is not None else None
     chosen.sort(key=lambda pair:(pair[1]["seen"],pair[0]))
     batch=chosen[0][1].get("batch") or ("transfer-desk:"+sha256(
         "|".join(k for k,v in chosen).encode()).hexdigest()[:24])
@@ -265,24 +361,24 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
         save_journal(journal_path,journal)
     rows=[v["row"] for _,v in chosen]
     from .winter_transfer_graphic import render
-    with TemporaryDirectory(prefix="winter-transfer-news-") as folder:
-        media=render(rows,Path(folder)/"confirmed-transfers.png",snapshot)
-        live=clock()
-        if not safe_gap(live,snapshot):
-            return None
-        digest=sha256(media.read_bytes()).hexdigest()
-        if any(v.get("image_sha") for _,v in chosen) and any(
-                v.get("image_sha")!=digest for _,v in chosen):
-            raise ValueError("Frozen transfer media changed; refusing mismatched retry")
-        for _,v in chosen:
-            v["image_sha"]=digest
-        save_journal(journal_path,journal)
-        post=NewsPost(batch,"Confirmed Transfer Desk",caption(rows),snapshot.gameweek(),
-                      media,"FotMob Confirmed",FOTMOB,
-                      telegram_document=True)
-        result=publish_shared(post,transport,telegram_factory(),discord_factory(),now_iso=live.isoformat())
+    media=Path(root)/"outbox/assets"/(batch.replace(":","-")+".png")
+    media.parent.mkdir(parents=True,exist_ok=True)
+    if not media.is_file():
+        render(rows,media,snapshot)
+    digest=sha256(media.read_bytes()).hexdigest()
+    if any(v.get("image_sha") and v["image_sha"]!=digest for _,v in chosen):
+        raise ValueError("Frozen transfer media changed; refusing mismatched retry")
+    for _,v in chosen:
+        v["image_sha"]=digest
+    save_journal(journal_path,journal)
+    live=clock()
+    if not safe_gap(live,snapshot) or not priority_gap(live,snapshot,Path(root)/"state"):
+        return None
+    post=NewsPost(batch,"Confirmed Transfer Desk",caption(rows),snapshot.gameweek(),
+                  media,"FotMob Confirmed",FOTMOB,telegram_document=True)
+    result=publish_shared(post,transport,telegram_factory(),discord_factory(),now_iso=live.isoformat())
     return {"status":"transfer-desk","at":live.isoformat(),"eastern_at":live.astimezone(ZoneInfo("America/New_York")).isoformat(),
-            "queue_enumerated":False,"new_posts":int(result.get("delivered",False)),
+            "queue_enumerated":False,"new_posts":int(bool(result.get("delivered") and result.get("discord_delivered"))),
             "next_due":{"post":"regular-queue","trigger":(live+GAP).isoformat()}}
 
 

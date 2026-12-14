@@ -28,8 +28,8 @@ on:
     # Isolate the two WC-FH preparations from the serialized send jobs.
     - cron: '5,50 21,22 * * 1'
     - cron: '5 0,1 * * 2'
-    - cron: '5,20,35,50 22,23 * * 4,5'
-    - cron: '5,20,35 0 * * 5,6'
+    - cron: '5,20,35,50 22,23 * * 3,4'
+    - cron: '5,20,35 0 * * 4,5'
     # Prepare the morning board and London-midnight warning across both offsets.
     - cron: '50 8,9,10,11,21,22 * * *'
   workflow_dispatch:
@@ -274,7 +274,7 @@ jobs:
           if-no-files-found: error
           retention-days: 3
   prepare-chip:
-    if: github.event_name == 'schedule' && (github.event.schedule == '5,50 21,22 * * 1' || github.event.schedule == '5 0,1 * * 2' || github.event.schedule == '5,20,35,50 22,23 * * 4,5' || github.event.schedule == '5,20,35 0 * * 5,6')
+    if: github.event_name == 'schedule' && (github.event.schedule == '5,50 21,22 * * 1' || github.event.schedule == '5 0,1 * * 2' || github.event.schedule == '5,20,35,50 22,23 * * 3,4' || github.event.schedule == '5,20,35 0 * * 4,5')
     permissions:
       contents: write
     concurrency:
@@ -314,7 +314,7 @@ jobs:
         if: steps.pitch.outputs.key != ''
         run: bash .github/scripts/persist-publishing-receipts.sh
   publish:
-    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '5,50 21,22 * * 1' && github.event.schedule != '5 0,1 * * 2' && github.event.schedule != '5,20,35,50 22,23 * * 4,5' && github.event.schedule != '5,20,35 0 * * 5,6') || github.event_name == 'workflow_dispatch' }}
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '5,50 21,22 * * 1' && github.event.schedule != '5 0,1 * * 2' && github.event.schedule != '5,20,35,50 22,23 * * 3,4' && github.event.schedule != '5,20,35 0 * * 4,5') || github.event_name == 'workflow_dispatch' }}
     permissions:
       contents: write
     concurrency:
@@ -386,6 +386,15 @@ jobs:
           elif [ "$GITHUB_EVENT_NAME" = 'schedule' ]; then
             result=0
             fdr_setup_attempted=0
+            installed_requirements=$(git hash-object requirements.txt)
+            refresh_renderer_dependencies() {
+              local current_requirements
+              current_requirements=$(git hash-object requirements.txt)
+              if [[ "$current_requirements" != "$installed_requirements" ]]; then
+                python -m pip install -r requirements.txt
+                installed_requirements=$current_requirements
+              fi
+            }
             for pass in 1 2 3 4 5 6 7 8; do
               # Bound runner occupancy by elapsed time, not a three-check cap.
               if (( SECONDS >= 100 * 60 )); then break; fi
@@ -398,17 +407,16 @@ jobs:
               started=$(date +%s)
               timeout --kill-after=30s 35m python -m vortex.scheduled_dispatch || result=$?
               bash .github/scripts/persist-publishing-receipts.sh
+              # Persisting receipts may itself rebase onto newer main.
+              refresh_renderer_dependencies
               if [ "$pass" -eq 8 ]; then break; fi
               wait_seconds=$(python -m vortex.scheduled_dispatch --followup-wait "$started")
               if (( wait_seconds == 0 || SECONDS + wait_seconds > 100 * 60 )); then break; fi
               echo "Next publishing check in ${wait_seconds}s"
               sleep "$wait_seconds"
               # The next pass executes the updated source in this same Python environment.
-              previous_requirements=$(git hash-object requirements.txt)
               git pull --ff-only origin main
-              if [[ "$(git hash-object requirements.txt)" != "$previous_requirements" ]]; then
-                python -m pip install -r requirements.txt
-              fi
+              refresh_renderer_dependencies
             done
             exit "$result"
           else

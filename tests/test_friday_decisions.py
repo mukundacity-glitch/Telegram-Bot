@@ -45,8 +45,13 @@ def test_new_cycle_routes_and_renders(tmp_path,number,key):
     board = friday.build_for(key,snap,NOW)
     assert "GW16" in board["caption"] and "GW15" not in board["caption"]
     snap.events[0]["is_next"] = False
-    with pytest.raises(ValueError, match="rolled forward"):
-        friday.build_for(key,snap,NOW)
+    fallback = friday.build_for(key,snap,NOW,forecast_loader=lambda *_:{})
+    assert "GW16" in fallback["caption"]
+    if key == friday.FREE_HIT:
+        assert fallback["facts"]["method"] == "minutes"
+        assert "not a next-GW prediction" in fallback["caption"]
+    else:
+        assert fallback["facts"]["method"] == "official-transfer-trends"
 
 
 def test_coverage_counts_distinct_dual_receipts(tmp_path):
@@ -69,3 +74,37 @@ def test_all_32_editions_have_a_route():
     snap = snapshot()
     plan = plan_cycle(snap.events,snap.fixtures,START)
     assert {i["number"] for i in plan["items"] if i["at"]} == set(range(1,33)) - {12,28}
+
+
+def test_spotlight_precedes_early_deadline_and_excludes_retired_receipt(tmp_path):
+    snap = snapshot()
+    early = eastern_at(date(2026,12,18),9)
+    snap.events[0]["deadline_time"] = early.isoformat()
+    item = next(i for i in plan_cycle(snap.events,snap.fixtures,START)["items"] if i["number"] == 24)
+    from datetime import datetime
+    assert item["status"] == "planned"
+    assert datetime.fromisoformat(item["at"]) < early-timedelta(hours=1)
+    both = dict(delivered=True, telegram_message_id=1, discord_delivered=True,
+                discord_message_id=2, telegram_delivered_at=NOW.isoformat(),
+                discord_delivered_at=NOW.isoformat())
+    (tmp_path/"deliveries.json").write_text(json.dumps({"daily-price-warning-20261218T2300Z":both}))
+    assert coverage(tmp_path,NOW) == set()
+
+
+def test_free_hit_planning_uses_actual_form_when_ep_next_missing_or_misaligned(tmp_path):
+    snap = snapshot()
+    snap.events[0]["is_next"] = False
+    for player in snap.players:
+        player["form"] = str(player["id"] + 0.5)
+        player["ep_next"] = "99"
+    snap.fixtures[0]["team_h_difficulty"] = None
+    board = friday.build_for(friday.FREE_HIT,snap,NOW)
+    assert board["facts"]["method"] == "form"
+    assert all(r["points"] < 10 for r in board["facts"]["rows"])
+    assert "not a next-GW prediction" in board["caption"]
+    with Image.open(friday.render(board,snap,tmp_path/"form.png")) as im:
+        assert im.size == (7680,4320)
+    snap.events[0]["is_next"] = True
+    for player in snap.players:
+        player.pop("ep_next")
+    assert friday.build_for(friday.FREE_HIT,snap,NOW)["facts"]["method"] == "form"

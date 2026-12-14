@@ -169,7 +169,9 @@ def prep_key(now, *, price_enabled=False):
     from .fixture_dispatch import live_enabled
     for key, (_, _, weekday, hour, minute) in CHIP_SLOTS.items():
         if live_enabled(now):
-            weekday,hour,minute=(3 if key=="wildcard-pitch" else 4),19,0
+            from .fixture_schedule import PREFERRED
+            offset,hour,minute=PREFERRED[9 if key=="wildcard-pitch" else 10]
+            weekday=(offset+1)%7
         target = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if price_enabled and abs(target-warning) < timedelta(minutes=45):
             target = max(target, warning+timedelta(minutes=45))

@@ -113,6 +113,7 @@ def _position_watch_cutover_status(day):
 
 
 def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now=None, audit=None) -> int:
+    explicit_now = now is not None
     now = now or datetime.now(timezone.utc)
     # The GitHub "Run workflow" button is NOT how to turn on cron.
     # A manual AUTO selection must never send a test message or
@@ -187,14 +188,18 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
     try:
         if publication_slot in REFRESHED_WEEKLY:
             from .wednesday_delivery import publish
-            return publish(publication_slot, snapshot or collect_snapshot(), now, journal=delivery_state_path,
+            official = snapshot or collect_snapshot()
+            checked_at = now if explicit_now else datetime.now(timezone.utc)
+            return publish(publication_slot, official, checked_at, journal=delivery_state_path,
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
                            discord=DiscordWebhookClient() if dual_publish else None,
                            preview=preview_only, audit=audit)
         if publication_slot == MINI_LEAGUE:
             from .mini_league_delivery import publish
-            return publish(snapshot or collect_snapshot(), now, journal=delivery_state_path,
+            official = snapshot or collect_snapshot()
+            checked_at = now if explicit_now else datetime.now(timezone.utc)
+            return publish(official, checked_at, journal=delivery_state_path,
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
                            discord=DiscordWebhookClient() if dual_publish else None,

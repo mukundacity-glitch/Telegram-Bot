@@ -72,6 +72,11 @@ UPDATED_POSTS = (
 )
 
 
+# Retain historic numbers/labels for receipts; retired editions cannot enter the live queue.
+RETIRED_UPDATED_NUMBERS = frozenset({12})
+ACTIVE_UPDATED_NUMBERS = frozenset(range(1, len(UPDATED_POSTS) + 1)) - RETIRED_UPDATED_NUMBERS
+
+
 def updated_label(key):
     return f"{UPDATED_POSTS.index(key) + 1}/{len(UPDATED_POSTS)}"
 

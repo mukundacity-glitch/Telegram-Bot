@@ -31,6 +31,8 @@ LEGACY_RECEIPTS = STATE / 'deliveries.json'
 
 def legacy_route_active(name, when):
     """Match the real legacy publisher, leaving native editions to its queue."""
+    if name == 'price-prediction':
+        return False
     if name not in UPDATED_POSTS:
         return not refreshed_only()
     from .fixture_dispatch import ANCHORED, live_enabled
@@ -211,21 +213,6 @@ def run(now=None, cron=None, snapshot=None):
                             return {'status': 'research-verified', 'new_posts': 0, 'edition': 'saturday-fdr-grid'}
             except (RuntimeError, ValueError, KeyError, TypeError, OSError, AttributeError) as error:
                 print('Overnight advance research: ' + failure_reason(error))
-        # Earlier price check is a read-only branch on the existing heartbeat.
-        # Never publish outside the approved window.
-        if (snapshot is not None and getattr(snapshot, 'game_config', None) is not None
-                and not new_daily_prices()):
-            from .price_prediction_board import opportunity, RESEARCH_KEY
-            from .editorial_inputs import RequiredInput
-            state = read_state(STATE_FILE)
-            record_price_ownership(snapshot, state)
-            try:
-                _, info = opportunity(snapshot, now, state)
-                if info.get('status') == 'research-verified':
-                    write_state(STATE_FILE, state)
-                    return {'status': 'research-verified', 'new_posts': 0, 'edition': 'price-prediction'}
-            except RequiredInput:
-                pass
         result = {'status': 'deferred-outside-window', 'at': now.isoformat(),
                   'new_posts': 0, 'window': WINDOW_LABEL, 'queue_enumerated': False}
         print(json.dumps(result, sort_keys=True))
@@ -296,26 +283,6 @@ def run(now=None, cron=None, snapshot=None):
     else:
         gw, season = snapshot.gameweek(), season_id(snapshot, now)
         evidence = Evidence(snapshot, now)
-        if getattr(snapshot, 'game_config', None) is not None and not new_daily_prices():
-            from .price_prediction_board import opportunity
-            from .editorial_inputs import RequiredInput
-            evidence.price_previous = record_price_ownership(snapshot, editorial)
-            try:
-                from .price_prediction_board import RESEARCH_KEY
-                candidate_state = dict(editorial)
-                price_slot, price_status = opportunity(snapshot, now, candidate_state)
-                if price_status.get('status') == 'research-verified':
-                    candidate_price_research = candidate_state.get(RESEARCH_KEY)
-                if price_slot is not None:
-                    evidence.price_research = price_status['research']
-                if price_slot is not None:
-                    trigger = datetime.fromisoformat(price_status['trigger'])
-                    if trigger > now:
-                        pending.append(upcoming_editorial(price_slot, trigger))
-                    else:
-                        jobs.append((trigger, 'editorial', publication_key(price_slot, now, gw, season), price_slot))
-            except RequiredInput as exc:
-                price_status = {'status': 'unavailable', 'reason': str(exc)}
         for slot in catchup_slots(now, editorial, gw, season, limit=None):
             jobs.append((slot_start(slot, now), 'editorial',
                          publication_key(slot, now, gw, season), slot))
@@ -361,7 +328,7 @@ def run(now=None, cron=None, snapshot=None):
     from .wednesday_slots import active as refreshed_wed
     from .thursday_slots import active as refreshed_thu, replaced_legacy_edition
     from .friday_slots import active as refreshed_fri
-    jobs = [job for job in jobs if job[1] != 'editorial' or not replaced_legacy_edition(job[3], now)]
+    jobs = [job for job in jobs if job[1] != 'editorial' or (job[3].edition != 'price-prediction' and not replaced_legacy_edition(job[3], now))]
     if refreshed_thu(now) or refreshed_fri(now):
         jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board')]
         pending = []
@@ -663,12 +630,6 @@ def next_protected_check(snapshot, now):
         morning = local.replace(hour=7 if live_enabled(now) else 5,
                                 minute=0, second=0, microsecond=0)
         targets.extend((morning-timedelta(minutes=10), morning))
-        try:
-            cutoff, _ = _clock(snapshot, now)
-            warning = cutoff-WARNING_LEAD
-            targets.extend((warning-RESERVE, warning-PREPARE_LEAD, warning))
-        except (RequiredInput, AttributeError, TypeError, ValueError, KeyError):
-            pass  # Missing clock data never authorizes a send.
     if refreshed_only() and live_enabled(now):
         try:
             deadline = upcoming_deadline(snapshot)

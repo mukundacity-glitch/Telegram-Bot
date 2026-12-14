@@ -49,15 +49,14 @@ def test_wrong_gameweek_or_changed_fixture_is_held():
         build(s,FRI)
 
 
-def test_only_the_approved_friday_enters_the_due_queue(monkeypatch):
+def test_spotlight_recurs_on_following_friday(monkeypatch):
     monkeypatch.setenv("FPL_FRIDAY_REFRESHED","true")
     assert schedule.legacy_slots(FRI)[KEY]==(11,0)
     assert schedule.resolve_slot("auto","0 11 * * 5",FRI)==KEY
     assert updated_label(KEY)=="24/32"
     following=FRI+timedelta(days=7)
-    assert KEY not in schedule.legacy_slots(following)
-    with pytest.raises(ValueError,match="not active"):
-        schedule.resolve_slot("auto","0 11 * * 5",following)
+    assert schedule.legacy_slots(following)[KEY] == (11, 0)
+    assert schedule.resolve_slot("auto","0 11 * * 5",following) == KEY
 
 
 def test_preserves_exact_caption_and_native_png_on_both_transports(tmp_path,monkeypatch):

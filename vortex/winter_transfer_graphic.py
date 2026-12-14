@@ -144,3 +144,35 @@ def render(rows,path,snapshot,*,archived=False):
             raise ValueError("Unexpected transfer board dimensions")
         im.verify()
     return path
+
+
+def render_status(path,since,checked):
+    """Native branded weekly status; no fabricated transaction tiles."""
+    verify_exact_master()
+    with Image.open(MASTER) as master:
+        art=master.convert("RGB").resize(CANVAS,Image.Resampling.LANCZOS)
+    d=ImageDraw.Draw(art)
+    d.rounded_rectangle((1510,20,6175,500),42,fill="#0A162B")
+    d.rounded_rectangle((105,550,7575,3780),42,fill="#162B44")
+    def center(text,y,size,color="#F6FAFF"):
+        while d.textlength(text,font=_font(size))>7000:
+            size-=2
+        d.text((3840,y),text,font=_font(size),fill=color,anchor="mm")
+    center("CONFIRMED TRANSFER DESK",180,220)
+    center(EDITION+" • WEEKLY STATUS",390,120,"#82EBFC")
+    center("NO CONFIRMED MOVES LISTED",1450,350,"#77F0B1")
+    center("Permanent and loan deals • FotMob Confirmed",1950,185)
+    center(f"Checked {since:%d %b} – {checked:%d %b %Y}",2470,190)
+    center("Official FPL roster checked • Rumours excluded",2980,155,"#B8D4E3")
+    center("New confirmed moves will be reported separately.",3420,145)
+    approved_social_footer(art)
+    path=Path(path)
+    meta=PngImagePlugin.PngInfo()
+    meta.add_text("vortex_edition","confirmed-transfer-desk")
+    meta.add_text("vortex_graphic_number",EDITION)
+    art.save(path,format="PNG",compress_level=6,pnginfo=meta)
+    if path.stat().st_size>LIMIT:
+        art.quantize(colors=256,dither=Image.Dither.NONE).save(path,format="PNG",optimize=True,pnginfo=meta)
+    if path.stat().st_size>LIMIT:
+        raise ValueError("Weekly transfer status exceeds upload limit")
+    return path

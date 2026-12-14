@@ -51,7 +51,7 @@ def retired_record(record):
     extra = (record.get('facts') or {}).get('extra') or {}
     return (
         replaced_notebook_record(record) or edition in RETIRED_EDITIONS
-        or edition in {POSITION_WATCH, 'striker-watch'}
+        or edition in {POSITION_WATCH, 'striker-watch', 'price-prediction'}
         or (edition == 'monday-defence-watch' and not extra.get('combined_monday'))
         or (record.get('task') == 'price_changes' and edition != 'price-prediction')
     )
@@ -61,7 +61,7 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
     now = now or datetime.now(timezone.utc)
     if record.get('task') not in TASKS or not re.fullmatch(r'[a-z0-9-]+', str(record.get('edition', ''))):
         raise ValueError('Unrecognized task or edition')
-    if (replaced_notebook_record(record) or record.get('edition') in {POSITION_WATCH, 'confirmed-price-changes'} | RETIRED_POSITION_WATCHES
+    if (replaced_notebook_record(record) or record.get('edition') in {POSITION_WATCH, 'confirmed-price-changes', 'price-prediction'} | RETIRED_POSITION_WATCHES
             or (record.get('task') == 'price_changes' and record.get('edition') != 'price-prediction')):
         raise ValueError('Retired edition cannot publish through the outbox')
     destination = record.get('delivery')
