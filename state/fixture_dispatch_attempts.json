@@ -292,6 +292,19 @@
       "telegram_delivered_at": "2026-12-13T08:17:28.649796-05:00"
     }
   },
+  "2026-12-14:daily_stats": {
+    "at": "2026-12-14T23:00:01.489012+00:00",
+    "attempts": 1,
+    "error": "ValueError: No recent, officially settled match data; hold this week's stats",
+    "status": "held",
+    "timing": {
+      "dispatch_elapsed_seconds": 0.011,
+      "dispatch_finished_at": "2026-12-14T23:00:01.513633+00:00",
+      "dispatch_started_at": "2026-12-14T23:00:01.489012+00:00",
+      "scheduled_at": "2026-12-14T19:00:00-05:00",
+      "start_offset_seconds": -3598.511
+    }
+  },
   "2026-12-14:elite": {
     "at": "2026-12-14T13:24:37.311536+00:00",
     "attempts": 2,
