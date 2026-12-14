@@ -537,3 +537,37 @@ def test_legacy_wake_gate_respects_native_cutover_and_anchored_editions(monkeypa
     assert not dispatcher.legacy_route_active('elite', after)
     assert not dispatcher.legacy_route_active('review', before)
     assert dispatcher.legacy_route_active('price-prediction', after)
+
+
+def test_publisher_refreshes_dependencies_when_followup_pull_changes_requirements(tmp_path):
+    """Replay the actual shell fragment without network or platform delivery."""
+    import subprocess
+    import textwrap
+
+    workflow = (Path(__file__).resolve().parents[1] /
+                '.github/workflows/telegram-daily.yml').read_text()
+    start = workflow.index('              previous_requirements=$(git hash-object requirements.txt)')
+    end = workflow.index('            done', start)
+    fragment = textwrap.dedent(workflow[start:end])
+    (tmp_path / 'requirements.txt').write_text('old\n')
+    shell = r'''
+set -euo pipefail
+git() {
+    if [[ "$1" == hash-object ]]; then
+        sha256sum "$2"
+    elif [[ "$*" == "pull --ff-only origin main" ]]; then
+        printf '%s\n' "$NEW_REQUIREMENTS" > requirements.txt
+    else
+        return 99
+    fi
+}
+python() {
+    printf '%s\n' "$*" >> installs.log
+}
+''' + fragment
+    for requirements in ('old', 'new', 'new'):
+        subprocess.run(['bash', '-c', shell], cwd=tmp_path, check=True,
+                       env={'PATH': '/usr/bin:/bin', 'NEW_REQUIREMENTS': requirements})
+    assert (tmp_path / 'installs.log').read_text().splitlines() == [
+        '-m pip install -r requirements.txt'
+    ]
