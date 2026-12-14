@@ -12,7 +12,10 @@ CLOSED = datetime(2026, 11, 10, 9, 5, tzinfo=timezone.utc)  # 04:05 EST
 def test_heartbeat_covers_all_utc_hours_with_eastern_runtime_guard():
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
-    assert workflow.count('- cron:') == 12
+    assert workflow.count('- cron:') == 13
+    for prep in ('5,20,35,50 22,23 * * 4,5', '5,20,35 0 * * 5,6'):
+        assert f"github.event.schedule == '{prep}'" in workflow
+        assert f"github.event.schedule != '{prep}'" in workflow
     assert f"cron: '{CLOCK_CRON}'" in workflow
     assert 'timezone:' not in workflow
     assert "cron: '43 * * * *'" in workflow

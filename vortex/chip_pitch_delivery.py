@@ -57,6 +57,15 @@ def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
     manifest = Path(journal).with_name("chip_pitch_prepared.json")
     prepared = {} if preview else load_journal(manifest)
     prior = {} if preview else load_journal(journal).get(identity, {})
+    # A delayed or repeated preparation job can rebuild expired, unsent art.
+    # Never replace bytes once either platform has accepted (or may have accepted) them.
+    if prepare_only and identity in prepared:
+        record = prepared[identity]
+        if not prepared_current(record, out, now, expected_gameweek):
+            if any(prior.get(k) for k in ("delivered", "discord_delivered", "telegram_send_pending",
+                                         "discord_send_pending", "telegram_photo_message_id")):
+                raise ValueError("Refusing to rebuild a chip pitch with an existing platform receipt")
+            prepared.pop(identity)
     if identity in prepared:
         record = prepared[identity]
         if not out.is_file() or _digest(out) != record["sha256"]:
@@ -129,6 +138,28 @@ def _verify_current_facts(record, snapshot, now):
         raise ValueError("Official WC-FH player facts changed after preparation")
 
 
+def prepared_current(record, image, now, expected_gameweek=None):
+    """A recent, intact original pitch can be reused; no network or transport."""
+    try:
+        at = datetime.fromisoformat(record["prepared_at"])
+        return (at.tzinfo is not None and timedelta(0) <= now-at <= MAX_PREPARED_AGE
+                and (expected_gameweek is None or record["gw"] == expected_gameweek)
+                and Path(image).is_file() and _digest(Path(image)) == record["sha256"])
+    except (KeyError, TypeError, ValueError, OSError):
+        return False
+
+
+def needs_preparation(key, now, state_dir, assets):
+    day = now.astimezone(TIMEZONE).date()
+    identity = f"{day}:{key}"
+    prior = load_journal(Path(state_dir)/"deliveries.json").get(identity, {})
+    if any(prior.get(k) for k in ("delivered", "discord_delivered", "telegram_send_pending",
+                                 "discord_send_pending", "telegram_photo_message_id")):
+        return False
+    record = load_journal(Path(state_dir)/"chip_pitch_prepared.json").get(identity, {})
+    return not prepared_current(record, Path(assets)/f"{day}-{key}.png", now)
+
+
 def prep_key(now, *, price_enabled=False):
     """Choose only the right Eastern occurrence despite paired UTC triggers."""
     local = now.astimezone(TIMEZONE)
@@ -142,7 +173,12 @@ def prep_key(now, *, price_enabled=False):
         target = local.replace(hour=hour, minute=minute, second=0, microsecond=0)
         if price_enabled and abs(target-warning) < timedelta(minutes=45):
             target = max(target, warning+timedelta(minutes=45))
-        if weekday == local.weekday() and timedelta(minutes=25) <= target-local <= timedelta(minutes=58):
+        lead = target-local
+        # GitHub cron can arrive much later than its nominal start. On the
+        # live fixture route, allow recovery on the same evening. The separate
+        # sender still checks the actual official deadline and current roster.
+        lower, upper = ((-45, 90) if live_enabled(now) else (25, 58))
+        if weekday == local.weekday() and timedelta(minutes=lower) <= lead <= timedelta(minutes=upper):
             return key
     return None
 
@@ -163,7 +199,7 @@ if __name__ == "__main__":
     now = datetime.now(timezone.utc)
     key = prep_key(now, price_enabled=(ROOT / "vortex/daily_price_publisher.py").is_file())
     if options.prep_key:
-        if key:
+        if key and needs_preparation(key, now, ROOT / "state", ROOT / "outbox" / "assets"):
             print(key)
         raise SystemExit(0)
     if options.prepare != key:
