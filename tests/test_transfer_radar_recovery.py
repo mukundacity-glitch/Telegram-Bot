@@ -72,3 +72,24 @@ def test_deadline_rollover_does_not_pin_radar_to_expired_round():
     snap.events[1]["is_next"] = True
     item = next(i for i in plan_cycle(snap.events,snap.fixtures,START)["items"] if i["number"]==25)
     assert item["gameweek"] == 17
+
+
+def test_radar_preview_clock_is_after_live_snapshot(monkeypatch):
+    from datetime import timezone
+    from types import SimpleNamespace
+    from vortex import bot, wednesday_delivery
+
+    captured = []
+    def collect():
+        snap = SimpleNamespace(fetched_at=datetime.now(timezone.utc))
+        captured.append(snap)
+        return snap
+    def publish(key, snap, now, **kwargs):
+        assert key == RADAR and snap is captured[-1]
+        assert timedelta(0) <= now - snap.fetched_at <= timedelta(minutes=20)
+        assert kwargs["preview"] and kwargs["telegram"] is None and kwargs["discord"] is None
+        return 0
+    monkeypatch.setattr(bot, "collect_snapshot", collect)
+    monkeypatch.setattr(bot, "read_state", lambda path: {})
+    monkeypatch.setattr(wednesday_delivery, "publish", publish)
+    assert bot.run("preview-" + RADAR) == 0

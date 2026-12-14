@@ -188,7 +188,9 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
     try:
         if publication_slot in REFRESHED_WEEKLY:
             from .wednesday_delivery import publish
-            return publish(publication_slot, snapshot or collect_snapshot(), now, journal=delivery_state_path,
+            official = snapshot or collect_snapshot()
+            checked_at = now if explicit_now else datetime.now(timezone.utc)
+            return publish(publication_slot, official, checked_at, journal=delivery_state_path,
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
                            discord=DiscordWebhookClient() if dual_publish else None,
