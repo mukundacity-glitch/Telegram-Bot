@@ -9,6 +9,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from shutil import which
 
 from PIL import Image, PngImagePlugin
 
@@ -88,8 +89,14 @@ def _capture(payload, weeks, artwork, config, target: Path):
         raise ValueError("All Competitions board must contain all 20 distinct clubs")
     with sync_playwright() as playwright:
         options = {"headless": True, "args": ["--no-sandbox"]}
-        if os.getenv("FPL_FDR_CHROMIUM"):
-            options["executable_path"] = os.environ["FPL_FDR_CHROMIUM"]
+        # Hosted Actions runners already ship Chrome. Prefer it when the
+        # optional Playwright browser download was not performed for this pass.
+        executable = os.getenv("FPL_FDR_CHROMIUM") or (
+            None if Path(playwright.chromium.executable_path).is_file() else
+            next((p for name in ("google-chrome", "chromium", "chromium-browser")
+                  if (p := which(name))), None))
+        if executable:
+            options["executable_path"] = executable
         with playwright.chromium.launch(**options) as browser:
             tab = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
             tab.set_content(render.page(payload, weeks, artwork, config, kind="calendar",
@@ -175,7 +182,8 @@ def needs_runtime(now=None) -> bool:
             source=retry_source(collect_snapshot)
             live=datetime.now(timezone.utc) if now is None else local
             row,_,_=select(source,live,BOT_STATE,
-                           checks=read_state(BOT_STATE/"fixture_dispatch_attempts.json"))
+                           checks=read_state(BOT_STATE/"fixture_dispatch_attempts.json"),
+                           advance=True)
         except (RuntimeError, ValueError, KeyError, TypeError, OSError):
             return False
         return bool(row and row[3]=="elite")
