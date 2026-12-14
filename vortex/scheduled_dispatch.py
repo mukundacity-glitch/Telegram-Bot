@@ -849,10 +849,18 @@ def main():
                         return 0
             from .fixture_dispatch import tick as fixture_tick, live_enabled
             live_at = datetime.now(timezone.utc)
-            from .unified_runner import rotation_due, rotation_research_due
-            if (refreshed_only() and live_enabled(live_at)
-                    and os.getenv("GITHUB_REF") == "refs/heads/main"
-                    and not (rotation_due(live_at) or rotation_research_due(live_at))):
+            from .unified_runner import rotation_action, prepare_rotation_research
+            live_dispatch = (refreshed_only() and live_enabled(live_at)
+                             and os.getenv("GITHUB_REF") == "refs/heads/main")
+            rotation = None
+            if live_dispatch:
+                try:
+                    rotation = rotation_action(snapshot,live_at)
+                    if rotation == "research":
+                        prepare_rotation_research(snapshot,live_at,clock=lambda:datetime.now(timezone.utc))
+                except (RuntimeError,ValueError,KeyError,TypeError,OSError) as error:
+                    print("Rotation recovery held: " + failure_reason(error))
+            if live_dispatch and rotation != "publish":
                 def publish_native(key, source, at, audit):
                     selected = next(cron for cron, k in SLOT_CRONS.items() if k==key)
                     return run_legacy("auto", selected, snapshot=source, now=at, audit=audit)

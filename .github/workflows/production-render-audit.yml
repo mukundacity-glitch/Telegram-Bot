@@ -4,12 +4,17 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/production-render-audit.yml'
+      - 'vortex/unified_runner.py'
+      - 'vortex/scheduled_dispatch.py'
+      - 'vortex/syndication.py'
+      - 'vortex/telegram_spacing.py'
+      - 'tests/test_telegram_production_recovery.py'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   native-preview:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/coordinated-sunday-saturday-integration'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'fix/coordinated-sunday-saturday-integration' || github.head_ref == 'fix/telegram-production-recovery')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -77,7 +82,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 5
   chip-preview:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/coordinated-sunday-saturday-integration'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'fix/coordinated-sunday-saturday-integration' || github.head_ref == 'fix/telegram-production-recovery')
     runs-on: ubuntu-latest
     timeout-minutes: 85
     strategy:
@@ -132,7 +137,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 5
   schedule:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/coordinated-sunday-saturday-integration'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'fix/coordinated-sunday-saturday-integration' || github.head_ref == 'fix/telegram-production-recovery')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

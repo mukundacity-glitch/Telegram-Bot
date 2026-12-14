@@ -47,3 +47,15 @@ exists). The planner audit independently checks at least 32 timed opportunities;
 capacity is not proof of completion. Unmet targets remain visible without
 blocking valid current-week sends. Missing or ambiguous platform acceptance must
 remain visible and must not be retried blindly. No historic message is replayed.
+
+## Recovery hardening
+
+The live #13 rotation planner keeps its Wednesday identity through the same
+Sunday–Saturday cycle. Missed research can be completed later with current
+official evidence, but publication still requires three elapsed research hours
+and stops one hour before the official deadline. Confirmed rejections can
+retry after 20 minutes (three attempts per local day); ambiguous acceptance
+requires reconciliation, not replay. A completed rotation no longer holds the
+ordinary fixture dispatcher. Independent verified daily #11 editions may have
+identical captions on consecutive dates; same-day aliases still deduplicate.
+Cooldown recovery also reads the market and confirmed-transfer receipts.
