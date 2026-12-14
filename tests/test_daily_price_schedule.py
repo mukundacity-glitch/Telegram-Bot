@@ -49,3 +49,18 @@ def test_confirmed_can_recover_a_missed_hour_without_moving_the_target(monkeypat
     assert phase(snapshot(morning + timedelta(minutes=165), deadline), morning + timedelta(minutes=165)) == ("confirmed", morning)
     expired = morning + timedelta(hours=3)
     assert phase(snapshot(expired, deadline), expired) is None
+
+def test_confirmed_recovery_respects_cooldown_and_releases_queue(tmp_path, monkeypatch):
+    from vortex import fixture_dispatch
+    monkeypatch.setattr(fixture_dispatch, "live_enabled", lambda _: True)
+    at = datetime(2026, 12, 8, 9, 30, tzinfo=ET)
+    deadline = ZERO + timedelta(days=1)
+    calls = []
+    def publish(kind, *args, **kwargs):
+        calls.append(kind)
+        return {"status": "sent"}
+    kwargs = dict(root=tmp_path, clock=lambda: at, prepare=lambda *a, **k: None, publish=publish)
+    assert tick(snapshot(at, deadline), at, cooldown=lambda _: at+timedelta(minutes=15), **kwargs) is None
+    assert calls == []
+    assert tick(snapshot(at, deadline), at, cooldown=lambda _: None, **kwargs)["new_posts"] == 1
+    assert calls == ["confirmed"]
