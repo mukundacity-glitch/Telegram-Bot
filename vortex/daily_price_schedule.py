@@ -10,8 +10,9 @@ WARNING_LEAD = timedelta(hours=1)
 PREPARE_LEAD = timedelta(minutes=10)
 RESERVE = timedelta(minutes=46)  # Leave a full 45-minute gap before the target minute.
 WARNING_WINDOW = timedelta(minutes=1)
-# Keep the scheduled time unchanged; let the next delayed heartbeat recover an unsent board.
-CONFIRMED_WINDOW = timedelta(hours=2)
+# Keep the scheduled time unchanged and match the live fixture planner's 07:00–10:00 ET lane.
+# The warning's exact minute and all transport guards remain independent.
+CONFIRMED_WINDOW = timedelta(hours=3)
 
 
 def enabled():
