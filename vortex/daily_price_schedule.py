@@ -11,7 +11,7 @@ PREPARE_LEAD = timedelta(minutes=10)
 RESERVE = timedelta(minutes=46)  # Leave a full 45-minute gap before the target minute.
 WARNING_WINDOW = timedelta(minutes=1)
 # Keep the scheduled time unchanged; let the next delayed heartbeat recover an unsent board.
-CONFIRMED_WINDOW = timedelta(hours=2)
+CONFIRMED_WINDOW = timedelta(hours=3)
 
 
 def enabled():
