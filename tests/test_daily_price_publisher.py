@@ -24,19 +24,24 @@ def render(p,s,path):
     Image.new("1",(7680,4320)).save(path,"PNG")
 
 
-def test_warmup_and_hard_window(tmp_path):
-    pre=W-10*M; s=snapshot(pre)
-    m=prepare("warning",s,pre,root=tmp_path,renderer=render)["manifest"]
-    assert m["caption"].startswith("FPL PRICE WATCH") and m["payload"]["falls"][0]["likelihood_band"]==-4
-    never=lambda *args: (_ for _ in ()).throw(AssertionError())
-    for n,t in ((pre,pre),(W,W+M),(W+M,W+M)):
-        assert publish("warning",s,n,root=tmp_path,clock=lambda:t,sender=never,renderer=never)["status"]=="skipped"
-    s.players.clear()
-    assert publish("warning",s,W,root=tmp_path,clock=lambda:W,sender=never)["status"]=="skipped"
+def test_retired_warning_cannot_prepare_or_publish(tmp_path):
+    def never(*args, **kwargs):
+        raise AssertionError("Retired edition must not render or send")
+    for at in (W-10*M, W, W+M):
+        s=snapshot(at)
+        assert prepare("warning",s,at,root=tmp_path,renderer=never)["status"] == "skipped"
+        assert publish("warning",s,at,root=tmp_path,clock=lambda:at,
+                       sender=never,renderer=never)["status"] == "skipped"
 
 
 def test_two_platform_receipts_and_immutable_retry(tmp_path):
-    s=snapshot(W)
+    t=D+timedelta(hours=10)
+    upcoming=D+timedelta(days=1)
+    s=snapshot(t,upcoming,46,59)
+    before=observation(snapshot(W),W,"26/27")
+    after_at=D+20*M
+    after=observation(snapshot(after_at,upcoming,46,59),after_at,"26/27")
+    save_journal(tmp_path/"state/daily_price_evidence.json",{"confirmed_preview":confirmed_preview(before,after)})
     class Tg:
         calls=0
         def send_shared_document(self,*args):
@@ -52,14 +57,14 @@ def test_two_platform_receipts_and_immutable_retry(tmp_path):
     tg,dc=Tg(),Dc()
     def send(post,path,at):
         return publish_shared(post,path,tg,dc,now_iso=at.isoformat())
-    args=dict(root=tmp_path,clock=lambda:W,sender=send,renderer=render)
-    a=publish("warning",s,W,**args)
+    args=dict(root=tmp_path,clock=lambda:t,sender=send,renderer=render)
+    a=publish("confirmed",s,t,**args)
     assert a["status"]=="partial" and a["receipt"]["telegram_message_id"]=="31" or (a["status"]=="partial" and a["receipt"]["telegram_message_id"]==31)
-    assert publish("warning",s,W,**args)["status"]=="sent"
-    assert publish("warning",s,W,**args)["status"]=="already-sent"
+    assert publish("confirmed",s,t,**args)["status"]=="sent"
+    assert publish("confirmed",s,t,**args)["status"]=="already-sent"
     assert (tg.calls,dc.calls)==(1,2)
     next((tmp_path/"outbox/assets").glob("*.png")).write_bytes(b"broken")
-    assert publish("warning",s,W,**args)["status"]=="skipped"
+    assert publish("confirmed",s,t,**args)["status"]=="skipped"
 
 
 def test_confirmed_requires_matching_dated_evidence(tmp_path):
