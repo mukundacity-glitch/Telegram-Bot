@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-14T01:13:33.769627+00:00",
-  "eastern_at": "2026-12-13T20:13:33.769627-05:00",
+  "at": "2026-12-14T05:00:08.053825+00:00",
+  "eastern_at": "2026-12-14T00:00:08.053825-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -144,7 +144,7 @@
     "post": "elite",
     "trigger": "2026-12-14T07:00:00-05:00"
   },
-  "next_protected_check": "2026-12-14T22:14:00+00:00",
+  "next_protected_check": "2026-12-14T06:50:00-05:00",
   "next_telegram_at": null,
   "pending_triggers": [],
   "posts_due": 0,
@@ -159,7 +159,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "27 * * * *",
+  "scheduled_cron": "13 * * * *",
   "source_error": null,
   "status": "fixture-backlog",
   "telegram_messages_sent": 0
