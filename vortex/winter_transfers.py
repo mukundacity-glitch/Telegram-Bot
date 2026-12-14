@@ -237,13 +237,13 @@ def weekly_status(snapshot, now, root, since, journal, receipts, telegram_factor
     # Never replace a real transaction awaiting delivery/reconciliation with a status.
     if any(v.get("batch") and (receipts.get(v["batch"],{}).get("telegram_send_pending")
                                or receipts.get(v["batch"],{}).get("discord_send_pending")
-                               or receipts.get(v["batch"],{}).get("delivered")
-                               != receipts.get(v["batch"],{}).get("discord_delivered"))
+                               or bool(receipts.get(v["batch"],{}).get("delivered"))
+                               != bool(receipts.get(v["batch"],{}).get("discord_delivered")))
            for k,v in journal.items() if not k.startswith("_")):
         return None
     manifest = journal.get("_weekly_status",{}).get(batch)
     media = Path(root)/"outbox/assets"/(batch.replace(":","-")+".png")
-    if manifest is None:
+    if manifest is None or not (prior.get("delivered") or prior.get("discord_delivered") or prior.get("telegram_photo_message_id")):
         meta = journal.get("_source",{})
         if (meta.get("weekly_since") != since.isoformat() or meta.get("last_error")
                 or meta.get("weekly_count") != 0 or not meta.get("checked")
@@ -264,6 +264,8 @@ def weekly_status(snapshot, now, root, since, journal, receipts, telegram_factor
         raise ValueError("Original weekly transfer status media missing or changed")
     live=clock()
     if not safe_gap(live,snapshot) or not priority_gap(live,snapshot,state):
+        return None
+    if not (prior.get("delivered") or prior.get("discord_delivered") or prior.get("telegram_photo_message_id")) and live-checked > timedelta(minutes=20):
         return None
     post=NewsPost(batch,"Confirmed Transfer Desk",manifest["caption"],manifest["gw"],media,
                   "FotMob Confirmed / Official FPL",FOTMOB,telegram_document=True)
@@ -318,6 +320,11 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
         return None
     transport=Path(root)/"state"/"transferdesk_receipts.json"
     receipts=load_journal(transport)
+    # Complete a known partial weekly status before opening another batch.
+    if since is not None:
+        partial = receipts.get("transfer-desk:weekly-status:"+since.date().isoformat(),{})
+        if partial.get("delivered") or partial.get("discord_delivered") or partial.get("telegram_photo_message_id"):
+            return weekly_status(snapshot,now,root,since,journal,receipts,telegram_factory,discord_factory,clock)
     # Authoritative per-destination deduplication lives in publish_shared. A
     # previously frozen batch cannot change contents after a partial send.
     chosen=[]
@@ -354,24 +361,24 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
         save_journal(journal_path,journal)
     rows=[v["row"] for _,v in chosen]
     from .winter_transfer_graphic import render
-    with TemporaryDirectory(prefix="winter-transfer-news-") as folder:
-        media=render(rows,Path(folder)/"confirmed-transfers.png",snapshot)
-        live=clock()
-        if not safe_gap(live,snapshot) or not priority_gap(live,snapshot,Path(root)/"state"):
-            return None
-        digest=sha256(media.read_bytes()).hexdigest()
-        if any(v.get("image_sha") for _,v in chosen) and any(
-                v.get("image_sha")!=digest for _,v in chosen):
-            raise ValueError("Frozen transfer media changed; refusing mismatched retry")
-        for _,v in chosen:
-            v["image_sha"]=digest
-        save_journal(journal_path,journal)
-        post=NewsPost(batch,"Confirmed Transfer Desk",caption(rows),snapshot.gameweek(),
-                      media,"FotMob Confirmed",FOTMOB,
-                      telegram_document=True)
-        result=publish_shared(post,transport,telegram_factory(),discord_factory(),now_iso=live.isoformat())
+    media=Path(root)/"outbox/assets"/(batch.replace(":","-")+".png")
+    media.parent.mkdir(parents=True,exist_ok=True)
+    if not media.is_file():
+        render(rows,media,snapshot)
+    digest=sha256(media.read_bytes()).hexdigest()
+    if any(v.get("image_sha") and v["image_sha"]!=digest for _,v in chosen):
+        raise ValueError("Frozen transfer media changed; refusing mismatched retry")
+    for _,v in chosen:
+        v["image_sha"]=digest
+    save_journal(journal_path,journal)
+    live=clock()
+    if not safe_gap(live,snapshot) or not priority_gap(live,snapshot,Path(root)/"state"):
+        return None
+    post=NewsPost(batch,"Confirmed Transfer Desk",caption(rows),snapshot.gameweek(),
+                  media,"FotMob Confirmed",FOTMOB,telegram_document=True)
+    result=publish_shared(post,transport,telegram_factory(),discord_factory(),now_iso=live.isoformat())
     return {"status":"transfer-desk","at":live.isoformat(),"eastern_at":live.astimezone(ZoneInfo("America/New_York")).isoformat(),
-            "queue_enumerated":False,"new_posts":int(result.get("delivered",False)),
+            "queue_enumerated":False,"new_posts":int(bool(result.get("delivered") and result.get("discord_delivered"))),
             "next_due":{"post":"regular-queue","trigger":(live+GAP).isoformat()}}
 
 
