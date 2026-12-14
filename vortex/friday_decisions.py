@@ -50,8 +50,9 @@ def build_radar(snapshot, now, gw, weeks, *, forecast_loader=None):
                     or type(transfers) is not int or transfers < 0):
                 continue
             games = [snapshot.fixtures_for_gameweek(p, w) for w in weeks]
-            if not games[0] or any(d not in (1,2,3,4,5) or opp == "TBD"
-                                   for week in games for opp, _, d, _ in week):
+            # Optional official FDR may be absent. Keep the real opponent
+            # and render its rating as TBD; do not invent difficulty.
+            if not games[0]:
                 continue
             ids = [f.get("id") for f in snapshot.fixtures if f.get("event") == gw
                    and not f.get("finished") and club in (f.get("team_h"), f.get("team_a"))]
@@ -174,7 +175,7 @@ def render(board, snapshot, path):
     d.rectangle((1480,0,6200,520),fill=navy)
     text(3840,160,4550,board["title"].upper(),245)
     projected = not single and facts.get("method") == "verified-forecast"
-    criterion = facts.get("metric", "FPL xPts").upper() if single else "VERIFIED NEXT-GW xPTS" if projected else "GAMEWEEK TRANSFERS IN"
+    criterion = facts.get("metric", "FPL xPts").upper() if single else "VERIFIED NEXT-GW xPTS" if projected else "FPL SNAPSHOT TRANSFERS IN"
     text(3840,402,4500,f"{label}   /   GW{weeks[0]}   /   LEADERS BY {criterion}",128,mint)
     d.rounded_rectangle((90,550,7590,3920),50,navy)
     for index, r in enumerate(facts["rows"]):

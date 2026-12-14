@@ -94,3 +94,15 @@ def test_radar_preview_clock_is_after_live_snapshot(monkeypatch):
     monkeypatch.setattr(bot, "read_state", lambda path: {})
     monkeypatch.setattr(wednesday_delivery, "publish", publish)
     assert bot.run("preview-" + RADAR) == 0
+
+
+def test_transfer_radar_renders_missing_optional_fdr(tmp_path):
+    from PIL import Image
+    snap = snapshot()
+    snap.fixtures[0]["team_h_difficulty"] = None
+    board = build_for(RADAR,snap,NOW,forecast_loader=lambda *_:{})
+    assert board["facts"]["method"] == "official-transfer-trends"
+    assert all(row["games"][0][0][2] is None for row in board["facts"]["rows"])
+    with Image.open(render(board,snap,tmp_path/"missing-fdr.png")) as im:
+        assert im.size == (7680,4320)
+        assert im.info["vortex_graphic_number"] == "25/32"
