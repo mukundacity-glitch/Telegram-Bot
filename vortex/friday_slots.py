@@ -17,4 +17,4 @@ def active(now):
 def eligible(key, now):
     if key == "fri-transfer-radar":
         return False  # Only released through the live fixture queue.
-    return active(now) and (key != "fri-fh-spotlight" or now.astimezone(ET).date()==GW15_SPOTLIGHT_DATE)
+    return active(now)
