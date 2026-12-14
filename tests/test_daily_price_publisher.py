@@ -91,7 +91,7 @@ def test_delayed_morning_sends_once_with_original_identity_and_fresh_evidence(tm
 
     monkeypatch.setattr(fixture_dispatch, "live_enabled", lambda _: True)
     due = D + timedelta(hours=12)
-    delayed = due + 75*M
+    delayed = due + 165*M
     deadline = D + timedelta(days=1)
     after_at = D + 20*M
     before = observation(snapshot(W), W, "26/27")
@@ -110,7 +110,7 @@ def test_delayed_morning_sends_once_with_original_identity_and_fresh_evidence(tm
     assert publish("confirmed", snapshot(delayed, deadline, 46, 59), delayed, **args)["status"] == "sent"
     assert publish("confirmed", snapshot(delayed, deadline, 46, 59), delayed, **args)["status"] == "already-sent"
     assert calls == ["daily-price-confirmed-20261208T1200Z"]
-    expired = due + 120*M
+    expired = due + 180*M
     assert publish("confirmed", snapshot(expired, deadline, 46, 59), expired, **args)["status"] == "skipped"
     assert len(calls) == 1
 
