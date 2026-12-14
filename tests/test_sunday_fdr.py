@@ -55,3 +55,60 @@ def test_live_runtime_preflight_matches_early_dispatch(tmp_path, monkeypatch):
         return ((0, now, 1, "elite", now), [], None) if advance else (None, [], None)
     monkeypatch.setattr(fixture_dispatch, "select", choose)
     assert fdr.needs_runtime(now)
+
+
+def test_only_post_one_filters_expired_gameweek_and_preserves_cup_cards():
+    from copy import deepcopy
+    from datetime import timezone
+    from vortex.fdr_reference import render, views
+    from vortex.fdr_reference.config import load
+
+    at = datetime(2026,12,14,15,tzinfo=timezone.utc)
+    config = load()["presentation"]
+    payload = {
+        "teams":[{"id":1,"name":"Arsenal","short_name":"ARS"}],
+        "events":[
+            {"id":16,"finished":False,"deadline_time":"2026-12-12T11:00:00Z"},
+            {"id":17,"finished":False,"deadline_time":"2026-12-26T11:00:00Z"},
+            {"id":18,"finished":False,"deadline_time":"2026-12-29T18:00:00Z"},
+        ],
+        "gameweeks":[16,17,18],
+        "season":"2026-27","model_version":"test",
+        "as_of_utc":at.isoformat(),
+        "rows":[
+            {"team_id":1,"gameweek":16,"kickoff":"2026-12-12T15:00:00Z","finished":True,
+             "opponent":"OLD","venue":"H","overall_fdr":5.0,"projected_goals":0.5,"cs_probability":0.1},
+            {"team_id":1,"gameweek":16,"kickoff":None,"finished":False,
+             "opponent":"PASTTBD","venue":"A","overall_fdr":4.0,"projected_goals":0.6,"cs_probability":0.2},
+            {"team_id":1,"gameweek":17,"kickoff":"2026-12-26T15:00:00Z","finished":False,
+             "opponent":"NEW","venue":"A","overall_fdr":2.0,"projected_goals":1.5,"cs_probability":0.4,
+             "rest_days":3.5},
+            {"team_id":1,"gameweek":18,"kickoff":"2026-12-29T20:00:00Z","finished":False,
+             "opponent":"FUT","venue":"H","overall_fdr":3.0,"projected_goals":1.2,"cs_probability":0.3},
+        ],
+        "supplemental_schedule":{"events":[
+            {"type":"EUROPE","competition_code":"UCL","opponent":"PSG","venue":"H",
+             "team_codes":["ARS"],"start_utc":"2026-12-09T20:00:00Z","source":"fixture"},
+            {"type":"LEAGUE_CUP","opponent":"CHE","venue":"A",
+             "team_codes":["ARS"],"start_utc":"2026-12-16T20:00:00Z","source":"fixture"},
+        ]},
+    }
+    original = deepcopy(payload)
+    weeks = views.definitions(payload,config)[2]["weeks"]
+    assert weeks == [16,17,18]  # shared planning view is unchanged
+    future = fdr._upcoming_weeks(payload,weeks,at)
+    assert future == [17,18]
+    assert fdr._upcoming_weeks(payload,weeks,datetime(2026,12,12,11,tzinfo=timezone.utc)) == future
+    assert fdr._upcoming_weeks(payload,weeks,datetime(2026,12,12,10,59,tzinfo=timezone.utc)) == weeks
+    assets = {"badges":{}}
+    before = render.calendar_table(payload,weeks,assets,config,"calendar","overall")
+    after = render.page(payload,future,assets,config,kind="calendar",capture=True,
+                        calendar_weeks=weeks,edition="1/32")
+    assert "GW16" in before and "OLD[H]" in before and "PASTTBD" in before
+    assert "GW16" not in after and "OLD[H]" not in after and "PASTTBD" not in after
+    for value in ("GW17","GW18","NEW[A]","FUT[H]","3.5d","PSG[H]","CHE[A]"):
+        assert value in before and value in after
+    assert 'data-fdr="2.5"' in after
+    assert fdr.caption(future).startswith("1/32") and "GW17–18" in fdr.caption(future)
+    assert payload == original
+    assert render.calendar_table(payload,weeks,assets,config,"calendar","overall") == before

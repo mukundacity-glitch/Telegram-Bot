@@ -17,6 +17,7 @@ from .graphic_numbers import updated_label
 from .publishing_window import ZONE
 from .fdr_reference import assets, render, views
 from .fdr_reference.config import load
+from .fdr_reference.schedule import instant
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = Path(__file__).resolve().parents[1] / "state/sunday_fdr_recent.json"
@@ -80,7 +81,14 @@ def _artwork(client, cache: Path, teams: list[dict], config: dict) -> dict:
     return artwork
 
 
-def _capture(payload, weeks, artwork, config, target: Path):
+def _upcoming_weeks(payload, weeks, at):
+    """#1 planning display only: official deadlines, not the unfinished-GW flag."""
+    upcoming = {e["id"] for e in payload["events"]
+                if not e.get("finished") and instant(e["deadline_time"]) > at}
+    return [week for week in weeks if week in upcoming]
+
+
+def _capture(payload, weeks, artwork, config, target: Path, *, calendar_weeks):
     from playwright.sync_api import sync_playwright
     width, height = config["full_season_width"], config["full_season_height"]
     if (width, height) != SIZE:
@@ -100,7 +108,8 @@ def _capture(payload, weeks, artwork, config, target: Path):
         with playwright.chromium.launch(**options) as browser:
             tab = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
             tab.set_content(render.page(payload, weeks, artwork, config, kind="calendar",
-                capture=True, title=TITLE, width=width, height=height, edition=number()), wait_until="load")
+                capture=True, title=TITLE, width=width, height=height, edition=number(),
+                calendar_weeks=calendar_weeks), wait_until="load")
             tab.evaluate("document.fonts.ready")
             overflow = tab.evaluate("""() => [...document.querySelectorAll(
                 '.sheet,.scroll,.team,.fixture,.number,.day-card,header>div,.legend,.context'
@@ -113,6 +122,11 @@ def _capture(payload, weeks, artwork, config, target: Path):
                     or not tab.locator("tbody tr[data-team] th.team img").evaluate_all(
                         "(images) => images.every(img => img.complete && img.naturalWidth > 0)")):
                 raise ValueError("Official club crests are required in the first column only")
+            headings = tab.locator("thead th[scope=col]").all_text_contents()
+            shown_weeks = {int(w) for heading in headings for w in re.findall(r"GW([0-9]+)", heading)}
+            if not shown_weeks <= set(weeks):
+                raise ValueError("Historical Premier League gameweek leaked into #1 FDR")
+            print(f"1/32 FDR display: GW{weeks[0]}–{weeks[-1]}; dated GW headers {sorted(shown_weeks)}", flush=True)
             tab.screenshot(path=str(target), animations="disabled")
 
 
@@ -148,12 +162,15 @@ def generate(output: Path, *, preview: bool = False, payload_override: Path | No
             payload = json.loads(payload_override.read_text())
             client = Client(root / "feeds", settings["source"])
             config, new_state = settings["presentation"], {}
-        weeks = views.definitions(payload, config)[2]["weeks"]
+        calendar_weeks = views.definitions(payload, config)[2]["weeks"]
+        at = (instant(payload.get("generated_at_utc") or payload["as_of_utc"])
+              if payload_override is not None else datetime.now(timezone.utc))
+        weeks = _upcoming_weeks(payload, calendar_weeks, at)
         listed = len(payload.get("supplemental_schedule", {}).get("events", ()))
         text = caption(weeks, supplemental=listed > 0)
         print(f"All Competitions data: {len(payload['teams'])} clubs; {listed} supplemental club fixtures", flush=True)
         artwork = _artwork(client, root / "assets", payload["teams"], config)
-        _capture(payload, weeks, artwork, config, root / "master.png")
+        _capture(payload, weeks, artwork, config, root / "master.png", calendar_weeks=calendar_weeks)
         ready = root / "all-competitions.png"
         encode_delivery(root / "master.png", ready, text)
         if caption_from_png(ready) != text:
