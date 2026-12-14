@@ -1,11 +1,179 @@
 {
-  "at": "2026-12-14T15:28:36.490560+00:00",
-  "new_posts": 1,
+  "at": "2026-12-14T15:43:46.773160+00:00",
+  "fixture_coverage": "ESPN cup/Europe listings from FDR",
+  "fixture_overdue": [
+    {
+      "at": "2026-12-10T17:15:00-05:00",
+      "key": "thu-transfer-decisions",
+      "number": 22,
+      "reason": "Delivery needs reconciliation"
+    },
+    {
+      "at": "2026-12-10T19:00:00-05:00",
+      "key": "free-hit-pitch",
+      "number": 10,
+      "reason": "Official gameweek changed or kickoff pending"
+    },
+    {
+      "at": "2026-12-11T15:00:00-05:00",
+      "key": "wed-team-desk",
+      "number": 17,
+      "reason": "Official gameweek changed or kickoff pending"
+    }
+  ],
+  "fixture_pending": [
+    {
+      "at": "2026-12-10T17:15:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
+      "note": "",
+      "number": 22,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": "2026-12-10T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-10T19:00:00-05:00",
+      "gameweek": 15,
+      "key": "free-hit-pitch",
+      "label": "10/32",
+      "note": "Approved timed edition",
+      "number": 10,
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": "2026-12-11T15:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-11T15:00:00-05:00",
+      "gameweek": 15,
+      "key": "wed-team-desk",
+      "label": "17/32",
+      "note": "Decision Desk / Value Board",
+      "number": 17,
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": "2026-12-14T12:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-14T11:00:00-05:00",
+      "gameweek": null,
+      "key": "mini-league-buy-hold",
+      "label": "14/32",
+      "note": "",
+      "number": 14,
+      "status": "planned",
+      "tolerance_end": "2026-12-14T13:00:00-05:00"
+    },
+    {
+      "at": "2026-12-14T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-14T18:00:00-05:00",
+      "gameweek": null,
+      "key": "daily_stats",
+      "label": "2/32",
+      "note": "",
+      "number": 2,
+      "status": "planned",
+      "tolerance_end": "2026-12-14T20:00:00-05:00"
+    },
+    {
+      "at": null,
+      "edition": "weekly",
+      "gameweek": 15,
+      "key": "wildcard-pitch",
+      "label": "9/32",
+      "note": "Approved timed edition; no safe slot",
+      "number": 9,
+      "status": "held"
+    }
+  ],
+  "fixture_pending_count": 6,
+  "new_posts": 0,
   "next_due": {
-    "post": "regular-queue",
-    "trigger": "2026-12-14T16:13:36.490560+00:00"
+    "trigger": "2026-12-14T16:13:40.112029+00:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "queue_enumerated": false,
-  "status": "transfer-desk"
+  "pending": [
+    {
+      "at": "2026-12-10T17:15:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
+      "note": "",
+      "number": 22,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": "2026-12-10T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-10T19:00:00-05:00",
+      "gameweek": 15,
+      "key": "free-hit-pitch",
+      "label": "10/32",
+      "note": "Approved timed edition",
+      "number": 10,
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": "2026-12-11T15:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-11T15:00:00-05:00",
+      "gameweek": 15,
+      "key": "wed-team-desk",
+      "label": "17/32",
+      "note": "Decision Desk / Value Board",
+      "number": 17,
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": "2026-12-14T12:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-14T11:00:00-05:00",
+      "gameweek": null,
+      "key": "mini-league-buy-hold",
+      "label": "14/32",
+      "note": "",
+      "number": 14,
+      "status": "planned",
+      "tolerance_end": "2026-12-14T13:00:00-05:00"
+    },
+    {
+      "at": "2026-12-14T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-14T18:00:00-05:00",
+      "gameweek": null,
+      "key": "daily_stats",
+      "label": "2/32",
+      "note": "",
+      "number": 2,
+      "status": "planned",
+      "tolerance_end": "2026-12-14T20:00:00-05:00"
+    },
+    {
+      "at": null,
+      "edition": "weekly",
+      "gameweek": 15,
+      "key": "wildcard-pitch",
+      "label": "9/32",
+      "note": "Approved timed edition; no safe slot",
+      "number": 9,
+      "status": "held"
+    }
+  ],
+  "posts_processed": 0,
+  "queue_enumerated": true,
+  "status": "fixture-spacing"
 }
