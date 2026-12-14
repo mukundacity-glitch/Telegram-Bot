@@ -69,3 +69,18 @@ def test_all_32_editions_have_a_route():
     snap = snapshot()
     plan = plan_cycle(snap.events,snap.fixtures,START)
     assert {i["number"] for i in plan["items"] if i["at"]} == set(range(1,33)) - {12,28}
+
+
+def test_spotlight_precedes_early_deadline_and_excludes_retired_receipt(tmp_path):
+    snap = snapshot()
+    early = eastern_at(date(2026,12,18),9)
+    snap.events[0]["deadline_time"] = early.isoformat()
+    item = next(i for i in plan_cycle(snap.events,snap.fixtures,START)["items"] if i["number"] == 24)
+    from datetime import datetime
+    assert item["status"] == "planned"
+    assert datetime.fromisoformat(item["at"]) < early-timedelta(hours=1)
+    both = dict(delivered=True, telegram_message_id=1, discord_delivered=True,
+                discord_message_id=2, telegram_delivered_at=NOW.isoformat(),
+                discord_delivered_at=NOW.isoformat())
+    (tmp_path/"deliveries.json").write_text(json.dumps({"daily-price-warning-20261218T2300Z":both}))
+    assert coverage(tmp_path,NOW) == set()
