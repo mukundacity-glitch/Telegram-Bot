@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta
 from pathlib import Path
 from .fixture_schedule import EAST, cycle_start, received_from_journals, clock
-from .graphic_numbers import UPDATED_POSTS
+from .graphic_numbers import UPDATED_POSTS, ACTIVE_UPDATED_NUMBERS
 from .syndication import load_journal
 
 
@@ -22,17 +22,17 @@ def coverage(state, now):
                     done.add(28)
         except (ValueError, KeyError, TypeError):
             continue
-    return done
+    return done & ACTIVE_UPDATED_NUMBERS
 
 
 def summary(state, now):
     done = coverage(state, now)
-    print(f"### Week from {cycle_start(now)} ET · {len(done)}/32 editions confirmed on both platforms")
+    print(f"### Week from {cycle_start(now)} ET · {len(done)}/{len(ACTIVE_UPDATED_NUMBERS)} editions confirmed on both platforms")
     print("| ID | Edition | Receipt status |")
     print("|---|---|---|")
     for n, key in enumerate(UPDATED_POSTS, 1):
-        status = "Confirmed" if n in done else (
-            "Awaiting event or receipt" if n in (11,12,28,29) else "No dual receipt this cycle")
+        status = "Retired" if n not in ACTIVE_UPDATED_NUMBERS else "Confirmed" if n in done else (
+            "Awaiting event or receipt" if n in (11,28,29) else "No dual receipt this cycle")
         print(f"| {n} | {key} | {status} |")
 
 
