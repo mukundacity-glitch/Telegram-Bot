@@ -293,16 +293,20 @@
     }
   },
   "2026-12-14:elite": {
-    "at": "2026-12-14T12:51:42.584334+00:00",
-    "attempts": 1,
-    "error": "ModuleNotFoundError: No module named 'playwright'",
-    "status": "held",
+    "at": "2026-12-14T13:24:37.311536+00:00",
+    "attempts": 2,
+    "error": null,
+    "status": "sent",
     "timing": {
-      "dispatch_elapsed_seconds": 132.031,
-      "dispatch_finished_at": "2026-12-14T12:54:03.710842+00:00",
-      "dispatch_started_at": "2026-12-14T12:51:42.584334+00:00",
+      "delivery_offset_seconds": 1629.625,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-14T08:27:10.994957-05:00",
+      "dispatch_elapsed_seconds": 153.662,
+      "dispatch_finished_at": "2026-12-14T13:27:11.000284+00:00",
+      "dispatch_started_at": "2026-12-14T13:24:37.311536+00:00",
       "scheduled_at": "2026-12-14T08:00:00-05:00",
-      "start_offset_seconds": -497.416
+      "start_offset_seconds": 1477.312,
+      "telegram_delivered_at": "2026-12-14T08:27:09.625373-05:00"
     }
   }
 }
