@@ -1,9 +1,6 @@
 {
-  "at": "2026-12-14T17:29:53.700996+00:00",
-  "eastern_at": "2026-12-14T12:29:53.700996-05:00",
-  "edition": "mini-league-buy-hold",
-  "exit": 0,
-  "fixture_coverage": "ESPN cup/Europe listings from FDR",
+  "at": "2026-12-14T17:44:00.124384+00:00",
+  "eastern_at": "2026-12-14T12:44:00.124384-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -86,97 +83,29 @@
     }
   ],
   "fixture_pending_count": 5,
+  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "due-queue",
-    "trigger": "2026-12-14T17:43:59.221300+00:00"
+    "post": "daily_stats",
+    "trigger": "2026-12-14T18:00:00-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "next_telegram_at": "2026-12-14T17:43:59.221300+00:00",
-  "number": 14,
-  "pending": [
-    {
-      "at": "2026-12-10T17:15:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "thu-transfer-decisions",
-      "label": "22/32",
-      "note": "",
-      "number": 22,
-      "reason": "Delivery needs reconciliation",
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-10T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-10T19:00:00-05:00",
-      "gameweek": 15,
-      "key": "free-hit-pitch",
-      "label": "10/32",
-      "note": "Approved timed edition",
-      "number": 10,
-      "reason": "Official gameweek changed or kickoff pending",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-11T15:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-11T15:00:00-05:00",
-      "gameweek": 15,
-      "key": "wed-team-desk",
-      "label": "17/32",
-      "note": "Decision Desk / Value Board",
-      "number": 17,
-      "reason": "Official gameweek changed or kickoff pending",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-14T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-14T18:00:00-05:00",
-      "gameweek": null,
-      "key": "daily_stats",
-      "label": "2/32",
-      "note": "",
-      "number": 2,
-      "status": "planned",
-      "tolerance_end": "2026-12-14T20:00:00-05:00"
-    },
-    {
-      "at": null,
-      "edition": "weekly",
-      "gameweek": 15,
-      "key": "wildcard-pitch",
-      "label": "9/32",
-      "note": "Approved timed edition; no safe slot",
-      "number": 9,
-      "status": "held"
-    }
-  ],
-  "posts_due": null,
+  "next_telegram_at": null,
+  "pending_triggers": [],
+  "posts_due": 0,
   "posts_failed": 0,
   "posts_generated": 0,
+  "posts_pending_trigger": 0,
   "posts_processed": 0,
   "posts_retried": 0,
   "posts_retry_pending": 0,
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
-  "reason": null,
+  "price_prediction": {
+    "status": "unavailable"
+  },
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 0,
   "scheduled_cron": "27 * * * *",
   "source_error": null,
-  "status": "deferred-telegram-spacing",
-  "telegram_messages_sent": 0,
-  "timing": {
-    "delivery_offset_seconds": -60.233,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-14T11:59:02.372190-05:00",
-    "dispatch_elapsed_seconds": 8.932,
-    "dispatch_finished_at": "2026-12-14T16:59:02.375971+00:00",
-    "dispatch_started_at": "2026-12-14T16:58:53.431466+00:00",
-    "scheduled_at": "2026-12-14T12:00:00-05:00",
-    "start_offset_seconds": -66.569,
-    "telegram_delivered_at": "2026-12-14T11:58:59.766600-05:00"
-  }
+  "status": "fixture-backlog",
+  "telegram_messages_sent": 0
 }
