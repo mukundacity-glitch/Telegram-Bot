@@ -1,0 +1,20 @@
+{
+  "transfer-desk:weekly-status:2026-12-08": {
+    "caption_sha256": "ec9f25c37fc2424cea1d8256a9da5ab7310788fba170d6d9ed2391562d7ce5cf",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-14T15:28:43.351836+00:00",
+    "discord_message_id": "1582056748603150346",
+    "gameweek": 16,
+    "manager_copy": "GW16 CONFIRMED TRANSFERS\n\nTransfer Desk | No confirmed permanent or loan moves listed by FotMob since 08 Dec, checked 14 Dec 15:28 UK. Official FPL roster checked. Check FPL availability and roles before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "FotMob Confirmed / Official FPL",
+    "source_url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+    "telegram_delivered_at": "2026-12-14T15:28:40.728097+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 834,
+    "telegram_photo_message_id": 834,
+    "telegram_text_message_id": 835,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-14T15:28:36.490560+00:00"
+  }
+}

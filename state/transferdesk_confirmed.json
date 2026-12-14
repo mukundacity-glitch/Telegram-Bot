@@ -1,6 +1,15 @@
 {
   "_source": {
-    "checked": "2026-12-14T14:58:28.517478+00:00",
-    "url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players"
+    "checked": "2026-12-14T15:28:34.423244+00:00",
+    "url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+    "weekly_count": 0,
+    "weekly_since": "2026-12-08T00:00:00-05:00"
+  },
+  "_weekly_status": {
+    "transfer-desk:weekly-status:2026-12-08": {
+      "caption": "28/32 • Transfer Desk | No confirmed permanent or loan moves listed by FotMob since 08 Dec, checked 14 Dec 15:28 UK. Official FPL roster checked. #FPL #PremierLeague #TransferNews",
+      "gw": 16,
+      "sha256": "506bef91e174b0d3c7dc5cab13be4b42097580229e647c24a24d29559a61b38f"
+    }
   }
 }
