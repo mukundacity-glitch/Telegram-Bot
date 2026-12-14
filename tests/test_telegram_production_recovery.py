@@ -229,3 +229,46 @@ def test_stale_market_manifest_rebuilds_only_if_no_receipt(monkeypatch,tmp_path)
     save_journal(state/"deadline_market_receipts.json",{identity:{"delivered":True,"telegram_message_id":99}})
     assert market.tick(snapshot,at,tmp_path,{},lambda:None,lambda:None,clock=lambda:at) is None
     assert calls==["forecast"] and old.read_bytes()==b"old"
+
+
+def test_live_rotation_publisher_keeps_wednesday_identity_and_accepts_once(monkeypatch,live_rotation,tmp_path):
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    from vortex.rotation_planner import RotationPlan
+    snapshot,wed=live_rotation
+    thursday=wed+timedelta(days=1)
+    snapshot.fetched_at=thursday
+    save_journal(rotation.READY,{"initialized":True,"research":{"date":wed.date().isoformat(),
+        "gw":17,"season":"2026-27","checked_at":wed.isoformat()}})
+    monkeypatch.setattr(rotation,"ROTATION_IMAGES",tmp_path/"images.json")
+    monkeypatch.setattr(rotation,"NEWS_OUTPUT",tmp_path/"art")
+    monkeypatch.setattr(rotation,"rotation_priority_clear",lambda *_:True)
+    monkeypatch.setattr(telegram_spacing,"blocked_until",lambda _:None)
+    monkeypatch.setattr("vortex.rotation_planner.build_rotation_plan",
+        lambda s,at:RotationPlan(f"rotation:{at.date()}:GW17","Rotation Planner",
+            "Rotation Planner\nVerified fixtures.\n#FPL #GW17 #RotationPlanner",17,(17,),()))
+    def render(plan,path):
+        assert plan.identity=="rotation:2026-12-23:GW17"
+        meta=PngInfo()
+        meta.add_text("vortex_graphic_number","13/32")
+        Image.new("1",(7680,4320)).save(path,pnginfo=meta)
+    monkeypatch.setattr("vortex.rotation_u8.render_rotation_8k",render)
+    class Telegram:
+        calls=0
+        def send_shared_document(self,*args):
+            self.calls+=1
+            return 123
+    class Discord:
+        calls=0
+        def send(self,post):
+            self.calls+=1
+            return "456"
+    tg,dc=Telegram(),Discord()
+    args=dict(snapshot=snapshot,telegram=tg,discord=dc,now=thursday,drain=True,
+              live_clock=lambda:thursday)
+    assert rotation.run(**args)["sent"]==1
+    assert rotation.run(**args)["sent"]==0
+    assert (tg.calls,dc.calls)==(1,1)
+    rows=load_journal(rotation.RECEIPTS)
+    assert set(rows)=={"rotation:2026-12-23:GW17"}
+    assert rows["rotation:2026-12-23:GW17"]["telegram_message_id"]==123

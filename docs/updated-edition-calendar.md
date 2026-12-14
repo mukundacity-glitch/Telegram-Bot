@@ -67,3 +67,7 @@ repeated uncertain/failed partial result can reserve the ordinary queue.
 Round-specific receipts distinguish midweek and weekend protected editions.
 Stale market art with no platform receipt may be refreshed before its cutoff;
 accepted or uncertain art is never replaced.
+
+Production Actions preparation, sending and receipt persistence are restricted
+to main. Manual due-queue runs also prepare the existing FDR browser runtime
+when #1 is selected. No new cron or transport credentials are required.
