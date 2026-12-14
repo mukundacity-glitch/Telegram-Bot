@@ -386,6 +386,15 @@ jobs:
           elif [ "$GITHUB_EVENT_NAME" = 'schedule' ]; then
             result=0
             fdr_setup_attempted=0
+            installed_requirements=$(git hash-object requirements.txt)
+            refresh_renderer_dependencies() {
+              local current_requirements
+              current_requirements=$(git hash-object requirements.txt)
+              if [[ "$current_requirements" != "$installed_requirements" ]]; then
+                python -m pip install -r requirements.txt
+                installed_requirements=$current_requirements
+              fi
+            }
             for pass in 1 2 3 4 5 6 7 8; do
               # Bound runner occupancy by elapsed time, not a three-check cap.
               if (( SECONDS >= 100 * 60 )); then break; fi
@@ -398,17 +407,16 @@ jobs:
               started=$(date +%s)
               timeout --kill-after=30s 35m python -m vortex.scheduled_dispatch || result=$?
               bash .github/scripts/persist-publishing-receipts.sh
+              # Persisting receipts may itself rebase onto newer main.
+              refresh_renderer_dependencies
               if [ "$pass" -eq 8 ]; then break; fi
               wait_seconds=$(python -m vortex.scheduled_dispatch --followup-wait "$started")
               if (( wait_seconds == 0 || SECONDS + wait_seconds > 100 * 60 )); then break; fi
               echo "Next publishing check in ${wait_seconds}s"
               sleep "$wait_seconds"
               # The next pass executes the updated source in this same Python environment.
-              previous_requirements=$(git hash-object requirements.txt)
               git pull --ff-only origin main
-              if [[ "$(git hash-object requirements.txt)" != "$previous_requirements" ]]; then
-                python -m pip install -r requirements.txt
-              fi
+              refresh_renderer_dependencies
             done
             exit "$result"
           else
