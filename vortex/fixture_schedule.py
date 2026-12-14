@@ -306,7 +306,7 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
                 items.append(Item(25,None,"held","Await official upcoming round"))
             else:
                 add(25,eastern_at(dates[offset],h,m),ordinary=True,
-                    latest=radar.deadline-timedelta(hours=1),week=radar.number,
+                    latest=radar.deadline-timedelta(minutes=95),week=radar.number,
                     note="Verified forecast or official transfer trends")
             continue
         target = eastern_at(dates[offset],h,m)
