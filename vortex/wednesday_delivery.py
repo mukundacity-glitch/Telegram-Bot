@@ -43,6 +43,10 @@ def check(clock, snapshot, key):
     deadline = upcoming_deadline(snapshot)
     if deadline is None or clock >= deadline:
         raise ValueError("Do not replay a Wednesday board after its gameweek deadline")
+    if key == "fri-transfer-radar":
+        deadline -= timedelta(hours=1)
+        if clock >= deadline:
+            raise ValueError("Transfer Radar deadline buffer elapsed")
     age = clock - snapshot.fetched_at
     if not timedelta(seconds=-2) <= age <= MAX_AGE:
         raise ValueError("Refresh the Wednesday FPL snapshot before delivery")
