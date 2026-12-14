@@ -41,7 +41,7 @@ def check(clock, snapshot, key):
     if not (appropriate_day or active_for(key,clock)) or not allowed(clock) or not weekly_board_due(key, clock):
         raise ValueError("Board has no eligible Eastern send window")
     deadline = upcoming_deadline(snapshot)
-    if deadline is None or clock >= deadline:
+    if deadline is None or clock >= deadline - (timedelta(hours=1) if key == "fri-fh-spotlight" else timedelta(0)):
         raise ValueError("Do not replay a Wednesday board after its gameweek deadline")
     age = clock - snapshot.fetched_at
     if not timedelta(seconds=-2) <= age <= MAX_AGE:
@@ -125,9 +125,7 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
             raise ValueError("Old/uncertain Wednesday delivery needs original media and reconciliation")
     else:
         if build is None or render is None:
-            from .friday_slots import GW15_SPOTLIGHT_DATE
-            if key == "fri-transfer-radar" or (key == "fri-fh-spotlight"
-                    and now.astimezone(ET).date() > GW15_SPOTLIGHT_DATE):
+            if key in ("fri-transfer-radar", "fri-fh-spotlight"):
                 from functools import partial
                 from . import friday_decisions as module
                 build = build or partial(module.build_for, key)
