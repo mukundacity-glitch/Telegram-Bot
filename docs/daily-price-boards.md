@@ -1,7 +1,7 @@
 # Daily FPL price boards
 
 - **#12 is permanently retired**. No forecast warning or associated reservation is scheduled.
-- **\#11, Confirmed Price Changes:** due at 05:00 Eastern, comparing current
+- **\#11, Confirmed Price Changes:** due at 07:00 Eastern in live fixture mode (05:00 legacy), comparing current
   actual costs around the preceding verified cutoff. A genuinely unchanged
   comparison is not treated as missing evidence.
 - The confirmed edition uses the approved original 8K brand template and the same
@@ -11,6 +11,6 @@
 
 The confirmed morning board retains its scheduled time and identity. If GitHub
 misses the first hour, the next normal publishing run can send that same board
-within two hours of its scheduled time, but only using verified evidence for
+within three hours of its scheduled time (before 10:00 Eastern in live mode), but only using verified evidence for
 that morning. The dual-channel receipt, current data and shared cooldown checks
 still apply.
