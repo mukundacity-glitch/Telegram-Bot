@@ -536,7 +536,7 @@ def test_legacy_wake_gate_respects_native_cutover_and_anchored_editions(monkeypa
     assert dispatcher.legacy_route_active('elite', before)
     assert not dispatcher.legacy_route_active('elite', after)
     assert not dispatcher.legacy_route_active('review', before)
-    assert dispatcher.legacy_route_active('price-prediction', after)
+    assert not dispatcher.legacy_route_active('price-prediction', after)
 
 
 def test_publisher_refreshes_dependencies_when_followup_pull_changes_requirements(tmp_path):
