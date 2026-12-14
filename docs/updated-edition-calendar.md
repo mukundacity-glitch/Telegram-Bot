@@ -9,7 +9,7 @@ missed posts, retries, and the Early/Final editions of #29 never renumber it.
 - Wednesday: #8 08:00, #15 11:00, #13 13:00, #16 17:00, #17 21:00.
 - Thursday: #18 08:00, #19 11:00, #20 13:00, #21 17:00, #22 21:00.
 - Friday: #23 08:00, #24 preferred 11:00, recurring live next-GW shortlist, moved earlier if needed to finish at least 60 minutes before deadline;
-  #25 13:00 reserved pending publishable forecasts;
+  #25 preferred 11:45, verified forecasts or fresh official transfer trends;
   #26 17:00; #27 21:00.
 - Saturday: no numbered regular editions.
 - Sunday: #30 08:00, #31 11:00, #32 13:00.
