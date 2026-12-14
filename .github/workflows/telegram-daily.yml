@@ -403,7 +403,12 @@ jobs:
               if (( wait_seconds == 0 || SECONDS + wait_seconds > 100 * 60 )); then break; fi
               echo "Next publishing check in ${wait_seconds}s"
               sleep "$wait_seconds"
+              # The next pass executes the updated source in this same Python environment.
+              previous_requirements=$(git hash-object requirements.txt)
               git pull --ff-only origin main
+              if [[ "$(git hash-object requirements.txt)" != "$previous_requirements" ]]; then
+                python -m pip install -r requirements.txt
+              fi
             done
             exit "$result"
           else
