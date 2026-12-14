@@ -308,5 +308,22 @@
       "start_offset_seconds": 1477.312,
       "telegram_delivered_at": "2026-12-14T08:27:09.625373-05:00"
     }
+  },
+  "2026-12-14:fri-keeper-spotlight": {
+    "at": "2026-12-14T14:12:10.203552+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -2860.118,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-14T09:12:21.735868-05:00",
+      "dispatch_elapsed_seconds": 11.513,
+      "dispatch_finished_at": "2026-12-14T14:12:21.741269+00:00",
+      "dispatch_started_at": "2026-12-14T14:12:10.203552+00:00",
+      "scheduled_at": "2026-12-14T10:00:00-05:00",
+      "start_offset_seconds": -2869.796,
+      "telegram_delivered_at": "2026-12-14T09:12:19.881881-05:00"
+    }
   }
 }
