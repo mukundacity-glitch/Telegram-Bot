@@ -46,5 +46,6 @@ def test_confirmed_can_recover_a_missed_hour_without_moving_the_target(monkeypat
     delayed = morning + timedelta(minutes=75)
     assert phase(snapshot(morning, deadline), morning) == ("confirmed", morning)
     assert phase(snapshot(delayed, deadline), delayed) == ("confirmed", morning)
-    expired = morning + timedelta(hours=2)
+    assert phase(snapshot(morning + timedelta(minutes=165), deadline), morning + timedelta(minutes=165)) == ("confirmed", morning)
+    expired = morning + timedelta(hours=3)
     assert phase(snapshot(expired, deadline), expired) is None
