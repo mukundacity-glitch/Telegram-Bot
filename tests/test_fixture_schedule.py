@@ -153,3 +153,11 @@ def test_protected_value_board_avoids_price_reservation_after_late_press():
     assert value < eastern_at(date(2026, 12, 12), 8, 30) - timedelta(minutes=105)
     assert place(plan, 12, day.isoformat())["at"] == warning.isoformat()
     assert place(plan, 21)["status"] == "sent"
+
+
+def test_early_saturday_deadline_keeps_both_chip_pitches_and_final_odds():
+    plan = plan_cycle(*fixtures(deadline=eastern_at(date(2026,12,12),6)),START)
+    assert place(plan,9)["at"] == "2026-12-09T19:00:00-05:00"
+    assert place(plan,10)["at"] == "2026-12-10T19:00:00-05:00"
+    assert place(plan,29)["at"] == "2026-12-11T19:00:00-05:00"
+    assert all(place(plan,n)["status"] == "planned" for n in (9,10,29))

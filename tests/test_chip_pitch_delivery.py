@@ -96,12 +96,12 @@ def test_live_chip_preparation_recovers_late_cron_and_preserves_receipts(tmp_pat
     from vortex.chip_pitch_delivery import prep_key, needs_preparation
     from vortex.syndication import save_journal
     monkeypatch.setenv("FPL_FIXTURE_LIVE", "true")
-    thursday = datetime(2026, 12, 17, 19, 20, tzinfo=TIMEZONE)
-    friday = thursday + timedelta(days=1)
-    assert prep_key(thursday, price_enabled=True) == "wildcard-pitch"
-    assert prep_key(friday, price_enabled=True) == "free-hit-pitch"
-    assert prep_key(thursday + timedelta(minutes=26), price_enabled=True) is None
-    assert prep_key(thursday-timedelta(hours=1, minutes=45), price_enabled=True) == "wildcard-pitch"
-    assert needs_preparation("wildcard-pitch", thursday, tmp_path, tmp_path)
-    save_journal(tmp_path/"deliveries.json", {"2026-12-17:wildcard-pitch": {"telegram_send_pending": True}})
-    assert not needs_preparation("wildcard-pitch", thursday, tmp_path, tmp_path)
+    wednesday = datetime(2026, 12, 16, 19, 20, tzinfo=TIMEZONE)
+    thursday = wednesday + timedelta(days=1)
+    assert prep_key(wednesday, price_enabled=True) == "wildcard-pitch"
+    assert prep_key(thursday, price_enabled=True) == "free-hit-pitch"
+    assert prep_key(wednesday + timedelta(minutes=26), price_enabled=True) is None
+    assert prep_key(wednesday-timedelta(hours=1, minutes=45), price_enabled=True) == "wildcard-pitch"
+    assert needs_preparation("wildcard-pitch", wednesday, tmp_path, tmp_path)
+    save_journal(tmp_path/"deliveries.json", {"2026-12-16:wildcard-pitch": {"telegram_send_pending": True}})
+    assert not needs_preparation("wildcard-pitch", wednesday, tmp_path, tmp_path)
