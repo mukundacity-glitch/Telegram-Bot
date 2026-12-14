@@ -1,5 +1,7 @@
 {
-  "at": "2026-12-14T16:44:43.437093+00:00",
+  "at": "2026-12-14T16:58:53.431466+00:00",
+  "edition": "mini-league-buy-hold",
+  "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -83,11 +85,13 @@
     }
   ],
   "fixture_pending_count": 5,
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "trigger": "2026-12-14T16:58:52.018416+00:00"
+    "post": "daily_stats",
+    "trigger": "2026-12-14T18:00:00-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
+  "number": 14,
   "pending": [
     {
       "at": "2026-12-10T17:15:00-05:00",
@@ -149,7 +153,21 @@
       "status": "held"
     }
   ],
-  "posts_processed": 0,
+  "posts_failed": 0,
+  "posts_generated": 1,
+  "posts_processed": 1,
   "queue_enumerated": true,
-  "status": "fixture-spacing"
+  "reason": null,
+  "status": "fixture-published",
+  "timing": {
+    "delivery_offset_seconds": -60.233,
+    "delivery_within_tolerance": true,
+    "discord_delivered_at": "2026-12-14T11:59:02.372190-05:00",
+    "dispatch_elapsed_seconds": 8.932,
+    "dispatch_finished_at": "2026-12-14T16:59:02.375971+00:00",
+    "dispatch_started_at": "2026-12-14T16:58:53.431466+00:00",
+    "scheduled_at": "2026-12-14T12:00:00-05:00",
+    "start_offset_seconds": -66.569,
+    "telegram_delivered_at": "2026-12-14T11:58:59.766600-05:00"
+  }
 }

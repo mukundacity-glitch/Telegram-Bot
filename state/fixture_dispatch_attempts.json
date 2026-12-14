@@ -342,5 +342,22 @@
       "start_offset_seconds": 256421.594,
       "telegram_delivered_at": "2026-12-14T11:13:52.609327-05:00"
     }
+  },
+  "2026-12-14:mini-league-buy-hold": {
+    "at": "2026-12-14T16:58:53.431466+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -60.233,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-14T11:59:02.372190-05:00",
+      "dispatch_elapsed_seconds": 8.932,
+      "dispatch_finished_at": "2026-12-14T16:59:02.375971+00:00",
+      "dispatch_started_at": "2026-12-14T16:58:53.431466+00:00",
+      "scheduled_at": "2026-12-14T12:00:00-05:00",
+      "start_offset_seconds": -66.569,
+      "telegram_delivered_at": "2026-12-14T11:58:59.766600-05:00"
+    }
   }
 }

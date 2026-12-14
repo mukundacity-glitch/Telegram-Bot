@@ -3229,6 +3229,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-14T16:13:48.272192+00:00"
   },
+  "2026-12-14:mini-league-buy-hold": {
+    "caption_sha256": "0898b8c5ed0add49e535d0d2d5cc55e5853805894e9aaee9e15cb7df58e2c486",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-14T16:59:02.372190+00:00",
+    "discord_message_id": "1582079479629619331",
+    "gameweek": 16,
+    "manager_copy": "GW16 BUY vs HOLD\n\nJ.Timber has the easier five-week run (2.2 vs 3.2). If you already own Branthwaite, NFO (A) makes a hold reasonable. Check team news before the deadline. FDR is fixture difficulty, not a points prediction.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-14T16:58:59.766600+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 838,
+    "telegram_photo_message_id": 838,
+    "telegram_text_message_id": 839,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-14T16:58:53.431466+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
