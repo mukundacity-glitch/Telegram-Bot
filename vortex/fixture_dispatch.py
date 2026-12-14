@@ -20,7 +20,7 @@ from .publishing_window import allowed, window_end, OPEN_MINUTE
 # have been moved as well. Alert lanes still run before ordinary fixture jobs.
 ANCHORED = frozenset({11,12,13,28,29})
 PRIORITY = {31:0, 21:1, 17:2}
-LEAD = {31:90, 21:150, 17:105}
+LEAD = {31:90, 21:150, 17:105, 24:60}
 # Preserve the existing Press and Value Board windows. Prices and Odds
 # have their own anchored dispatchers. Other editions still enforce their
 # own source freshness, editorial deadlines and approved one-off dates.
@@ -116,7 +116,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
                for t in matches)
     # Plan against a stable weekly anchor. Using 'now' as the first valid grid
     # minute at every heartbeat can make a delayed cron chase the next slot.
-    plan=plan_cycle(snapshot.events,snapshot.fixtures,start,confirmed_sent=completed,**evidence)
+    plan=plan_cycle(snapshot.events,snapshot.fixtures,start,confirmed_sent=completed,spotlight_now=local,**evidence)
     # Keep the planner's 07:00–20:00 nominal grid. Already-due editions
     # may catch up anywhere in the established transport window, without
     # crossing a receipt's calendar-day identity or an editorial deadline.
@@ -182,12 +182,6 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
             deadline=min(deadline,wk.deadline-timedelta(minutes=LEAD.get(n,0)))
         if item["gameweek"] is not None and local >= wk.deadline-timedelta(minutes=LEAD.get(n,0)):
             remaining.append({**item,"reason":"Editorial deadline passed"})
-            continue
-        if n == 24 and item.get("note") != "Live Free Hit shortlist" and local.date()!=planned.date():
-            if planned <= local:
-                remaining.append({**item,"reason":"Approved one-off date passed"})
-            else:
-                remaining.append(item)
             continue
         if eligible > local:
             remaining.append(item)
