@@ -291,5 +291,18 @@
       "start_offset_seconds": 1925.649,
       "telegram_delivered_at": "2026-12-13T08:17:28.649796-05:00"
     }
+  },
+  "2026-12-14:elite": {
+    "at": "2026-12-14T12:51:42.584334+00:00",
+    "attempts": 1,
+    "error": "ModuleNotFoundError: No module named 'playwright'",
+    "status": "held",
+    "timing": {
+      "dispatch_elapsed_seconds": 132.031,
+      "dispatch_finished_at": "2026-12-14T12:54:03.710842+00:00",
+      "dispatch_started_at": "2026-12-14T12:51:42.584334+00:00",
+      "scheduled_at": "2026-12-14T08:00:00-05:00",
+      "start_offset_seconds": -497.416
+    }
   }
 }
