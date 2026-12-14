@@ -153,12 +153,22 @@ jobs:
           from pathlib import Path
           from vortex.fpl import collect_snapshot
           from vortex.fixture_schedule import cycle_start, cycle_end, plan_cycle
+          from vortex.edition_audit import next_full_cycle, reconcile_plan
           snap = collect_snapshot()
-          start = cycle_end(cycle_start(snap.fetched_at))
+          transition = cycle_end(cycle_start(snap.fetched_at))
+          start = next_full_cycle(snap.fetched_at)
+          folder = Path("output/production-render-audit")
+          if transition != start:
+              plan = plan_cycle(snap.events, snap.fixtures, transition)
+              (folder / "transition-plan.json").write_text(json.dumps(plan, indent=2))
+              print("Transition reconciliation:", json.dumps(reconcile_plan(plan)))
           plan = plan_cycle(snap.events, snap.fixtures, start)
-          assert {row["number"] for row in plan["items"]} == set(range(1, 33))
+          report = reconcile_plan(plan)
+          assert report["days"] == 7 and start.weekday() == 6
           text = json.dumps(plan, indent=2)
-          Path("output/production-render-audit/next-week.json").write_text(text)
+          (folder / "next-week.json").write_text(text)
+          (folder / "reconciliation.json").write_text(json.dumps(report, indent=2))
+          print("Full Sunday-Saturday reconciliation:", json.dumps(report))
           print(text)
           PY
       - uses: actions/upload-artifact@v4

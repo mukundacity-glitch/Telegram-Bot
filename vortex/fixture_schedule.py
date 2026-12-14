@@ -269,16 +269,24 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
 
     # These three approvals have isolated preparation or a fixed one-off;
     # reserve the published launch times before distributing movable boards.
+    def decision_round():
+        as_of = spotlight_now or now
+        next_ids = {e["id"] for e in events if e.get("is_next") is True}
+        # A snapshot's is_next flag describes its present, not a future preview.
+        # Never relax the flag for live dispatch.
+        if spotlight_now is None and next_ids and not any(
+                w.number in next_ids and w.deadline > as_of for w in weeks):
+            next_ids = set()
+        return next((w for w in weeks if w.deadline > as_of
+                     and (not next_ids or w.number in next_ids)), None)
+
     for number in (9,10,24):
         offset,h,m=PREFERRED[number]
         target=eastern_at(preferred_date(offset),h,m)
         if number == 24:
             # Weekly recurring board; the actual next round can change while
             # the rest of the cycle remains anchored to its original plan.
-            as_of = spotlight_now or now
-            next_ids = {e["id"] for e in events if e.get("is_next")}
-            spot = next((w for w in weeks if w.deadline > as_of
-                         and (not next_ids or w.number in next_ids)), None)
+            spot = decision_round()
             if spot is None:
                 items.append(Item(24,None,"held","Await official upcoming gameweek"))
             else:
@@ -294,9 +302,7 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
         if number in (9,10,17,21,24):
             continue
         if number == 25:
-            as_of = spotlight_now or now
-            next_ids = {e["id"] for e in events if e.get("is_next") is True}
-            radar = next((w for w in weeks if w.deadline > as_of and (not next_ids or w.number in next_ids)), None)
+            radar = decision_round()
             if radar is None:
                 items.append(Item(25,None,"held","Await official upcoming round"))
             else:

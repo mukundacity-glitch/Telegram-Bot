@@ -185,3 +185,35 @@ def test_sunday_cutover_and_historical_transition():
     times = [datetime.fromisoformat(x["at"]) for x in plan["items"] if x["at"]]
     assert all(start <= x.date() < start+timedelta(days=7) for x in times)
     assert all(b-a >= GAP for a,b in zip(times,times[1:]))
+
+
+def test_full_sunday_preview_after_transition_uses_future_round_without_relaxing_live_gate():
+    from vortex.edition_audit import next_full_cycle, reconcile_plan
+    start = next_full_cycle(eastern_at(date(2026,12,14),9))
+    assert start == date(2026,12,20)
+    deadline = eastern_at(date(2026,12,26),8,30)
+    events = [{"id":16,"deadline_time":eastern_at(date(2026,12,19),6).isoformat(),"is_next":True},
+              {"id":17,"deadline_time":deadline.isoformat(),"is_next":False}]
+    matches = [{"id":1,"event":16,"kickoff_time":eastern_at(date(2026,12,19),10).isoformat()}]
+    matches += [{"id":i+2,"event":17,"kickoff_time":eastern_at(date(2026,12,26),10+i).isoformat()} for i in range(4)]
+    preview = plan_cycle(events,matches,start)
+    assert all(place(preview,n)["gameweek"] == 17 and place(preview,n)["status"] == "planned" for n in (24,25))
+    live = plan_cycle(events,matches,start,spotlight_now=eastern_at(start,8))
+    assert all(place(live,n)["status"] == "held" for n in (24,25))
+    report = reconcile_plan(preview)
+    assert report["days"] == 7 and report["active_categories"] == 31
+    assert report["retired_numbers"] == [12]
+    assert report["timed_slots"] == 36
+    assert [row["number"] for row in report["event_driven"]] == [28]
+    assert not report["held"] and not report["guaranteed_delivery"]
+    assert sum(map(len,report["daily_numbers"].values())) == report["timed_slots"]
+    assert next_full_cycle(eastern_at(date(2026,12,19),12)) == start
+    assert next_full_cycle(eastern_at(date(2026,12,20),12)) == date(2026,12,27)
+
+
+def test_plan_audit_rejects_duplicate_identity():
+    from vortex.edition_audit import reconcile_plan
+    plan = plan_cycle(*fixtures(),START)
+    plan["items"].append(dict(plan["items"][0]))
+    with pytest.raises(ValueError,match="Duplicate planned"):
+        reconcile_plan(plan)

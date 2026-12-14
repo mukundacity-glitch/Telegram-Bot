@@ -1,9 +1,60 @@
 """Show actual Telegram and Discord receipt coverage in GitHub Actions."""
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
-from .fixture_schedule import EAST, cycle_start, cycle_end, received_from_journals, clock
-from .graphic_numbers import UPDATED_POSTS, ACTIVE_UPDATED_NUMBERS
+from .fixture_schedule import EAST, GAP, SUNDAY_CUTOVER, cycle_start, cycle_end, received_from_journals, clock
+from .graphic_numbers import UPDATED_POSTS, ACTIVE_UPDATED_NUMBERS, RETIRED_UPDATED_NUMBERS
 from .syndication import load_journal
+
+
+def next_full_cycle(now):
+    """Skip the short migration cycle when auditing a full Sunday week."""
+    return max(SUNDAY_CUTOVER, cycle_end(cycle_start(now)))
+
+
+def reconcile_plan(plan):
+    """Read-only structural audit; planned slots are not delivery receipts."""
+    start = date.fromisoformat(plan["cycle_start"])
+    end = cycle_end(start)
+    days = [start + timedelta(days=i) for i in range((end-start).days)]
+    rows = plan["items"]
+    identities = [(row["number"], row["edition"]) for row in rows]
+    if len(identities) != len(set(identities)):
+        raise ValueError("Duplicate planned edition identity")
+    if {row["number"] for row in rows if row["status"] != "retired"} != ACTIVE_UPDATED_NUMBERS:
+        raise ValueError("Active catalogue mismatch")
+    if {row["number"] for row in rows if row["status"] == "retired"} != RETIRED_UPDATED_NUMBERS:
+        raise ValueError("Retired catalogue mismatch")
+    daily = {day.isoformat(): [] for day in days}
+    times = []
+    conditional, held = [], []
+    for row in rows:
+        status = row["status"]
+        if status == "retired":
+            if row["at"] is not None:
+                raise ValueError("Retired edition has a send slot")
+            continue
+        if status in ("planned", "sent"):
+            stamp = clock(row["at"])
+            if not start <= stamp.date() < end:
+                raise ValueError("Publication outside cycle")
+            daily[stamp.date().isoformat()].append(row["number"])
+            if status == "planned":
+                times.append(stamp)
+        elif status == "held":
+            held.append({"number": row["number"], "edition": row["edition"], "reason": row["note"]})
+        elif status == "event-driven":
+            conditional.append({"number": row["number"], "edition": row["edition"], "reason": row["note"]})
+        else:
+            raise ValueError("Unknown planner status: " + status)
+    times.sort()
+    if any(b-a < GAP for a,b in zip(times,times[1:])):
+        raise ValueError("Planned publication spacing violated")
+    return {"cycle_start": start.isoformat(), "cycle_end_exclusive": end.isoformat(),
+            "days": len(days), "active_categories": len(ACTIVE_UPDATED_NUMBERS),
+            "retired_numbers": sorted(RETIRED_UPDATED_NUMBERS),
+            "timed_slots": len(times), "daily_numbers": daily,
+            "event_driven": conditional, "held": held,
+            "guaranteed_delivery": False}
 
 
 def coverage(state, now):
