@@ -81,7 +81,7 @@ def build_radar(snapshot, now, gw, weeks, *, forecast_loader=None):
         rows = [max(pool, key=lambda r: (r["transfers"], -r["id"])) for pool in pools]
         rows = [{**r, "points": None} for r in rows]
         lead = max(rows, key=lambda r: (r["transfers"], -r["id"]))
-        body = (f"Official FPL transfer trends: {lead['name']} has {lead['transfers']:,} transfers in. "
+        body = (f"Official FPL snapshot: {lead['name']} has {lead['transfers']:,} transfers in as reported. "
                 "Popularity, not an xPts forecast. Check starts and fixtures before buying.")
         method = "official-transfer-trends"
     return dict(title="Transfer radar",
@@ -94,15 +94,17 @@ def build_for(key, snapshot, now, *, forecast_loader=None):
     deadline = upcoming_deadline(snapshot)
     if not deadline or now >= deadline or key not in (FREE_HIT, RADAR):
         raise ValueError("No eligible Friday decision window")
-    if not any(e["id"] == gw and e.get("is_next") for e in snapshot.events):
-        raise ValueError("FPL next-round projections have not rolled forward")
     single = key == FREE_HIT
     weeks = list(range(gw, min(39, gw + (1 if single else 3))))
     if not set(weeks) <= {e["id"] for e in snapshot.events}:
         raise ValueError("Incomplete FPL horizon")
     if key == RADAR:
         return build_radar(snapshot, now, gw, weeks, forecast_loader=forecast_loader)
-    rows = []
+    # Official next-event estimates may still refer to a locked round.
+    # When they are not aligned or not available for every position,
+    # use one observed FPL metric consistently, not invented projections.
+    aligned = any(e["id"] == gw and e.get("is_next") is True for e in snapshot.events)
+    pools = []
     for pos, role in enumerate(("GK", "DEF", "MID", "FWD"), 1):
         options = []
         for p in snapshot.players:
@@ -111,36 +113,42 @@ def build_for(key, snapshot, now, *, forecast_loader=None):
                     or not p.get("web_name") or not p.get("now_cost")
                     or not p.get("minutes") or p.get("team") not in snapshot.teams):
                 continue
-            try:
-                points = float(p.get("ep_next"))
-            except (ValueError, TypeError):
-                continue
-            transfers = p.get("transfers_in_event")
-            if not isfinite(points) or points <= 0:
-                continue
-            if not single and (type(transfers) is not int or transfers <= 0):
-                continue
             games = [snapshot.fixtures_for_gameweek(p, w) for w in weeks]
-            if not games[0] or any(d is None or opp == "TBD"
-                                   for week in games for opp, _, d, _ in week):
+            if not games[0]:
                 continue
-            row = dict(role=role, name=p["web_name"], club=snapshot.team(p),
-                       cost=p["now_cost"]/10, points=points, transfers=transfers,
-                       games=[[g[:3] for g in week] for week in games])
-            options.append(((points if single else transfers, points, -p["id"]), row))
+            metrics = {}
+            for field in ("ep_next", "form", "points_per_game", "total_points", "minutes"):
+                try:
+                    value = float(p.get(field))
+                except (ValueError, TypeError):
+                    continue
+                if isfinite(value):
+                    metrics[field] = value
+            options.append(dict(id=p["id"], role=role, name=p["web_name"], club=snapshot.team(p),
+                                cost=p["now_cost"]/10, metrics=metrics,
+                                transfers=p.get("transfers_in_event"),
+                                games=[[g[:3] for g in week] for week in games]))
         if not options:
-            raise ValueError(f"No verified {role} for {key}")
-        rows.append(max(options, key=lambda item: item[0])[1])
-    title = "Free Hit shortlist" if single else "Transfer radar"
-    lead = max(rows, key=lambda r: r["points"] if single else r["transfers"])
-    body = (f"{lead['name']} leads these four at {lead['points']:.1f} FPL xPts. "
-            "Compare your starting XI before using Free Hit. Check team news first."
-            if single else
-            f"{lead['name']} has {lead['transfers']:,} transfers in and {lead['points']:.1f} FPL xPts. "
-            "Compare fixtures with your current starter before buying.")
-    return dict(title=title, caption=f"{updated_label(key)} • GW{gw} {title.upper()}\n{body} "
+            raise ValueError(f"No official {role} candidates for {key}")
+        pools.append(options)
+    fields = (("ep_next",) if aligned else ()) + ("form", "points_per_game", "total_points", "minutes")
+    field = next((f for f in fields if all(any(f in r["metrics"] for r in pool) for pool in pools)), None)
+    if field is None:
+        raise ValueError("No common official planning metric")
+    labels = {"ep_next": "FPL xPts", "form": "FPL form", "points_per_game": "FPL points/game",
+              "total_points": "FPL season points", "minutes": "FPL season minutes"}
+    rows = []
+    for pool in pools:
+        best = max((r for r in pool if field in r["metrics"]), key=lambda r: (r["metrics"][field], -r["id"]))
+        rows.append({**{k:v for k,v in best.items() if k != "metrics"}, "points": best["metrics"][field]})
+    lead = max(rows, key=lambda r: r["points"])
+    metric = labels[field]
+    body = (f"{lead['name']} leads these four on {metric} ({lead['points']:.1f}). "
+            + ("Official next-GW estimate." if field == "ep_next" else "Observed FPL data, not a next-GW prediction.")
+            + " Compare your starting XI and check team news before using Free Hit.")
+    return dict(title="Free Hit shortlist", caption=f"{updated_label(key)} • GW{gw} FREE HIT SHORTLIST\n{body} "
                 "#FPL #FPLTips #FantasyPremierLeague",
-                facts=dict(key=key, weeks=weeks, rows=rows))
+                facts=dict(key=key, weeks=weeks, rows=rows, method=field, metric=metric))
 
 
 def render(board, snapshot, path):
@@ -166,7 +174,7 @@ def render(board, snapshot, path):
     d.rectangle((1480,0,6200,520),fill=navy)
     text(3840,160,4550,board["title"].upper(),245)
     projected = not single and facts.get("method") == "verified-forecast"
-    criterion = "FPL EXPECTED POINTS" if single else "VERIFIED NEXT-GW xPTS" if projected else "GAMEWEEK TRANSFERS IN"
+    criterion = facts.get("metric", "FPL xPts").upper() if single else "VERIFIED NEXT-GW xPTS" if projected else "GAMEWEEK TRANSFERS IN"
     text(3840,402,4500,f"{label}   /   GW{weeks[0]}   /   LEADERS BY {criterion}",128,mint)
     d.rounded_rectangle((90,550,7590,3920),50,navy)
     for index, r in enumerate(facts["rows"]):
@@ -174,7 +182,7 @@ def render(board, snapshot, path):
         d.rounded_rectangle((x,y,x+3660,y+1410),55,white)
         text(x+1830,y+145,3450,f"{r['role']}    /    {r['club']}    /    £{r['cost']:.1f}m",160,navy)
         text(x+1830,y+460,3460,r["name"],350,navy)
-        score = f"{r['points']:.1f} xPts" if r["points"] is not None else ""
+        score = f"{r['points']:.1f} {facts.get('metric', 'FPL xPts') if single else 'xPts'}" if r["points"] is not None else ""
         if not single:
             score += ("    •    " if score else "") + f"{r['transfers']:,} IN"
         text(x+1830,y+784,3450,score,228,"#116247")
@@ -187,10 +195,10 @@ def render(board, snapshot, path):
                 a = left+k*cell
                 bg,fg = FDR[rating]
                 d.rounded_rectangle((a+12,y+1110,a+cell-12,y+1340),32,bg)
-                text(a+cell/2,y+1225,cell-55,f"{opp} ({side})  {rating}" if side else opp,160,fg)
+                text(a+cell/2,y+1225,cell-55,f"{opp} ({side})  {rating if rating is not None else 'TBD'}" if side else opp,160,fg)
     note = "Compare with your XI before using Free Hit" if single else "Check starts before following transfer volume"
     text(3840,3680,7200,note,154,mint)
-    detail = ("Available players with minutes and positive FPL next-GW estimates" if single else
+    detail = (("Official FPL next-GW estimates" if facts.get("method") == "ep_next" else "Observed FPL planning metric, not a forecast") if single else
               "Verified fixture-joined next-GW estimates" if projected else
               "Official FPL transfer volume only — not a points forecast")
     text(3840,3842,7250,detail+"   /   FDR 1 easy to 5 hard",108)

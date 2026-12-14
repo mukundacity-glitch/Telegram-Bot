@@ -187,7 +187,7 @@ def test_sunday_cutover_and_historical_transition():
     assert all(b-a >= GAP for a,b in zip(times,times[1:]))
 
 
-def test_full_sunday_preview_after_transition_uses_future_round_without_relaxing_live_gate():
+def test_full_sunday_preview_and_live_planner_use_future_official_deadline():
     from vortex.edition_audit import next_full_cycle, reconcile_plan
     start = next_full_cycle(eastern_at(date(2026,12,14),9))
     assert start == date(2026,12,20)
@@ -199,7 +199,7 @@ def test_full_sunday_preview_after_transition_uses_future_round_without_relaxing
     preview = plan_cycle(events,matches,start)
     assert all(place(preview,n)["gameweek"] == 17 and place(preview,n)["status"] == "planned" for n in (24,25))
     live = plan_cycle(events,matches,start,spotlight_now=eastern_at(start,8))
-    assert all(place(live,n)["status"] == "held" for n in (24,25))
+    assert all(place(live,n)["status"] == "planned" and place(live,n)["gameweek"] == 17 for n in (24,25))
     report = reconcile_plan(preview)
     assert report["days"] == 7 and report["active_categories"] == 31
     assert report["retired_numbers"] == [12]

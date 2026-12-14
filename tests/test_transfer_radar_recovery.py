@@ -70,7 +70,8 @@ def test_deadline_rollover_does_not_pin_radar_to_expired_round():
     snap = snapshot()
     snap.events[0]["is_next"] = False
     snap.events[1]["is_next"] = True
-    item = next(i for i in plan_cycle(snap.events,snap.fixtures,START)["items"] if i["number"]==25)
+    as_of = NOW + timedelta(days=2)
+    item = next(i for i in plan_cycle(snap.events,snap.fixtures,START,spotlight_now=as_of)["items"] if i["number"]==25)
     assert item["gameweek"] == 17
 
 

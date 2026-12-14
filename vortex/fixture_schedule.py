@@ -270,15 +270,12 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     # These three approvals have isolated preparation or a fixed one-off;
     # reserve the published launch times before distributing movable boards.
     def decision_round():
+        # Match FplSnapshot.gameweek(): use the earliest future official
+        # deadline. is_next can lag a deadline rollover while matches are live.
         as_of = spotlight_now or now
-        next_ids = {e["id"] for e in events if e.get("is_next") is True}
-        # A snapshot's is_next flag describes its present, not a future preview.
-        # Never relax the flag for live dispatch.
-        if spotlight_now is None and next_ids and not any(
-                w.number in next_ids and w.deadline > as_of for w in weeks):
-            next_ids = set()
+        finished = {e["id"] for e in events if e.get("finished") is True}
         return next((w for w in weeks if w.deadline > as_of
-                     and (not next_ids or w.number in next_ids)), None)
+                     and w.number not in finished), None)
 
     for number in (9,10,24):
         offset,h,m=PREFERRED[number]
