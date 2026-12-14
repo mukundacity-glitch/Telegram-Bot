@@ -1,25 +1,32 @@
 # Telegram and Discord: numbered series only
 
-The registry in `vortex/graphic_numbers.py` is authoritative: every edition
-has a permanent historic label from `1/32` through `32/32`. #12 is retired; 31 active editions remain and the completion target is 31/31. Different send times,
-missed posts, retries, and the Early/Final editions of #29 never renumber it.
+The permanent catalogue remains 1/32 through 32/32. #12 is retired, leaving
+31 distinct active categories. Daily #11, verified transfer batches and
+early/final #29 may repeat; physical delivery volume is not category coverage.
 
-- Monday: #14 07:00, #1 15:00, #9 18:45, #2 19:30, #10 21:00.
-- Tuesday: #3 07:00, #4 10:00, #5 14:00, #6 18:45, #7 20:00.
-- Wednesday: #8 08:00, #15 11:00, #13 13:00, #16 17:00, #17 21:00.
-- Thursday: #18 08:00, #19 11:00, #20 13:00, #21 17:00, #22 21:00.
-- Friday: #23 08:00, #24 preferred 11:00, recurring live next-GW shortlist, moved earlier if needed to finish at least 60 minutes before deadline;
-  #25 preferred 11:45, verified forecasts or fresh official transfer trends;
-  #26 17:00; #27 21:00.
-- Saturday: no numbered regular editions.
-- Sunday: #30 08:00, #31 11:00, #32 13:00.
-- Daily: #11 in its existing morning lane; #12 permanently retired (no evening reservation or send).
-- Event-driven: #28 confirmed FotMob transfers with official FPL roster; if no dual receipt, Saturday from 10:00 ET through cycle close recheck verified source and publish a dated weekly status only when no confirmed moves are listed. #29 Early/Final Market Odds unchanged.
+## Weekly scheduling (Eastern)
 
-All fixed times are Eastern. Guards for evidence, quiet hours, shared spacing
-and platform receipts still apply. There are no standalone unnumbered Press
-Roundup or Value Board sends in this lineup. #31 separates confirmed
-suspensions from players one booking away. Old /62 static drafts and exported
-art are removed from the active tree. Git history, send receipts and shared
-rendering code/assets are retained; no live message is deleted or replayed
-by this change.
+From Sunday December 20, 2026, the accounting window is Sunday 00:00 through
+Saturday 23:59:59 ET. The December 15 transition cycle closes on December 20
+instead of running into the next accounting week. Historical receipts retain
+their original dates and IDs.
+
+Preferred weekday placements (not unconditional release times):
+
+- Sunday: #32.
+- Monday: #1, #2, #14, #27.
+- Tuesday: #3, #4, #5, #6, #7.
+- Wednesday: #8, #9 Wildcard, #13, #15, #16, #30.
+- Thursday: #10 Free Hit, #18, #19, #20, #22, #26.
+- Friday: #23, #24, #25.
+- Saturday: #28 verified transfer status catch-up when required.
+- Daily: #11 confirmed price changes, official evidence only.
+- Deadline-relative: #17 Value Board, #21 Press, #31 suspension watch, #29
+  early/final odds, with evidence and deadline guards.
+
+The fixture planner allocates safe slots with 45-minute separation and heavy
+match-day throttling. Chip preparation cron follows the earlier Wednesday and
+Thursday slots. Actual sending retains independent Telegram/Discord receipts,
+source freshness and rendering prerequisites. The 31-category audit does not
+claim 32 distinct deliveries. Missing or ambiguous platform acceptance must
+remain visible and must not be retried blindly. No historic message is replayed.

@@ -13,7 +13,7 @@ def test_heartbeat_covers_all_utc_hours_with_eastern_runtime_guard():
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
     assert workflow.count('- cron:') == 13
-    for prep in ('5,20,35,50 22,23 * * 4,5', '5,20,35 0 * * 5,6'):
+    for prep in ('5,20,35,50 22,23 * * 3,4', '5,20,35 0 * * 4,5'):
         assert f"github.event.schedule == '{prep}'" in workflow
         assert f"github.event.schedule != '{prep}'" in workflow
     assert f"cron: '{CLOCK_CRON}'" in workflow
@@ -539,24 +539,24 @@ def test_legacy_wake_gate_respects_native_cutover_and_anchored_editions(monkeypa
     assert not dispatcher.legacy_route_active('price-prediction', after)
 
 
-def test_publisher_refreshes_dependencies_when_followup_pull_changes_requirements(tmp_path):
-    """Replay the actual shell fragment without network or platform delivery."""
+def test_publisher_refreshes_dependencies_after_receipt_rebase_and_followup_pull(tmp_path):
+    """Replay the workflow's actual function without network or delivery."""
     import subprocess
     import textwrap
 
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
-    start = workflow.index('              previous_requirements=$(git hash-object requirements.txt)')
-    end = workflow.index('            done', start)
+    start = workflow.index('            installed_requirements=$(git hash-object requirements.txt)')
+    end = workflow.index('            for pass', start)
     fragment = textwrap.dedent(workflow[start:end])
+    assert 'bash .github/scripts/persist-publishing-receipts.sh\n              # Persisting receipts may itself rebase onto newer main.\n              refresh_renderer_dependencies' in workflow
+    assert 'git pull --ff-only origin main\n              refresh_renderer_dependencies' in workflow
     (tmp_path / 'requirements.txt').write_text('old\n')
     shell = r'''
 set -euo pipefail
 git() {
     if [[ "$1" == hash-object ]]; then
-        sha256sum "$2"
-    elif [[ "$*" == "pull --ff-only origin main" ]]; then
-        printf '%s\n' "$NEW_REQUIREMENTS" > requirements.txt
+        sha256sum "$2" | cut -d ' ' -f 1
     else
         return 99
     fi
@@ -564,10 +564,16 @@ git() {
 python() {
     printf '%s\n' "$*" >> installs.log
 }
-''' + fragment
-    for requirements in ('old', 'new', 'new'):
-        subprocess.run(['bash', '-c', shell], cwd=tmp_path, check=True,
-                       env={'PATH': '/usr/bin:/bin', 'NEW_REQUIREMENTS': requirements})
+''' + fragment + r'''
+refresh_renderer_dependencies
+printf 'rebased\n' > requirements.txt
+refresh_renderer_dependencies
+refresh_renderer_dependencies
+printf 'pulled\n' > requirements.txt
+refresh_renderer_dependencies
+refresh_renderer_dependencies
+'''
+    subprocess.run(['bash', '-c', shell], cwd=tmp_path, check=True)
     assert (tmp_path / 'installs.log').read_text().splitlines() == [
-        '-m pip install -r requirements.txt'
+        '-m pip install -r requirements.txt', '-m pip install -r requirements.txt'
     ]

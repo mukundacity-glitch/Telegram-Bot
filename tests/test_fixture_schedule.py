@@ -154,3 +154,34 @@ def test_protected_value_board_avoids_price_reservation_after_late_press():
     assert value < eastern_at(date(2026, 12, 12), 8, 30) - timedelta(minutes=105)
     assert place(plan, 12)["at"] is None
     assert place(plan, 21)["status"] == "sent"
+
+
+
+def test_early_saturday_deadline_keeps_both_chip_pitches_and_final_odds():
+    plan = plan_cycle(*fixtures(deadline=eastern_at(date(2026,12,12),6)),START)
+    assert place(plan,9)["at"] == "2026-12-09T19:00:00-05:00"
+    assert place(plan,10)["at"] == "2026-12-10T19:00:00-05:00"
+    assert place(plan,29)["at"] == "2026-12-11T19:00:00-05:00"
+    assert all(place(plan,n)["status"] == "planned" for n in (9,10,29))
+
+
+def test_sunday_cutover_and_historical_transition():
+    from vortex.fixture_schedule import cycle_end
+    assert cycle_start(eastern_at(date(2026,12,19),23)) == date(2026,12,15)
+    assert cycle_end(date(2026,12,15)) == date(2026,12,20)
+    assert cycle_start(eastern_at(date(2026,12,20),0)) == date(2026,12,20)
+    assert cycle_start(eastern_at(date(2026,12,26),23)) == date(2026,12,20)
+    assert cycle_start(eastern_at(date(2026,12,27),0)) == date(2026,12,27)
+    assert cycle_end(date(2026,12,20)) == date(2026,12,27)
+    start = date(2026,12,20)
+    deadline = eastern_at(date(2026,12,26),8,30)
+    events = [{"id":17,"deadline_time":deadline.isoformat(),"is_next":True}]
+    matches = [{"id":i+1,"event":17,"kickoff_time":eastern_at(date(2026,12,26),10+i).isoformat()} for i in range(4)]
+    plan = plan_cycle(events,matches,start)
+    assert list(plan["match_counts"]) == [(start+timedelta(days=i)).isoformat() for i in range(7)]
+    assert place(plan,12)["status"] == "retired"
+    assert place(plan,9)["at"] == "2026-12-23T19:00:00-05:00"
+    assert place(plan,10)["at"] == "2026-12-24T19:00:00-05:00"
+    times = [datetime.fromisoformat(x["at"]) for x in plan["items"] if x["at"]]
+    assert all(start <= x.date() < start+timedelta(days=7) for x in times)
+    assert all(b-a >= GAP for a,b in zip(times,times[1:]))

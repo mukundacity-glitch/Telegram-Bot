@@ -8,7 +8,7 @@ from time import monotonic
 import os
 from pathlib import Path
 
-from .fixture_schedule import (EAST, STEP, OPEN, CLOSE, clock, cycle_start,
+from .fixture_schedule import (EAST, STEP, OPEN, CLOSE, clock, cycle_start, cycle_end,
     eastern_at, official_calendar, plan_cycle, received_from_journals)
 from .graphic_numbers import UPDATED_POSTS
 from .queue_retry import failure_reason
@@ -20,7 +20,7 @@ from .publishing_window import allowed, window_end, OPEN_MINUTE
 # have been moved as well. Alert lanes still run before ordinary fixture jobs.
 ANCHORED = frozenset({11,12,13,28,29})
 PRIORITY = {31:0, 21:1, 17:2}
-LEAD = {31:90, 21:150, 17:105, 24:60, 25:60}
+LEAD = {9:60, 10:60, 31:90, 21:150, 17:105, 24:60, 25:60}
 # Preserve the existing Press and Value Board windows. Prices and Odds
 # have their own anchored dispatchers. Other editions still enforce their
 # own source freshness, editorial deadlines and approved one-off dates.
@@ -98,7 +98,7 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
     """Select at most one due item; absent data cannot enable the old queue."""
     local=now.astimezone(EAST)
     start=cycle_start(local)
-    end=start+timedelta(days=7)
+    end=cycle_end(start)
     raw = load_journal(Path(state)/"deliveries.json")
     completed=received_from_journals(state)
     preparations=load_journal(Path(state)/"wednesday_prepared.json")
@@ -244,7 +244,7 @@ def pending_summary(pending, now):
                 target = max(target, eastern_at(local.date()+timedelta(days=1), hour, minute))
             if not allowed(target):
                 target = eastern_at(target.date(), hour, minute)
-        if target.date() < cycle_start(local)+timedelta(days=7):
+        if target.date() < cycle_end(cycle_start(local)):
             candidates.append((target, item["key"]))
     report = {"fixture_pending":pending, "fixture_pending_count":len(pending),
               "fixture_overdue":overdue}
