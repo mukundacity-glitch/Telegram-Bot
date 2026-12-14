@@ -3211,6 +3211,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-14T14:12:15.950852+00:00"
   },
+  "2026-12-14:fri-transfer-radar": {
+    "caption_sha256": "63cc6f80642c40f735c6d1e6af20065794f6147520b2d3583e6a74ae340a8609",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-14T16:13:54.801848+00:00",
+    "discord_message_id": "1582068122049839224",
+    "gameweek": 16,
+    "manager_copy": "GW16 TRANSFER RADAR\n\nOfficial FPL snapshot: Calvert-Lewin has 139,882 transfers in as reported. Popularity, not an xPts forecast. Check starts and fixtures before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-14T16:13:52.609327+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 836,
+    "telegram_photo_message_id": 836,
+    "telegram_text_message_id": 837,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-14T16:13:48.272192+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
