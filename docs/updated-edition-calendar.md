@@ -14,7 +14,7 @@ missed posts, retries, and the Early/Final editions of #29 never renumber it.
 - Saturday: no numbered regular editions.
 - Sunday: #30 08:00, #31 11:00, #32 13:00.
 - Daily: #11 in its existing morning lane; #12 permanently retired (no evening reservation or send).
-- Event-driven: #28 confirmed transfers and #29 Early/Final Market Odds.
+- Event-driven: #28 confirmed FotMob transfers with official FPL roster; if no dual receipt, Saturday from 10:00 ET through cycle close recheck verified source and publish a dated weekly status only when no confirmed moves are listed. #29 Early/Final Market Odds unchanged.
 
 All fixed times are Eastern. Guards for evidence, quiet hours, shared spacing
 and platform receipts still apply. There are no standalone unnumbered Press
