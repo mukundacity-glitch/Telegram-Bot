@@ -27,17 +27,7 @@ def phase(snapshot, now):
         return "confirmed-prepare", morning
     if morning <= local < morning+CONFIRMED_WINDOW:
         return "confirmed", morning
-    try:
-        deadline, _ = _clock(snapshot, now)
-    except (RequiredInput, AttributeError, TypeError):
-        return None
-    target = deadline - WARNING_LEAD
-    if target-RESERVE <= now < target-PREPARE_LEAD:
-        return "reserve", target-PREPARE_LEAD
-    if target-PREPARE_LEAD <= now < target:
-        return "warning-prepare", target
-    if target <= now < target+WARNING_WINDOW:
-        return "warning", target+WARNING_WINDOW
+    # #12 is retired. No warning preparation, reservation or send.
     return None
 
 
