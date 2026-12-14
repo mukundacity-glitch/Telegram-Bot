@@ -74,16 +74,17 @@ def test_early_market_slot_waits_for_witnessed_round_close_and_night():
     assert place(got,29,"final-gw15")["at"] == "2026-12-12T07:00:00-05:00"
 
 
-def test_warning_stays_exact_and_receipt_prevents_same_edition_resend():
+def test_retired_warning_never_reserves_and_receipt_prevents_same_edition_resend():
     exact=eastern_at(START,18)
     delivered=eastern_at(START,9)
     plan=plan_cycle(*fixtures(),START,price_warnings={START:exact},
                     confirmed_sent={(3,"weekly"):delivered})
-    assert place(plan,12,str(START))["at"] == exact.isoformat()
+    assert place(plan,12)["at"] is None
+    assert place(plan,12)["status"] == "retired"
     assert place(plan,3)["status"] == "sent"
     assert place(plan,3)["at"] == delivered.isoformat()
     assert sum(row["number"] == 3 for row in plan["items"]) == 1
-    assert place(plan,12,str(START+timedelta(days=1)))["at"] is None
+    assert sum(row["number"] == 12 for row in plan["items"]) == 1
 
 
 def test_bad_duplicate_fixture_and_naive_clock_fail_closed():
@@ -149,7 +150,7 @@ def test_protected_value_board_avoids_price_reservation_after_late_press():
     plan = plan_cycle(*fixtures(), START, confirmed_sent=receipts,
                       price_warnings={day: warning})
     value = datetime.fromisoformat(place(plan, 17)["at"])
-    assert value < warning - timedelta(minutes=81) or value >= warning + GAP
+    assert place(plan,12)["status"] == "retired"
     assert value < eastern_at(date(2026, 12, 12), 8, 30) - timedelta(minutes=105)
-    assert place(plan, 12, day.isoformat())["at"] == warning.isoformat()
+    assert place(plan, 12)["at"] is None
     assert place(plan, 21)["status"] == "sent"
