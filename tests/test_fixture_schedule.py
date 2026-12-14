@@ -136,3 +136,20 @@ def test_shadow_ingests_real_dual_receipts_not_partial_or_fake(tmp_path):
         "daily-price-warning-20261208T2300Z":full,
     }))
     assert set(received_from_journals(tmp_path)) == {(4,"weekly"),(12,str(START))}
+
+
+def test_protected_value_board_avoids_price_reservation_after_late_press():
+    # Dec 11 production: a late press receipt moved Value to 17:15,
+    # one minute after the price lane reserved the dispatcher at 17:14.
+    day = date(2026, 12, 11)
+    warning = eastern_at(day, 18)
+    receipts = {(21, "weekly"): eastern_at(day, 16, 30),
+                (31, "weekly"): eastern_at(day, 12, 45),
+                (26, "weekly"): eastern_at(day, 15, 45)}
+    plan = plan_cycle(*fixtures(), START, confirmed_sent=receipts,
+                      price_warnings={day: warning})
+    value = datetime.fromisoformat(place(plan, 17)["at"])
+    assert value < warning - timedelta(minutes=81) or value >= warning + GAP
+    assert value < eastern_at(date(2026, 12, 12), 8, 30) - timedelta(minutes=105)
+    assert place(plan, 12, day.isoformat())["at"] == warning.isoformat()
+    assert place(plan, 21)["status"] == "sent"

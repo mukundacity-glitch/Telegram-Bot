@@ -20,6 +20,10 @@ GAP = timedelta(minutes=45)
 STEP = timedelta(minutes=15)
 OPEN, CLOSE = time(7), time(20)
 HEAVY = 4
+# Price warning reserves the dispatcher 46 minutes before its exact send.
+# Reserve another 35 minutes for a protected board's bounded render pass.
+BRIEFING_PRICE_HEADROOM = timedelta(minutes=81)
+BRIEFING_NUMBERS = frozenset({17, 21, 31})
 
 # Preferred local clock, by offset from Tuesday. The allocation, not this
 # table, decides the actual send day/time. #11/#12/#28/#29/#31 are priority.
@@ -147,11 +151,16 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     blocked = []
     warning_map = dict(price_warnings or {})
     news = dict(confirmed_news or {})
+    price_blocks = []
 
-    def available(t, ordinary):
+    def available(t, ordinary, number):
         if not start <= t.date() < end or not OPEN <= t.time() <= CLOSE or t < now:
             return False
         if any(abs(t-r)<GAP for r in reserved):
+            return False
+        if number in BRIEFING_NUMBERS and any(
+                warning - BRIEFING_PRICE_HEADROOM <= t < warning + GAP
+                for warning in price_blocks):
             return False
         if not ordinary:
             return True
@@ -178,7 +187,7 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
         earliest = earliest or eastern_at(start,7)
         latest = latest or eastern_at(end,7)
         slots = [t for t in ([target] if exact else grid)
-                 if earliest <= t < latest and available(t,ordinary)]
+                 if earliest <= t < latest and available(t,ordinary,number)]
         if slots:
             # Backfill to an earlier light day when the deadline or a heavy
             # kickoff day leaves no room; otherwise use next safe time.
@@ -198,16 +207,21 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     for day in dates:
         at = warning_map.get(day)
         if at is None:
+            # London midnight minus one hour, including US/UK DST mismatch.
+            # This is a planning reservation only, never price-send authority.
+            estimate = (datetime.combine(day + timedelta(days=1), time(0),
+                        ZoneInfo("Europe/London")) - timedelta(hours=1)).astimezone(EAST)
+            price_blocks.append(estimate)
             receipt = receipt_map.get((12,day.isoformat()))
             if receipt is not None:
                 items.append(Item(12,receipt.astimezone(EAST),"sent","",None,day.isoformat()))
                 continue
-            estimate = eastern_at(day,18)
             if estimate >= now:
                 reserved.append(estimate)
             items.append(Item(12,None,"awaiting-source","Verify official price clock",None,day.isoformat()))
         else:
             at = at.astimezone(EAST)
+            price_blocks.append(at)
             add(12,at,edition=day.isoformat(),exact=True,note="Official price warning")
 
     within = [wk for wk in weeks if start <= wk.first_kickoff.date() < end]
@@ -244,8 +258,8 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
             reference = min(before.date()-timedelta(days=1),dates[-1])
             group = f"gw{wk.number}" if len(briefing_weeks) > 1 else "weekly"
             for number,h,m,lead,title in ((31,12,45,90,"Suspension Watch"),
-                                          (21,14,30,150,"Injury & Availability / Press Roundup"),
-                                          (17,16,0,105,"Decision Desk / Value Board")):
+                                          (21,13,45,150,"Injury & Availability / Press Roundup"),
+                                          (17,15,0,105,"Decision Desk / Value Board")):
                 available_at = news.get((number,wk.number), news.get(number))
                 target = available_at.astimezone(EAST) if available_at else eastern_at(reference,h,m)
                 # Keep normal confirmation on the intended day. Do not backdate
