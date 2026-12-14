@@ -299,8 +299,15 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
     for number,(offset,h,m) in PREFERRED.items():
         if number in (9,10,17,21,24):
             continue
-        if number == 25 and (start <= date(2026,12,11) or not focus):
-            items.append(Item(25,None,"held","Requires a publishable verified forecast"))
+        if number == 25:
+            next_ids = {e["id"] for e in events if e.get("is_next") is True}
+            radar = next((w for w in weeks if w.number in next_ids and w.deadline > now), None)
+            if radar is None:
+                items.append(Item(25,None,"held","Await official upcoming round"))
+            else:
+                add(25,eastern_at(dates[offset],h,m),ordinary=True,
+                    latest=radar.deadline-timedelta(minutes=95),week=radar.number,
+                    note="Verified forecast or official transfer trends")
             continue
         target = eastern_at(dates[offset],h,m)
         limit = focus.deadline if focus and number in PRE_DEADLINE else None
