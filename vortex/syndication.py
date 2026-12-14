@@ -245,6 +245,11 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
             prior_day = prior_id[len(price_prefix):len(price_prefix)+8]
             if current_day.isdigit() and prior_day.isdigit() and current_day != prior_day:
                 continue
+        # Rotation's date is the immutable Wednesday identity of a weekly
+        # report, not the physical retry day. A new cycle is a new edition.
+        if post.identity.startswith("rotation:") and prior_id.startswith("rotation:"):
+            if post.identity.split(":")[1] != prior_id.split(":")[1]:
+                continue
         if prior.get("delivered"):
             entry["delivered"] = True
             entry["telegram_message_id"] = prior.get("telegram_message_id")

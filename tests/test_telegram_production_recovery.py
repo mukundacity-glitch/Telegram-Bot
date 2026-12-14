@@ -96,3 +96,54 @@ def test_cooldown_seed_includes_anchored_receipts(monkeypatch,tmp_path,ledger):
         "telegram_delivered_at":now.isoformat()}})
     assert telegram_spacing.blocked_until(now+timedelta(minutes=30))==now+timedelta(minutes=45)
     assert telegram_spacing.blocked_until(now+timedelta(minutes=45)) is None
+
+
+def test_rotation_waiting_research_and_orphaned_partial_do_not_claim_pass(live_rotation):
+    snapshot,wed=live_rotation
+    save_journal(rotation.READY,{"research":{"date":wed.date().isoformat(),
+        "gw":17,"season":"2026-27","checked_at":wed.isoformat()}})
+    later=wed+timedelta(hours=2)
+    snapshot.fetched_at=later
+    assert rotation.rotation_action(snapshot,later) is None
+    later+=timedelta(hours=1)
+    snapshot.fetched_at=later
+    save_journal(rotation.RECEIPTS,{rotation.rotation_identity(snapshot,later):{"telegram_photo_message_id":123}})
+    assert rotation.rotation_action(snapshot,later) is None
+
+
+def test_rotation_recovery_thursday_dispatches_once_without_using_legacy_filters(monkeypatch,live_rotation):
+    from vortex import scheduled_dispatch as dispatcher
+    snapshot,wed=live_rotation
+    thursday=wed+timedelta(days=1)
+    snapshot.fetched_at=thursday
+    save_journal(rotation.READY,{"research":{"date":wed.date().isoformat(),
+        "gw":17,"season":"2026-27","checked_at":wed.isoformat()}})
+    monkeypatch.setattr(dispatcher,"blocked_until",lambda _:None)
+    calls=[]
+    def send(**kwargs):
+        calls.append(kwargs)
+        kwargs["audit_rows"].append({"status":"POSTED"})
+        return {"sent":1}
+    monkeypatch.setattr(dispatcher,"run_news",send)
+    monkeypatch.setattr(rotation,"rotation_priority_clear",lambda *_:False)
+    assert dispatcher.rotation_recovery_tick(snapshot,thursday,clock=lambda:thursday) is None
+    assert calls==[]
+    monkeypatch.setattr(rotation,"rotation_priority_clear",lambda *_:True)
+    report=dispatcher.rotation_recovery_tick(snapshot,thursday,clock=lambda:thursday)
+    assert report["status"]=="rotation-published" and report["new_posts"]==1
+    assert len(calls)==1 and calls[0]["pending_only"] is False
+    monkeypatch.setattr(dispatcher,"blocked_until",lambda _:thursday+timedelta(minutes=20))
+    assert dispatcher.rotation_recovery_tick(snapshot,thursday,clock=lambda:thursday) is None
+    assert len(calls)==1
+
+
+def test_rotation_priority_guard_preserves_due_and_upcoming_protected_board(monkeypatch,live_rotation,tmp_path):
+    from vortex import fixture_dispatch
+    snapshot,wed=live_rotation
+    monkeypatch.setattr(fixture_dispatch,"select",lambda *a,**k:((0,wed,17,"wed-team-desk",wed+timedelta(hours=1)),[],None))
+    assert not rotation.rotation_priority_clear(snapshot,wed,tmp_path)
+    monkeypatch.setattr(fixture_dispatch,"select",lambda *a,**k:(None,[
+        {"number":10,"status":"planned","at":(wed+timedelta(minutes=30)).isoformat()}],None))
+    assert not rotation.rotation_priority_clear(snapshot,wed,tmp_path)
+    monkeypatch.setattr(fixture_dispatch,"select",lambda *a,**k:(None,[],None))
+    assert rotation.rotation_priority_clear(snapshot,wed,tmp_path)

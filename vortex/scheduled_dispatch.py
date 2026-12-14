@@ -339,10 +339,11 @@ def run(now=None, cron=None, snapshot=None):
         jobs = [job for job in jobs if job[1] == 'legacy' or (job[1] == 'editorial' and job[3].edition == 'value-board') or (job[1] == 'news' and rotation_due(now))]
         pending = []
     if refreshed_only():
-        # All regular refreshed jobs have named, live generators. The sole
-        # news lane is the independently verified #13 rotation board.
+        # The live fixture dispatcher owns #13 recovery independently of the
+        # older weekday filters. Never dispatch that lane twice in one pass.
+        from .fixture_dispatch import live_enabled
         jobs = [job for job in jobs if job[1] == 'legacy' or
-                (job[1] == 'news' and rotation_due(now))]
+                (job[1] == 'news' and not live_enabled(now) and rotation_due(now))]
         pending = []
     # Research occupies its own heartbeat, never a competing publication run.
     from .unified_runner import rotation_research_due
@@ -760,6 +761,33 @@ def transfer_edition(snapshot, now, telegram, discord):
                 clock=lambda: datetime.now(timezone.utc))
 
 
+def rotation_recovery_tick(snapshot,now,*,clock):
+    """Run the live #13 lane independently of legacy Wednesday-only filters."""
+    from .unified_runner import rotation_action, rotation_priority_clear, prepare_rotation_research
+    action = rotation_action(snapshot,now)
+    if action == "research":
+        prepare_rotation_research(snapshot,now,clock=clock)
+        return None  # Read-only preparation must not displace a due send.
+    if action != "publish" or blocked_until(now) or not rotation_priority_clear(snapshot,now,STATE):
+        return None
+    rows = []
+    try:
+        result = run_news(now=now,snapshot=snapshot,drain=True,pending_only=False,
+                          audit_rows=rows,live_clock=clock)
+    except DeliveryDeferred:
+        return None
+    except (RuntimeError,ValueError,KeyError,TypeError,OSError) as error:
+        return {"status":"rotation-held","at":now.isoformat(),"new_posts":0,
+                "posts_failed":1,"posts_retry_pending":1,"reason":failure_reason(error),
+                "next_due":{"post":"rotation-planner","trigger":(now+timedelta(minutes=20)).isoformat()}}
+    if not result.get("sent") and not rows:
+        return None
+    return {"status":"rotation-published" if result.get("sent") else "rotation-held",
+            "at":now.isoformat(),"new_posts":result.get("sent",0),"posts_processed":len(rows),
+            "posts_failed":0,"posts_retry_pending":int(not result.get("sent")),
+            "next_due":{"post":"rotation-planner","trigger":(now+timedelta(minutes=45 if result.get("sent") else 20)).isoformat()}}
+
+
 def main():
     import os
     import sys
@@ -849,18 +877,20 @@ def main():
                         return 0
             from .fixture_dispatch import tick as fixture_tick, live_enabled
             live_at = datetime.now(timezone.utc)
-            from .unified_runner import rotation_action, prepare_rotation_research
             live_dispatch = (refreshed_only() and live_enabled(live_at)
                              and os.getenv("GITHUB_REF") == "refs/heads/main")
-            rotation = None
             if live_dispatch:
                 try:
-                    rotation = rotation_action(snapshot,live_at)
-                    if rotation == "research":
-                        prepare_rotation_research(snapshot,live_at,clock=lambda:datetime.now(timezone.utc))
+                    rotation = rotation_recovery_tick(snapshot,live_at,clock=lambda:datetime.now(timezone.utc))
                 except (RuntimeError,ValueError,KeyError,TypeError,OSError) as error:
                     print("Rotation recovery held: " + failure_reason(error))
-            if live_dispatch and rotation != "publish":
+                    rotation = None
+                if rotation is not None:
+                    with_protected_wake(rotation,snapshot,live_at)
+                    write_state(REPORT,rotation)
+                    print("ROTATION RECOVERY REPORT " + json.dumps(rotation,ensure_ascii=False))
+                    return int(bool(rotation.get("posts_failed") or rotation.get("posts_retry_pending")))
+            if live_dispatch:
                 def publish_native(key, source, at, audit):
                     selected = next(cron for cron, k in SLOT_CRONS.items() if k==key)
                     return run_legacy("auto", selected, snapshot=source, now=at, audit=audit)

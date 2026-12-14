@@ -94,6 +94,23 @@ def rotation_retry_ready(row, now):
     return last.date() != now.astimezone(ET).date() or row.get("attempts",0) < ATTEMPTS
 
 
+def rotation_priority_clear(snapshot,now,state):
+    """A recovery edition must not steal the next protected publication slot."""
+    from .fixture_dispatch import select, PRIORITY, EARLY_PRIORITY_RESERVE
+    from .fixture_schedule import clock
+    state = Path(state)
+    chosen, remaining, _ = select(snapshot,now,state,
+        checks=load_journal(state/"fixture_dispatch_attempts.json"),advance=False)
+    protected = set(PRIORITY) | {9,10,24,25}
+    if chosen and chosen[2] in protected:
+        return False
+    for row in remaining:
+        if row["number"] in protected and row.get("status")=="planned" and row.get("at"):
+            if timedelta(minutes=-45) < clock(row["at"])-now < EARLY_PRIORITY_RESERVE:
+                return False
+    return True
+
+
 def rotation_action(snapshot, now):
     """Live catch-up is actionable only, so a completed #13 cannot starve other posts."""
     from .fixture_dispatch import live_enabled
@@ -114,6 +131,10 @@ def rotation_action(snapshot, now):
         return None
     if rotation_week_claimed({k:v for k,v in receipts.items() if k!=identity}, {}, now):
         return None
+    # A missing queue record cannot safely reconstruct already accepted art.
+    if identity not in pending and any(current.get(flag) for flag in
+            ("delivered","discord_delivered","telegram_photo_message_id")):
+        return None
     state = _read(READY)
     if rotation_research_valid(snapshot,now,state):
         if now >= target and rotation_retry_ready(pending.get(identity,{}),now):
@@ -121,8 +142,23 @@ def rotation_action(snapshot, now):
         return None
     # Research may recover after the preferred window but never reduce the
     # verified three-hour interval, even when the weekly floor is short.
-    if now+timedelta(hours=3) < cutoff:
+    if rotation_research_record(snapshot,now,state) is None and now+timedelta(hours=3) < cutoff:
         return "research"
+    return None
+
+
+def rotation_research_record(snapshot,now,state):
+    from .autonomous_schedule import season_id
+    from .fixture_schedule import cycle_start, clock
+    row = state.get("research",{})
+    try:
+        checked = clock(row.get("checked_at"))
+    except (ValueError,TypeError):
+        return None
+    if (checked <= now and cycle_start(checked)==cycle_start(now)
+            and row.get("date")==checked.date().isoformat()
+            and row.get("gw")==snapshot.gameweek() and row.get("season")==season_id(snapshot,now)):
+        return checked
     return None
 
 
@@ -135,19 +171,10 @@ def rotation_research_valid(snapshot, now, state):
         return False
     from .fixture_dispatch import live_enabled
     if live_enabled(now):
-        from .fixture_schedule import cycle_start, clock
         cutoff = rotation_cutoff(snapshot,now)
-        row = state.get("research",{})
-        try:
-            checked = clock(row.get("checked_at"))
-        except (ValueError,TypeError):
-            return False
-        return bool(cutoff and now < cutoff and
-                    cycle_start(checked) == cycle_start(now) and
-                    row.get("date") == checked.date().isoformat() and
-                    row.get("gw") == snapshot.gameweek() and
-                    row.get("season") == season_id(snapshot,now) and
-                    verified_gap(row.get("checked_at"),now))
+        checked = rotation_research_record(snapshot,now,state)
+        return bool(cutoff and now < cutoff and checked is not None
+                    and verified_gap(checked.isoformat(),now))
     if now >= post + timedelta(minutes=30):
         from .fpl import upcoming_deadline
         deadline = upcoming_deadline(snapshot)
@@ -173,18 +200,7 @@ def prepare_rotation_research(snapshot, now, *, clock=None):
     from .autonomous_schedule import season_id
     state = _read(READY)
     post = rotation_target(now)
-    if live:
-        # A verified research record that is still aging must not be overwritten.
-        from .fixture_schedule import cycle_start, clock as parse_clock
-        row = state.get("research",{})
-        try:
-            checked = parse_clock(row.get("checked_at"))
-        except (ValueError,TypeError):
-            checked = None
-        if (checked is not None and checked <= now and cycle_start(checked)==cycle_start(now)
-                and row.get("gw")==snapshot.gameweek() and row.get("season")==season_id(snapshot,now)):
-            return False
-    elif rotation_research_valid(snapshot, post, state):
+    if not live and rotation_research_valid(snapshot, post, state):
         return False
     plan = build_rotation_plan(snapshot, now)
     checked = clock() if clock else now
@@ -376,6 +392,8 @@ def run(dry_run: bool = False, *, snapshot=None,
             delivered_at = clock()
             if not rotation_due(delivered_at) or not rotation_research_valid(snapshot, delivered_at, _read(READY)):
                 break  # The window elapsed while rendering; never send late.
+            if live and not rotation_priority_clear(snapshot,delivered_at,BASE):
+                break  # A protected slot became due during rendering.
             from .publishing_window import before_cutoff
             with before_cutoff(rotation_cutoff(snapshot,delivered_at) if live else None):
                 result = publish_shared(record, RECEIPTS, telegram, discord,
