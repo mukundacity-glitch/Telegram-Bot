@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from .daily_price_data import _clock, with_recent_history
-from .daily_price_schedule import CONFIRMED_WINDOW, WARNING_WINDOW
+from .daily_price_schedule import confirmed_window, WARNING_WINDOW
 from .graphic_numbers import updated_label
 from .price_prediction_board import RequiredInput, SOURCE, UK, select_rows
 from .syndication import NewsPost, publish_shared, load_journal, save_journal
@@ -125,7 +125,8 @@ def prepare(kind,snapshot,now,*,root=Path("."),renderer=None):
     root = Path(root)
     try:
         upcoming, target = window(kind,snapshot,now)
-        if not target - 10*MIN <= now < target + (WARNING_WINDOW if kind=="warning" else CONFIRMED_WINDOW):
+        end = min(upcoming,target+(WARNING_WINDOW if kind=="warning" else confirmed_window(now)))
+        if not target - 10*MIN <= now < end:
             return dict(status="skipped",reason="outside preparation window")
         identity = f"daily-price-{kind}-{target:%Y%m%dT%H%MZ}"
         path = root/"state/daily_price_manifests.json"
@@ -174,10 +175,10 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
     root=Path(root)
     clock = clock or (lambda:datetime.now(UTC))
     try:
-        _,target=window(kind,snapshot,now)
+        upcoming,target=window(kind,snapshot,now)
     except RequiredInput as exc:
         return dict(status="skipped",reason=str(exc))
-    end=target+(WARNING_WINDOW if kind=="warning" else CONFIRMED_WINDOW)
+    end=min(upcoming,target+(WARNING_WINDOW if kind=="warning" else confirmed_window(now)))
     if not target <= now < end:
         return dict(status="skipped",reason="not due")
     identity = f"daily-price-{kind}-{target:%Y%m%dT%H%MZ}"
@@ -228,9 +229,15 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
     except RequiredInput as exc:
         return dict(status="skipped",reason=str(exc))
     try:
-        receipt=sender(post,path,at)
+        from .publishing_window import before_cutoff
+        with before_cutoff(end):
+            receipt=sender(post,path,at)
     except RuntimeError:
         receipt=load_journal(path).get(post.identity,{})
     both=all(receipt.get(flag) and str(receipt.get(mid,"")).isdigit() and int(receipt[mid])>0
              for flag,mid in (("delivered","telegram_message_id"),("discord_delivered","discord_message_id")))
-    return dict(status="sent" if both else "partial",identity=post.identity,receipt=receipt)
+    new_telegram = bool(receipt.get("delivered") and not prior.get("delivered")
+                        and str(receipt.get("telegram_message_id","")).isdigit()
+                        and int(receipt["telegram_message_id"])>0)
+    return dict(status="sent" if both else "partial",identity=post.identity,receipt=receipt,
+                new_telegram=new_telegram)

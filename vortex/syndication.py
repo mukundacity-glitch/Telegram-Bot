@@ -236,6 +236,20 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
             continue
         if prior.get("caption_sha256") != digest:
             continue
+        # A verified daily price edition is new on a different official date
+        # even when its change counts and manager copy happen to be identical.
+        # Keep same-day aliases and all other semantic duplicate fences.
+        price_prefix = "daily-price-confirmed-"
+        if post.identity.startswith(price_prefix) and prior_id.startswith(price_prefix):
+            current_day = post.identity[len(price_prefix):len(price_prefix)+8]
+            prior_day = prior_id[len(price_prefix):len(price_prefix)+8]
+            if current_day.isdigit() and prior_day.isdigit() and current_day != prior_day:
+                continue
+        # Rotation's date is the immutable Wednesday identity of a weekly
+        # report, not the physical retry day. A new cycle is a new edition.
+        if post.identity.startswith("rotation:") and prior_id.startswith("rotation:"):
+            if post.identity.split(":")[1] != prior_id.split(":")[1]:
+                continue
         if prior.get("delivered"):
             entry["delivered"] = True
             entry["telegram_message_id"] = prior.get("telegram_message_id")
@@ -247,6 +261,8 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
         if prior.get("discord_delivered"):
             entry["discord_delivered"] = True
             entry["discord_message_id"] = prior.get("discord_message_id")
+            if prior.get("discord_delivered_at"):
+                entry["discord_delivered_at"] = prior["discord_delivered_at"]
         if (prior.get("telegram_delivery_format") == "inline-photo-and-text"
                 and not prior.get("delivered") and
                 (prior.get("telegram_photo_message_id") or prior.get("telegram_send_pending"))):

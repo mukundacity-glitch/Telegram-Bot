@@ -184,8 +184,16 @@ def plan_cycle(events, fixtures, start, *, now=None, confirmed_sent=(),
 
     def add(number, target, *, edition="weekly", earliest=None, latest=None,
             ordinary=False, note="", week=None, exact=False):
-        if (number,edition) in receipt_map:
-            receipt = receipt_map[number,edition].astimezone(EAST)
+        receipt_key = (number,edition)
+        if number in BRIEFING_NUMBERS and week is not None:
+            # A completed midweek briefing cannot close the next round.
+            typed = (number,f"gw{week}")
+            typed_in_cycle = any(n==number and e.startswith("gw") and
+                start<=at.astimezone(EAST).date()<end for (n,e),at in receipt_map.items())
+            if typed in receipt_map or typed_in_cycle:
+                receipt_key = typed
+        if receipt_key in receipt_map:
+            receipt = receipt_map[receipt_key].astimezone(EAST)
             if start <= receipt.date() < end:
                 items.append(Item(number, receipt, "sent", "", week, edition))
                 if ordinary: regular[receipt.date()] += 1
@@ -342,7 +350,9 @@ def received_from_journals(state):
 
     def accepted(row):
         try:
-            if all(row.get(k) and int(row[mid])>0 for k,mid in (
+            if any(row.get(flag) for flag in ("telegram_send_pending","discord_send_pending","telegram_album_pending","removed")):
+                return None
+            if all(row.get(k) is True and not isinstance(row[mid],bool) and int(row[mid])>0 for k,mid in (
                 ("delivered","telegram_message_id"),("discord_delivered","discord_message_id"))):
                 return max(clock(row[k]) for k in ("telegram_delivered_at","discord_delivered_at"))
         except (KeyError, TypeError, ValueError):
@@ -355,7 +365,11 @@ def received_from_journals(state):
             continue
         fields = identity.split(":")
         if len(fields) >= 2 and fields[1] in by_key:
-            remember((by_key[fields[1]],"weekly"),at)
+            number = by_key[fields[1]]
+            remember((number,"weekly"),at)
+            gw = row.get("gameweek")
+            if number in BRIEFING_NUMBERS and type(gw) is int and 1<=gw<=38:
+                remember((number,f"gw{gw}"),at)
         for flavor,n in (("confirmed",11),("warning",12)):
             if identity.startswith(f"daily-price-{flavor}-"):
                 remember((n,at.date().isoformat()),at)

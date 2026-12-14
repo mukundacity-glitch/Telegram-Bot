@@ -204,6 +204,13 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
         attempted=when(item.get("attempted"))
         if attempted and live-attempted<RETRY:
             continue
+        # Rebuild expired market art only before any platform receipt exists.
+        if item.get("caption") and not prior:
+            prepared=when(item.get("prepared"))
+            asset=dir/"outbox"/"assets"/item.get("asset","")
+            if (not prepared or live-prepared>timedelta(hours=2) or
+                    not asset.is_file() or sha256(asset.read_bytes()).hexdigest()!=item.get("digest")):
+                item={}
         try:
             with before_cutoff(cut):
                 if not item.get("caption"):

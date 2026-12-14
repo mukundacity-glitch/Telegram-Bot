@@ -115,7 +115,7 @@ def test_delayed_morning_sends_once_with_original_identity_and_fresh_evidence(tm
     assert publish("confirmed", snapshot(delayed, deadline, 46, 59), delayed, **args)["status"] == "sent"
     assert publish("confirmed", snapshot(delayed, deadline, 46, 59), delayed, **args)["status"] == "already-sent"
     assert calls == ["daily-price-confirmed-20261208T1200Z"]
-    expired = due + 180*M
+    expired = due + 660*M
     assert publish("confirmed", snapshot(expired, deadline, 46, 59), expired, **args)["status"] == "skipped"
     assert len(calls) == 1
 
