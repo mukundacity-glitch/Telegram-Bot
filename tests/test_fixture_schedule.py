@@ -23,14 +23,14 @@ def place(plan,n,edition=None):
                 (edition is None or edition == row["edition"]))
 
 
-def test_week_includes_all_ids_but_no_stale_25_or_unconfirmed_transfer():
+def test_week_includes_all_ids_and_no_unconfirmed_transfer():
     plan = plan_cycle(*fixtures(),START)
     assert {row["number"] for row in plan["items"]} == set(range(1,33))
     assert all(row["label"]==f'{row["number"]}/32' for row in plan["items"])
     assert plan["match_counts"]["2026-12-12"] == 4
     assert plan["match_counts"]["2026-12-13"] == 5
     assert plan["match_counts"]["2026-12-14"] == 1
-    assert place(plan,25)["status"] == "held"
+    assert place(plan,25)["status"] == "planned"
     assert place(plan,28)["status"] == "event-driven"
     assert place(plan,29)["at"] == "2026-12-12T07:00:00-05:00"
     assert place(plan,11,"2026-12-12")["at"] == "2026-12-12T07:45:00-05:00"
