@@ -41,3 +41,25 @@ class MiniLeagueGraphic(unittest.TestCase):
         self.plan["rows"][0]["avg_fdr"]=float("nan")
         with self.assertRaisesRegex(ValueError,"difficulty"):
             render(self.plan,"unused.png",session=object())
+
+
+def test_buy_hold_preview_uses_clock_after_snapshot_collection(monkeypatch):
+    from datetime import datetime, timezone, timedelta
+    from types import SimpleNamespace
+    from vortex import bot, mini_league_delivery
+
+    captured = []
+    def collect():
+        snapshot = SimpleNamespace(fetched_at=datetime.now(timezone.utc))
+        captured.append(snapshot)
+        return snapshot
+    def publish(snapshot, now, **kwargs):
+        assert snapshot is captured[-1]
+        assert timedelta(0) <= now - snapshot.fetched_at <= timedelta(minutes=30)
+        assert kwargs["preview"] is True
+        assert kwargs["telegram"] is None and kwargs["discord"] is None
+        return 0
+    monkeypatch.setattr(bot, "collect_snapshot", collect)
+    monkeypatch.setattr(mini_league_delivery, "publish", publish)
+    monkeypatch.setattr(bot, "read_state", lambda path: {})
+    assert bot.run("preview-mini-league-buy-hold") == 0
