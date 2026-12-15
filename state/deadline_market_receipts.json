@@ -16,5 +16,23 @@
     "telegram_text_message_id": 825,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-12T12:00:02.257092+00:00"
+  },
+  "market-vortex:2026-27:GW16:early": {
+    "caption_sha256": "95ca29e5e10b62602a7fc7c760bff63830e4fe92bf6b2375c60074e60dc735dd",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-15T16:00:40.642245+00:00",
+    "discord_message_id": "1582427175750209666",
+    "gameweek": 16,
+    "manager_copy": "GW16 DEADLINE MARKET FORECAST\n\nGW16 Early Market Odds BHA leads for modeled clean sheets (45%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n\n#FPL #FPLPredictions #FantasyPremierLeague",
+    "source": "The Odds API / Solio Analytics / VORTEX",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-15T16:00:37.536250+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 844,
+    "telegram_photo_message_id": 844,
+    "telegram_text_message_id": 845,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-15T16:00:32.616607+00:00"
   }
 }

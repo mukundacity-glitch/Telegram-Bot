@@ -9,5 +9,13 @@
     "digest": "663e0d87d48c7ff4ab3d545bf80e9bc42426b50597869ff6cc098ed0b09cc39e",
     "name": "Final Market Odds",
     "prepared": "2026-12-12T12:00:00.761024+00:00"
+  },
+  "market-vortex:2026-27:GW16:early": {
+    "asset": "vortex-4e5aa063b263a31da9.png",
+    "attempted": "2026-12-15T16:00:30.529534+00:00",
+    "caption": "29/32 • GW16 Early Market Odds\nBHA leads for modeled clean sheets (45%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n#FPL #PremierLeague #FPLVortex",
+    "digest": "9fb4ea0c95da9dcca06dbe744a56c8d185d641b94f404062ac9c7dd5e46f5f2c",
+    "name": "Early Market Odds",
+    "prepared": "2026-12-15T16:00:30.529534+00:00"
   }
 }
