@@ -47,6 +47,14 @@
     "report": "DEFCON",
     "sha256": "0a8cc7e158366b47f0875883f946c85bb1bff68c65170ed96af4572366094e8e"
   },
+  "2026-12-15:notebook-game-state": {
+    "caption": "6/32 • FPL Game State • 15 Dec 2026\n\nGW15 game state: Bournemouth have led for 43% of regulation time, Leeds have been level for 64%, and Ipswich Town have trailed for 54%. Context matters when picking FPL players.\n\n#FPL #PremierLeague #FPLStats",
+    "gw": 15,
+    "image": "2026-12-15-notebook-game-state.png",
+    "number": "6/32",
+    "report": "GAME_STATE",
+    "sha256": "2ec7b7fcc80a754fb2c7e1227286c70fdd22400dce7885d8ab7e65a10f8adfc5"
+  },
   "2026-12-15:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 15 Dec 2026\n\nGW15 xG check: Man City lead with 29.9 xG. Chelsea are +7.8 against xG, while Nott'm Forest are -9.2. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 15,

@@ -3283,6 +3283,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-15T16:45:38.498969+00:00"
   },
+  "2026-12-15:notebook-game-state": {
+    "caption_sha256": "7b6e2e4a44ab4b043d4b2033e04c1af5b2f7a1014d6a60ad20ff877f0486a61c",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-15T20:55:26.390438+00:00",
+    "discord_message_id": "1582501359633039483",
+    "gameweek": 15,
+    "manager_copy": "GW15 GAME STATE\n\nGW15 game state: Bournemouth have led for 43% of regulation time, Leeds have been level for 64%, and Ipswich Town have trailed for 54%. Context matters when picking FPL players. Use game-state context when comparing players.\n\n#FPL #FPLStats #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-15T20:55:24.567574+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 848,
+    "telegram_photo_message_id": 848,
+    "telegram_text_message_id": 849,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-15T20:55:03.562544+00:00"
+  },
   "2026-12-15:notebook-xg": {
     "caption_sha256": "ebded82532768ba825a584870081ae41338e76d1d53e3717111d1063d717f2b3",
     "delivered": true,
