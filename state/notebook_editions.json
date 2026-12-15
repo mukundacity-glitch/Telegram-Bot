@@ -39,6 +39,14 @@
     "report": "OPPONENT_EXPLOIT",
     "sha256": "01e3b44b7cc7dc25a417e649fda03f5b03c8200c0963cb6129660cb17504d6b4"
   },
+  "2026-12-15:notebook-defcon": {
+    "caption": "5/32 • FPL Defensive Contributions • 15 Dec 2026\n\nGW15 defensive contribution watch: Crystal Palace lead with 1307 actions, while Crystal Palace lead per 90 (8.9). Useful context for finding FPL defensive assets.\n\n#FPL #DEFCON #PremierLeague",
+    "gw": 15,
+    "image": "2026-12-15-notebook-defcon.png",
+    "number": "5/32",
+    "report": "DEFCON",
+    "sha256": "0a8cc7e158366b47f0875883f946c85bb1bff68c65170ed96af4572366094e8e"
+  },
   "2026-12-15:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 15 Dec 2026\n\nGW15 xG check: Man City lead with 29.9 xG. Chelsea are +7.8 against xG, while Nott'm Forest are -9.2. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 15,
