@@ -3265,6 +3265,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-15T12:00:02.398430+00:00"
   },
+  "2026-12-15:notebook-xg": {
+    "caption_sha256": "ebded82532768ba825a584870081ae41338e76d1d53e3717111d1063d717f2b3",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-15T14:00:10.818649+00:00",
+    "discord_message_id": "1582396853419245659",
+    "gameweek": 15,
+    "manager_copy": "GW15 EXPECTED GOALS\n\nGW15 xG check: Man City lead with 29.9 xG. Chelsea are +7.8 against xG, while Nott'm Forest are -9.2. Which attack would you back?\n\n#FPL #ExpectedGoals #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-15T14:00:08.631483+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 842,
+    "telegram_photo_message_id": 842,
+    "telegram_text_message_id": 843,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-15T14:00:01.559947+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
