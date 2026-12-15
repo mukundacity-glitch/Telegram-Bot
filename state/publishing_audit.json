@@ -1,52 +1,4 @@
 {
-  "2026-11-30:review": {
-    "attempts": 1,
-    "completed_at": "2026-12-01T00:25:21.816780+00:00",
-    "confirmed_telegram_message_ids": [
-      693
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-30:review",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      693
-    ],
-    "timestamp": "2026-12-01T00:25:15.736990+00:00",
-    "trigger": "2026-11-30T17:30:00-05:00",
-    "type": "review"
-  },
-  "2026-11-30:sell": {
-    "attempts": 1,
-    "completed_at": "2026-12-01T01:10:33.092672+00:00",
-    "confirmed_telegram_message_ids": [
-      694
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-11-30:sell",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      694
-    ],
-    "timestamp": "2026-12-01T01:10:26.601677+00:00",
-    "trigger": "2026-11-30T18:30:00-05:00",
-    "type": "sell"
-  },
-  "2026-11-30:task2:monday-defence-watch": {
-    "attempts": 2,
-    "completed_at": "2026-12-01T01:56:29.533822+00:00",
-    "confirmed_telegram_message_ids": [],
-    "display_name": "Monday FPL Intelligence: Five Picks, Defence & Shot Origins",
-    "error": "RequiredInput: Missing verified advance research for existing weekly edition",
-    "generated": false,
-    "post_id": "2026-11-30:task2:monday-defence-watch",
-    "status": "RETRY",
-    "telegram_message_ids": [],
-    "timestamp": "2026-12-01T01:56:29.398149+00:00",
-    "trigger": "2026-11-30T20:00:00-05:00",
-    "type": "monday-defence-watch"
-  },
   "2026-12-01:daily_stats": {
     "attempts": 1,
     "completed_at": "2026-12-01T13:03:43.333040+00:00",
@@ -249,112 +201,6 @@
     "timestamp": "2026-12-02T01:36:30.247057+00:00",
     "trigger": "2026-12-01T20:00:00-05:00",
     "type": "tuesday-set-pieces"
-  },
-  "2026-12-01T00:25:15.736990+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-01T00:25:21.816780+00:00",
-        "confirmed_telegram_message_ids": [
-          693
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-30:review",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          693
-        ],
-        "timestamp": "2026-12-01T00:25:15.736990+00:00",
-        "trigger": "2026-11-30T17:30:00-05:00",
-        "type": "review"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-01T00:25:15.736990+00:00"
-  },
-  "2026-12-01T01:10:26.601677+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-01T01:10:26.732294+00:00",
-        "confirmed_telegram_message_ids": [],
-        "display_name": "Monday FPL Intelligence: Five Picks, Defence & Shot Origins",
-        "error": "RequiredInput: Missing verified advance research for existing weekly edition",
-        "generated": false,
-        "post_id": "2026-11-30:task2:monday-defence-watch",
-        "status": "RETRY",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-01T01:10:26.601677+00:00",
-        "trigger": "2026-11-30T20:00:00-05:00",
-        "type": "monday-defence-watch"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-01T01:10:33.092672+00:00",
-        "confirmed_telegram_message_ids": [
-          694
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-11-30:sell",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          694
-        ],
-        "timestamp": "2026-12-01T01:10:26.601677+00:00",
-        "trigger": "2026-11-30T18:30:00-05:00",
-        "type": "sell"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-01T01:10:26.601677+00:00"
-  },
-  "2026-12-01T01:56:29.398149+00:00": {
-    "posts": [
-      {
-        "attempts": 2,
-        "completed_at": "2026-12-01T01:56:29.533822+00:00",
-        "confirmed_telegram_message_ids": [],
-        "display_name": "Monday FPL Intelligence: Five Picks, Defence & Shot Origins",
-        "error": "RequiredInput: Missing verified advance research for existing weekly edition",
-        "generated": false,
-        "post_id": "2026-11-30:task2:monday-defence-watch",
-        "status": "RETRY",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-01T01:56:29.398149+00:00",
-        "trigger": "2026-11-30T20:00:00-05:00",
-        "type": "monday-defence-watch"
-      },
-      {
-        "attempts": 0,
-        "completed_at": "2026-12-01T01:56:29.631774+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-12-01T01:56:29.398149+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-01T01:56:29.398149+00:00",
-        "trigger": "2026-12-01T01:56:29.398149+00:00",
-        "type": "2026-12-01T01:56:29.398149+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-01T01:56:29.398149+00:00"
-  },
-  "2026-12-01T01:56:29.398149+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-12-01T01:56:29.631774+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-12-01T01:56:29.398149+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-12-01T01:56:29.398149+00:00",
-    "trigger": "2026-12-01T01:56:29.398149+00:00",
-    "type": "2026-12-01T01:56:29.398149+00:00:news"
   },
   "2026-12-01T10:31:21.912633+00:00": {
     "posts": [
@@ -5207,6 +5053,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-14T23:45:09.041213+00:00"
+  },
+  "2026-12-15T05:42:59.341099+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-15T05:42:59.341099+00:00"
   },
   "2026-27:GW12:task2:weekly-analysis:day2": {
     "attempts": 1,
