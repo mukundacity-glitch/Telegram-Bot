@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T15:44:25.700255+00:00",
-  "eastern_at": "2026-12-15T10:44:25.700255-05:00",
+  "at": "2026-12-15T15:59:28.775595+00:00",
+  "eastern_at": "2026-12-15T10:59:28.775595-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -309,7 +309,7 @@
   "new_posts": 0,
   "next_due": {
     "post": "notebook-defcon",
-    "trigger": "2026-12-15T11:00:00-05:00"
+    "trigger": "2026-12-15T11:00:28.684033-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
   "next_telegram_at": null,
