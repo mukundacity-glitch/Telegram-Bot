@@ -3247,6 +3247,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-14T16:58:53.431466+00:00"
   },
+  "2026-12-15:form-minutes-targets": {
+    "caption_sha256": "2707a6ae5724d7c63db484cbc3393c90ca573d3b11f27543edb074f3cb734c7e",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-15T12:00:38.293569+00:00",
+    "discord_message_id": "1582366767500763207",
+    "gameweek": 16,
+    "manager_copy": "GW16 FORM & MINUTES WATCH\n\n⚽ GW16 | SUNDAY POSITION WATCH MID: O.Dango, Gibbs-White, Barnes, Neto DEF: Elvedi, O'Nien, Muharemović, Hill GK: Verbruggen, Kelleher Prioritise secure minutes before chasing form.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-15T12:00:34.980452+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 840,
+    "telegram_photo_message_id": 840,
+    "telegram_text_message_id": 841,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-15T12:00:02.398430+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
