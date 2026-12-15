@@ -1,21 +1,4 @@
 {
-  "2026-12-01:daily_stats": {
-    "attempts": 1,
-    "completed_at": "2026-12-01T13:03:43.333040+00:00",
-    "confirmed_telegram_message_ids": [
-      697
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-01:daily_stats",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      697
-    ],
-    "timestamp": "2026-12-01T13:03:36.422014+00:00",
-    "trigger": "2026-12-01T07:30:00-05:00",
-    "type": "daily_stats"
-  },
   "2026-12-01:review": {
     "attempts": 1,
     "completed_at": "2026-12-02T03:08:20.138155+00:00",
@@ -184,29 +167,6 @@
     "timestamp": "2026-12-02T01:36:30.247057+00:00",
     "trigger": "2026-12-01T20:00:00-05:00",
     "type": "tuesday-set-pieces"
-  },
-  "2026-12-01T13:03:36.422014+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-01T13:03:43.333040+00:00",
-        "confirmed_telegram_message_ids": [
-          697
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-01:daily_stats",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          697
-        ],
-        "timestamp": "2026-12-01T13:03:36.422014+00:00",
-        "trigger": "2026-12-01T07:30:00-05:00",
-        "type": "daily_stats"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-01T13:03:36.422014+00:00"
   },
   "2026-12-01T13:48:45.718991+00:00": {
     "posts": [
@@ -4968,6 +4928,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-15T13:00:40.922123+00:00"
+  },
+  "2026-12-15T13:15:44.091902+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-15T13:15:44.091902+00:00"
   },
   "2026-27:GW12:task2:weekly-analysis:day2": {
     "attempts": 1,
