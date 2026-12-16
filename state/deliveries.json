@@ -3301,6 +3301,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-15T20:55:03.562544+00:00"
   },
+  "2026-12-15:notebook-opponent-exploit": {
+    "caption_sha256": "20caca3166f67a4698b0349fcfb1357ca926c1ebe9049c5a5846856173818803",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-16T01:32:55.814775+00:00",
+    "discord_message_id": "1582571192404148315",
+    "gameweek": 15,
+    "manager_copy": "GW16 OPPONENT EXPLOIT MATRIX\n\nGW16 fixture watch: O'Nien, Ndoye, Brobbey stand out in the positional attacking screen. Check opponents and minutes before transferring.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-16T01:32:53.745933+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 850,
+    "telegram_photo_message_id": 850,
+    "telegram_text_message_id": 851,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-16T01:32:32.992092+00:00"
+  },
   "2026-12-15:notebook-xg": {
     "caption_sha256": "ebded82532768ba825a584870081ae41338e76d1d53e3717111d1063d717f2b3",
     "delivered": true,

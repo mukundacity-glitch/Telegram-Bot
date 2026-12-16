@@ -55,6 +55,14 @@
     "report": "GAME_STATE",
     "sha256": "2ec7b7fcc80a754fb2c7e1227286c70fdd22400dce7885d8ab7e65a10f8adfc5"
   },
+  "2026-12-15:notebook-opponent-exploit": {
+    "caption": "7/32 • Opponent Exploit Matrix • 15 Dec 2026\n\nGW16 fixture watch: O'Nien, Ndoye, Brobbey stand out in the positional attacking screen. The matrix shows which defences allow chances to each position, split by venue.\n\n#FPL #FPLTransfers #PremierLeague",
+    "gw": 15,
+    "image": "2026-12-15-notebook-opponent-exploit.png",
+    "number": "7/32",
+    "report": "OPPONENT_EXPLOIT",
+    "sha256": "1bb81c059fb438f67b597e5035d42fb842dff9f938281210778aa3a2417e4a23"
+  },
   "2026-12-15:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 15 Dec 2026\n\nGW15 xG check: Man City lead with 29.9 xG. Chelsea are +7.8 against xG, while Nott'm Forest are -9.2. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 15,

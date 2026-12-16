@@ -1,22 +1,10 @@
 {
-  "at": "2026-12-15T20:55:03.562544+00:00",
-  "edition": "notebook-game-state",
+  "at": "2026-12-16T01:32:32.992092+00:00",
+  "edition": "notebook-opponent-exploit",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [],
   "fixture_pending": [
-    {
-      "at": "2026-12-15T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-15T18:00:00-05:00",
-      "gameweek": null,
-      "key": "notebook-opponent-exploit",
-      "label": "7/32",
-      "note": "",
-      "number": 7,
-      "status": "planned",
-      "tolerance_end": "2026-12-15T20:00:00-05:00"
-    },
     {
       "at": "2026-12-16T08:00:00-05:00",
       "edition": "weekly",
@@ -282,27 +270,15 @@
       "tolerance_end": "2026-12-18T20:45:00-05:00"
     }
   ],
-  "fixture_pending_count": 23,
+  "fixture_pending_count": 22,
   "new_posts": 1,
   "next_due": {
-    "post": "notebook-opponent-exploit",
-    "trigger": "2026-12-15T18:00:00-05:00"
+    "post": "notebook-chip-strategy",
+    "trigger": "2026-12-16T07:00:00-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "number": 6,
+  "number": 7,
   "pending": [
-    {
-      "at": "2026-12-15T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-15T18:00:00-05:00",
-      "gameweek": null,
-      "key": "notebook-opponent-exploit",
-      "label": "7/32",
-      "note": "",
-      "number": 7,
-      "status": "planned",
-      "tolerance_end": "2026-12-15T20:00:00-05:00"
-    },
     {
       "at": "2026-12-16T08:00:00-05:00",
       "edition": "weekly",
@@ -575,14 +551,14 @@
   "reason": null,
   "status": "fixture-published",
   "timing": {
-    "delivery_offset_seconds": 3324.568,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-15T15:55:26.390438-05:00",
-    "dispatch_elapsed_seconds": 13.695,
-    "dispatch_finished_at": "2026-12-15T20:55:26.394990+00:00",
-    "dispatch_started_at": "2026-12-15T20:55:03.562544+00:00",
-    "scheduled_at": "2026-12-15T15:00:00-05:00",
-    "start_offset_seconds": 3303.563,
-    "telegram_delivered_at": "2026-12-15T15:55:24.567574-05:00"
+    "delivery_offset_seconds": 5573.746,
+    "delivery_within_tolerance": false,
+    "discord_delivered_at": "2026-12-15T20:32:55.814775-05:00",
+    "dispatch_elapsed_seconds": 13.633,
+    "dispatch_finished_at": "2026-12-16T01:32:55.820326+00:00",
+    "dispatch_started_at": "2026-12-16T01:32:32.992092+00:00",
+    "scheduled_at": "2026-12-15T19:00:00-05:00",
+    "start_offset_seconds": 5552.992,
+    "telegram_delivered_at": "2026-12-15T20:32:53.745933-05:00"
   }
 }
