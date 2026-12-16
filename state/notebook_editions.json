@@ -70,5 +70,13 @@
     "number": "4/32",
     "report": "xG",
     "sha256": "4ddfee49e10f4836ccef2a6ca36815486f803243e7c68162b377f494ef1ee992"
+  },
+  "2026-12-16:notebook-chip-strategy": {
+    "caption": "8/32 • FPL Chip Strategy • 16 Dec 2026\n\nGW16–20 chip watch: Bench Boost GW19 (+11.9) if all four play; Wildcard GW16 (+16.3); Free Hit GW17 (+7.5); Triple Captain GW18 (+6.7). VORTEX estimates for a reference squad. Check your own XI first.\n\n#FPL #FPLChips #PremierLeague",
+    "gw": 15,
+    "image": "2026-12-16-notebook-chip-strategy.png",
+    "number": "8/32",
+    "report": "CHIP_STRATEGY",
+    "sha256": "393a4302186ca6bd24cfb02f18957db13bd940a55cf836b3a1afb2ea8112077f"
   }
 }
