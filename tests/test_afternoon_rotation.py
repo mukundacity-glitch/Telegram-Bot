@@ -59,3 +59,33 @@ def test_all_editions_render_one_png_with_five_caption_lines(day, kind, world, t
     with Image.open(image_path) as image:
         assert image.size == ((1080, 1920) if day in (3, 6) else (1920, 1080))
         image.verify()
+
+
+def test_wednesday_market_outlook_uses_verified_solio_without_inventing_win_odds(
+        world, tmp_path, monkeypatch):
+    snapshot, _, evidence, model = world
+    monkeypatch.setenv('FPL_TELEGRAM_HANDLE', '@FPLVortexDailyBot')
+    monkeypatch.setenv('FPL_DISCORD_HANDLE', '@fplvortex')
+    monkeypatch.setattr(odds_board_render, '_media', lambda *a: None)
+    monkeypatch.setattr(odds_board, 'verified_match_odds', lambda *a, **kw: {})
+    solio = dict(home_goals=1.8, away_goals=1.0, home_cs=36, away_cs=17)
+    monkeypatch.setattr(odds_board, 'solio_match_projections',
+                        lambda snap, fixtures, **kw: {f['id']: solio for f in fixtures})
+    now = MONDAY + timedelta(days=2)
+    plan = build_rotation(AFTERNOON, snapshot, now, evidence, model)
+    assert plan.extra['market_outlook']
+    assert plan.extra['solio_count'] == plan.extra['fixture_count']
+    assert all(r['win'] is None and r['source'] == 'solio' for r in plan.extra['rows'])
+    assert 'No verified bookmaker win probabilities' in plan.caption
+    assert len([l for l in verified_caption(plan.title, plan.caption).splitlines() if l]) == 5
+    assert plan.extra['sources'] == [odds_board.SOLIO_URL]
+    output = tmp_path / 'solio-market-outlook.png'
+    assert autonomous_render.render(plan, snapshot, now, output, evidence.session) == [output]
+    with Image.open(output) as image:
+        assert image.size == (1080, 1920)
+        image.verify()
+
+    from vortex.editorial_inputs import RequiredInput
+    monkeypatch.setattr(odds_board, 'solio_match_projections', lambda *a, **kw: {})
+    with pytest.raises(RequiredInput, match='No fresh verified projections'):
+        build_rotation(AFTERNOON, snapshot, now, evidence, model)

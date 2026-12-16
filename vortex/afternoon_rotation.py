@@ -104,8 +104,12 @@ def build_rotation(slot, snapshot, now, evidence, model=None):
         defence = max(rows, key=lambda row: row['clean_sheet'])
         if day == 2:
             win = max((row for row in plan.extra['rows'] if row['win'] is not None),
-                      key=lambda row: row['win'])
-            takeaway = f"{win['team']} has the highest verified win probability ({win['win']:.0f}%)."
+                      key=lambda row: row['win'], default=None)
+            takeaway = (f"{win['team']} has the highest verified win probability ({win['win']:.0f}%)."
+                        if win is not None else
+                        "No verified bookmaker win probabilities; only sourced goals and clean sheets shown.")
+            if plan.extra['solio_count']:
+                takeaway += " Solio model forecasts are marked S."
         else:
             takeaway = 'Use official fixture difficulty to compare defender starts.'
         lines = (f"{attack['team']} leads covered fixtures with {attack['goals']:.2f} projected goals.",

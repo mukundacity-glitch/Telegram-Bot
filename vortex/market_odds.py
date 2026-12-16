@@ -65,9 +65,11 @@ def _safe_get(client: requests.Session, path: str, key: str,
                             headers={"Accept": "application/json"}, timeout=9)
         result.raise_for_status()
         return result.json()
-    except (requests.RequestException, ValueError):
-        # Requests exceptions may embed the URL containing the API key.
-        # Never return or log them.
+    except (requests.RequestException, ValueError) as exc:
+        # Never log URLs, exception text, request headers, or credentials.
+        response = getattr(exc, "response", None)
+        status = getattr(response, "status_code", None)
+        print(f"Odds source request failed: {type(exc).__name__}; HTTP status={status}")
         return None
 
 
@@ -222,6 +224,8 @@ def verified_match_odds(snapshot: FplSnapshot,
     key = (api_key if api_key is not None
            else (os.getenv("THE_ODDS_API_KEY") or os.getenv("ODDS_API_KEY") or ""))
     if not key or not fixtures:
+        if not key and fixtures:
+            print("Odds source unavailable: no configured API credential")
         return {}
     client = session or requests.Session()
     now = snapshot.fetched_at.astimezone(timezone.utc)
