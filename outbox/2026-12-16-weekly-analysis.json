@@ -1,0 +1,188 @@
+{
+  "task": "task2",
+  "edition": "weekly-analysis",
+  "season": "2026-27",
+  "gameweek": 16,
+  "title": "SWEEPER KEEPERS",
+  "caption": "SWEEPER KEEPERS • Weekly Analysis 3/7\nTrafford leads this board with 25 sweeper actions.\nTotals and per 90 • 220+ minutes.\nUse the data to shortlist targets, then verify minutes and fixtures before making a transfer.\n#FPL #GW16 #PremierLeague #FPLVORTEX",
+  "facts": {
+    "players": [],
+    "edition": "weekly-analysis",
+    "extra": {
+      "through": 15,
+      "day": 3,
+      "layout": "rank",
+      "rate_leader": {
+        "name": "Penders",
+        "code": 8,
+        "photo": 549939,
+        "value": 7.0,
+        "detail": "2.21/90  •  285 min  •  4 apps",
+        "minutes": 285,
+        "rate": 2.210526315789474
+      },
+      "rows": [
+        {
+          "name": "Trafford",
+          "code": 2,
+          "photo": 432720,
+          "value": 25.0,
+          "detail": "1.67/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 1.6666666666666667
+        },
+        {
+          "name": "Horníček",
+          "code": 4,
+          "photo": 470551,
+          "value": 19.0,
+          "detail": "1.27/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 1.2666666666666666
+        },
+        {
+          "name": "Pickford",
+          "code": 11,
+          "photo": 111234,
+          "value": 16.0,
+          "detail": "1.07/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 1.0666666666666667
+        },
+        {
+          "name": "Tzolakis",
+          "code": 88,
+          "photo": 473284,
+          "value": 15.0,
+          "detail": "1.00/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 1.0
+        },
+        {
+          "name": "Raya",
+          "code": 3,
+          "photo": 154561,
+          "value": 13.0,
+          "detail": "0.88/90  •  1330 min  •  15 apps",
+          "minutes": 1330,
+          "rate": 0.8796992481203008
+        },
+        {
+          "name": "Sels",
+          "code": 17,
+          "photo": 85633,
+          "value": 13.0,
+          "detail": "0.87/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 0.8666666666666667
+        },
+        {
+          "name": "Verbruggen",
+          "code": 36,
+          "photo": 489639,
+          "value": 13.0,
+          "detail": "0.87/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 0.8666666666666667
+        },
+        {
+          "name": "Suzuki",
+          "code": 7,
+          "photo": 433969,
+          "value": 12.0,
+          "detail": "0.86/90  •  1260 min  •  14 apps",
+          "minutes": 1260,
+          "rate": 0.8571428571428571
+        },
+        {
+          "name": "Leno",
+          "code": 54,
+          "photo": 80201,
+          "value": 12.0,
+          "detail": "0.80/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 0.8
+        },
+        {
+          "name": "Rushworth",
+          "code": 9,
+          "photo": 472739,
+          "value": 12.0,
+          "detail": "0.80/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 0.8
+        },
+        {
+          "name": "Lammens",
+          "code": 1,
+          "photo": 465247,
+          "value": 10.0,
+          "detail": "0.67/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 0.6666666666666666
+        },
+        {
+          "name": "A.Becker",
+          "code": 14,
+          "photo": 116535,
+          "value": 9.0,
+          "detail": "0.60/90  •  1350 min  •  15 apps",
+          "minutes": 1350,
+          "rate": 0.6
+        }
+      ],
+      "unit": "sweeper actions",
+      "note": "Totals and per 90 • 220+ minutes",
+      "sources": [
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW14/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW15/playermatchstats.csv"
+      ]
+    },
+    "fixtures": []
+  },
+  "generated_at": "2026-12-16T17:32:19.674827+00:00",
+  "publish_at": "2026-12-16T17:33:04.511403+00:00",
+  "data_retrieval_at_et": "2026-12-16T12:32:19.674827-05:00",
+  "graphic_generated_at_et": "2026-12-16T12:33:06.058613-05:00",
+  "deadline": "2026-12-17T04:00:00-05:00",
+  "pre_deadline": false,
+  "qa_passed": true,
+  "generation_owner": "github-actions",
+  "sources": [
+    "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "https://fantasy.premierleague.com/api/fixtures/",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW14/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW15/playermatchstats.csv"
+  ],
+  "images": [
+    "outbox/assets/2026-12-16-weekly-analysis-GW16.png"
+  ]
+}
