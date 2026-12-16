@@ -75,8 +75,8 @@ def test_wednesday_market_outlook_uses_verified_solio_without_inventing_win_odds
     plan = build_rotation(AFTERNOON, snapshot, now, evidence, model)
     assert plan.extra['market_outlook']
     assert plan.extra['solio_count'] == plan.extra['fixture_count']
-    assert all(r['win'] is None and r['source'] == 'solio' for r in plan.extra['rows'])
-    assert 'No verified bookmaker win probabilities' in plan.caption
+    assert all(r['win'] is not None and r['win_source'] == 'S' and r['source'] == 'solio' for r in plan.extra['rows'])
+    assert 'S: Solio' in plan.caption
     assert len([l for l in verified_caption(plan.title, plan.caption).splitlines() if l]) == 5
     assert plan.extra['sources'] == [odds_board.SOLIO_URL]
     output = tmp_path / 'solio-market-outlook.png'
@@ -85,7 +85,9 @@ def test_wednesday_market_outlook_uses_verified_solio_without_inventing_win_odds
         assert image.size == (1080, 1920)
         image.verify()
 
-    from vortex.editorial_inputs import RequiredInput
     monkeypatch.setattr(odds_board, 'solio_match_projections', lambda *a, **kw: {})
-    with pytest.raises(RequiredInput, match='No fresh verified projections'):
-        build_rotation(AFTERNOON, snapshot, now, evidence, model)
+    monkeypatch.setattr(odds_board, 'recover', lambda *a, **kw: {})
+    plan = build_rotation(AFTERNOON, snapshot, now, evidence, model)
+    assert plan.extra['covered'] == 0
+    assert all(r['goals'] is None and r['win'] is None for r in plan.extra['rows'])
+    assert autonomous_render.render(plan, snapshot, now, image_path, evidence.session) == [image_path]

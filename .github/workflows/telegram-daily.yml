@@ -320,9 +320,8 @@ jobs:
     concurrency:
       group: fpl-vortex-telegram-single-workflow
       cancel-in-progress: false
-      queue: max
     runs-on: ubuntu-latest
-    timeout-minutes: 155
+    timeout-minutes: 55
     steps:
       - name: Checkout isolated newest receipts and queued art
         uses: actions/checkout@v4
@@ -340,7 +339,7 @@ jobs:
         if: ${{ github.event_name != 'schedule' }}
         run: python -m pytest -q
       - name: Generate and deliver the due content queue
-        timeout-minutes: 140
+        timeout-minutes: 45
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -395,9 +394,9 @@ jobs:
                 installed_requirements=$current_requirements
               fi
             }
-            for pass in 1 2 3 4 5 6 7 8; do
-              # Bound runner occupancy by elapsed time, not a three-check cap.
-              if (( SECONDS >= 100 * 60 )); then break; fi
+            for pass in 1 2 3; do
+              # Coalesce stale wakeups; the durable queue is recomputed on each run.
+              if (( SECONDS >= 25 * 60 )); then break; fi
               if [[ "$fdr_setup_attempted" == 0 ]] && python -m vortex.sunday_fdr --needs-runtime; then
                 fdr_setup_attempted=1
                 if ! (python -m pip install 'playwright>=1.46,<2' && python -m playwright install --with-deps chromium); then
@@ -409,9 +408,9 @@ jobs:
               bash .github/scripts/persist-publishing-receipts.sh
               # Persisting receipts may itself rebase onto newer main.
               refresh_renderer_dependencies
-              if [ "$pass" -eq 8 ]; then break; fi
+              if [ "$pass" -eq 3 ]; then break; fi
               wait_seconds=$(python -m vortex.scheduled_dispatch --followup-wait "$started")
-              if (( wait_seconds == 0 || SECONDS + wait_seconds > 100 * 60 )); then break; fi
+              if (( wait_seconds == 0 || wait_seconds > 5 * 60 || SECONDS + wait_seconds > 25 * 60 )); then break; fi
               echo "Next publishing check in ${wait_seconds}s"
               sleep "$wait_seconds"
               # The next pass executes the updated source in this same Python environment.
