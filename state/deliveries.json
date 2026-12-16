@@ -3355,6 +3355,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-16T12:52:43.749985+00:00"
   },
+  "2026-12-16:wed-fixture-guide": {
+    "caption_sha256": "b83519f1d1650bdfa24d3bc68a3e0a1e802b84bc322ccb1d077e6780b77d873f",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-16T14:00:11.644402+00:00",
+    "discord_message_id": "1582759247194759289",
+    "gameweek": 16,
+    "manager_copy": "GW16 FIXTURE GUIDE\n\nGW16–21 | Lowest average FDR per match: Arsenal (2.33, 3 home). Highest: Hull City (3.67). Check starts and blanks before switching.\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-16T14:00:09.223716+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 856,
+    "telegram_photo_message_id": 856,
+    "telegram_text_message_id": 857,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-16T14:00:05.916538+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

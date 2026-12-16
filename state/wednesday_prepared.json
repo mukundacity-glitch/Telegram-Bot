@@ -118,5 +118,13 @@
     "semantic": "6a76640af2868880243ee5728ee44a76b836b531287681bd1dd56db57e26241d",
     "sha256": "7c140d540c42f9356c4a673c0ef82a95ad84060038ee0239108090ae5ca4d221",
     "title": "Transfer radar"
+  },
+  "2026-12-16:wed-fixture-guide": {
+    "built_at": "2026-12-16T14:00:01.050642+00:00",
+    "caption": "15/32 · GW16–21 | Lowest average FDR per match: Arsenal (2.33, 3 home). Highest: Hull City (3.67). Check starts and blanks before switching. #FPL #FantasyPremierLeague #FixtureGuide",
+    "gw": 16,
+    "semantic": "f575530033b9264611c1ce02284deee2e6d60a254c6d9675d90c665d8bbdcd5d",
+    "sha256": "b789a480e8f35fa9a45ede51dfd89b445969c56a6d52bbad0b7f782e166a1c6b",
+    "title": "FPL Gameweek 16 Fixture Guide"
   }
 }
