@@ -4314,15 +4314,19 @@
     "timestamp": "2026-12-15T17:30:46.033637+00:00"
   },
   "2026-12-16:task2:afternoon-rotation": {
-    "attempts": 2,
-    "completed_at": "2026-12-16T18:55:09.221224+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": "RequiredInput: No verified bookmaker win probabilities for the market outlook",
-    "generated": false,
+    "attempts": 3,
+    "completed_at": "2026-12-16T19:30:07.297029+00:00",
+    "confirmed_telegram_message_ids": [
+      859
+    ],
+    "error": null,
+    "generated": true,
     "post_id": "2026-12-16:task2:afternoon-rotation",
-    "status": "RETRY",
-    "telegram_message_ids": [],
-    "timestamp": "2026-12-16T18:55:06.727703+00:00",
+    "status": "POSTED",
+    "telegram_message_ids": [
+      859
+    ],
+    "timestamp": "2026-12-16T19:30:03.112437+00:00",
     "trigger": "2026-12-16T13:30:00-05:00",
     "type": "afternoon-rotation"
   },
@@ -4463,6 +4467,29 @@
     ],
     "status": "RUN",
     "timestamp": "2026-12-16T18:55:06.727703+00:00"
+  },
+  "2026-12-16T19:30:03.112437+00:00": {
+    "posts": [
+      {
+        "attempts": 3,
+        "completed_at": "2026-12-16T19:30:07.297029+00:00",
+        "confirmed_telegram_message_ids": [
+          859
+        ],
+        "error": null,
+        "generated": true,
+        "post_id": "2026-12-16:task2:afternoon-rotation",
+        "status": "POSTED",
+        "telegram_message_ids": [
+          859
+        ],
+        "timestamp": "2026-12-16T19:30:03.112437+00:00",
+        "trigger": "2026-12-16T13:30:00-05:00",
+        "type": "afternoon-rotation"
+      }
+    ],
+    "status": "RUN",
+    "timestamp": "2026-12-16T19:30:03.112437+00:00"
   },
   "2026-27:GW12:task2:weekly-analysis:day4": {
     "attempts": 1,
