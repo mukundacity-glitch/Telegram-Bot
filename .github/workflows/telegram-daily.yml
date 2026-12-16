@@ -344,7 +344,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FPL_TELEGRAM_ONLY: 'true'
           # Every Telegram send/edit observes the 04:00–05:00 ET quiet hour.
           FPL_PUBLISH_WINDOW_ENFORCED: 'true'
           TELEGRAM_RECONCILIATION: ${{ inputs.reconciliation }}
@@ -400,7 +400,7 @@ jobs:
               if [[ "$fdr_setup_attempted" == 0 ]] && python -m vortex.sunday_fdr --needs-runtime; then
                 fdr_setup_attempted=1
                 if ! (python -m pip install 'playwright>=1.46,<2' && python -m playwright install --with-deps chromium); then
-                  echo "::warning::Sunday FDR browser setup was unavailable; other Telegram/Discord editions keep their normal schedule"
+                  echo "::warning::Sunday FDR browser setup was unavailable; other Telegram editions keep their normal schedule"
                 fi
               fi
               started=$(date +%s)
