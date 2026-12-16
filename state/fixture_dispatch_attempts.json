@@ -475,6 +475,20 @@
       "telegram_delivered_at": "2026-12-16T07:53:02.232230-05:00"
     }
   },
+  "2026-12-16:sun-defcon-attack": {
+    "at": "2026-12-16T23:45:00.879864+00:00",
+    "attempts": 1,
+    "error": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
+    "status": "held",
+    "timing": {
+      "discord_delivered_at": "2026-12-16T18:45:12.661241-05:00",
+      "dispatch_elapsed_seconds": 11.749,
+      "dispatch_finished_at": "2026-12-16T23:45:12.666316+00:00",
+      "dispatch_started_at": "2026-12-16T23:45:00.879864+00:00",
+      "scheduled_at": "2026-12-16T19:45:00-05:00",
+      "start_offset_seconds": -3599.12
+    }
+  },
   "2026-12-16:wed-fixture-guide": {
     "at": "2026-12-16T14:00:01.050642+00:00",
     "attempts": 1,

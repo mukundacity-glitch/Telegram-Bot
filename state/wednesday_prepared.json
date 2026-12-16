@@ -119,6 +119,14 @@
     "sha256": "7c140d540c42f9356c4a673c0ef82a95ad84060038ee0239108090ae5ca4d221",
     "title": "Transfer radar"
   },
+  "2026-12-16:sun-defcon-attack": {
+    "built_at": "2026-12-16T23:45:00.879864+00:00",
+    "caption": "30/32 | DEFCON vs Attacking Threat\nDe Cuyper leads this group for attacking involvement (0.47 xGI/90); Mendy sets the defensive pace (12.6 actions/90). Which profile fits your back line? Follow @FPLVORTEXM on X. #FPL #FPLDefenders #FantasyPremierLeague",
+    "gw": 16,
+    "semantic": "b2ada61892f36a021ea67d566a88eb44bc6ddd085b3914a8ef6b3870957c2861",
+    "sha256": "6447db7a1c0d780da15c40479f3c177da805ccdeef388426b2bdfe613b82ddc6",
+    "title": "DEFCON vs Attacking Threat"
+  },
   "2026-12-16:wed-fixture-guide": {
     "built_at": "2026-12-16T14:00:01.050642+00:00",
     "caption": "15/32 · GW16–21 | Lowest average FDR per match: Arsenal (2.33, 3 home). Highest: Hull City (3.67). Check starts and blanks before switching. #FPL #FantasyPremierLeague #FixtureGuide",
