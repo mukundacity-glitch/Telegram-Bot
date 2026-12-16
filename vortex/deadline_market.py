@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .autonomous_schedule import publication_key, season_id
 from .deadline_priority import LEAD as VALUE_LEAD, VALUE_BOARD
 from .fpl import upcoming_deadline
@@ -180,14 +181,13 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
         checks=[delivered.get(f'{value["identity"]}:page{i+1}',{}) for i in range(value["pages"])]
         stamps=[]
         for i,receipt in enumerate(checks):
-            for flag,field in (("delivered","telegram_delivered_at"),
-                               ("discord_delivered","discord_delivered_at")):
+            for flag,_,field in required_platforms():
                 if receipt.get(flag):
                     seen=state.setdefault(f"value-receipt:GW{gw}:{i}:{flag}",{"at":now.isoformat()})
                     stamps.append(when(receipt.get(field)) or when(seen["at"]))
         if stamps:
             value["last_platform_at"]=max(stamps).isoformat()
-        if len(stamps)==2*len(checks):
+        if len(stamps)==len(required_platforms())*len(checks):
             value["confirmed_at"]=value["last_platform_at"]
     slots=opportunities(snapshot,now,state,value)
     if old_state!=state:
@@ -196,8 +196,7 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
     for phase,due,cut in slots:
         ident=f"market-vortex:{season}:GW{gw}:{phase}"
         prior=receipts.get(ident,{})
-        if ((prior.get("delivered") and prior.get("discord_delivered"))
-                or prior.get("telegram_send_pending") or prior.get("discord_send_pending")):
+        if (delivery_complete(prior) or delivery_uncertain(prior)):
             continue
         live=clock()
         if live_enabled_for_market(live) and not fixture_hours(live):
@@ -245,7 +244,7 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
                     raise ValueError("Frozen market board missing, stale or outside its deadline")
                 post=NewsPost(ident,item["name"],item["caption"],gw,asset,"The Odds API / Solio Analytics / Football-Data.co.uk / Official FPL",
                               telegram_document=True)
-                done=publish_shared(post,receipts_path,telegram_factory(),discord_factory(),now_iso=clock().isoformat())
+                done=publish_shared(post,receipts_path,telegram_factory(),discord_transport(discord_factory),now_iso=clock().isoformat())
                 now=clock()
                 return {"status":"vortex-market-"+phase,"at":now.isoformat(),"eastern_at":now.astimezone(ET).isoformat(),
                         "queue_enumerated":False,"new_posts":int(done.get("delivered",False)),
