@@ -90,4 +90,8 @@ def test_wednesday_market_outlook_uses_verified_solio_without_inventing_win_odds
     plan = build_rotation(AFTERNOON, snapshot, now, evidence, model)
     assert plan.extra['covered'] == 0
     assert all(r['goals'] is None and r['win'] is None for r in plan.extra['rows'])
+    image_path = tmp_path / 'all-sources-unavailable.png'
     assert autonomous_render.render(plan, snapshot, now, image_path, evidence.session) == [image_path]
+    with Image.open(image_path) as image:
+        assert image.size == (1080, 1920)
+        image.verify()

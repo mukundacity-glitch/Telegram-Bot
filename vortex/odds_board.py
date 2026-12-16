@@ -83,7 +83,7 @@ def build_odds_board(slot, snapshot, evidence, *, market_outlook=False):
         (f"⚽ {lead_goals['team']} {lead_goals['goals']:.2f} projected goals · "
          f"🧤 {lead_cs['team']} {lead_cs['clean_sheet']:.0f}% clean sheet\n" if covered else
          "Forecast sources unavailable; verified fixture context only.\n") +
-        f"{date} ET • {market_count} market · {solio_count} Solio · {web_count} web · {fpl_count} FPL model · {len(fixtures)-covered} unavailable.\n"
+        f"{date} ET • {market_count} market · {solio_count} Solio Analytics model · {web_count} web · {fpl_count} FPL model · {len(fixtures)-covered} unavailable.\n"
         f"#FPL #GW{gw} #FPLVORTEX #FPLFixtures"
     )
     title = "MARKET OUTLOOK • GOALS, CLEAN SHEETS & WINS" if market_outlook else f"GW{gw} PROJECTED GOALS & CLEAN SHEETS"
