@@ -1,6 +1,5 @@
 {
-  "at": "2026-12-16T03:58:02.772172+00:00",
-  "eastern_at": "2026-12-15T22:58:02.772172-05:00",
+  "edition": "most-transferred-in",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -269,31 +268,11 @@
     }
   ],
   "fixture_pending_count": 22,
-  "identity": "official-fpl-news:673:i:1797361206",
-  "last_news_scan": null,
-  "new_posts": 1,
+  "new_posts": 0,
   "next_due": {
     "post": "notebook-chip-strategy",
     "trigger": "2026-12-16T07:00:00-05:00"
   },
-  "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "next_telegram_at": null,
-  "pending_triggers": [],
-  "posts_due": 0,
-  "posts_failed": 0,
-  "posts_generated": 0,
-  "posts_pending_trigger": 0,
-  "posts_processed": 0,
-  "posts_retried": 0,
-  "posts_retry_pending": 0,
-  "price_prediction": {
-    "status": "unavailable"
-  },
-  "queue_enumerated": true,
-  "queue_items_unprocessed": 0,
-  "scheduled_cron": "50 8,9,10,11,21,22 * * *",
-  "source_error": null,
-  "status": "official-news-published",
-  "telegram_message_id": 852,
-  "telegram_messages_sent": 0
+  "next_protected_check": "2026-12-16T06:50:00-05:00",
+  "status": "research-verified"
 }
