@@ -1,6 +1,5 @@
 {
-  "at": "2026-12-16T08:00:35.349221+00:00",
-  "eastern_at": "2026-12-16T03:00:35.349221-05:00",
+  "at": "2026-12-16T09:12:32.556932+00:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -269,29 +268,13 @@
     }
   ],
   "fixture_pending_count": 22,
-  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
     "post": "notebook-chip-strategy",
     "trigger": "2026-12-16T07:00:00-05:00"
   },
   "next_protected_check": "2026-12-16T06:50:00-05:00",
-  "next_telegram_at": null,
-  "pending_triggers": [],
-  "posts_due": 0,
-  "posts_failed": 0,
-  "posts_generated": 0,
-  "posts_pending_trigger": 0,
-  "posts_processed": 0,
-  "posts_retried": 0,
-  "posts_retry_pending": 0,
-  "price_prediction": {
-    "status": "unavailable"
-  },
-  "queue_enumerated": true,
-  "queue_items_unprocessed": 0,
-  "scheduled_cron": "13 * * * *",
-  "source_error": null,
-  "status": "no-new-verified-content",
-  "telegram_messages_sent": 0
+  "queue_enumerated": false,
+  "status": "deferred-outside-window",
+  "window": "05:00–04:00 next day America/New_York"
 }
