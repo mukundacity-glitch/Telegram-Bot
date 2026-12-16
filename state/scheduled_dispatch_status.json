@@ -1,272 +1,67 @@
 {
-  "at": "2026-12-16T14:16:02.487943+00:00",
-  "eastern_at": "2026-12-16T09:16:02.487943-05:00",
-  "fixture_overdue": [],
-  "fixture_pending": [
-    {
-      "at": "2026-12-16T17:15:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-16T16:15:00-05:00",
-      "gameweek": null,
-      "key": "wed-most-sold",
-      "label": "16/32",
-      "note": "",
-      "number": 16,
-      "status": "planned",
-      "tolerance_end": "2026-12-16T18:15:00-05:00"
-    },
-    {
-      "at": "2026-12-16T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-16T19:00:00-05:00",
-      "gameweek": 16,
-      "key": "wildcard-pitch",
-      "label": "9/32",
-      "note": "Approved timed edition",
-      "number": 9,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-16T19:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-16T18:45:00-05:00",
-      "gameweek": null,
-      "key": "sun-defcon-attack",
-      "label": "30/32",
-      "note": "",
-      "number": 30,
-      "status": "planned",
-      "tolerance_end": "2026-12-16T20:45:00-05:00"
-    },
-    {
-      "at": "2026-12-17T08:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T07:00:00-05:00",
-      "gameweek": null,
-      "key": "thu-ball-box",
-      "label": "18/32",
-      "note": "",
-      "number": 18,
-      "status": "planned",
-      "tolerance_end": "2026-12-17T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-17T10:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T09:00:00-05:00",
-      "gameweek": null,
-      "key": "thu-bonus",
-      "label": "19/32",
-      "note": "",
-      "number": 19,
-      "status": "planned",
-      "tolerance_end": "2026-12-17T11:00:00-05:00"
-    },
-    {
-      "at": "2026-12-17T12:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T11:00:00-05:00",
-      "gameweek": null,
-      "key": "thu-goalkeepers",
-      "label": "20/32",
-      "note": "",
-      "number": 20,
-      "status": "planned",
-      "tolerance_end": "2026-12-17T13:00:00-05:00"
-    },
-    {
-      "at": "2026-12-17T17:15:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T16:15:00-05:00",
-      "gameweek": null,
-      "key": "thu-transfer-decisions",
-      "label": "22/32",
-      "note": "",
-      "number": 22,
-      "status": "planned",
-      "tolerance_end": "2026-12-17T18:15:00-05:00"
-    },
-    {
-      "at": "2026-12-17T18:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T17:00:00-05:00",
-      "gameweek": null,
-      "key": "fri-fixture-run",
-      "label": "26/32",
-      "note": "",
-      "number": 26,
-      "status": "planned",
-      "tolerance_end": "2026-12-17T19:00:00-05:00"
-    },
-    {
-      "at": "2026-12-17T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T19:00:00-05:00",
-      "gameweek": 16,
-      "key": "free-hit-pitch",
-      "label": "10/32",
-      "note": "Approved timed edition",
-      "number": 10,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T08:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T07:00:00-05:00",
-      "gameweek": null,
-      "key": "fri-season-against",
-      "label": "23/32",
-      "note": "",
-      "number": 23,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-18T11:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T11:00:00-05:00",
-      "gameweek": 16,
-      "key": "fri-fh-spotlight",
-      "label": "24/32",
-      "note": "Live Free Hit shortlist",
-      "number": 24,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T11:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T11:45:00-05:00",
-      "gameweek": 16,
-      "key": "fri-transfer-radar",
-      "label": "25/32",
-      "note": "Verified forecast or official transfer trends",
-      "number": 25,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T12:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T12:45:00-05:00",
-      "gameweek": 16,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T13:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T13:45:00-05:00",
-      "gameweek": 16,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T15:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T15:00:00-05:00",
-      "gameweek": 16,
-      "key": "wed-team-desk",
-      "label": "17/32",
-      "note": "Decision Desk / Value Board",
-      "number": 17,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T16:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T15:00:00-05:00",
-      "gameweek": null,
-      "key": "daily_stats",
-      "label": "2/32",
-      "note": "",
-      "number": 2,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T17:00:00-05:00"
-    },
-    {
-      "at": "2026-12-18T16:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T15:45:00-05:00",
-      "gameweek": null,
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "note": "",
-      "number": 14,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T17:45:00-05:00"
-    },
-    {
-      "at": "2026-12-18T17:30:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T16:30:00-05:00",
-      "gameweek": null,
-      "key": "fri-keeper-spotlight",
-      "label": "27/32",
-      "note": "",
-      "number": 27,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T18:30:00-05:00"
-    },
-    {
-      "at": "2026-12-18T18:15:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T17:15:00-05:00",
-      "gameweek": null,
-      "key": "elite",
-      "label": "1/32",
-      "note": "",
-      "number": 1,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T19:15:00-05:00"
-    },
-    {
-      "at": "2026-12-18T19:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T18:45:00-05:00",
-      "gameweek": null,
-      "key": "sun-rank-climb",
-      "label": "32/32",
-      "note": "",
-      "number": 32,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T20:45:00-05:00"
-    }
-  ],
-  "fixture_pending_count": 20,
+  "at": "2026-12-16T16:22:47.830224+00:00",
+  "eastern_at": "2026-12-16T11:22:47.830224-05:00",
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "rotation-planner",
-    "trigger": "2026-12-16T13:00:00-05:00"
+    "post": "weekly-analysis",
+    "trigger": "2026-12-16T12:30:00-05:00"
   },
-  "next_protected_check": "2026-12-19T10:00:00+00:00",
   "next_telegram_at": null,
-  "pending_triggers": [],
+  "pending_triggers": [
+    {
+      "post": "captaincy-comparison",
+      "trigger": "2026-12-18T00:30:00+00:00"
+    },
+    {
+      "post": "value-board",
+      "trigger": "2026-12-18T09:30:00+00:00"
+    },
+    {
+      "post": "start-bench-board",
+      "trigger": "2026-12-19T04:30:00+00:00"
+    },
+    {
+      "post": "final-gameweek-news",
+      "trigger": "2026-12-19T07:30:00+00:00"
+    },
+    {
+      "post": "chance-creators",
+      "trigger": "2026-12-17T06:00:00-05:00"
+    }
+  ],
   "posts_due": 0,
   "posts_failed": 0,
   "posts_generated": 0,
-  "posts_pending_trigger": 0,
+  "posts_pending_trigger": 5,
   "posts_processed": 0,
   "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
-    "status": "unavailable"
+    "conflicts": [
+      [
+        "review",
+        "2026-12-16T22:30:00+00:00"
+      ],
+      [
+        "scouting-rotation",
+        "2026-12-16T19:30:00+00:00"
+      ],
+      [
+        "sell",
+        "2026-12-16T23:30:00+00:00"
+      ]
+    ],
+    "post": "price-prediction",
+    "research_at": "2026-12-16T07:43:00+00:00",
+    "source_updated_at": "2026-12-16T16:05:13.822068+00:00",
+    "status": "research-verified",
+    "trigger": "2026-12-16T20:30:00+00:00",
+    "update_at": "2026-12-17T00:00:00+00:00"
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "45 1,2 * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
