@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# The production publisher alone may persist into main. Test/local calls
+# retain the existing isolated fake-remote workflow.
+if [[ "${GITHUB_ACTIONS:-}" == true && "${GITHUB_REF:-}" != refs/heads/main ]]; then
+  echo '::error::Production receipt persistence requires the main branch'
+  exit 1
+fi
+
 git config user.name 'FPL VORTEX Publisher'
 git config user.email 'fpl-vortex-bot@users.noreply.github.com'
 for file in state/*.json outbox/*.json outbox/assets/*.png; do

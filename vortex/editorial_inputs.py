@@ -49,6 +49,23 @@ def verified_feed(snapshot, now, session=None, payload=None):
     return payload
 
 
+def player_feed_configured():
+    from .local_projection import configured
+    return configured() or bool(os.getenv("FPL_EDITORIAL_MODEL_URL", "").strip())
+
+
+def verified_player_feed(snapshot, now, session=None, payload=None):
+    """Prefer the exact locally-staged master edition for player products."""
+    from .local_projection import UnusableLocalProjection, configured, editorial_payload
+
+    if payload is None and configured():
+        try:
+            return editorial_payload(snapshot, now)
+        except UnusableLocalProjection as exc:
+            raise RequiredInput(str(exc)) from None
+    return verified_feed(snapshot, now, session=session, payload=payload)
+
+
 def eo_for(feed, player_id):
     meta = feed.get('eo_meta') or {}
     row = (feed.get('players') or {}).get(str(player_id), {})

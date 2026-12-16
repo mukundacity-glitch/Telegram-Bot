@@ -121,7 +121,7 @@ def test_player_stats_are_not_embedded_in_background_templates():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     assert (root / "assets" / "references" / "brand_background.png").exists()
-    assert (root / "assets" / "assists" / "5.png").exists()
+    assert not (root / "assets" / "assists" / "5.png").exists()
 
 
 def test_matched_reference_portraits_are_a_safe_fallback(tmp_path, monkeypatch):
