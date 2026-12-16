@@ -12,16 +12,13 @@ CLOSED = datetime(2026, 11, 10, 9, 5, tzinfo=timezone.utc)  # 04:05 EST
 def test_heartbeat_covers_all_utc_hours_with_eastern_runtime_guard():
     workflow = (Path(__file__).resolve().parents[1] /
                 '.github/workflows/telegram-daily.yml').read_text()
-    assert workflow.count('- cron:') == 13
-    for prep in ('5,20,35,50 22,23 * * 3,4', '5,20,35 0 * * 4,5'):
-        assert f"github.event.schedule == '{prep}'" in workflow
-        assert f"github.event.schedule != '{prep}'" in workflow
+    assert workflow.count('- cron:') == 7
     assert f"cron: '{CLOCK_CRON}'" in workflow
     assert 'timezone:' not in workflow
     assert "cron: '43 * * * *'" in workflow
     assert "cron: '13 * * * *'" in workflow
     assert 'python -m vortex.scheduled_dispatch' in workflow
-    assert "python -m vortex.autonomous_runner --manual" not in workflow
+    assert 'python -m vortex.autonomous_runner --manual --edition "$MANUAL_EDITION"' in workflow
 
 
 def _eastern_ticks(local_day):
@@ -46,13 +43,13 @@ def test_heartbeat_covers_every_eastern_editorial_day_including_dst_days():
         ticks = _eastern_ticks(local_day)
         accepted = [t for t in ticks if dispatcher.allowed(t)]
         rejected = [(t.hour, t.minute) for t in ticks if not dispatcher.allowed(t)]
-        assert rejected == [(4, 13), (4, 27), (4, 43), (4, 58)]
+        assert rejected == [(4, 13), (4, 28), (4, 43), (4, 58)]
         assert len(accepted) == count
         assert (accepted[0].hour, accepted[0].minute) == (0, 13)
         assert (accepted[-1].hour, accepted[-1].minute) == (23, 58)
         utc = [t.astimezone(timezone.utc) for t in accepted]
-        assert all( timedelta(minutes=14) <= right - left <= timedelta(minutes=75)
-                    for left, right in zip(utc, utc[1:]))
+        assert all((right - left) in (timedelta(minutes=15), timedelta(minutes=75))
+                   for left, right in zip(utc, utc[1:]))
 
 
 def test_posting_window_overnight_across_dst():
@@ -74,33 +71,32 @@ def test_off_hours_does_not_attempt_any_delivery(monkeypatch):
     assert dispatcher.run(now=CLOSED)['status'] == 'deferred-outside-window'
 
 def test_due_legacy_deduplicates_existing_two_platform_receipts():
-    sunday = datetime(2026, 11, 16, 19, tzinfo=dispatcher.ET)
-    ledger = {'2026-11-16:elite:GW11':
+    sunday = datetime(2026, 11, 15, 13, tzinfo=dispatcher.ET)
+    ledger = {'2026-11-15:elite:GW11':
               {'delivered': True, 'discord_delivered': True}}
     due = dispatcher.due_legacy(sunday, ledger, {})
     assert due is not None and due[1] != 'elite'
 
 
-def test_monday_fdr_is_only_listed_after_15_and_never_uses_a_new_receipt_for_retry():
-    sunday = datetime(2026, 11, 16, 15, tzinfo=dispatcher.ET)
-    key = '2026-11-16:elite'
-    mini = {'2026-11-16:mini-league-buy-hold': {'delivered': True, 'discord_delivered': True}}
-    assert list(dispatcher.legacy_jobs(sunday.replace(hour=14, minute=59), mini, {})) == []
-    assert list(dispatcher.legacy_jobs(sunday, mini, {})) == [(sunday,key,'elite','0 15 * * 1')]
-    assert not list(dispatcher.legacy_jobs(sunday.replace(day=15), {}, {}))
+def test_sunday_fdr_is_only_listed_after_6_and_never_uses_a_new_receipt_for_retry():
+    sunday = datetime(2026, 11, 15, 6, tzinfo=dispatcher.ET)
+    key = '2026-11-15:elite'
+    assert list(dispatcher.legacy_jobs(sunday.replace(hour=5, minute=59), {}, {})) == []
+    assert list(dispatcher.legacy_jobs(sunday, {}, {})) == [(sunday,key,'elite','0 6 * * 0')]
+    assert not list(dispatcher.legacy_jobs(sunday.replace(day=16), {}, {}))
     held = {key: {'status':'held','attempts':1}}
     known_partial = {key: {'delivered':True}}
-    assert list(dispatcher.legacy_jobs(sunday, mini | known_partial, held)) == [(sunday,key,'elite','0 15 * * 1')]
+    assert list(dispatcher.legacy_jobs(sunday, known_partial, held)) == [(sunday,key,'elite','0 6 * * 0')]
     for flag in ('discord_send_pending','discord_delivered'):
-        assert not list(dispatcher.legacy_jobs(sunday, mini | {key: {'delivered':True,flag:True}}, held))
+        assert not list(dispatcher.legacy_jobs(sunday, {key: {'delivered':True,flag:True}}, held))
 
 
-def test_monday_fdr_waits_for_real_cooldown(monkeypatch, tmp_path):
+def test_sunday_fdr_waits_for_0530_transfer_actual_cooldown(monkeypatch, tmp_path):
     from datetime import timedelta
     from types import SimpleNamespace
     from vortex import telegram_spacing
 
-    sunday = datetime(2026, 11, 16, 15, tzinfo=dispatcher.ET)
+    sunday = datetime(2026, 11, 15, 6, tzinfo=dispatcher.ET)
     monkeypatch.setenv('FPL_TELEGRAM_SPACING','true')
     monkeypatch.setattr(telegram_spacing,'COOLDOWN',tmp_path / 'spacing.json')
     for name in ('REPORT','AUDIT','LEGACY','LEGACY_RECEIPTS','STATE_FILE','NEWS_PENDING',
@@ -110,8 +106,6 @@ def test_monday_fdr_waits_for_real_cooldown(monkeypatch, tmp_path):
     monkeypatch.setattr(dispatcher,'special_triggers',lambda *_a: [])
     monkeypatch.setattr(dispatcher,'queued_files',lambda *_a: [])
     monkeypatch.setattr(dispatcher,'run_legacy',lambda *_a, **_k: pytest.fail('still cooling down'))
-    mini_receipts = {'2026-11-16:mini-league-buy-hold': {'delivered': True, 'discord_delivered': True}}
-    dispatcher.write_state(dispatcher.LEGACY_RECEIPTS, mini_receipts)
     telegram_spacing.checkpoint(sunday - timedelta(minutes=30))
     snapshot = SimpleNamespace(gameweek=lambda: 15,events=[],fixtures=[])
     report = dispatcher.run(now=sunday,snapshot=snapshot)
@@ -121,7 +115,7 @@ def test_monday_fdr_waits_for_real_cooldown(monkeypatch, tmp_path):
     assert report['next_telegram_at'] == next_send.isoformat()
     assert dispatcher.followup_wait(report,sunday,sunday) == 901
     assert telegram_spacing.blocked_until(next_send) is None
-    assert next(dispatcher.legacy_jobs(next_send,mini_receipts,{}))[2] == 'elite'
+    assert next(dispatcher.legacy_jobs(next_send,{},{}))[2] == 'elite'
 
 def test_dispatch_orders_all_due_lanes_and_continues_after_failure(monkeypatch, tmp_path):
     from datetime import timedelta
@@ -231,9 +225,7 @@ def test_exact_check_is_configured_for_all_fixed_slots_across_dst():
         for hour, minute in configured:
             trigger = datetime(day.year, day.month, day.day, hour, minute,
                                tzinfo=dispatcher.ET).astimezone(timezone.utc)
-            weekday_check = ("45 22,23 * * 1,2" in workflow and trigger.weekday() in (0,1)
-                             and (trigger.hour, trigger.minute) in {(22,45),(23,45)})
-            assert (trigger.hour, trigger.minute) in exact_checks or weekday_check
+            assert (trigger.hour, trigger.minute) in exact_checks
 
 
 def test_followup_wait_obeys_cooldown_and_publishing_window():
@@ -262,20 +254,20 @@ def test_fixed_times_leave_telegram_spacing_on_each_weekday():
                   for name,(hour,minute) in legacy_slots(now).items()]
         slots = sorted(editorial + legacy)
         overlaps = [(left,right) for (a,left),(b,right) in zip(slots, slots[1:]) if b-a<GAP]
-        # Existing editorial slots retain their own times. The common
-        # runtime cooldown arbitrates newer boards near any existing slot.
-        from vortex.schedule import WEEKLY_TIMES
-        assert all(a in WEEKLY_TIMES or b in WEEKLY_TIMES for a,b in overlaps)
+        assert overlaps == ([("most-transferred-in","elite"),
+                             ("assists-vs-shot-quality","notebook-xg"),
+                             ("notebook-xg","review"),
+                             ("notebook-defcon","sunday-chance-watch")] if now.weekday()==6 else [])
 
 
 def test_weekly_stats_uses_existing_receipt_and_bounded_known_partial_retries():
-    sunday = datetime(2026, 11, 23, 19, 30, tzinfo=dispatcher.ET)
-    key = '2026-11-23:daily_stats'
+    sunday = datetime(2026, 11, 22, 8, tzinfo=dispatcher.ET)
+    key = '2026-11-22:daily_stats'
     def stats_jobs(now, ledger, checks):
         return [job for job in dispatcher.legacy_jobs(now, ledger, checks) if job[2]=='daily_stats']
-    assert not stats_jobs(sunday.replace(hour=19,minute=29), {}, {})
-    assert stats_jobs(sunday, {}, {}) == [(sunday,key,'daily_stats','30 19 * * 1')]
-    assert not stats_jobs(sunday.replace(day=24), {}, {})
+    assert not stats_jobs(sunday.replace(hour=7,minute=59), {}, {})
+    assert stats_jobs(sunday, {}, {}) == [(sunday,key,'daily_stats','0 8 * * 0')]
+    assert not stats_jobs(sunday.replace(day=23), {}, {})
     held = {key: {'status':'held','attempts':1}}
     assert stats_jobs(sunday,{key:{'delivered':True}},held)
     for flag in ('discord_send_pending','discord_delivered'):
@@ -359,221 +351,3 @@ def test_transport_rechecks_window_after_rate_limit_sleep(monkeypatch):
         telegram.TelegramClient(token="offline-stub", chat_id="offline-stub")._request("sendPhoto", {})
     assert reject.value.confirmed_rejection
     assert calls == ["attempt"]
-
-
-def test_manual_due_queue_uses_daily_price_recovery(monkeypatch):
-    from types import SimpleNamespace
-    from vortex import daily_price_observer, daily_price_schedule, fixture_dispatch
-    from vortex import deadline_market
-
-    source = SimpleNamespace()
-    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
-    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
-    monkeypatch.delenv("FPL_FIXTURE_PLAN_SHADOW", raising=False)
-    monkeypatch.setattr(dispatcher, "collect_snapshot", lambda: source)
-    monkeypatch.setattr(dispatcher, "retry_source", lambda fn: fn())
-    monkeypatch.setattr(dispatcher, "refreshed_only", lambda: True)
-    monkeypatch.setattr(dispatcher, "new_daily_prices", lambda: True)
-    monkeypatch.setattr(fixture_dispatch, "live_enabled", lambda _: True)
-    monkeypatch.setattr(deadline_market, "fixture_hours", lambda _: False)
-    monkeypatch.setattr(daily_price_observer, "observe", lambda *args: None)
-    result = {"status": "price-reserved", "new_posts": 1}
-    calls = []
-    def tick(snapshot, now, **kwargs):
-        calls.append(snapshot)
-        return result
-    monkeypatch.setattr(daily_price_schedule, "tick", tick)
-    monkeypatch.setattr(dispatcher, "write_state", lambda *args: None)
-    assert dispatcher.main() == 0
-    assert calls == [source]
-
-
-def test_fixture_followup_uses_numbered_pending_plan_and_cooldown():
-    from datetime import timedelta
-    now = datetime(2026, 12, 8, 11, 37, tzinfo=dispatcher.ET)
-    report = {
-        "at": now.isoformat(), "status": "fixture-published", "queue_enumerated": True,
-        "pending": [
-            {"number": 5, "status": "planned", "at": (now + timedelta(minutes=23)).isoformat()},
-            {"number": 6, "status": "planned", "at": (now + timedelta(hours=4)).isoformat()},
-        ],
-    }
-    cooldown = now + timedelta(minutes=45)
-    assert dispatcher.followup_wait(report, now, now, cooldown) == 2701
-    assert dispatcher.followup_wait(report, now, now) == 1381
-    assert dispatcher.followup_wait(report, now, now + timedelta(seconds=1), cooldown) == 0
-    assert dispatcher.followup_wait({**report, "queue_enumerated": False}, now, now, cooldown) == 0
-
-
-def test_fixture_followup_ignores_unusable_and_out_of_day_rows():
-    from datetime import timedelta
-    now = datetime(2026, 12, 8, 19, 0, tzinfo=dispatcher.ET)
-    report = {
-        "at": now.isoformat(), "status": "fixture-published", "queue_enumerated": True,
-        "pending": [
-            {"status": "planned", "at": "bad"},
-            {"status": "planned", "at": "2026-12-08T19:30:00"},
-            {"status": "planned", "at": None},
-            {"status": "sent", "at": (now + timedelta(minutes=10)).isoformat()},
-            {"status": "planned", "reason": "Delivery needs reconciliation",
-             "at": (now + timedelta(minutes=15)).isoformat()},
-            {"status": "planned", "at": (now + timedelta(days=1)).isoformat()},
-        ],
-    }
-    assert dispatcher.followup_wait(report, now, now) == 0
-    report["pending"].append({"status": "planned", "at": (now + timedelta(hours=2)).isoformat()})
-    assert dispatcher.followup_wait(report, now, now) == 0
-
-
-def test_production_heartbeat_bridges_actual_december_ninth_gap():
-    from datetime import timedelta
-    now = datetime(2026, 12, 9, 6, 41, 39, tzinfo=dispatcher.ET)
-    due = now.replace(hour=8, minute=0, second=0)
-    cooldown = now.replace(hour=7, minute=26, second=37)
-    report = {"at": now.isoformat(), "status": "fixture-published",
-              "fixture_pending_count": 21, "queue_enumerated": True,
-              "next_due": {"trigger": due.isoformat()}}
-    assert dispatcher.followup_wait(report, now, now, cooldown) == 0
-    assert dispatcher.production_followup_wait(report, now, now, cooldown) == 900
-    report["next_protected_check"] = now.replace(hour=6, minute=50, second=0).isoformat()
-    assert dispatcher.production_followup_wait(report, now, now, cooldown) == 502
-
-
-@pytest.mark.parametrize("day", range(7))
-@pytest.mark.parametrize("month", (7, 12))
-def test_production_heartbeat_works_every_weekday_in_est_and_edt(day, month):
-    from datetime import timedelta
-    now = datetime(2026, month, 7+day, 12, 0, tzinfo=dispatcher.ET)
-    report = {"at": now.isoformat(), "status": "fixture-published",
-              "fixture_pending_count": 2,
-              "next_due": {"trigger": (now+timedelta(minutes=79)).isoformat()}}
-    for minutes in (0, 15, 30, 45, 60, 75):
-        current = now+timedelta(minutes=minutes)
-        report["at"] = current.isoformat()
-        wait = dispatcher.production_followup_wait(report, current, current)
-        assert 0 < wait <= 900
-    assert dispatcher.production_followup_wait(report, current, current) == 241
-
-
-def test_production_heartbeat_preserves_protected_price_wake_despite_cooldown():
-    from datetime import timedelta
-    now = datetime(2026, 12, 9, 6, 56, tzinfo=dispatcher.ET)
-    due = now.replace(hour=7, minute=0)
-    report = {"at": now.isoformat(), "status": "price-reserved",
-              "next_due": {"trigger": due.isoformat()}}
-    assert dispatcher.production_followup_wait(report, now, now, due+timedelta(minutes=26)) == 241
-
-
-def test_production_heartbeat_stale_report_horizon_and_quiet_hour():
-    from datetime import timedelta
-    now = datetime(2026, 12, 9, 8, 0, tzinfo=dispatcher.ET)
-    report = {"at": now.isoformat(), "status": "fixture-published",
-              "fixture_pending_count": 2,
-              "next_due": {"trigger": (now+timedelta(minutes=79)).isoformat()}}
-    assert dispatcher.production_followup_wait(report, now, now+timedelta(seconds=1)) == 0
-    far = {**report, "next_due": {"trigger": (now+timedelta(minutes=101)).isoformat()}}
-    assert dispatcher.production_followup_wait(far, now, now) == 0
-    overdue = {**report, "next_due": {"trigger": (now-timedelta(minutes=1)).isoformat()}}
-    assert dispatcher.production_followup_wait(overdue, now, now) == 301
-    assert dispatcher.production_followup_wait({**overdue, "fixture_pending_count": 0}, now, now) == 0
-    closing = now.replace(hour=3, minute=50)
-    closed = {"at": closing.isoformat(), "fixture_pending_count": 1,
-              "next_due": {"trigger": closing.replace(hour=4, minute=0).isoformat()}}
-    assert dispatcher.production_followup_wait(closed, closing, closing) == 0
-    quiet = now.replace(hour=4, minute=30)
-    assert dispatcher.production_followup_wait({}, quiet, quiet) == 1801
-
-
-@pytest.mark.parametrize("numbered_only", (False, True))
-@pytest.mark.parametrize("legacy_today", (False, True))
-def test_followup_does_not_schedule_disabled_editorial_slots(monkeypatch, tmp_path,
-                                                            numbered_only, legacy_today):
-    from datetime import timedelta
-    from types import SimpleNamespace
-    from vortex.autonomous_schedule import Slot
-    from vortex import daily_cutover, unified_runner
-
-    now = datetime(2026, 12, 13, 13, 45, tzinfo=dispatcher.ET)
-    for name in ('REPORT', 'AUDIT', 'LEGACY', 'LEGACY_RECEIPTS', 'STATE_FILE',
-                 'NEWS_PENDING', 'NEWS_RECEIPTS', 'OUTBOX_STATUS', 'RECEIPTS'):
-        monkeypatch.setattr(dispatcher, name, tmp_path / name)
-    monkeypatch.setattr(dispatcher, 'refreshed_only', lambda: numbered_only)
-    monkeypatch.setattr(dispatcher, 'spacing_enabled', lambda: False)
-    monkeypatch.setattr(dispatcher, 'blocked_until', lambda *_: None)
-    monkeypatch.setattr(dispatcher, 'SLOTS', (Slot('task2', 'scouting-rotation', 14, 30),))
-    monkeypatch.setattr(daily_cutover, 'slots', lambda *_: [])
-    monkeypatch.setattr(dispatcher, 'catchup_slots', lambda *a, **k: [])
-    monkeypatch.setattr(dispatcher, 'special_triggers', lambda *_: [])
-    monkeypatch.setattr(dispatcher, 'legacy_jobs', lambda *_: [])
-    monkeypatch.setattr(dispatcher, 'legacy_slots', lambda at: {
-        'review': (17, 30),
-        **({'elite': (19, 0)} if legacy_today or at.date() > now.date() else {}),
-    })
-    monkeypatch.setenv('FPL_FIXTURE_LIVE', 'false')
-    monkeypatch.setattr(dispatcher, 'queued_files', lambda *_: [])
-    monkeypatch.setattr(unified_runner, 'rotation_due', lambda *_: False)
-    monkeypatch.setattr(unified_runner, 'rotation_research_due', lambda *_: False)
-    monkeypatch.setattr(unified_runner, 'rotation_target', lambda *_: None)
-    monkeypatch.setattr(unified_runner, 'prepare_rotation_research', lambda *a, **k: None)
-    snapshot = SimpleNamespace(gameweek=lambda: 16, events=[], fixtures=[])
-    report = dispatcher.run(now=now, cron='43 * * * *', snapshot=snapshot)
-    if numbered_only:
-        target_day = now if legacy_today else now + timedelta(days=1)
-        assert report['next_due'] == {'post': 'elite',
-                                     'trigger': target_day.replace(hour=19, minute=0).isoformat()}
-    else:
-        assert report['next_due']['post'] == 'scouting-rotation'
-        assert report['next_due']['trigger'] == now.replace(hour=14, minute=30).isoformat()
-    assert report['telegram_messages_sent'] == 0
-
-
-def test_legacy_wake_gate_respects_native_cutover_and_anchored_editions(monkeypatch):
-    monkeypatch.setenv('FPL_REFRESHED_ONLY', 'true')
-    monkeypatch.setenv('FPL_FIXTURE_LIVE', 'true')
-    monkeypatch.setenv('FPL_FIXTURE_LIVE_START', '2026-12-13T15:00:00-05:00')
-    before = datetime(2026, 12, 13, 14, 45, tzinfo=dispatcher.ET)
-    after = before.replace(hour=15)
-    assert dispatcher.legacy_route_active('elite', before)
-    assert not dispatcher.legacy_route_active('elite', after)
-    assert not dispatcher.legacy_route_active('review', before)
-    assert not dispatcher.legacy_route_active('price-prediction', after)
-
-
-def test_publisher_refreshes_dependencies_after_receipt_rebase_and_followup_pull(tmp_path):
-    """Replay the workflow's actual function without network or delivery."""
-    import subprocess
-    import textwrap
-
-    workflow = (Path(__file__).resolve().parents[1] /
-                '.github/workflows/telegram-daily.yml').read_text()
-    start = workflow.index('            installed_requirements=$(git hash-object requirements.txt)')
-    end = workflow.index('            for pass', start)
-    fragment = textwrap.dedent(workflow[start:end])
-    assert 'bash .github/scripts/persist-publishing-receipts.sh\n              # Persisting receipts may itself rebase onto newer main.\n              refresh_renderer_dependencies' in workflow
-    assert 'git pull --ff-only origin main\n              refresh_renderer_dependencies' in workflow
-    (tmp_path / 'requirements.txt').write_text('old\n')
-    shell = r'''
-set -euo pipefail
-git() {
-    if [[ "$1" == hash-object ]]; then
-        sha256sum "$2" | cut -d ' ' -f 1
-    else
-        return 99
-    fi
-}
-python() {
-    printf '%s\n' "$*" >> installs.log
-}
-''' + fragment + r'''
-refresh_renderer_dependencies
-printf 'rebased\n' > requirements.txt
-refresh_renderer_dependencies
-refresh_renderer_dependencies
-printf 'pulled\n' > requirements.txt
-refresh_renderer_dependencies
-refresh_renderer_dependencies
-'''
-    subprocess.run(['bash', '-c', shell], cwd=tmp_path, check=True)
-    assert (tmp_path / 'installs.log').read_text().splitlines() == [
-        '-m pip install -r requirements.txt', '-m pip install -r requirements.txt'
-    ]

@@ -12,8 +12,7 @@ IN_FLIGHT = timedelta(minutes=5)
 STATE = Path(__file__).resolve().parents[1] / "state"
 COOLDOWN = STATE / "telegram_spacing.json"
 LEDGERS = ("deliveries.json", "chatgpt_deliveries.json", "news_deliveries.json",
-           "telegram_news_deliveries.json", "deadline_market_receipts.json",
-           "transferdesk_receipts.json")
+           "telegram_news_deliveries.json")
 
 
 class DeliveryDeferred(Exception):

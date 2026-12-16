@@ -29,16 +29,15 @@ def _validate_png(path, label):
 
 
 def publish(key, now, *, journal, assets, telegram, discord, preview=False, audit=None, generator=None):
-    from .graphic_numbers import updated_label
+    from .graphic_numbers import graphic_label
 
     slot = BY_KEY[key]
     day = now.astimezone(ET).date()
     identity = f"{day}:{key}"
-    label = updated_label(key)
+    label = graphic_label(key)
     if not preview:
         assert_allowed(now)
-        from .fixture_dispatch import active_for
-        if not (slot.due(now) or active_for(key,now)):
+        if not slot.due(now):
             raise ValueError("Notebook edition is outside its Eastern publication day or before its start time")
         if telegram is None or discord is None:
             raise ValueError("Notebook editions require both Telegram and Discord destinations")

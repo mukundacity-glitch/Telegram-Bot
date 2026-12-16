@@ -1,0 +1,273 @@
+{
+  "task": "task2",
+  "edition": "scouting-rotation",
+  "season": "2026-27",
+  "gameweek": 13,
+  "title": "Goalkeeper Fixture Difficulty",
+  "caption": "Which keeper has the best run? 🧤 | Goalkeeper Fixture Difficulty · 28 Nov 2026\nTrafford, Kelleher, Rushworth, Sels compared side by side.\nOfficial FPL FDR for GW13–19, with every opponent and venue.\nWho gets your starting spot?\n#FPL #GW13 #PremierLeague #FPLVORTEX",
+  "facts": {
+    "players": [],
+    "edition": "scouting-rotation",
+    "extra": {
+      "day": 7,
+      "edition_date": "2026-11-28",
+      "layout": "fixtures",
+      "weeks": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "rows": [
+        {
+          "name": "Trafford",
+          "club": "Leeds",
+          "photo": 432720,
+          "cells": [
+            [
+              [
+                "Manchester City",
+                "A",
+                5
+              ]
+            ],
+            [
+              [
+                "Ipswich Town",
+                "H",
+                2
+              ]
+            ],
+            [
+              [
+                "Liverpool",
+                "A",
+                4
+              ]
+            ],
+            [
+              [
+                "Fulham",
+                "H",
+                2
+              ]
+            ],
+            [
+              [
+                "Aston Villa",
+                "A",
+                3
+              ]
+            ],
+            [
+              [
+                "Hull City",
+                "A",
+                2
+              ]
+            ],
+            [
+              [
+                "Everton",
+                "H",
+                3
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Kelleher",
+          "club": "Brentford",
+          "photo": 200720,
+          "cells": [
+            [
+              [
+                "Arsenal",
+                "H",
+                4
+              ]
+            ],
+            [
+              [
+                "Manchester City",
+                "H",
+                4
+              ]
+            ],
+            [
+              [
+                "Fulham",
+                "A",
+                3
+              ]
+            ],
+            [
+              [
+                "Newcastle United",
+                "H",
+                3
+              ]
+            ],
+            [
+              [
+                "Ipswich Town",
+                "A",
+                2
+              ]
+            ],
+            [
+              [
+                "Coventry City",
+                "A",
+                2
+              ]
+            ],
+            [
+              [
+                "Crystal Palace",
+                "H",
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Rushworth",
+          "club": "Coventry City",
+          "photo": 472739,
+          "cells": [
+            [
+              [
+                "Ipswich Town",
+                "H",
+                2
+              ]
+            ],
+            [
+              [
+                "Manchester United",
+                "A",
+                3
+              ]
+            ],
+            [
+              [
+                "Aston Villa",
+                "H",
+                3
+              ]
+            ],
+            [
+              [
+                "Bournemouth",
+                "A",
+                4
+              ]
+            ],
+            [
+              [
+                "Chelsea",
+                "H",
+                4
+              ]
+            ],
+            [
+              [
+                "Brentford",
+                "H",
+                3
+              ]
+            ],
+            [
+              [
+                "Liverpool",
+                "A",
+                4
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Sels",
+          "club": "Nott'm Forest",
+          "photo": 85633,
+          "cells": [
+            [
+              [
+                "Hull City",
+                "A",
+                2
+              ]
+            ],
+            [
+              [
+                "Brighton & Hove Albion",
+                "H",
+                4
+              ]
+            ],
+            [
+              [
+                "Sunderland",
+                "A",
+                3
+              ]
+            ],
+            [
+              [
+                "Everton",
+                "H",
+                3
+              ]
+            ],
+            [
+              [
+                "Manchester United",
+                "A",
+                3
+              ]
+            ],
+            [
+              [
+                "Newcastle United",
+                "A",
+                3
+              ]
+            ],
+            [
+              [
+                "Fulham",
+                "H",
+                2
+              ]
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        "https://fantasy.premierleague.com/api/fixtures/"
+      ]
+    },
+    "fixtures": [],
+    "publication_date": "2026-11-28"
+  },
+  "generated_at": "2026-11-28T19:30:01.599723+00:00",
+  "publish_at": "2026-11-28T19:30:01.602078+00:00",
+  "data_retrieval_at_et": "2026-11-28T14:30:01.599723-05:00",
+  "graphic_generated_at_et": "2026-11-28T14:30:03.810518-05:00",
+  "deadline": "2026-12-01T18:30:00+00:00",
+  "pre_deadline": true,
+  "qa_passed": true,
+  "generation_owner": "github-actions",
+  "sources": [
+    "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "https://fantasy.premierleague.com/api/fixtures/",
+    "https://fantasy.premierleague.com/api/fixtures/"
+  ],
+  "images": [
+    "outbox/assets/2026-11-28-scouting-rotation-GW13.png"
+  ]
+}

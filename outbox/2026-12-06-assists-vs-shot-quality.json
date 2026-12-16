@@ -1,0 +1,1277 @@
+{
+  "task": "task2",
+  "edition": "assists-vs-shot-quality",
+  "season": "2026-27",
+  "gameweek": 15,
+  "title": "Assists per 90 vs xG per Shot",
+  "caption": "🎯 Assists per 90 vs xG per Shot · 06 Dec 2026\nJoão Pedro leads on assists (0.52/90).\nMcGinn leads on shot quality (0.286 xG/shot across 12 shots).\n125 Premier League players through GW13. Who makes your GW15 shortlist?\n#FPL #GW15 #PremierLeague #FPLVORTEX",
+  "facts": {
+    "players": [],
+    "edition": "assists-vs-shot-quality",
+    "extra": {
+      "layout": "scatter",
+      "rows": [
+        {
+          "position": "MID",
+          "name": "McGinn",
+          "club": "Aston Villa",
+          "photo": 122806,
+          "x": 0.36253776435045315,
+          "y": 0.28583333333333333,
+          "shots": 12
+        },
+        {
+          "position": "MID",
+          "name": "E.Le Fée",
+          "club": "Sunderland",
+          "photo": 484420,
+          "x": 0.08771929824561403,
+          "y": 0.19949999999999998,
+          "shots": 20
+        },
+        {
+          "position": "MID",
+          "name": "Ødegaard",
+          "club": "Arsenal",
+          "photo": 184029,
+          "x": 0.08442776735459662,
+          "y": 0.1410526315789474,
+          "shots": 19
+        },
+        {
+          "position": "FWD",
+          "name": "Awoniyi",
+          "club": "Coventry City",
+          "photo": 210156,
+          "x": 0.0,
+          "y": 0.22307692307692306,
+          "shots": 13
+        },
+        {
+          "position": "MID",
+          "name": "Rice",
+          "club": "Arsenal",
+          "photo": 204480,
+          "x": 0.47568710359408034,
+          "y": 0.04846153846153846,
+          "shots": 13
+        },
+        {
+          "position": "FWD",
+          "name": "Thomas-Asante",
+          "club": "Coventry City",
+          "photo": 230730,
+          "x": 0.28391167192429023,
+          "y": 0.1304761904761905,
+          "shots": 21
+        },
+        {
+          "position": "MID",
+          "name": "Eze",
+          "club": "Arsenal",
+          "photo": 232413,
+          "x": 0.0,
+          "y": 0.13249999999999998,
+          "shots": 12
+        },
+        {
+          "position": "MID",
+          "name": "Saka",
+          "club": "Arsenal",
+          "photo": 223340,
+          "x": 0.0,
+          "y": 0.2064705882352941,
+          "shots": 17
+        },
+        {
+          "position": "MID",
+          "name": "Rudoni",
+          "club": "Coventry City",
+          "photo": 480457,
+          "x": 0.27579162410623087,
+          "y": 0.11666666666666667,
+          "shots": 21
+        },
+        {
+          "position": "MID",
+          "name": "Madueke",
+          "club": "Arsenal",
+          "photo": 248857,
+          "x": 0.0,
+          "y": 0.058260869565217394,
+          "shots": 23
+        },
+        {
+          "position": "DEF",
+          "name": "Calafiori",
+          "club": "Arsenal",
+          "photo": 466075,
+          "x": 0.1986754966887417,
+          "y": 0.14500000000000002,
+          "shots": 10
+        },
+        {
+          "position": "DEF",
+          "name": "Thomas",
+          "club": "Coventry City",
+          "photo": 461102,
+          "x": 0.0,
+          "y": 0.042857142857142864,
+          "shots": 14
+        },
+        {
+          "position": "DEF",
+          "name": "Maatsen",
+          "club": "Aston Villa",
+          "photo": 441302,
+          "x": 0.0,
+          "y": 0.041666666666666664,
+          "shots": 12
+        },
+        {
+          "position": "DEF",
+          "name": "Vuskovic",
+          "club": "Brighton",
+          "photo": 610799,
+          "x": 0.0,
+          "y": 0.07900000000000001,
+          "shots": 20
+        },
+        {
+          "position": "DEF",
+          "name": "Dalot",
+          "club": "Man Utd",
+          "photo": 216051,
+          "x": 0.0,
+          "y": 0.028000000000000004,
+          "shots": 10
+        },
+        {
+          "position": "FWD",
+          "name": "Kostoulas",
+          "club": "Brighton",
+          "photo": 647850,
+          "x": 0.21428571428571427,
+          "y": 0.11928571428571429,
+          "shots": 28
+        },
+        {
+          "position": "MID",
+          "name": "Iwobi",
+          "club": "Fulham",
+          "photo": 153133,
+          "x": 0.0,
+          "y": 0.0888235294117647,
+          "shots": 17
+        },
+        {
+          "position": "MID",
+          "name": "Slater",
+          "club": "Hull City",
+          "photo": 243413,
+          "x": 0.1601423487544484,
+          "y": 0.05,
+          "shots": 11
+        },
+        {
+          "position": "DEF",
+          "name": "Sessegnon",
+          "club": "Fulham",
+          "photo": 184349,
+          "x": 0.0,
+          "y": 0.039,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Dewsbury-Hall",
+          "club": "Everton",
+          "photo": 215413,
+          "x": 0.07880910683012259,
+          "y": 0.06935483870967743,
+          "shots": 31
+        },
+        {
+          "position": "MID",
+          "name": "Mainoo",
+          "club": "Man Utd",
+          "photo": 516895,
+          "x": 0.1076555023923445,
+          "y": 0.046363636363636364,
+          "shots": 11
+        },
+        {
+          "position": "MID",
+          "name": "Neto",
+          "club": "Chelsea",
+          "photo": 247632,
+          "x": 0.1892744479495268,
+          "y": 0.0919047619047619,
+          "shots": 21
+        },
+        {
+          "position": "MID",
+          "name": "Garner",
+          "club": "Everton",
+          "photo": 232928,
+          "x": 0.0,
+          "y": 0.049999999999999996,
+          "shots": 12
+        },
+        {
+          "position": "MID",
+          "name": "Rogers",
+          "club": "Chelsea",
+          "photo": 244850,
+          "x": 0.15611448395490027,
+          "y": 0.110625,
+          "shots": 32
+        },
+        {
+          "position": "MID",
+          "name": "Stach",
+          "club": "Leeds",
+          "photo": 466525,
+          "x": 0.0,
+          "y": 0.11285714285714286,
+          "shots": 14
+        },
+        {
+          "position": "MID",
+          "name": "Okafor",
+          "club": "Leeds",
+          "photo": 435997,
+          "x": 0.0,
+          "y": 0.07555555555555556,
+          "shots": 18
+        },
+        {
+          "position": "DEF",
+          "name": "Bogle",
+          "club": "Leeds",
+          "photo": 226182,
+          "x": 0.0,
+          "y": 0.1310526315789474,
+          "shots": 19
+        },
+        {
+          "position": "MID",
+          "name": "Ndoye",
+          "club": "Nott'm Forest",
+          "photo": 456512,
+          "x": 0.0,
+          "y": 0.10999999999999996,
+          "shots": 21
+        },
+        {
+          "position": "DEF",
+          "name": "Maguire",
+          "club": "Man Utd",
+          "photo": 95658,
+          "x": 0.0,
+          "y": 0.05714285714285715,
+          "shots": 14
+        },
+        {
+          "position": "FWD",
+          "name": "Haaland",
+          "club": "Man City",
+          "photo": 223094,
+          "x": 0.0,
+          "y": 0.19170212765957445,
+          "shots": 47
+        },
+        {
+          "position": "MID",
+          "name": "Tavernier",
+          "club": "Bournemouth",
+          "photo": 201658,
+          "x": 0.08547008547008547,
+          "y": 0.18559999999999996,
+          "shots": 25
+        },
+        {
+          "position": "MID",
+          "name": "Kluivert",
+          "club": "Bournemouth",
+          "photo": 222683,
+          "x": 0.28846153846153844,
+          "y": 0.1355,
+          "shots": 20
+        },
+        {
+          "position": "MID",
+          "name": "Foden",
+          "club": "Man City",
+          "photo": 209244,
+          "x": 0.3938730853391685,
+          "y": 0.18384615384615385,
+          "shots": 13
+        },
+        {
+          "position": "FWD",
+          "name": "Isidor",
+          "club": "Sunderland",
+          "photo": 437505,
+          "x": 0.0,
+          "y": 0.1652941176470588,
+          "shots": 17
+        },
+        {
+          "position": "MID",
+          "name": "Semenyo",
+          "club": "Man City",
+          "photo": 437730,
+          "x": 0.46471600688468157,
+          "y": 0.03899999999999999,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Tonali",
+          "club": "Spurs",
+          "photo": 432422,
+          "x": 0.08506616257088846,
+          "y": 0.06444444444444444,
+          "shots": 18
+        },
+        {
+          "position": "MID",
+          "name": "Gallagher",
+          "club": "Spurs",
+          "photo": 232787,
+          "x": 0.0,
+          "y": 0.143,
+          "shots": 10
+        },
+        {
+          "position": "FWD",
+          "name": "Solanke",
+          "club": "Spurs",
+          "photo": 154566,
+          "x": 0.13975155279503104,
+          "y": 0.14954545454545454,
+          "shots": 22
+        },
+        {
+          "position": "DEF",
+          "name": "Van Hecke",
+          "club": "Spurs",
+          "photo": 469142,
+          "x": 0.0,
+          "y": 0.12928571428571428,
+          "shots": 14
+        },
+        {
+          "position": "MID",
+          "name": "Alysson",
+          "club": "Aston Villa",
+          "photo": 653481,
+          "x": 0.0,
+          "y": 0.09363636363636364,
+          "shots": 11
+        },
+        {
+          "position": "MID",
+          "name": "Lewis-Potter",
+          "club": "Brentford",
+          "photo": 249231,
+          "x": 0.08797653958944282,
+          "y": 0.0972,
+          "shots": 25
+        },
+        {
+          "position": "MID",
+          "name": "Gibbs-White",
+          "club": "Nott'm Forest",
+          "photo": 222531,
+          "x": 0.3333333333333333,
+          "y": 0.1684615384615385,
+          "shots": 26
+        },
+        {
+          "position": "MID",
+          "name": "Ndiaye",
+          "club": "Man City",
+          "photo": 440993,
+          "x": 0.3643724696356275,
+          "y": 0.10142857142857142,
+          "shots": 21
+        },
+        {
+          "position": "FWD",
+          "name": "Calvert-Lewin",
+          "club": "Leeds",
+          "photo": 177815,
+          "x": 0.16028495102404275,
+          "y": 0.22740740740740742,
+          "shots": 27
+        },
+        {
+          "position": "DEF",
+          "name": "Justin",
+          "club": "Leeds",
+          "photo": 220627,
+          "x": 0.0,
+          "y": 0.057857142857142864,
+          "shots": 14
+        },
+        {
+          "position": "MID",
+          "name": "Ampadu",
+          "club": "Leeds",
+          "photo": 199598,
+          "x": 0.07692307692307693,
+          "y": 0.05700000000000001,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Schade",
+          "club": "Brentford",
+          "photo": 513418,
+          "x": 0.0,
+          "y": 0.14307692307692307,
+          "shots": 26
+        },
+        {
+          "position": "MID",
+          "name": "Anthony",
+          "club": "Brentford",
+          "photo": 444180,
+          "x": 0.496551724137931,
+          "y": 0.10666666666666666,
+          "shots": 18
+        },
+        {
+          "position": "DEF",
+          "name": "N.Williams",
+          "club": "Nott'm Forest",
+          "photo": 215136,
+          "x": 0.0,
+          "y": 0.06933333333333333,
+          "shots": 15
+        },
+        {
+          "position": "MID",
+          "name": "Schlager",
+          "club": "Nott'm Forest",
+          "photo": 204561,
+          "x": 0.18442622950819673,
+          "y": 0.03333333333333333,
+          "shots": 15
+        },
+        {
+          "position": "MID",
+          "name": "George",
+          "club": "Everton",
+          "photo": 550615,
+          "x": 0.0,
+          "y": 0.035625000000000004,
+          "shots": 16
+        },
+        {
+          "position": "MID",
+          "name": "Mbeumo",
+          "club": "Man Utd",
+          "photo": 446008,
+          "x": 0.08955223880597014,
+          "y": 0.15205882352941175,
+          "shots": 34
+        },
+        {
+          "position": "MID",
+          "name": "Belloumi",
+          "club": "Hull City",
+          "photo": 540324,
+          "x": 0.2872340425531915,
+          "y": 0.08645161290322581,
+          "shots": 31
+        },
+        {
+          "position": "MID",
+          "name": "M.Sangaré",
+          "club": "Brentford",
+          "photo": 513545,
+          "x": 0.11553273427471117,
+          "y": 0.05700000000000001,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Anderson",
+          "club": "Man City",
+          "photo": 215379,
+          "x": 0.0862895493767977,
+          "y": 0.04142857142857143,
+          "shots": 14
+        },
+        {
+          "position": "MID",
+          "name": "Kamada",
+          "club": "Crystal Palace",
+          "photo": 209400,
+          "x": 0.2383053839364519,
+          "y": 0.12636363636363637,
+          "shots": 11
+        },
+        {
+          "position": "MID",
+          "name": "O.Dango",
+          "club": "Brentford",
+          "photo": 533463,
+          "x": 0.3935860058309038,
+          "y": 0.136,
+          "shots": 15
+        },
+        {
+          "position": "MID",
+          "name": "Tel",
+          "club": "Spurs",
+          "photo": 511499,
+          "x": 0.0,
+          "y": 0.050769230769230775,
+          "shots": 13
+        },
+        {
+          "position": "DEF",
+          "name": "Gvardiol",
+          "club": "Man City",
+          "photo": 477424,
+          "x": 0.40268456375838924,
+          "y": 0.09,
+          "shots": 11
+        },
+        {
+          "position": "FWD",
+          "name": "Thiago",
+          "club": "Brentford",
+          "photo": 502500,
+          "x": 0.2179176755447942,
+          "y": 0.19619047619047617,
+          "shots": 21
+        },
+        {
+          "position": "MID",
+          "name": "Enciso",
+          "club": "Ipswich Town",
+          "photo": 474120,
+          "x": 0.2456778889899909,
+          "y": 0.058260869565217394,
+          "shots": 46
+        },
+        {
+          "position": "MID",
+          "name": "Groß",
+          "club": "Brighton",
+          "photo": 60307,
+          "x": 0.31277150304083406,
+          "y": 0.1723809523809524,
+          "shots": 21
+        },
+        {
+          "position": "MID",
+          "name": "Barkley",
+          "club": "Aston Villa",
+          "photo": 88894,
+          "x": 0.0,
+          "y": 0.050769230769230775,
+          "shots": 13
+        },
+        {
+          "position": "MID",
+          "name": "McAtee",
+          "club": "Nott'm Forest",
+          "photo": 432714,
+          "x": 0.0,
+          "y": 0.06863636363636363,
+          "shots": 22
+        },
+        {
+          "position": "DEF",
+          "name": "Murillo",
+          "club": "Nott'm Forest",
+          "photo": 575476,
+          "x": 0.07705479452054795,
+          "y": 0.07050000000000001,
+          "shots": 20
+        },
+        {
+          "position": "FWD",
+          "name": "Igor Jesus",
+          "club": "Nott'm Forest",
+          "photo": 482973,
+          "x": 0.0,
+          "y": 0.12999999999999998,
+          "shots": 15
+        },
+        {
+          "position": "DEF",
+          "name": "Muharemović",
+          "club": "Leeds",
+          "photo": 522047,
+          "x": 0.15384615384615385,
+          "y": 0.08499999999999999,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Rayan",
+          "club": "Bournemouth",
+          "photo": 499604,
+          "x": 0.0,
+          "y": 0.08842105263157894,
+          "shots": 38
+        },
+        {
+          "position": "MID",
+          "name": "Dorgu",
+          "club": "Man Utd",
+          "photo": 596777,
+          "x": 0.48,
+          "y": 0.18,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Cherki",
+          "club": "Man City",
+          "photo": 466052,
+          "x": 0.3076923076923077,
+          "y": 0.10368421052631578,
+          "shots": 19
+        },
+        {
+          "position": "DEF",
+          "name": "Virgil",
+          "club": "Liverpool",
+          "photo": 97032,
+          "x": 0.0,
+          "y": 0.06818181818181818,
+          "shots": 11
+        },
+        {
+          "position": "FWD",
+          "name": "Evanilson",
+          "club": "Bournemouth",
+          "photo": 444102,
+          "x": 0.41058394160583944,
+          "y": 0.173030303030303,
+          "shots": 33
+        },
+        {
+          "position": "MID",
+          "name": "Cunha",
+          "club": "Man Utd",
+          "photo": 430871,
+          "x": 0.22304832713754646,
+          "y": 0.07478260869565219,
+          "shots": 23
+        },
+        {
+          "position": "MID",
+          "name": "Yeremy",
+          "club": "Crystal Palace",
+          "photo": 488024,
+          "x": 0.10714285714285714,
+          "y": 0.1211111111111111,
+          "shots": 18
+        },
+        {
+          "position": "MID",
+          "name": "Armstrong",
+          "club": "Everton",
+          "photo": 609873,
+          "x": 0.0907258064516129,
+          "y": 0.08083333333333334,
+          "shots": 12
+        },
+        {
+          "position": "MID",
+          "name": "Bobb",
+          "club": "Fulham",
+          "photo": 477555,
+          "x": 0.11029411764705882,
+          "y": 0.13312500000000002,
+          "shots": 16
+        },
+        {
+          "position": "DEF",
+          "name": "De Cuyper",
+          "club": "Brighton",
+          "photo": 465730,
+          "x": 0.25069637883008355,
+          "y": 0.13894736842105262,
+          "shots": 19
+        },
+        {
+          "position": "MID",
+          "name": "Buendía",
+          "club": "Aston Villa",
+          "photo": 195546,
+          "x": 0.12987012987012986,
+          "y": 0.09428571428571428,
+          "shots": 21
+        },
+        {
+          "position": "MID",
+          "name": "Wharton",
+          "club": "Crystal Palace",
+          "photo": 496221,
+          "x": 0.07792207792207792,
+          "y": 0.05800000000000001,
+          "shots": 10
+        },
+        {
+          "position": "FWD",
+          "name": "Brobbey",
+          "club": "Sunderland",
+          "photo": 441264,
+          "x": 0.0,
+          "y": 0.24764705882352941,
+          "shots": 17
+        },
+        {
+          "position": "MID",
+          "name": "Enzo",
+          "club": "Man City",
+          "photo": 448047,
+          "x": 0.0,
+          "y": 0.11470588235294119,
+          "shots": 17
+        },
+        {
+          "position": "MID",
+          "name": "Barnes",
+          "club": "Newcastle",
+          "photo": 201666,
+          "x": 0.15570934256055363,
+          "y": 0.1464516129032258,
+          "shots": 31
+        },
+        {
+          "position": "FWD",
+          "name": "Strand Larsen",
+          "club": "Crystal Palace",
+          "photo": 247412,
+          "x": 0.1272984441301273,
+          "y": 0.14444444444444443,
+          "shots": 18
+        },
+        {
+          "position": "DEF",
+          "name": "Muñoz",
+          "club": "Nott'm Forest",
+          "photo": 247348,
+          "x": 0.1997780244173141,
+          "y": 0.1,
+          "shots": 11
+        },
+        {
+          "position": "DEF",
+          "name": "Khalaili",
+          "club": "Crystal Palace",
+          "photo": 570794,
+          "x": 0.0,
+          "y": 0.10666666666666667,
+          "shots": 12
+        },
+        {
+          "position": "MID",
+          "name": "Rashford",
+          "club": "Man Utd",
+          "photo": 176297,
+          "x": 0.0,
+          "y": 0.060000000000000005,
+          "shots": 13
+        },
+        {
+          "position": "FWD",
+          "name": "Wissa",
+          "club": "Newcastle",
+          "photo": 216646,
+          "x": 0.11795543905635648,
+          "y": 0.15818181818181817,
+          "shots": 22
+        },
+        {
+          "position": "FWD",
+          "name": "Gonzalo",
+          "club": "Fulham",
+          "photo": 551466,
+          "x": 0.0,
+          "y": 0.16874999999999998,
+          "shots": 24
+        },
+        {
+          "position": "MID",
+          "name": "King",
+          "club": "Fulham",
+          "photo": 577725,
+          "x": 0.08620689655172414,
+          "y": 0.09153846153846154,
+          "shots": 26
+        },
+        {
+          "position": "MID",
+          "name": "Gomez",
+          "club": "Brighton",
+          "photo": 514254,
+          "x": 0.1631912964641886,
+          "y": 0.06789473684210527,
+          "shots": 38
+        },
+        {
+          "position": "MID",
+          "name": "Mac Allister",
+          "club": "Liverpool",
+          "photo": 243016,
+          "x": 0.0,
+          "y": 0.05916666666666667,
+          "shots": 24
+        },
+        {
+          "position": "MID",
+          "name": "Szoboszlai",
+          "club": "Liverpool",
+          "photo": 424876,
+          "x": 0.10676156583629894,
+          "y": 0.07344827586206898,
+          "shots": 29
+        },
+        {
+          "position": "MID",
+          "name": "Willock",
+          "club": "Newcastle",
+          "photo": 200089,
+          "x": 0.11363636363636363,
+          "y": 0.0984,
+          "shots": 25
+        },
+        {
+          "position": "MID",
+          "name": "Ngumoha",
+          "club": "Liverpool",
+          "photo": 611922,
+          "x": 0.22332506203473945,
+          "y": 0.08916666666666667,
+          "shots": 12
+        },
+        {
+          "position": "MID",
+          "name": "Gakpo",
+          "club": "Liverpool",
+          "photo": 243298,
+          "x": 0.4470198675496689,
+          "y": 0.07294117647058825,
+          "shots": 17
+        },
+        {
+          "position": "FWD",
+          "name": "Barry",
+          "club": "Everton",
+          "photo": 586309,
+          "x": 0.1643835616438356,
+          "y": 0.19785714285714287,
+          "shots": 42
+        },
+        {
+          "position": "MID",
+          "name": "B.Fernandes",
+          "club": "Man Utd",
+          "photo": 141746,
+          "x": 0.16666666666666666,
+          "y": 0.10697674418604652,
+          "shots": 43
+        },
+        {
+          "position": "MID",
+          "name": "Tielemans",
+          "club": "Man Utd",
+          "photo": 166989,
+          "x": 0.1021566401816118,
+          "y": 0.07642857142857143,
+          "shots": 14
+        },
+        {
+          "position": "FWD",
+          "name": "McBurnie",
+          "club": "Hull City",
+          "photo": 169432,
+          "x": 0.234375,
+          "y": 0.2505882352941176,
+          "shots": 17
+        },
+        {
+          "position": "DEF",
+          "name": "Davis",
+          "club": "Ipswich Town",
+          "photo": 455084,
+          "x": 0.07738607050730868,
+          "y": 0.181,
+          "shots": 10
+        },
+        {
+          "position": "FWD",
+          "name": "João Pedro",
+          "club": "Chelsea",
+          "photo": 475168,
+          "x": 0.5182341650671785,
+          "y": 0.190625,
+          "shots": 16
+        },
+        {
+          "position": "MID",
+          "name": "Palmer",
+          "club": "Chelsea",
+          "photo": 244851,
+          "x": 0.23478260869565218,
+          "y": 0.07742857142857142,
+          "shots": 35
+        },
+        {
+          "position": "MID",
+          "name": "Munoz",
+          "club": "Liverpool",
+          "photo": 551499,
+          "x": 0.15789473684210525,
+          "y": 0.09470588235294118,
+          "shots": 17
+        },
+        {
+          "position": "MID",
+          "name": "Fatawu",
+          "club": "Ipswich Town",
+          "photo": 531442,
+          "x": 0.11873350923482849,
+          "y": 0.04928571428571429,
+          "shots": 14
+        },
+        {
+          "position": "FWD",
+          "name": "Havertz",
+          "club": "Arsenal",
+          "photo": 219847,
+          "x": 0.09782608695652174,
+          "y": 0.18473684210526314,
+          "shots": 19
+        },
+        {
+          "position": "DEF",
+          "name": "Gabriel",
+          "club": "Arsenal",
+          "photo": 226597,
+          "x": 0.0,
+          "y": 0.17545454545454547,
+          "shots": 11
+        },
+        {
+          "position": "FWD",
+          "name": "Emersonn",
+          "club": "Ipswich Town",
+          "photo": 543968,
+          "x": 0.10948905109489052,
+          "y": 0.15428571428571425,
+          "shots": 21
+        },
+        {
+          "position": "MID",
+          "name": "Wirtz",
+          "club": "Liverpool",
+          "photo": 494595,
+          "x": 0.42293233082706766,
+          "y": 0.08838709677419355,
+          "shots": 31
+        },
+        {
+          "position": "MID",
+          "name": "Ayari",
+          "club": "Brighton",
+          "photo": 509416,
+          "x": 0.0,
+          "y": 0.0975,
+          "shots": 28
+        },
+        {
+          "position": "MID",
+          "name": "Fernandes",
+          "club": "Spurs",
+          "photo": 551226,
+          "x": 0.0,
+          "y": 0.03166666666666667,
+          "shots": 12
+        },
+        {
+          "position": "FWD",
+          "name": "Isak",
+          "club": "Liverpool",
+          "photo": 219168,
+          "x": 0.0,
+          "y": 0.21428571428571427,
+          "shots": 35
+        },
+        {
+          "position": "MID",
+          "name": "Christie",
+          "club": "Bournemouth",
+          "photo": 158499,
+          "x": 0.0,
+          "y": 0.08230769230769233,
+          "shots": 13
+        },
+        {
+          "position": "FWD",
+          "name": "Marmoush",
+          "club": "Spurs",
+          "photo": 438234,
+          "x": 0.10714285714285714,
+          "y": 0.05130434782608696,
+          "shots": 23
+        },
+        {
+          "position": "FWD",
+          "name": "Delap",
+          "club": "Nott'm Forest",
+          "photo": 463034,
+          "x": 0.0,
+          "y": 0.10066666666666665,
+          "shots": 30
+        },
+        {
+          "position": "MID",
+          "name": "Kudus",
+          "club": "Spurs",
+          "photo": 460842,
+          "x": 0.3604806408544726,
+          "y": 0.085625,
+          "shots": 16
+        },
+        {
+          "position": "MID",
+          "name": "Tanaka",
+          "club": "Leeds",
+          "photo": 248056,
+          "x": 0.10688836104513064,
+          "y": 0.12533333333333335,
+          "shots": 15
+        },
+        {
+          "position": "DEF",
+          "name": "Pedro Porro",
+          "club": "Spurs",
+          "photo": 441164,
+          "x": 0.19189765458422176,
+          "y": 0.05083333333333334,
+          "shots": 12
+        },
+        {
+          "position": "FWD",
+          "name": "N.Jackson",
+          "club": "Aston Villa",
+          "photo": 517052,
+          "x": 0.09404388714733543,
+          "y": 0.13499999999999998,
+          "shots": 30
+        },
+        {
+          "position": "MID",
+          "name": "Bruno G.",
+          "club": "Arsenal",
+          "photo": 208706,
+          "x": 0.0,
+          "y": 0.085,
+          "shots": 10
+        },
+        {
+          "position": "DEF",
+          "name": "Mukiele",
+          "club": "Sunderland",
+          "photo": 200834,
+          "x": 0.0,
+          "y": 0.08700000000000001,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Barcola",
+          "club": "Liverpool",
+          "photo": 482616,
+          "x": 0.47556142668428003,
+          "y": 0.1405,
+          "shots": 20
+        },
+        {
+          "position": "MID",
+          "name": "Thomas",
+          "club": "Hull City",
+          "photo": 243951,
+          "x": 0.18518518518518517,
+          "y": 0.073,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Manzambi",
+          "club": "Aston Villa",
+          "photo": 614071,
+          "x": 0.5128205128205128,
+          "y": 0.08464285714285714,
+          "shots": 28
+        },
+        {
+          "position": "MID",
+          "name": "Doku",
+          "club": "Man City",
+          "photo": 248875,
+          "x": 0.28346456692913385,
+          "y": 0.07142857142857144,
+          "shots": 14
+        },
+        {
+          "position": "MID",
+          "name": "Amad",
+          "club": "Man Utd",
+          "photo": 493250,
+          "x": 0.0,
+          "y": 0.10500000000000001,
+          "shots": 14
+        }
+      ],
+      "featured": [
+        {
+          "position": "FWD",
+          "name": "João Pedro",
+          "club": "Chelsea",
+          "photo": 475168,
+          "x": 0.5182341650671785,
+          "y": 0.190625,
+          "shots": 16
+        },
+        {
+          "position": "MID",
+          "name": "McGinn",
+          "club": "Aston Villa",
+          "photo": 122806,
+          "x": 0.36253776435045315,
+          "y": 0.28583333333333333,
+          "shots": 12
+        },
+        {
+          "position": "MID",
+          "name": "Dorgu",
+          "club": "Man Utd",
+          "photo": 596777,
+          "x": 0.48,
+          "y": 0.18,
+          "shots": 10
+        },
+        {
+          "position": "MID",
+          "name": "Barcola",
+          "club": "Liverpool",
+          "photo": 482616,
+          "x": 0.47556142668428003,
+          "y": 0.1405,
+          "shots": 20
+        },
+        {
+          "position": "MID",
+          "name": "Foden",
+          "club": "Man City",
+          "photo": 209244,
+          "x": 0.3938730853391685,
+          "y": 0.18384615384615385,
+          "shots": 13
+        },
+        {
+          "position": "FWD",
+          "name": "Evanilson",
+          "club": "Bournemouth",
+          "photo": 444102,
+          "x": 0.41058394160583944,
+          "y": 0.173030303030303,
+          "shots": 33
+        },
+        {
+          "position": "MID",
+          "name": "Anthony",
+          "club": "Brentford",
+          "photo": 444180,
+          "x": 0.496551724137931,
+          "y": 0.10666666666666666,
+          "shots": 18
+        },
+        {
+          "position": "FWD",
+          "name": "McBurnie",
+          "club": "Hull City",
+          "photo": 169432,
+          "x": 0.234375,
+          "y": 0.2505882352941176,
+          "shots": 17
+        }
+      ],
+      "through": 13,
+      "minimum": 350,
+      "percentiles": false,
+      "x_name": "Assists",
+      "y_name": "Expected goals",
+      "units": [
+        "PER 90",
+        "PER SHOT"
+      ],
+      "benchmarks": [
+        0.1344261682940946,
+        0.11461859107961654
+      ],
+      "subtitle": "PREMIER LEAGUE  |  GW13  |  125 PLAYERS PLOTTED  |  350+ MIN  |  10+ SHOTS",
+      "sources": [
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/playermatchstats.csv",
+        "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/playermatchstats.csv"
+      ]
+    },
+    "fixtures": [],
+    "publication_date": "2026-12-06"
+  },
+  "generated_at": "2026-12-06T21:30:00.870572+00:00",
+  "publish_at": "2026-12-06T21:30:00.871833+00:00",
+  "data_retrieval_at_et": "2026-12-06T16:30:00.870572-05:00",
+  "graphic_generated_at_et": "2026-12-06T16:30:02.943727-05:00",
+  "deadline": "2026-12-06T23:00:00-05:00",
+  "pre_deadline": true,
+  "qa_passed": true,
+  "generation_owner": "github-actions",
+  "sources": [
+    "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "https://fantasy.premierleague.com/api/fixtures/",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/players.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW1/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW2/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW3/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW4/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW5/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW6/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW7/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW8/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW9/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW10/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW11/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW12/playermatchstats.csv",
+    "https://raw.githubusercontent.com/olbauday/FPL-Core-Insights/main/data/2026-2027/By%20Tournament/Premier%20League/GW13/playermatchstats.csv"
+  ],
+  "images": [
+    "outbox/assets/2026-12-06-assists-vs-shot-quality-GW15.png"
+  ]
+}

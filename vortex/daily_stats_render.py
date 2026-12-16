@@ -111,7 +111,7 @@ def render_weekly_stats(content: Content, output: Path, media) -> Path:
     """Native 8K type and cards; apply approved raster marks without recropping."""
     from functools import lru_cache
     from PIL.PngImagePlugin import PngInfo
-    from .graphic_numbers import updated_label
+    from .graphic_numbers import graphic_label
 
     photos = [(card.photo_code, card.team_code) for card in content.cards]
     if len(photos) != 10 or len({code for code, _ in photos}) != 10 or any(
@@ -150,7 +150,7 @@ def render_weekly_stats(content: Content, output: Path, media) -> Path:
                            y * rgba + (height * rgba - art.height) // 2), art)
 
     white, quiet = "#F3F8FF", "#BDD1E8"
-    label = updated_label("daily_stats")
+    label = graphic_label("daily_stats")
     write(content.title, 960, 39, 1080, 58, 44, white, display=True)
     write(label, 1535, 41, 120, 33, 26, "#83EAF9", display=True)
     draw.rounded_rectangle(xy(655, 101, 1265, 137), radius=14 * rgba,
@@ -170,19 +170,19 @@ def render_weekly_stats(content: Content, output: Path, media) -> Path:
                                fill="#091A37", outline="#304F76", width=2 * rgba)
         draw.rounded_rectangle(xy(x+18,y+15,x+62,y+48), radius=12 * rgba, fill=accent)
         write(f"{index+1:02d}", x+40, y+31, 33, 21, 17, "#07162B")
-        write(card.label.upper(), x+75, y+31, 249, 30, 17, white, anchor="lm", display=True)
+        write(card.label.upper(), x+75, y+31, 249, 25, 17, white, anchor="lm")
         draw.line(xy(x+18,y+57,right-18,y+57), fill="#304F76", width=rgba)
 
         portrait, crest = media[(card.photo_code, card.team_code)]
         inset(portrait, x+31, y+63, 203, 131)
         inset(crest, x+249, y+99, 66, 66)
-        write(card.headline, x+172, y+215, 311, 42, 25, white)
+        write(card.headline, x+172, y+215, 311, 37, 25, white)
         write(card.subtitle, x+172, y+245, 310, 23, 17, quiet, bold=False)
 
         draw.rounded_rectangle(xy(x+18,y+267,right-18,y+375), radius=13 * rgba,
                                fill="#11284B")
         value, detail = card.fields
-        write(value, x+37, y+317, 129, 74, 42, accent, anchor="lm", display=True)
+        write(value, x+37, y+317, 129, 63, 42, accent, anchor="lm", display=True)
         draw.line(xy(x+162,y+286,x+162,y+354), fill="#355279", width=rgba)
         write(family.upper(), x+179, y+305, 133, 19, 16, accent, anchor="lm")
         write(detail, x+179, y+334, 133, 19, 15, quiet, bold=False, anchor="lm")

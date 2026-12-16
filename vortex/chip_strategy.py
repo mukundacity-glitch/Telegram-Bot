@@ -277,11 +277,6 @@ def build_chip_strategy(slot, snapshot, now, session):
     except (RequestException, ValueError):
         verified = {}
     players, fixtures, values, external = forecast_pool(snapshot, weeks, verified)
-    from . import my_fpl_data
-    edition = my_fpl_data.load(snapshot, now, weeks)
-    master = my_fpl_data.apply_points(edition, players, fixtures, weeks) if edition else None
-    if master is not None:
-        values, external = master, False  # fixture_targets reads estimated_xpts
     rows, squad = chip_scenarios(snapshot, players, fixtures, values, weeks, windows)
     cards = recommendations(snapshot, rows, windows, start)
     title = 'FPL CHIP STRATEGY'
@@ -296,12 +291,10 @@ def build_chip_strategy(slot, snapshot, now, session):
         f'#FPL #GW{start} #FPLChips #FPLVORTEX',
     ))
     source = getenv('FPL_XPTS_SNAPSHOT_URL', '').strip() if external else ''
-    if master is not None:
-        source = my_fpl_data.SOURCE
     return Plan(slot.task, slot.edition, title, caption, start, [], [], 'chip_strategy', {
         'weeks': weeks, 'span': span, 'rows': rows, 'cards': cards, 'squad': squad,
         'targets': fixture_targets(snapshot, players, fixtures, external),
-        'forecast': my_fpl_data.LABEL if master is not None else 'VERIFIED FIXTURE PROJECTIONS' if external else 'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES',
+        'forecast': 'VERIFIED FIXTURE PROJECTIONS' if external else 'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES',
         'data_date': snapshot.fetched_at.astimezone(ET).strftime('%d %b %Y'),
         'sources': [RULES_URL] + ([source] if source else []),
     })

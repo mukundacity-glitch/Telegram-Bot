@@ -3,15 +3,12 @@ from __future__ import annotations
 
 import json
 import html
-from io import BytesIO
 import os
 import time
 from pathlib import Path
 from typing import Any
 
 import requests
-
-from .telegram_copy import fit_copy
 
 
 class TelegramDeliveryError(RuntimeError):
@@ -195,72 +192,8 @@ class TelegramClient:
     def send_text(self, text: str) -> int:
         if not self.chat_id:
             raise ValueError("TELEGRAM_CHAT_ID secret is not configured")
-        payload = self._post("sendMessage", {"chat_id": self.chat_id, "text": fit_copy(text)})
+        payload = self._post("sendMessage", {"chat_id": self.chat_id, "text": text[:4000]})
         return int(payload["result"]["message_id"])
-
-    @staticmethod
-    def _board_preview(image: Path) -> BytesIO:
-        """Prepare an inline, forwardable photo; keep the master untouched."""
-        from PIL import Image
-        try:
-            with Image.open(image) as master:
-                preview = master.convert("RGB")
-            if max(preview.size) > 20 * min(preview.size):
-                raise ValueError("Photo aspect ratio exceeds Telegram limits")
-            preview.thumbnail((4096, 4096), Image.Resampling.LANCZOS)
-            data = BytesIO()
-            for quality in (96, 90, 82):
-                data.seek(0)
-                data.truncate()
-                preview.save(data, format="JPEG", quality=quality, subsampling=0)
-                if data.tell() <= 9_500_000:
-                    break
-            else:
-                raise ValueError("Photo preview exceeds Telegram size limit")
-            data.seek(0)
-        except (OSError, ValueError, Image.DecompressionBombError):
-            error = TelegramDeliveryError("Telegram inline board could not be prepared")
-            error.confirmed_rejection = True
-            raise error from None
-        return data
-
-    def send_inline_board(self, image: Path) -> int:
-        with self._board_preview(image) as data:
-            payload = self._post("sendPhoto", {"chat_id": self.chat_id},
-                                 {"photo": (image.stem + ".jpg", data, "image/jpeg")})
-        return self._board_message_id(payload, "photo")
-
-    def send_inline_album(self, images: list[Path]) -> list[int]:
-        from contextlib import ExitStack
-        with ExitStack() as stack:
-            files = {f"photo{i}": (path.stem + ".jpg", stack.enter_context(self._board_preview(path)), "image/jpeg")
-                     for i, path in enumerate(images)}
-            media = [{"type": "photo", "media": f"attach://{key}"} for key in files]
-            payload = self._post("sendMediaGroup", {"chat_id": self.chat_id, "media": json.dumps(media)}, files)
-        rows = payload.get("result")
-        if not isinstance(rows, list) or len(rows) != len(images):
-            error = TelegramDeliveryError("Telegram album acknowledgment incomplete")
-            error.delivery_uncertain = True
-            raise error
-        return [self._board_message_id({"result": row}, "photo") for row in rows]
-
-    def send_board_copy(self, text: str) -> int:
-        """Complete an already-receipted photo's delivery as a separate message."""
-        # The photo reserved the editorial slot. Do not apply a second 45-minute
-        # delay to its companion, but still enforce publishing/deadline checks.
-        payload = self._request("sendMessage", {"chat_id": self.chat_id, "text": fit_copy(text),
-                                "link_preview_options": json.dumps({"is_disabled": True})})
-        return self._board_message_id(payload, "text")
-
-    @staticmethod
-    def _board_message_id(payload, field):
-        result = payload.get("result")
-        if (not isinstance(result, dict) or type(result.get("message_id")) is not int
-                or result["message_id"] <= 0 or not result.get(field)):
-            error = TelegramDeliveryError("Telegram board acknowledgment incomplete")
-            error.delivery_uncertain = True
-            raise error
-        return result["message_id"]
 
     def send_shared_png(self, image: Path, caption: str, title: str, gw: int, *, entities=None) -> int:
         """Send exact copy-ready caption in Telegram; identical to Discord text.
@@ -272,12 +205,8 @@ class TelegramClient:
             raise ValueError("TELEGRAM_CHAT_ID secret is not configured")
         if not image.is_file() or image.stat().st_size < 500:
             raise ValueError("Shared PNG is missing or unexpectedly small")
-        if not caption.strip():
-            raise ValueError("Shared Telegram caption is empty")
-        shortened = fit_copy(caption)
-        if shortened != caption:
-            entities = None  # Precomputed offsets no longer describe this text.
-        caption = shortened
+        if not caption.strip() or len(caption) > 1024:
+            raise ValueError("Shared Telegram caption must fit in 1024 characters")
         with image.open("rb") as source:
             data = self._post(
                 "sendPhoto",
@@ -287,24 +216,19 @@ class TelegramClient:
             )
         return int(data["result"]["message_id"])
 
-    def send_shared_document(self, image: Path, caption: str, title: str, gw: int, *, entities=None) -> int:
+    def send_shared_document(self, image: Path, caption: str, title: str, gw: int) -> int:
         """Preserve one full-resolution PNG instead of forcing photo compression."""
         from .publishing_window import QuietHour
 
         if not self.chat_id or not image.is_file() or image.suffix.lower() != ".png":
             raise ValueError("Shared Telegram document needs a configured destination and PNG")
-        if not 500 <= image.stat().st_size <= 19_000_000 or not caption.strip():
-            raise ValueError("Invalid shared PNG attachment or caption")
-        shortened = fit_copy(caption)
-        if shortened != caption:
-            entities = None
-        caption = shortened
+        if not 500 <= image.stat().st_size <= 19_000_000 or not caption.strip() or len(caption) > 1024:
+            raise ValueError("Shared PNG attachment or caption exceeds delivery contract")
         try:
             with image.open("rb") as source:
                 payload = self._post("sendDocument",
                     {"chat_id": self.chat_id, "caption": caption,
-                     "disable_content_type_detection": True,
-                     **({"caption_entities": json.dumps(entities)} if entities else {})},
+                     "disable_content_type_detection": True},
                     {"document": (image.name, source, "image/png")})
         except QuietHour as exc:
             denied = TelegramDeliveryError(str(exc))
@@ -321,9 +245,8 @@ class TelegramClient:
     def send_album(self, images, caption):
         import json
         from contextlib import ExitStack
-        if not 2 <= len(images) <= 10:
+        if not 2 <= len(images) <= 10 or len(caption)>1024:
             raise ValueError('Invalid shared album size/caption')
-        caption = fit_copy(caption)
         with ExitStack() as stack:
             files={f'photo{i}':(path.name,stack.enter_context(path.open('rb')),'image/png') for i,path in enumerate(images)}
             media=[{'type':'photo','media':f'attach://photo{i}',**({'caption':caption} if i==0 else {})} for i in range(len(images))]
@@ -348,7 +271,7 @@ class TelegramClient:
             raise TelegramDeliveryError("Telegram did not confirm message deletion")
         return True
 
-    def edit_shared_png(self, image: Path, caption: str, message_id: int, *, entities=None, document=False) -> int:
+    def edit_shared_png(self, image: Path, caption: str, message_id: int, *, entities=None) -> int:
         """Update the EXISTING Telegram photo in place, never publish a repeat.
 
         Telegram editMessageMedia returns the edited Message for chat_id
@@ -362,7 +285,7 @@ class TelegramClient:
             raise ValueError("Cannot edit Telegram news with missing image")
         if len(caption.splitlines()) != 5 or len(caption) > 1024:
             raise ValueError("Updated caption must be five Telegram-sized lines")
-        media = {"type": "document" if document else "photo", "media": "attach://edited_photo",
+        media = {"type": "photo", "media": "attach://edited_photo",
                  "caption": caption}
         if entities:
             media["caption_entities"] = entities
@@ -397,13 +320,12 @@ class TelegramClient:
         message = f"{header}\n\n{body}"
         if hashtags:
             message += f"\n\n{html.escape(hashtags)}"
-        visible = html.unescape(message.replace("<b>", "").replace("</b>", ""))
-        shortened = fit_copy(visible)
-        formatted = {"caption": message, "parse_mode": "HTML"} if shortened == visible else {"caption": shortened}
+        if len(message) > 1024:
+            raise ValueError("Telegram photo caption exceeds 1024 characters")
         with image.open("rb") as file_handle:
             payload = self._post(
                 "sendPhoto",
-                {"chat_id": self.chat_id, **formatted},
+                {"chat_id": self.chat_id, "caption": message, "parse_mode": "HTML"},
                 {"photo": (image.name, file_handle, "image/png")},
             )
         return int(payload["result"]["message_id"])

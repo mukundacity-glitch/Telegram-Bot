@@ -15,7 +15,6 @@ from PIL import Image
 
 from .graphic_numbers import graphic_key, stamp
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
-from .mini_league_model import KEY as MINI_LEAGUE
 from .autonomous_schedule import ET, RETIRED_EDITIONS
 from .schedule import POSITION_WATCH, RETIRED_POSITION_WATCHES
 from .bot import ROOT, STATE, read_state, write_state
@@ -32,7 +31,7 @@ TASKS = {'task1', 'task2', 'three_daily', 'press_news', 'price_changes'}
 
 def replaced_notebook_record(record):
     edition = record.get('edition')
-    if edition in NOTEBOOK_SLOTS or edition in {'player-radar-comparison', 'positional-vulnerability', MINI_LEAGUE}:
+    if edition in NOTEBOOK_SLOTS or edition in {'player-radar-comparison', 'positional-vulnerability'}:
         return True
     extra = (record.get('facts') or {}).get('extra') or {}
     if edition == 'weekly-analysis' and extra.get('day') not in range(2, 8):
@@ -51,7 +50,7 @@ def retired_record(record):
     extra = (record.get('facts') or {}).get('extra') or {}
     return (
         replaced_notebook_record(record) or edition in RETIRED_EDITIONS
-        or edition in {POSITION_WATCH, 'striker-watch', 'price-prediction'}
+        or edition in {POSITION_WATCH, 'striker-watch'}
         or (edition == 'monday-defence-watch' and not extra.get('combined_monday'))
         or (record.get('task') == 'price_changes' and edition != 'price-prediction')
     )
@@ -61,7 +60,7 @@ def validate(record, root=ROOT, now=None, *, allow_outside_window=False, preview
     now = now or datetime.now(timezone.utc)
     if record.get('task') not in TASKS or not re.fullmatch(r'[a-z0-9-]+', str(record.get('edition', ''))):
         raise ValueError('Unrecognized task or edition')
-    if (replaced_notebook_record(record) or record.get('edition') in {POSITION_WATCH, 'confirmed-price-changes', 'price-prediction'} | RETIRED_POSITION_WATCHES
+    if (replaced_notebook_record(record) or record.get('edition') in {POSITION_WATCH, 'confirmed-price-changes'} | RETIRED_POSITION_WATCHES
             or (record.get('task') == 'price_changes' and record.get('edition') != 'price-prediction')):
         raise ValueError('Retired edition cannot publish through the outbox')
     destination = record.get('delivery')
@@ -195,9 +194,6 @@ def queued_files(now):
 
 
 def run(now=None, telegram=None, discord=None, *, manual=False, target_file=None, telegram_primary=False):
-    from .graphic_numbers import refreshed_only
-    if refreshed_only():
-        raise ValueError("Static queued posts are retired; use the live refreshed dispatchers")
     now = now or datetime.now(timezone.utc)
     if manual and target_file is None:
         raise ValueError('Manual delivery must target one generated outbox file')

@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
-from vortex.graphic_numbers import graphic_label, graphic_key, updated_label
+from vortex.graphic_numbers import graphic_label, graphic_key
 from vortex.notebook_delivery import publish
 from vortex.notebook_slots import ET, SLOTS
 from vortex.outbox import retired_record
@@ -18,13 +18,13 @@ SUNDAY = datetime(2026, 12, 13, tzinfo=ET)
 
 @pytest.mark.parametrize("start", [SUNDAY, datetime(2027, 7, 18, tzinfo=ET)])
 def test_slots_match_exact_local_clocks_without_a_second_publisher(start):
-    expected = [(1, 10, 0), (1, 14, 0), (1, 18, 45), (1, 20, 0), (2, 8, 0)]
-    for i, (slot, (day, hour, minute)) in enumerate(zip(SLOTS, expected, strict=True), 4):
-        now = (start + timedelta(days=day+1)).replace(hour=hour, minute=minute)
-        assert (slot.weekday, slot.hour, slot.minute) == (day, hour, minute)
-        assert updated_label(slot.key) == f"{i}/32"
+    expected = [(6, 17), (6, 20), (0, 7), (0, 11), (0, 15)]
+    for i, (slot, (day, hour)) in enumerate(zip(SLOTS, expected, strict=True), 4):
+        now = (start if day == 6 else start + timedelta(days=1)).replace(hour=hour)
+        assert (slot.weekday, slot.hour) == (day, hour)
+        assert graphic_label(slot.key) == f"{i}/62"
         key = f"{now.date()}:{slot.key}"
-        cron = f"{minute} {hour} * * {(day+1)%7}"
+        cron = f"0 {hour} * * {(day+1)%7}"
         assert resolve_slot("auto", cron, now) == slot.key
         assert not slot.due(now - timedelta(seconds=1))
         assert not slot.due(now + timedelta(days=1))
@@ -63,7 +63,7 @@ def test_dual_retry_reuses_the_same_verified_png_and_never_sends_telegram_twice(
     calls = []
     def build(report, target, label):
         calls.append(report)
-        assert label == "4/32"
+        assert label == "4/62"
         png = target / "source.png"
         tags = PngInfo()
         tags.add_text("vortex_graphic_number", label)
@@ -82,12 +82,12 @@ def test_dual_retry_reuses_the_same_verified_png_and_never_sends_telegram_twice(
 
     def send_document(path, caption, title, gw):
         calls.append(path.read_bytes()[:64])
-        assert caption.startswith("4/32") and gw == 15
+        assert caption.startswith("4/62") and gw == 15
         return 555
 
     journal = tmp_path / "deliveries.json"
     assets = tmp_path / "assets"
-    when = (SUNDAY + timedelta(days=2)).replace(hour=10)
+    when = SUNDAY.replace(hour=17)
     kwargs = dict(journal=journal, assets=assets,
                   telegram=SimpleNamespace(send_shared_document=send_document),
                   discord=Discord(), generator=build)
@@ -105,7 +105,7 @@ def test_missing_data_never_contacts_destinations_or_writes_receipts(tmp_path):
     def bad(*args):
         raise ValueError("Unverified fixture coverage")
     with pytest.raises(ValueError, match="Unverified"):
-        publish("notebook-xg", (SUNDAY + timedelta(days=2)).replace(hour=10), journal=tmp_path/"receipts.json",
+        publish("notebook-xg", SUNDAY.replace(hour=17), journal=tmp_path/"receipts.json",
                 assets=tmp_path/"assets", telegram=object(), discord=object(), generator=bad)
     assert not list(tmp_path.glob("*.json"))
     assert not list((tmp_path/"assets").glob("*.png"))
@@ -127,12 +127,3 @@ def test_goal_archive_is_reusable_but_matches_are_revalidated(tmp_path):
     timeline = _verified_fotmob_fixture({"id": 22, "kickoff_time": row["kickoff"]},
                                         "Home", "Away", (1, 0), {}, {}, next_dir)
     assert (timeline["drawing"], timeline["winning"], timeline["losing"]) == (30, 60, 0)
-
-
-def test_retired_fotmob_cannot_be_selected_even_by_old_override(monkeypatch):
-    from vortex import notebook_reports as reports
-    monkeypatch.setattr(reports, "_secret", lambda *args: "FotMob,FBref,ESPN")
-    assert reports._goal_source_order()[0] == "ESPN"
-    assert "FotMob" not in reports._goal_source_order()
-    assert "FotMob" not in reports._GOAL_PROVIDERS
-    assert "FotMob" in reports.ARCHIVED_GOAL_SOURCES

@@ -136,9 +136,6 @@ def stage(slot,snapshot,now,evidence,*,model=None,prices=None,research=None,audi
 
 
 def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,snapshot=None,model=None,research=None,catchup_limit=3, selected_slots=None, evidence=None):
-    from .graphic_numbers import refreshed_only
-    if refreshed_only() and not audit:
-        return {'status': 'retired-edition-lane', 'posted': 0, 'editions': []}
     now=now or datetime.now(timezone.utc)
     if edition in (WILDCARD.edition, SHOT_QUALITY.edition, CHIP_STRATEGY.edition, PASSING_CREATORS.edition, *(s.edition for s in EVENING_WATCH_SLOTS), *(s.edition for s in SATURDAY_BOARDS)):
         raise ValueError('This post is available through the due queue only')
@@ -147,7 +144,7 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
     if edition in RETIRED_EDITIONS:
         raise ValueError('This edition has been retired')
     if edition == POSITION_WATCH:
-        raise ValueError('Position Watch is available through the scheduled due queue only')
+        raise ValueError('Position Watch is available through the Sunday due queue only')
     if manual and edition in ('afternoon-rotation', 'scouting-rotation'):
         raise ValueError('Scheduled rotations are available through the due queue only')
     if manual and not edition:

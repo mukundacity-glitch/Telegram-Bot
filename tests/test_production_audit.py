@@ -45,7 +45,6 @@ def test_receipt_retry_preserves_confirmed_delivery_after_unrelated_main_push(tm
     (worker / 'state/chatgpt_deliveries.json').write_text(json.dumps(receipt))
     script = ROOT / '.github/scripts/persist-publishing-receipts.sh'
     result = subprocess.run(['bash', str(script)], cwd=worker,
-                            env={**os.environ, 'GITHUB_REF':'refs/heads/main'},
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert 'Receipt push race' in result.stdout
@@ -113,23 +112,3 @@ def test_missing_condensed_fonts_keep_requested_readable_size(monkeypatch):
     monkeypatch.setattr(layout, 'FONT_BOLD', '/missing/condensed.ttf')
     font = layout._font(48)
     assert font.getbbox('GAMEWEEK')[3] - font.getbbox('GAMEWEEK')[1] >= 30
-
-
-def test_manual_and_scheduled_production_jobs_are_main_only():
-    text = WORKFLOW.read_text()
-    for job in ("prepare-chip","publish"):
-        gate = text.split("\n  "+job+":\n",1)[1].split("\n",1)[0]
-        assert "github.ref == 'refs/heads/main'" in gate
-    manual = text.split("Manual due-queue uses the same native FDR browser prerequisite.",1)[1]
-    assert "python -m vortex.sunday_fdr --needs-runtime" in manual
-    assert "python -m playwright install --with-deps chromium" in manual
-
-
-def test_receipt_persistence_rejects_non_main_actions_before_git(tmp_path):
-    script = ROOT / '.github/scripts/persist-publishing-receipts.sh'
-    result = subprocess.run(['bash',str(script)],cwd=tmp_path,
-        env={**os.environ,"GITHUB_ACTIONS":"true","GITHUB_REF":"refs/heads/feature"},
-        capture_output=True,text=True)
-    assert result.returncode == 1
-    assert "Production receipt persistence requires the main branch" in result.stdout
-    assert list(tmp_path.iterdir()) == []

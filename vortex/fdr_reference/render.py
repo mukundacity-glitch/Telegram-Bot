@@ -223,18 +223,14 @@ def pending_kickoffs(rows: list[dict], weeks: set[int]) -> dict[int, list[dict]]
     return by_team
 
 
-def calendar_table(payload, weeks, assets, config, kind, mode, *, calendar_weeks=None):
+def calendar_table(payload, weeks, assets, config, kind, mode):
     """Chronological match-day and recovery boards, from verified dates only."""
     window = set(weeks)
     rows = [r for r in payload['rows'] if r['gameweek'] in window and r.get('kickoff')]
     undated = pending_kickoffs(payload['rows'], window) if kind == 'calendar' else {}
-    # Only #1 supplies the unfiltered calendar window. Keep its existing
-    # supplemental competition dates while excluding past PL fixture cards.
-    bounds_rows = rows if calendar_weeks is None else [
-        r for r in payload['rows'] if r['gameweek'] in calendar_weeks and r.get('kickoff')]
-    if bounds_rows:
-        first = min(instant(r['kickoff']).date() for r in bounds_rows)
-        last = max(instant(r['kickoff']).date() for r in bounds_rows)
+    if rows:
+        first = min(instant(r['kickoff']).date() for r in rows)
+        last = max(instant(r['kickoff']).date() for r in rows)
         if (last-first).days > 90:
             raise ValueError('Date window too wide for daily calendar')
         start = first - timedelta(days=LEAD_IN_DAYS) if kind == 'calendar' else first
@@ -386,7 +382,7 @@ def calendar_table(payload, weeks, assets, config, kind, mode, *, calendar_weeks
             + tracks + header + '</tr></thead><tbody>' + ''.join(body) + '</tbody></table>')
 
 
-def page(payload: dict, weeks: list[int], assets: dict, config: dict, *, kind: str = 'rolling', capture: bool = False, title: str = '', width: int | None = None, height: int | None = None, edition: str = '', calendar_weeks: list[int] | None = None) -> str:
+def page(payload: dict, weeks: list[int], assets: dict, config: dict, *, kind: str = 'rolling', capture: bool = False, title: str = '', width: int | None = None, height: int | None = None, edition: str = '') -> str:
     """Use one design system in full HTML and sharp, fixed-aspect exports."""
     stamp=payload.get('generated_at_utc',payload['as_of_utc'])[:19].replace('T',' ')
     period=f'GW{weeks[0]}–{weeks[-1]}' if weeks else 'SEASON COMPLETE'
@@ -396,10 +392,7 @@ def page(payload: dict, weeks: list[int], assets: dict, config: dict, *, kind: s
     if kind=='season':css+=':root{--fixture-width:84px}'
     controls='' if capture or kind in ('cs','goals','calendar','timeline') else '<nav aria-label="Table controls">'+''.join(f'<button data-mode="{m}" aria-pressed="{str(m=="overall").lower()}">{label}</button>' for m,label in [('overall','VORTEX overall'),('attack','Attack'),('defence','Defence'),('official','Official FPL')])+'<label>Team <input id="team-filter" placeholder="Filter clubs"></label><label>Sort <select id="sort"><option value="fdr">Easiest first</option><option value="goals">Most projected goals</option><option value="cs">Highest CS odds</option><option value="name">Club name</option></select></label></nav>'
     modes=['overall'] if capture else (['overall'] if kind in ('cs','goals','calendar','timeline') else ['overall','attack','defence','official'])
-    grid=''.join(f'<section data-panel="{mode}" {"hidden" if mode!="overall" else ""}>'+(
-        calendar_table(payload,weeks,assets,config,kind,mode,calendar_weeks=calendar_weeks)
-        if kind == 'calendar' and calendar_weeks is not None else table(payload,weeks,assets,config,kind,mode)
-    )+'</section>' for mode in modes)
+    grid=''.join(f'<section data-panel="{mode}" {"hidden" if mode!="overall" else ""}>'+table(payload,weeks,assets,config,kind,mode)+'</section>' for mode in modes)
     odds=payload.get('odds_updated_utc');odds='Odds updated '+odds[:19].replace('T',' ')+' UTC' if odds else 'ODDS UNAVAILABLE · MODEL ONLY'
     context=('RANKED BY REMAINING FIXTURES · HISTORICAL FORECASTS RECONSTRUCTED · FT AVAILABLE IN TOOLTIP' if kind=='season' else '20 CLUBS / RANKED BY AVERAGE FDR / GOALS SUMMED · FDR & CS PER FIXTURE' if kind=='rolling' else html.escape(payload.get('schedule_status','PL-only: supplemental fixtures unavailable')) if kind in ('schedule','calendar','timeline') else '8-GW HORIZON · PER-FIXTURE MODEL ESTIMATES · ALL CLUBS')
     keys = [('green','FDR 1.0–2.6 / GOALS &gt;1.50 / CS &gt;40%'), ('cyan','FDR 2.7–3.5 / GOALS 1.10–1.50 / CS 29–40%'), ('grey','FDR 3.6–4.0 / GOALS 0.61–1.00 / CS 16–28%'), ('red','FDR 4.1–5.0 / GOALS 0–0.60 / CS 0–15%'), ('empty-fixture','— NO FIXTURE LISTED'), ('unknown','UNKNOWN METRIC')]

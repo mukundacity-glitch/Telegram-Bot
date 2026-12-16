@@ -32,7 +32,9 @@ def _secret(name, default=""):
     return os.environ.get(name, default)
 
 
-# Historical FotMob archives remain readable; live FotMob authentication is retired.
+# Optional. Sent ONLY to FotMob, never to FPL/Understat/badge requests.
+FOTMOB_KEY = _secret("FOTMOB_API_KEY")
+FOTMOB_KEY_HEADER = _secret("FOTMOB_KEY_HEADER", "x-api-key")
 
 CHANNEL = "FPL VORTEX"
 X_HANDLE = "@FPLVORTEXM"
@@ -846,7 +848,18 @@ def _fotmob_team_name(raw: Any, mapping: dict[str, str]) -> str:
 
 
 def _fotmob_fetch(path: str, params: dict[str, str]) -> dict:
-    raise RuntimeError("Live FotMob requests are disabled; use verified ESPN match data.")
+    headers = dict(HEADERS)
+    if FOTMOB_KEY:
+        headers[FOTMOB_KEY_HEADER] = FOTMOB_KEY
+    response = requests.get(FOTMOB_API + path, params=params, headers=headers, timeout=30)
+    if response.status_code in (401, 403):
+        raise RuntimeError(f"FotMob rejected the request (HTTP {response.status_code}). "
+                           "Check Colab Secrets FOTMOB_API_KEY and FOTMOB_KEY_HEADER.")
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, dict):
+        raise ValueError(f"Invalid FotMob JSON for {path}")
+    return payload
 
 
 def _fotmob_utc(value: str) -> dt.datetime:
@@ -1000,18 +1013,17 @@ def _timeline_from_verified_goals(goals: list[dict], expected: tuple[int, int]) 
     return totals
 
 
-GOAL_SOURCES = ("ESPN", "Understat", "FBref")
-ARCHIVED_GOAL_SOURCES = (*GOAL_SOURCES, "FotMob")
+GOAL_SOURCES = ("FotMob", "ESPN", "Understat", "FBref")
 ESPN_API = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1"
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/124.0 Safari/537.36")
 
 
 def _goal_source_order() -> list[str]:
-    """Prefer ESPN, then existing verified non-FotMob fallbacks. Ignore retired provider overrides."""
+    """Default order: FotMob, ESPN, Understat, FBref, Website. Override with Colab Secret GOAL_SOURCE_ORDER."""
     wanted = [item.strip() for item in _secret("GOAL_SOURCE_ORDER", "").split(",") if item.strip()]
     order = [source for item in wanted for source in GOAL_SOURCES if source.lower() == item.lower()]
-    return list(dict.fromkeys(["ESPN"] + order + list(GOAL_SOURCES)))
+    return list(dict.fromkeys(order + list(GOAL_SOURCES)))
 
 
 def _minute_from_text(raw: Any) -> float:
@@ -1264,7 +1276,8 @@ def _goals_fbref(fixture, home, away, expected, names, ctx):
     return _resolve_goal_sides(_fbref_goal_items(_fbref_get(url, ctx)), expected)
 
 
-_GOAL_PROVIDERS = {"ESPN": _goals_espn, "Understat": _goals_understat, "FBref": _goals_fbref}
+_GOAL_PROVIDERS = {"ESPN": _goals_espn, "Understat": _goals_understat, "FotMob": _goals_fotmob,
+                   "FBref": _goals_fbref}
 
 
 def _verified_fotmob_fixture(fixture: dict, home: str, away: str, expected: tuple[int, int],
@@ -1292,7 +1305,7 @@ def _verified_fotmob_fixture(fixture: dict, home: str, away: str, expected: tupl
             cached = json.loads(cache_path.read_text(encoding="utf-8"))
             if (cached.get("fixture_id") == fixture_id and cached.get("home") == home and cached.get("away") == away
                     and tuple(cached.get("score", [])) == expected and cached.get("kickoff") == fixture.get("kickoff_time")
-                    and cached.get("provider") in ARCHIVED_GOAL_SOURCES and cached.get("schema_version") == 2):
+                    and cached.get("provider") in GOAL_SOURCES and cached.get("schema_version") == 2):
                 minutes = _timeline_from_verified_goals(cached["goals"], expected)
                 used.add(str(cached["provider"]))
                 return minutes
@@ -1330,7 +1343,7 @@ def _verified_fotmob_fixture(fixture: dict, home: str, away: str, expected: tupl
 
 
 def load_game_state_data(boot, gw, cache_dir, fixtures=None):
-    """Live FPL fixtures + goal minutes from ESPN, then verified Understat/FBref fallbacks.
+    """Live FPL fixtures + goal minutes from ESPN -> Understat -> FotMob -> FBref -> live website.
     Every match is verified against the official FPL score and stored permanently."""
     requested = _finished_fpl_fixtures(boot, gw, fixtures)
     names = _fotmob_name_map(boot)
@@ -1404,7 +1417,7 @@ def game_state_main(argv=None):
         df = load_game_state_data(boot, gw, asset_dir / "gamestate_match_cache", period["fixtures"])
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, requests.RequestException) as error:
         print(f"GAME STATE not regenerated: {error}")
-        print("Prior images are archives only; no current output is returned. Re-run once official FPL and verified match data are available.")
+        print("Prior images are archives only; no current output is returned. Re-run once FPL/FotMob data is available.")
         (out_dir / "status.json").write_text(json.dumps({"current": False,
             "requested_range": period["range"], "error": str(error)}, indent=2), encoding="utf-8")
         return None
@@ -2069,18 +2082,6 @@ def build_chip_strategy(slot,s,now,session):
     start=s.gameweek()
     if not start: raise ValueError('No upcoming deadline')
     weeks=list(range(start,min(start+5,39))); windows=chip_windows(s.chips); players,fixtures,values=forecast_pool(s,weeks)
-    from vortex import my_fpl_data
-    from vortex import local_projection
-    if local_projection.configured():
-        try:
-            edition = local_projection.editorial_payload(s, now)
-        except local_projection.UnusableLocalProjection:
-            edition = None
-    else:
-        edition = my_fpl_data.load(s, now, weeks)
-    master = my_fpl_data.apply_points(edition, players, fixtures, weeks) if edition else None
-    if master is not None:
-        values = master
     reference,_,_=solve(players,[[0.] for _ in players],time_limit=10,roster_priority=[number(p.get('selected_by_percent')) for p in players])
     active=[i for i,p in enumerate(players) if p.get('status') in ('a','d') and (number(p.get('minutes'))>0 or number(p.get('ep_next'))>0)]; candidates=[players[i] for i in active]
     if len(candidates)<15: raise ValueError('Insufficient active players')
@@ -2110,7 +2111,7 @@ def build_chip_strategy(slot,s,now,session):
     ranked=[{k:v for k,v in r.items() if k!='points'}|{'total':round(sum(sorted(r['points'],reverse=True)[:3]),1)} for r in by_fixture.values() if len(r['points'])>=3]; unique={}
     for r in sorted(ranked,key=lambda r:(-r['total'],r['gw'],r['club'])): unique.setdefault(r['club'],r)
     span=f'GW{start}–{weeks[-1]}' if len(weeks)>1 else f'GW{start}'
-    return SimpleNamespace(extra={'weeks':weeks,'span':span,'rows':rows,'cards':cards,'targets':list(unique.values())[:3],'forecast':my_fpl_data.LABEL if master is not None else 'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES','data_date':s.fetched_at.astimezone(ET).strftime('%d %b %Y'),'sources':[RULES_URL,API] + ([my_fpl_data.SOURCE] if master is not None else [])})
+    return SimpleNamespace(extra={'weeks':weeks,'span':span,'rows':rows,'cards':cards,'targets':list(unique.values())[:3],'forecast':'FPL EP NEXT + FORM / MINUTES / FDR ESTIMATES','data_date':s.fetched_at.astimezone(ET).strftime('%d %b %Y'),'sources':[RULES_URL,API]})
 
 
 def _telegram_modules():
@@ -2214,26 +2215,26 @@ def chip_main():
     for i,((chip,name),c) in enumerate(zip(names.items(),colors)):
         x=25+(i%2)*520; y=239+(i//2)*350; card=data['cards'][chip]; pick=card['pick']; peak=card['peak'];
         d.rounded_rectangle((x,y,x+510,y+335),radius=14,fill='#FAF7EF',outline=c,width=3); d.rounded_rectangle((x+4,y+4,x+506,y+60),radius=10,fill='white',outline=c)
-        _txt(d,name.upper(),x+12,y+14,486,35,c,True,'center'); usage=card['usage']; _txt(d,f'{usage:.1f}% entries used' if usage is not None else 'Usage unavailable',x+10,y+80,490,30,NAVY,True,'center'); _txt(d,f"Expiry GW{card['expires']}" if card['expires'] else 'No current chip set',x+12,y+115,239,20,NAVY,False,'center'); _txt(d,f"Usage through GW{card['through']}" if card['through'] else 'Usage scope N/A',x+260,y+115,238,20,NAVY,False,'center'); d.line((x+255,y+109,x+255,y+143),fill='#CBD5E1')
+        _txt(d,name.upper(),x+12,y+14,486,30,c,True,'center'); usage=card['usage']; _txt(d,f'{usage:.1f}% entries used' if usage is not None else 'Usage unavailable',x+10,y+80,490,26,NAVY,True,'center'); _txt(d,f"Expiry GW{card['expires']}" if card['expires'] else 'No current chip set',x+12,y+115,239,20,NAVY,False,'center'); _txt(d,f"Usage through GW{card['through']}" if card['through'] else 'Usage scope N/A',x+260,y+115,238,20,NAVY,False,'center'); d.line((x+255,y+109,x+255,y+143),fill='#CBD5E1')
         bg,fg=DIFFICULTY_PALETTE['medium' if pick and pick['conditional'] else 'easy' if pick else 'hard']
         d.rounded_rectangle((x+12,y+153,x+498,y+215),radius=8,fill=bg,outline=NAVY,width=2)
 
         if pick:
-            _txt(d,f"GW{pick['gw']}",x+15,y+164,235,40,fg,True,'center'); _txt(d,f"{pick['xpts']:+.1f} xPts",x+260,y+164,235,40,fg,True,'center'); d.line((x+255,y+156,x+255,y+211),fill='#CBD5E1')
+            _txt(d,f"GW{pick['gw']}",x+15,y+164,235,33,fg,True,'center'); _txt(d,f"{pick['xpts']:+.1f} xPts",x+260,y+164,235,33,fg,True,'center'); d.line((x+255,y+156,x+255,y+211),fill='#CBD5E1')
         else: _txt(d,'HOLD',x+15,y+164,480,33,NAVY,True,'center')
         detail=pick['detail'] if pick else 'Wait for an eligible gameweek.'; import textwrap
         for j,line in enumerate(_wrap_lines(d,detail,486,22,3)): _txt(d,line,x+12,y+230+j*25,486,22,NAVY,False,'center',minimum=14)
-        if peak: _txt(d,f"Standalone peak: GW{peak['gw']} {peak['xpts']:+.1f}",x+12,y+309,486,23,c,True,'center')
+        if peak: _txt(d,f"Standalone peak: GW{peak['gw']} {peak['xpts']:+.1f}",x+12,y+309,486,20,c,True,'center')
         if pick: picks.append(f"{name} GW{pick['gw']} ({pick['xpts']:+.1f})" + (' if all four play' if pick['conditional'] else ''))
     _txt(d,'CHIP UPLIFT MATRIX (xPts)',25,945,1030,34,GOLD_PREMIUM,True,'center'); weeks=data['weeks']; cw=800/len(weeks)
     d.rounded_rectangle((25,994,1055,1032),radius=5,fill=NAVY)
-    _header_cell(d,'CHIP',25,1000,215,27)
-    for j,week in enumerate(weeks): _header_cell(d,f'GW{week}',245+j*cw,1000,cw-5,27)
+    _header_cell(d,'CHIP',25,1000,215,24)
+    for j,week in enumerate(weeks): _header_cell(d,f'GW{week}',245+j*cw,1000,cw-5,24)
     for i,((chip,name),c) in enumerate(zip(names.items(),colors)):
-        y=1040+i*63; _txt(d,name,25,y+14,215,26,c,True); pick=data['cards'][chip]['pick']
+        y=1040+i*63; _txt(d,name,25,y+14,215,22,c,True); pick=data['cards'][chip]['pick']
         for j,r in enumerate(data['rows'][chip]):
             x=245+j*cw; selected=pick and pick['gw']==r['gw']; bg,fg=_chip_style(r['xpts'],[rr['xpts'] for rr in data['rows'][chip]]); d.rounded_rectangle((x,y,x+cw-5,y+58),radius=7,fill=bg,outline=NAVY if selected else '#CBD5E1',width=4 if selected else 1)
-            value=f"{r['xpts']:+.1f}" if r['xpts'] is not None else 'N/A'; expiry=data['cards'][chip]['expires']; value+='*' if expiry and r['gw']>expiry and r['xpts'] is not None else ''; _txt(d,value,x,y+14,cw-5,31,fg,True,'center')
+            value=f"{r['xpts']:+.1f}" if r['xpts'] is not None else 'N/A'; expiry=data['cards'][chip]['expires']; value+='*' if expiry and r['gw']>expiry and r['xpts'] is not None else ''; _txt(d,value,x,y+14,cw-5,25,fg,True,'center')
     _txt(d,'Uplift: green best · cyan higher · grey lower/zero · red negative',25,1298,1030,17,NAVY,True,'center',minimum=12)
     _txt(d,'ALL-CLUB FIXTURE TARGETS',25,1324,1030,30,GOLD_PREMIUM,True,'center')
     fixture_cols=[('GW',30,125),('CLUB',160,350),('OPPONENT',515,350),('xPts',870,180)]
@@ -2244,10 +2245,10 @@ def chip_main():
         for v,(_,x,w) in zip((f"GW{r['gw']}",r['club'],r['opponent'],f"{r['total']:.1f}"),fixture_cols): _txt(d,v,x,y,w,23,NAVY,True,'center',minimum=13)
     for x in (157,512,867): d.line((x,1360,x,1495),fill='#CBD5E1')
     if not data['targets']: _txt(d,'No qualifying fixtures',25,1370,1030,26,NAVY,False,'center')
-    _txt(d,'FORECAST METHOD',25,1515,1030,30,GOLD_PREMIUM,True,'center'); _txt(d,data['forecast'],25,1560,1030,29,NAVY,True,'center')
+    _txt(d,'FORECAST METHOD',25,1515,1030,30,GOLD_PREMIUM,True,'center'); _txt(d,data['forecast'],25,1560,1030,25,NAVY,True,'center')
     for i,s in enumerate(['£100m reference squad · up to one free move/GW','BB = gross bench points before autosubs','One chip per GW · separate scenarios, not additive','* New chip set · check your own eligibility']): _txt(d,s,25,1610+i*43,1030,24,NAVY,False,'center')
     _footer(d,['FPL VORTEX | model estimates, not guaranteed points','Free Hit cannot be used in consecutive GWs.', eo_scope()])
-    cap=human_caption(f"{data['span']} chip watch: "+'; '.join(picks)+'. VORTEX estimates for a reference squad. Check your own XI first.',['FPL','FPLChips','PremierLeague'])
+    cap=human_caption(f"{data['span']} chip watch: "+'; '.join(picks)+'. These are reference-squad estimates, so check your own team before playing a chip.',['FPL','FPLChips','PremierLeague'])
     return _new_output('CHIP_STRATEGY',im,cap,period,{'report':'CHIP_STRATEGY','target_gw':snap.gameweek(),'forecast':data['forecast'],'cards':data['cards'],'sources':data['sources']},4)
 
 
@@ -2276,7 +2277,7 @@ def _persist_goal_archive(state_path, directory):
 def render(report_name, fresh_dir, label, *, goal_archive=None):
     """Produce one self-contained report and return (PNG path, notebook caption, metadata)."""
     global _OUTPUT_ROOT, _BOARD_LABEL, _RUN_BOOT, _RUN_FIXTURES, EO
-    if report_name not in REPORT_NAMES or not re.fullmatch(r"(?:#[1-9]\d*|[1-9]\d*/[1-9]\d*)", label):
+    if report_name not in REPORT_NAMES or not re.fullmatch(r"[1-9]\d*/[1-9]\d*", label):
         raise ValueError("Unknown report or invalid stable edition numbering")
     with _RENDER_LOCK:
         root=Path(fresh_dir).resolve()
