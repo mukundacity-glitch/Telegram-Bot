@@ -27,7 +27,7 @@ def build_odds_board(slot, snapshot, evidence, *, market_outlook=False):
         raise RequiredInput("No verified upcoming FPL fixtures for the odds board")
     odds = verified_match_odds(snapshot, fixtures, session=evidence.session)
     missing = [fixture for fixture in fixtures if not complete(odds.get(fixture["id"], {}))]
-    solio = solio_match_projections(snapshot, fixtures, session=evidence.session) if missing and not market_outlook else {}
+    solio = solio_match_projections(snapshot, fixtures, session=evidence.session) if missing else {}
     rows = []
     for fixture in fixtures:
         fixture_id = fixture["id"]
@@ -54,8 +54,6 @@ def build_odds_board(slot, snapshot, evidence, *, market_outlook=False):
             })
             if market_outlook:
                 rows[-1]["win"] = win if type(win) in (int, float) and 0 <= win <= 100 else None
-    if market_outlook and not any(row["win"] is not None for row in rows):
-        raise RequiredInput("No verified bookmaker win probabilities for the market outlook")
     market_count = sum(row["source"] == "market" for row in rows) // 2
     solio_count = sum(row["source"] == "solio" for row in rows) // 2
     covered = market_count + solio_count
@@ -76,5 +74,5 @@ def build_odds_board(slot, snapshot, evidence, *, market_outlook=False):
                 caption, gw, [], [], kind="odds_board",
                 extra={"rows": rows, **({"market_outlook": True} if market_outlook else {}), "covered": covered, "fixture_count": len(fixtures),
                        "market_count": market_count, "solio_count": solio_count, "edition_date": date,
-                       "sources": (["https://the-odds-api.com/"] if market_count else [])
+                       "sources": (["https://the-odds-api.com/"] if market_count or any(row.get("win") is not None for row in rows) else [])
                                   + ([SOLIO_URL] if solio_count else [])})
