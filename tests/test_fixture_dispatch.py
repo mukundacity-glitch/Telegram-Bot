@@ -191,6 +191,15 @@ def test_flexible_match_traffic_grace_then_retry(tmp_path, monkeypatch):
 
 
 def test_tolerance_all_32_catalogue_identities(tmp_path, monkeypatch):
+    # Isolate timing/spacing from source readiness using an officially settled prior round.
+    original_snapshot = snapshot
+    def settled_snapshot(at):
+        source = original_snapshot(at)
+        source.events.append({"id": 14, "finished": True, "data_checked": True,
+                              "deadline_time": eastern_at(START-timedelta(days=4), 8).isoformat()})
+        source.fixtures.append({"id": 1000, "event": 14, "finished": True,
+                                "kickoff_time": eastern_at(START-timedelta(days=1), 15).isoformat()})
+        return source
     day = START+timedelta(days=1)
     planned = eastern_at(day, 10)
     for number,key in enumerate(fixture_dispatch.UPDATED_POSTS,1):
@@ -200,17 +209,17 @@ def test_tolerance_all_32_catalogue_identities(tmp_path, monkeypatch):
         early = number not in fixture_dispatch.EXACT_OR_DEADLINE
         for minutes in (-61,-60,-1,0,60,61):
             at=planned+timedelta(minutes=minutes)
-            chosen,pending,_=fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True)
+            chosen,pending,_=fixture_dispatch.select(settled_snapshot(at),at,tmp_path,advance=True)
             if number in fixture_dispatch.ANCHORED or number in (9,10):
                 assert chosen is None
             else:
                 assert bool(chosen)==(minutes>=0 or (early and minutes>=-60)), (number,minutes,pending)
         if early:
             at=planned-timedelta(minutes=60)
-            chosen,_,_=fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True,
+            chosen,_,_=fixture_dispatch.select(settled_snapshot(at),at,tmp_path,advance=True,
                                                protected_at=at+timedelta(minutes=79))
             assert chosen is None
-            chosen,_,_=fixture_dispatch.select(snapshot(at),at,tmp_path,advance=True,
+            chosen,_,_=fixture_dispatch.select(settled_snapshot(at),at,tmp_path,advance=True,
                                                protected_at=at+timedelta(minutes=80))
             assert chosen is not None
 
