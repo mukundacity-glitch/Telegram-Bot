@@ -62,7 +62,7 @@ def test_reference_four_by_three_render_and_catalog_id(world,monkeypatch,tmp_pat
     stamp(p,"price-prediction")
     with Image.open(p) as im:
         assert im.size==(1600,1200)
-        assert im.info["vortex_graphic_number"]=="16/62"
+        assert im.info["vortex_graphic_number"]=="12/32"
         im.verify()
     assert len(CATALOG) == 51
     monkeypatch.setattr("vortex.matchup._image_from_url",lambda *a:None)
@@ -152,14 +152,9 @@ def test_outbox_rejects_all_old_price_task_paths_and_deduplicates_update(tmp_pat
                                    'post_at':NOW.isoformat(),
                                    'observed_settlement': settlement_fixture(update, item['season']),
                                    'changes':[{'id':1,'before':{'cost':50},'after':{'cost':51}}]}})
-    Image.new("RGB",(1600,1200)).save(tmp_path/item["images"][0])
-    first=validate(item,tmp_path,NOW)[0]
-    item['facts']['projected']=101
-    assert validate(item,tmp_path,NOW)[0]==first
-    item['gameweek']=11
-    assert validate(item,tmp_path,NOW)[0]!=first
-    with pytest.raises(ValueError,match='publication window'):
-        validate(item,tmp_path,NOW+timedelta(minutes=15))
+    assert retired_record(item)
+    with pytest.raises(ValueError,match='Retired'):
+        validate(item,tmp_path,NOW)
 
 
 def test_pre_gameweek_research_and_material_change_gate(world, monkeypatch):
@@ -202,7 +197,7 @@ def test_price_gap_rejects_legacy_short_research(tmp_path):
         'update_at': update.isoformat(), 'source_updated_at': NOW.isoformat(),
         'target_deadline': (update + timedelta(days=1)).isoformat(),
         'research': {'checked_at': (NOW-timedelta(hours=1)).isoformat(), 'changes': [{'id':1}]}})
-    with pytest.raises(ValueError, match='research/target deadline gate'):
+    with pytest.raises(ValueError, match='Retired'):
         validate(item, tmp_path, NOW)
 
 

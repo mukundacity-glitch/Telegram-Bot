@@ -11,13 +11,15 @@ import time
 import fcntl
 import hashlib
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
+
+from .x_mirror_export import export_confirmed
 
 
 class DeliveryUncertain(RuntimeError):
@@ -42,6 +44,7 @@ class NewsPost:
     photo_code: int | None = None
     club_code: int | None = None
     telegram_document: bool = False
+    telegram_copy: str | None = None
 
 
 def load_journal(path: Path) -> dict[str, dict[str, Any]]:
@@ -224,6 +227,8 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
     journal = load_journal(journal_path)
     entry = dict(journal.get(post.identity, {}))
     digest = _caption_digest(post.caption)
+    original_digest = entry.get("caption_sha256")
+    alias_partial_telegram = False
     # A semantic version change or another runner route cannot make an exact
     # same-caption delivery new. Copy only CONFIRMED per-platform receipts.
     for prior_id, prior in journal.items():
@@ -231,19 +236,55 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
             continue
         if prior.get("caption_sha256") != digest:
             continue
+        # A verified daily price edition is new on a different official date
+        # even when its change counts and manager copy happen to be identical.
+        # Keep same-day aliases and all other semantic duplicate fences.
+        price_prefix = "daily-price-confirmed-"
+        if post.identity.startswith(price_prefix) and prior_id.startswith(price_prefix):
+            current_day = post.identity[len(price_prefix):len(price_prefix)+8]
+            prior_day = prior_id[len(price_prefix):len(price_prefix)+8]
+            if current_day.isdigit() and prior_day.isdigit() and current_day != prior_day:
+                continue
+        # Rotation's date is the immutable Wednesday identity of a weekly
+        # report, not the physical retry day. A new cycle is a new edition.
+        if post.identity.startswith("rotation:") and prior_id.startswith("rotation:"):
+            if post.identity.split(":")[1] != prior_id.split(":")[1]:
+                continue
         if prior.get("delivered"):
             entry["delivered"] = True
             entry["telegram_message_id"] = prior.get("telegram_message_id")
-            for field in ("telegram_delivered_at", "telegram_verification_source"):
+            for field in ("telegram_delivered_at", "telegram_verification_source",
+                          "telegram_delivery_format", "telegram_photo_message_id",
+                          "telegram_text_message_id"):
                 if field in prior:
                     entry[field] = prior[field]
         if prior.get("discord_delivered"):
             entry["discord_delivered"] = True
             entry["discord_message_id"] = prior.get("discord_message_id")
-        if prior.get("telegram_send_pending"):
+            if prior.get("discord_delivered_at"):
+                entry["discord_delivered_at"] = prior["discord_delivered_at"]
+        if (prior.get("telegram_delivery_format") == "inline-photo-and-text"
+                and not prior.get("delivered") and
+                (prior.get("telegram_photo_message_id") or prior.get("telegram_send_pending"))):
+            alias_partial_telegram = True
+        elif prior.get("telegram_send_pending"):
             entry["telegram_send_pending"] = True
         if prior.get("discord_send_pending"):
             entry["discord_send_pending"] = True
+    if (entry.get("telegram_photo_message_id") and not entry.get("delivered")
+            and original_digest != digest):
+        raise RuntimeError("Telegram graphic already sent; retry must use its original copy")
+    # Keep the original source digest for duplicate and retry contracts.
+    # Freeze the outbound text separately before any transport call.
+    if os.getenv("FPL_REFRESHED_ONLY", "").lower() == "true" and os.getenv("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"):
+        from .numbered_copy import manager_copy
+        frozen = entry.get("manager_copy")
+        if frozen is None and not entry:
+            candidate = manager_copy(post.identity, post.caption, post.gameweek)
+            if candidate != post.caption:
+                frozen = entry["manager_copy"] = candidate
+        if frozen is not None:
+            post = replace(post, caption=frozen, telegram_copy=frozen)
     entry["caption_sha256"] = digest
     errors: list[str] = []
     for platform, enabled in (("telegram", send_telegram), ("discord", send_discord)):
@@ -252,7 +293,8 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
         already = bool(entry.get("delivered")) if platform == "telegram" else bool(entry.get("discord_delivered"))
         if already:
             continue
-        if (platform == "telegram" and entry.get("telegram_send_pending")) or (
+        if (platform == "telegram" and
+                (entry.get("telegram_send_pending") or alias_partial_telegram)) or (
                 platform == "discord" and entry.get("discord_send_pending")):
             # No Telegram Bot API method can query bot-authored chat history by
             # immutable post identity. Manual receipt reconciliation is needed.
@@ -263,7 +305,12 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
         # remain test-only and do not acquire a false production receipt.
         live_transport = (isinstance(telegram, TelegramClient) if platform == "telegram"
                           else isinstance(discord, DiscordWebhookClient))
-        if live_transport and platform == "telegram":
+        split = (platform == "telegram" and live_transport and post.image is not None)
+        if split and (len(post.caption) > 4000 or not telegram.chat_id):
+            errors.append("telegram copy or destination is invalid")
+            continue
+        photo_id = entry.get("telegram_photo_message_id") if split else None
+        if live_transport and platform == "telegram" and not photo_id:
             from .telegram_spacing import require_ready
             require_ready()
         if live_transport:
@@ -271,12 +318,25 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
             if platform == "telegram":
                 entry["telegram_uncertain_at"] = now_iso or datetime.now(timezone.utc).isoformat()
                 entry["telegram_verification_required"] = True
+                if split:
+                    entry["telegram_delivery_format"] = "inline-photo-and-text"
+                    entry["telegram_pending_part"] = "text" if photo_id else "photo"
             journal[post.identity] = entry
             save_journal(journal_path, journal)
         try:
             if platform == "telegram":
-                if post.image is None:
-                    message_id = telegram.send_text(post.caption)
+                if split:
+                    if not photo_id:
+                        photo_id = telegram.send_inline_board(post.image)
+                        entry["telegram_photo_message_id"] = photo_id
+                        entry["telegram_pending_part"] = "text"
+                        journal[post.identity] = entry
+                        save_journal(journal_path, journal)
+                    entry["telegram_text_message_id"] = telegram.send_board_copy(post.telegram_copy or post.caption)
+                    entry.pop("telegram_pending_part", None)
+                    message_id = photo_id
+                elif post.image is None:
+                    message_id = telegram.send_text(post.telegram_copy or post.caption)
                 elif post.telegram_document:
                     message_id = telegram.send_shared_document(post.image, post.caption, post.title, post.gameweek)
                 else:
@@ -287,14 +347,14 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
                 record_telegram_receipt(entry, message_id)
             else:
                 message_id = discord.send(post)
-                entry.update({"discord_delivered": True, "discord_message_id": str(message_id)})
+                entry.update({"discord_delivered": True, "discord_message_id": str(message_id),
+                              "discord_delivered_at": datetime.now(timezone.utc).isoformat()})
                 entry.pop("discord_send_pending", None)
         except (RuntimeError, ValueError, OSError, requests.RequestException) as exc:
             # A failed destination must not block the other destination. Do not
             # include external exception messages (which can include secrets).
             from .telegram import TelegramDeliveryError
             if (platform == "telegram" and
-                    isinstance(exc, TelegramDeliveryError) and
                     getattr(exc, "confirmed_rejection", False)) or (
                     platform == "discord" and isinstance(exc, DeliveryRejected)):
                 entry.pop(platform + "_send_pending", None)
@@ -327,6 +387,8 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
                       "source": post.source, "source_url": post.source_url})
         journal[post.identity] = entry
         save_journal(journal_path, journal)
+        if platform == "telegram" and live_transport and post.image is not None:
+            export_confirmed(post.identity, [post.image], post.telegram_copy or post.caption, [entry])
     if errors:
         raise RuntimeError("Partial delivery; retained successful receipts: " + ", ".join(errors))
     # Also record a skipped duplicate identity without sending a second copy.
@@ -352,8 +414,20 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
                 continue
             if old.get("album_caption_sha256")==digest and (
                     old.get("delivered") or old.get("discord_delivered") or
-                    old.get("telegram_album_pending") or old.get("discord_album_pending")):
+                    old.get("telegram_album_pending") or old.get("discord_album_pending") or
+                    old.get("telegram_photo_message_id")):
                 raise RuntimeError("Equivalent album already published/pending; refusing duplicate")
+    if os.getenv("FPL_REFRESHED_ONLY", "").lower() == "true" and os.getenv("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"):
+        from .numbered_copy import manager_copy
+        frozen = next((row.get("manager_copy") for row in rows if row.get("manager_copy")), None)
+        if frozen is None and not any(rows):
+            candidate = manager_copy(identity, caption)
+            if candidate != caption:
+                frozen = candidate
+        if frozen is not None:
+            caption = frozen
+            for row in rows:
+                row["manager_copy"] = frozen
     for platform in ('telegram', 'discord') if discord is not None else ('telegram',):
         flag='delivered' if platform=='telegram' else 'discord_delivered'
         if all(row.get(flag) for row in rows):continue
@@ -363,7 +437,17 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
         if any(row.get(pending) for row in rows):
             errors.append(platform+' acceptance uncertain; reconcile before retry')
             continue
-        if platform == "telegram":
+        from .telegram import TelegramClient
+        split = platform == "telegram" and isinstance(telegram, TelegramClient)
+        ids = [row.get("telegram_photo_message_id") for row in rows] if split else []
+        if split and (not 2 <= len(images) <= 10 or not caption.strip() or len(caption) > 4000
+                      or not telegram.chat_id):
+            errors.append("telegram invalid album or copy")
+            continue
+        if any(ids) and (not all(ids) or any(row.get("album_caption_sha256") != digest for row in rows)):
+            errors.append("telegram album already started; original pages and copy required")
+            continue
+        if platform == "telegram" and not (ids and all(ids)):
             from .telegram_spacing import require_ready
             require_ready()
         # Persist before the external call: even process termination must not
@@ -375,7 +459,20 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
                 row["telegram_uncertain_at"] = now_iso or datetime.now(timezone.utc).isoformat()
         save_journal(journal_path,journal)
         try:
-            ids=telegram.send_album(images,caption) if platform=='telegram' else [discord.send_album(images,caption)]*len(images)
+            if split:
+                if not all(ids):
+                    ids = telegram.send_inline_album(images)
+                    for row, photo_id in zip(rows, ids):
+                        row.update(telegram_photo_message_id=photo_id, telegram_pending_part="text",
+                                   telegram_delivery_format="inline-photo-and-text")
+                    save_journal(journal_path, journal)
+                text_id = telegram.send_board_copy(caption)
+                for row in rows:
+                    row["telegram_text_message_id"] = text_id
+                    row.pop("telegram_pending_part", None)
+            else:
+                ids = (telegram.send_album(images, caption) if platform == "telegram"
+                       else [discord.send_album(images, caption)] * len(images))
             if len(ids)!=len(images):raise RuntimeError('Album receipt count mismatch')
             if platform == 'telegram' and any(type(value) is not int or value <= 0 for value in ids):
                 raise DeliveryUncertain('Telegram album receipt has an invalid message ID')
@@ -386,9 +483,12 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
                     row[flag]=True
                     row.pop(pending,None)
                     row['discord_message_id']=message_id
+                    row['discord_delivered_at']=datetime.now(timezone.utc).isoformat()
                 row['timestamp']=now_iso;row['caption_once_album']=True
                 row['album_caption_sha256']=digest;journal[key]=row
             save_journal(journal_path,journal)
+            if platform == "telegram" and split:
+                export_confirmed(identity, images, caption, rows)
         except (RuntimeError,ValueError,OSError,requests.RequestException) as exc:
             if isinstance(exc,DeliveryRejected) or getattr(exc,'confirmed_rejection',False):
                 for key,row in zip(keys,rows):

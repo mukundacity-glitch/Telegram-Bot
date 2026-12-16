@@ -159,7 +159,8 @@ def _recent(
 
 
 def _caption(gw: int, through: int, sections: tuple[PositionSection, ...]) -> str:
-    header = f"⚽ GW{gw} | {TITLE}"
+    from .graphic_numbers import updated_label
+    header = f'{updated_label("form-minutes-targets")} • ⚽ GW{gw} | {TITLE}'
     body = [
         f"{section.position}: {', '.join(escape(p.name, quote=False) for p in section.players)}"
         for section in sections

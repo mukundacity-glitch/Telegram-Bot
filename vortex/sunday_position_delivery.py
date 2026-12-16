@@ -1,4 +1,4 @@
-"""One Sunday 8K image, reused unchanged for either platform's retry."""
+"""One 8K image, reused unchanged for either platform's retry."""
 from __future__ import annotations
 
 from hashlib import sha256
@@ -24,10 +24,11 @@ def _disk_sha(path):
 def publish(*, snapshot, now, key, journal, assets, telegram, discord, preview=False, audit=None):
     local = now.astimezone(ZONE)
     day = local.date().isoformat()
-    if not preview and (local.weekday() != 6 or local.hour < 10):
-        raise ValueError("Position Watch is Sunday 10:00 Eastern only")
+    from .schedule import POSITION_WATCH, weekly_board_due
+    if not preview and not weekly_board_due(POSITION_WATCH, now):
+        raise ValueError("Position Watch is Tuesday 07:00 Eastern only")
     if not preview and (telegram is None or discord is None):
-        raise ValueError("Sunday Position Watch requires both Telegram and Discord destinations")
+        raise ValueError("Position Watch requires both Telegram and Discord destinations")
 
     asset_dir = Path(assets)
     path = asset_dir / f"{day}-sunday-position-watch{'-preview' if preview else ''}.png"
@@ -61,7 +62,7 @@ def publish(*, snapshot, now, key, journal, assets, telegram, discord, preview=F
             save_journal(manifest, prepared)
 
     if preview:
-        print(f"Local-only 8K Sunday Position Watch: {path.name}")
+        print(f"Local-only 8K Position Watch: {path.name}")
         return 0
     if audit is not None:
         audit["generated"] = True

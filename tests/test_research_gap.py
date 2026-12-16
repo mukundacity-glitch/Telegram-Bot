@@ -30,7 +30,7 @@ def test_exclusive_publication_preserves_other_due_jobs():
 def test_weekly_rotation_cannot_displace_another_due_job():
     from vortex.autonomous_schedule import ET
     from vortex.scheduled_dispatch import exclusive_cutover_jobs
-    post = datetime(2026, 11, 27, 20, 0, tzinfo=ET)
+    post = datetime(2026, 11, 25, 13, 0, tzinfo=ET)
     rotation = (post, 'news', 'rotation', True)
     legacy = (post, 'legacy', 'legacy', ('sell', 'cron'))
     assert exclusive_cutover_jobs([rotation], post) == [rotation]

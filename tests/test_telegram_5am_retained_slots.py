@@ -30,8 +30,8 @@ ORIGINAL_CRONS = {
 def test_user_requested_window_replaces_older_overnight_triggers():
     workflow = WORKFLOW.read_text()
     crons = re.findall(r"- cron: '([^']+)'", workflow)
-    assert crons == ['43 * * * *', '13 * * * *', '28 * * * *', '58 * * * *', '0,30 0-3,9-23 * * *',
-                     '15 0,20,21,23 * * *', '45 1,2 * * *']
+    assert crons == ['43 * * * *', '13 * * * *', '27 * * * *', '58 * * * *', '0,30 0-3,9-23 * * *',
+                     '15 0,20,21,23 * * *', '45 1,2 * * *', '45 22,23 * * 1,2', '5,50 21,22 * * 1', '5 0,1 * * 2', '5,20,35,50 22,23 * * 3,4', '5,20,35 0 * * 4,5', '50 8,9,10,11,21,22 * * *']
     assert 'timezone:' not in workflow
     assert 'python -m vortex.scheduled_dispatch' in workflow
     assert workflow.count("  publish:\n") == 1

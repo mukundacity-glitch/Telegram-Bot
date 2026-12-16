@@ -57,7 +57,7 @@ def five_gw_fixtures(snapshot: Any, player: dict[str, Any],
             opp_id = fixture.get("team_a") if home else fixture.get("team_h")
             opponent = snapshot.teams.get(opp_id, {})
             fdr = fixture.get("team_h_difficulty" if home else "team_a_difficulty")
-            if (not opponent.get("short_name") or not isinstance(fdr, int)
+            if (not opponent.get("short_name") or type(fdr) is not int
                     or fdr not in FDR_COLORS or not isinstance(fixture.get("id"), int)
                     or not fixture.get("kickoff_time")):
                 raise ValueError("Incomplete official FPL future fixture metadata")
@@ -111,7 +111,14 @@ def verified_xpts_snapshot(payload: Any, now: datetime,
 
 def fetch_verified_xpts(now: datetime, snapshot: Any,
                         session: requests.Session | None = None) -> dict:
-    """Only an explicit trusted HTTPS URL; never expose credentials or fabricate."""
+    """Use a verified private copy first, or the existing reviewed URL."""
+    from .local_projection import UnusableLocalProjection, configured, fixture_points
+
+    if configured():
+        try:
+            return fixture_points(snapshot, now)
+        except UnusableLocalProjection:
+            return {}
     url = os.getenv("FPL_XPTS_SNAPSHOT_URL", "").strip()
     if not url:
         return {}

@@ -58,7 +58,7 @@ class FplSnapshot:
             home = fixture.get("team_h") == club
             other = self.teams.get(int(fixture.get("team_a" if home else "team_h") or 0), {})
             difficulty = fixture.get("team_h_difficulty" if home else "team_a_difficulty")
-            fdr = difficulty if isinstance(difficulty, int) and 1 <= difficulty <= 5 else None
+            fdr = difficulty if type(difficulty) is int and 1 <= difficulty <= 5 else None
             code = other.get("code")
             results.append((str(other.get("short_name") or "TBD"), "H" if home else "A", fdr,
                             code if isinstance(code, int) else None))
