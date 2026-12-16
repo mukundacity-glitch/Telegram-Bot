@@ -793,6 +793,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-09T18:00:04.015259+00:00"
   },
+  "rotation:2026-12-16:GW16": {
+    "caption_sha256": "70eeb2d735c2c3d9c4890032bfa2ad5d414e0172f7aeed8e8dd1e26946bb1854",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-16T21:55:35.835283+00:00",
+    "discord_message_id": "1582878887203831861",
+    "gameweek": 16,
+    "manager_copy": "GW16 ROTATION PLANNER\n\nComparing ARS, AVL, CHE, TOT over future FPL fixtures. Green is easier FDR, red harder. Home/away, blanks and doubles are marked. Check home and away fixtures before rotating.\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "https://fantasy.premierleague.com/",
+    "telegram_delivered_at": "2026-12-16T21:55:34.391538+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 862,
+    "telegram_photo_message_id": 862,
+    "telegram_text_message_id": 863,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-16T21:55:30.229814+00:00"
+  },
   "rss:1602937a0e4f297b51add2dc": {
     "caption_sha256": "32e0180c7958b56e02c3ca487eefd8958ebffaf394af25839415993b68fa4f50",
     "delivered": true,
