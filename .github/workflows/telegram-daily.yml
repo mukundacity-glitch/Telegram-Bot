@@ -394,7 +394,7 @@ jobs:
                 installed_requirements=$current_requirements
               fi
             }
-            for pass in 1 2 3; do
+            for pass in 1; do
               # Coalesce stale wakeups; the durable queue is recomputed on each run.
               if (( SECONDS >= 25 * 60 )); then break; fi
               if [[ "$fdr_setup_attempted" == 0 ]] && python -m vortex.sunday_fdr --needs-runtime; then
@@ -408,14 +408,7 @@ jobs:
               bash .github/scripts/persist-publishing-receipts.sh
               # Persisting receipts may itself rebase onto newer main.
               refresh_renderer_dependencies
-              if [ "$pass" -eq 3 ]; then break; fi
-              wait_seconds=$(python -m vortex.scheduled_dispatch --followup-wait "$started")
-              if (( wait_seconds == 0 || wait_seconds > 5 * 60 || SECONDS + wait_seconds > 25 * 60 )); then break; fi
-              echo "Next publishing check in ${wait_seconds}s"
-              sleep "$wait_seconds"
-              # The next pass executes the updated source in this same Python environment.
-              git pull --ff-only origin main
-              refresh_renderer_dependencies
+              break  # Next independent cron wakeup recomputes the due queue.
             done
             exit "$result"
           else

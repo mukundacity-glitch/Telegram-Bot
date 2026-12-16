@@ -8,6 +8,7 @@ from time import monotonic
 import os
 from pathlib import Path
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .fixture_schedule import (EAST, STEP, OPEN, CLOSE, clock, cycle_start, cycle_end,
     eastern_at, official_calendar, plan_cycle, received_from_journals)
 from .graphic_numbers import UPDATED_POSTS
@@ -88,9 +89,9 @@ def claim(entries, start, today, key, *, gameweek=None, preparations=None):
             prior_gw = row.get("gameweek") or record.get("gw")
             if day != today and gameweek and prior_gw and prior_gw!=gameweek:
                 continue
-            if row.get("delivered") and row.get("discord_delivered"):
+            if delivery_complete(row):
                 return "done"
-            if row.get("telegram_send_pending") or row.get("discord_send_pending"):
+            if delivery_uncertain(row):
                 return "uncertain"
             if row.get("delivered") or row.get("discord_delivered") or row.get("telegram_photo_message_id"):
                 return "partial" if day == today else "uncertain"
@@ -328,10 +329,10 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown, advance=False
         status=1
         audit["error"]=failure_reason(exc)
     rows=current_receipts(load_journal(receipts),day,key)
-    done=any(r.get("delivered") and r.get("discord_delivered") for r in rows)
+    done=any(delivery_complete(r) for r in rows)
     timing["dispatch_elapsed_seconds"] = round(monotonic()-started,3)
     timing["dispatch_finished_at"] = datetime.now(timezone.utc).isoformat()
-    for field in ("telegram_delivered_at", "discord_delivered_at"):
+    for _, _, field in required_platforms():
         stamps = []
         for row in rows:
             try:
@@ -346,7 +347,7 @@ def tick(snapshot, now, state, checks, *, publish, save, cooldown, advance=False
                 timing["delivery_within_tolerance"] = abs(accepted-planned) <= TOLERANCE
     checks[retry]={"attempts":attempts+1,"at":now.isoformat(),"timing":timing,
                    "status":"sent" if done else "held",
-                   "error":audit.get("error") or ("No dual receipt" if not done else None)}
+                   "error":audit.get("error") or (("No Telegram receipt" if telegram_only() else "No dual receipt") if not done else None)}
     save(checks)
     if not done:
         remaining = [*remaining, {"number":number,"key":key,"label":f"{number}/32",

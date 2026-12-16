@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .graphic_numbers import UPDATED_POSTS, updated_label, ACTIVE_UPDATED_NUMBERS, RETIRED_UPDATED_NUMBERS
 
 EAST = ZoneInfo("America/New_York")
@@ -350,11 +351,10 @@ def received_from_journals(state):
 
     def accepted(row):
         try:
-            if any(row.get(flag) for flag in ("telegram_send_pending","discord_send_pending","telegram_album_pending","removed")):
+            if delivery_uncertain(row) or row.get("removed"):
                 return None
-            if all(row.get(k) is True and not isinstance(row[mid],bool) and int(row[mid])>0 for k,mid in (
-                ("delivered","telegram_message_id"),("discord_delivered","discord_message_id"))):
-                return max(clock(row[k]) for k in ("telegram_delivered_at","discord_delivered_at"))
+            if all(row.get(k) is True and not isinstance(row[mid],bool) and int(row[mid])>0 for k,mid,_ in required_platforms()):
+                return max(clock(row[field]) for _,_,field in required_platforms())
         except (KeyError, TypeError, ValueError):
             return None
         return None

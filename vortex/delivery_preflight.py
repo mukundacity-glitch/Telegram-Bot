@@ -15,6 +15,9 @@ def assert_dual_destinations() -> None:
     webhook = os.getenv("DISCORD_WEBHOOK_URL", "")
     if not token or not chat:
         raise RuntimeError("Telegram bot token and target chat must be configured in GitHub Actions secrets")
+    from .delivery_policy import telegram_only
+    if telegram_only():
+        return
     if not webhook:
         raise RuntimeError("Discord webhook must be configured in the SAME Telegram-Bot repository")
     parsed = urlsplit(webhook)
