@@ -3373,6 +3373,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-16T14:00:05.916538+00:00"
   },
+  "2026-12-16:wed-most-sold": {
+    "caption_sha256": "f1833a195108d3cd82003b4280122bda3fe6db6e8341b824704d640db884a058",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-16T22:40:47.457103+00:00",
+    "discord_message_id": "1582890254312935456",
+    "gameweek": 16,
+    "manager_copy": "GW16 MOST SOLD PLAYERS\n\nGW16 | Most Sold • Hold or Sell Isak has been sold by 245,385 managers. Check the fixtures before following the crowd.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-16T22:40:44.322940+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 864,
+    "telegram_photo_message_id": 864,
+    "telegram_text_message_id": 865,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-16T22:40:40.574368+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

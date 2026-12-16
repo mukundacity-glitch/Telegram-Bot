@@ -126,5 +126,13 @@
     "semantic": "f575530033b9264611c1ce02284deee2e6d60a254c6d9675d90c665d8bbdcd5d",
     "sha256": "b789a480e8f35fa9a45ede51dfd89b445969c56a6d52bbad0b7f782e166a1c6b",
     "title": "FPL Gameweek 16 Fixture Guide"
+  },
+  "2026-12-16:wed-most-sold": {
+    "built_at": "2026-12-16T22:40:35.548606+00:00",
+    "caption": "16/32 • GW16 | Most Sold • Hold or Sell\nIsak has been sold by 245,385 managers. Check the fixtures before following the crowd. Follow @FPLVORTEXM on X for more.\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "gw": 16,
+    "semantic": "343447fe99f730e156fcb7e59fd96df2e0d8d155523d6d6a9c726e4b09b01fdb",
+    "sha256": "ee06af63245e5ce75f4275458866e7d64ad55c6b53017dab1848681424b51f15",
+    "title": "Most Sold • Hold or Sell"
   }
 }

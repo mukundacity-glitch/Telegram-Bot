@@ -491,5 +491,22 @@
       "start_offset_seconds": -3598.949,
       "telegram_delivered_at": "2026-12-16T09:00:09.223716-05:00"
     }
+  },
+  "2026-12-16:wed-most-sold": {
+    "at": "2026-12-16T22:40:35.548606+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -255.677,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-16T17:40:47.457103-05:00",
+      "dispatch_elapsed_seconds": 11.863,
+      "dispatch_finished_at": "2026-12-16T22:40:47.462212+00:00",
+      "dispatch_started_at": "2026-12-16T22:40:35.548606+00:00",
+      "scheduled_at": "2026-12-16T17:45:00-05:00",
+      "start_offset_seconds": -264.451,
+      "telegram_delivered_at": "2026-12-16T17:40:44.322940-05:00"
+    }
   }
 }
