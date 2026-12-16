@@ -1613,6 +1613,11 @@
     "identity": "chatgpt:2026-27:GW16:task2:afternoon-rotation:6e0877249b70b2a6ad77",
     "status": "delivered"
   },
+  "2026-12-16-scouting-rotation.json": {
+    "at": "2026-12-16T20:16:19.688623+00:00",
+    "identity": "chatgpt:2026-27:GW16:task2:scouting-rotation:0bc50113401a4fd8d198",
+    "status": "delivered"
+  },
   "2026-12-16-weekly-analysis.json": {
     "at": "2026-12-16T17:33:06.068790+00:00",
     "identity": "chatgpt:2026-27:GW16:task2:weekly-analysis:2d8a41296069a6ae990e",

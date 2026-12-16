@@ -1,14 +1,13 @@
 {
-  "at": "2026-12-16T19:30:03.112437+00:00",
-  "eastern_at": "2026-12-16T14:30:03.112437-05:00",
+  "at": "2026-12-16T20:16:17.771813+00:00",
+  "eastern_at": "2026-12-16T15:16:17.771813-05:00",
   "last_news_scan": "2026-12-16T18:18:10.463311+00:00",
   "new_posts": 1,
   "next_due": {
-    "display_name": "FPL Player Performance Comparisons",
-    "post": "scouting-rotation",
-    "trigger": "2026-12-16T20:15:06.442451+00:00"
+    "post": "news",
+    "trigger": "2026-12-16T21:01:21.496458+00:00"
   },
-  "next_telegram_at": "2026-12-16T20:15:06.442451+00:00",
+  "next_telegram_at": "2026-12-16T21:01:21.496458+00:00",
   "pending_triggers": [
     {
       "post": "captaincy-comparison",
@@ -31,37 +30,18 @@
       "trigger": "2026-12-17T06:00:00-05:00"
     }
   ],
-  "posts_due": 3,
+  "posts_due": 2,
   "posts_failed": 0,
   "posts_generated": 1,
   "posts_pending_trigger": 5,
   "posts_processed": 1,
-  "posts_retried": 1,
+  "posts_retried": 0,
   "posts_retry_pending": 0,
   "price_prediction": {
-    "conflicts": [
-      [
-        "review",
-        "2026-12-16T22:30:00+00:00"
-      ],
-      [
-        "scouting-rotation",
-        "2026-12-16T19:30:00+00:00"
-      ],
-      [
-        "sell",
-        "2026-12-16T23:30:00+00:00"
-      ]
-    ],
-    "post": "price-prediction",
-    "research_at": "2026-12-16T07:43:00+00:00",
-    "source_updated_at": "2026-12-16T19:20:11.840445+00:00",
-    "status": "waiting",
-    "trigger": "2026-12-16T20:30:00+00:00",
-    "update_at": "2026-12-17T00:00:00+00:00"
+    "status": "unavailable"
   },
   "queue_enumerated": true,
-  "queue_items_unprocessed": 2,
+  "queue_items_unprocessed": 1,
   "scheduled_cron": "13 * * * *",
   "source_error": null,
   "status": "published",
