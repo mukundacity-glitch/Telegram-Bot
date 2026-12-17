@@ -1,56 +1,4 @@
 {
-  "2026-12-03:review": {
-    "attempts": 1,
-    "completed_at": "2026-12-03T22:50:58.531362+00:00",
-    "confirmed_telegram_message_ids": [
-      729
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-03:review",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      729
-    ],
-    "timestamp": "2026-12-03T22:50:52.487413+00:00",
-    "trigger": "2026-12-03T17:30:00-05:00",
-    "type": "review"
-  },
-  "2026-12-03:sell": {
-    "attempts": 1,
-    "completed_at": "2026-12-03T23:36:37.377956+00:00",
-    "confirmed_telegram_message_ids": [
-      730
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-03:sell",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      730
-    ],
-    "timestamp": "2026-12-03T23:36:31.281143+00:00",
-    "trigger": "2026-12-03T18:30:00-05:00",
-    "type": "sell"
-  },
-  "2026-12-03:task2:scouting-rotation": {
-    "attempts": 1,
-    "completed_at": "2026-12-03T22:05:49.457440+00:00",
-    "confirmed_telegram_message_ids": [
-      728
-    ],
-    "display_name": "FPL Player Performance Comparisons",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-03:task2:scouting-rotation",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      728
-    ],
-    "timestamp": "2026-12-03T22:05:43.678432+00:00",
-    "trigger": "2026-12-03T14:30:00-05:00",
-    "type": "scouting-rotation"
-  },
   "2026-12-03:three_daily:vortex-captain:GW14": {
     "attempts": 1,
     "completed_at": "2026-12-04T02:34:46.657608+00:00",
@@ -67,76 +15,6 @@
     "timestamp": "2026-12-04T02:34:39.835372+00:00",
     "trigger": "2026-12-03T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-12-03T22:05:43.678432+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-03T22:05:49.457440+00:00",
-        "confirmed_telegram_message_ids": [
-          728
-        ],
-        "display_name": "FPL Player Performance Comparisons",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-03:task2:scouting-rotation",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          728
-        ],
-        "timestamp": "2026-12-03T22:05:43.678432+00:00",
-        "trigger": "2026-12-03T14:30:00-05:00",
-        "type": "scouting-rotation"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-03T22:05:43.678432+00:00"
-  },
-  "2026-12-03T22:50:52.487413+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-03T22:50:58.531362+00:00",
-        "confirmed_telegram_message_ids": [
-          729
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-03:review",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          729
-        ],
-        "timestamp": "2026-12-03T22:50:52.487413+00:00",
-        "trigger": "2026-12-03T17:30:00-05:00",
-        "type": "review"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-03T22:50:52.487413+00:00"
-  },
-  "2026-12-03T23:36:31.281143+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-03T23:36:37.377956+00:00",
-        "confirmed_telegram_message_ids": [
-          730
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-03:sell",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          730
-        ],
-        "timestamp": "2026-12-03T23:36:31.281143+00:00",
-        "trigger": "2026-12-03T18:30:00-05:00",
-        "type": "sell"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-03T23:36:31.281143+00:00"
   },
   "2026-12-04:daily_stats": {
     "attempts": 1,
@@ -4134,6 +4012,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-17T22:00:01.635809+00:00"
+  },
+  "2026-12-17T23:45:27.073466+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-17T23:45:27.073466+00:00"
   },
   "2026-27:GW13:task2:weekly-analysis:day5": {
     "attempts": 3,
