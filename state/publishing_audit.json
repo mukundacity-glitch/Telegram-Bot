@@ -153,25 +153,6 @@
     "trigger": "2026-12-03T21:00:00-05:00",
     "type": "vortex-captain"
   },
-  "2026-12-03T11:00:27.215353+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-03T11:00:31.087352+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": "RequiredInput: Understat did not return structured match data",
-        "generated": false,
-        "post_id": "2026-27:GW14:task1:chance-creators",
-        "status": "RETRY",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-03T11:00:27.215353+00:00",
-        "trigger": "2026-12-03T06:00:00-05:00",
-        "type": "chance-creators"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-03T11:00:27.215353+00:00"
-  },
   "2026-12-03T11:30:03.087858+00:00": {
     "posts": [
       {
@@ -4282,6 +4263,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-17T10:45:58.047983+00:00"
+  },
+  "2026-12-17T11:01:02.438532+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-17T11:01:02.438532+00:00"
   },
   "2026-27:GW12:task2:weekly-analysis:day4": {
     "attempts": 1,
