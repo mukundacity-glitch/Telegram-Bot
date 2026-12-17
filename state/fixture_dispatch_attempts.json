@@ -556,5 +556,22 @@
       "start_offset_seconds": -2318.501,
       "telegram_delivered_at": "2026-12-17T09:21:39.976569-05:00"
     }
+  },
+  "2026-12-17:thu-goalkeepers": {
+    "at": "2026-12-17T16:00:01.757325+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -3587.452,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-17T11:00:15.172711-05:00",
+      "dispatch_elapsed_seconds": 13.38,
+      "dispatch_finished_at": "2026-12-17T16:00:15.177583+00:00",
+      "dispatch_started_at": "2026-12-17T16:00:01.757325+00:00",
+      "scheduled_at": "2026-12-17T12:00:00-05:00",
+      "start_offset_seconds": -3598.243,
+      "telegram_delivered_at": "2026-12-17T11:00:12.547859-05:00"
+    }
   }
 }

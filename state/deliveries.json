@@ -3444,6 +3444,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-17T14:21:35.434642+00:00"
   },
+  "2026-12-17:thu-goalkeepers": {
+    "caption_sha256": "c3821a606c0b410531f55ac6403b9eca4fd7abecb31c61972bbaecfb3ed033a8",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-17T16:00:15.172711+00:00",
+    "discord_message_id": "1583151847697285192",
+    "gameweek": 16,
+    "manager_copy": "GW16 GOALKEEPER WATCH\n\nGoalkeeper Fixture Difficulty Raya starts at £6.2m with a 2.43 average fixture difficulty across the GW16–22 window. Check save volume when clean sheets look unlikely.\n\n#FPL #FPLGoalkeepers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-17T16:00:12.547859+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 873,
+    "telegram_photo_message_id": 873,
+    "telegram_text_message_id": 874,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-17T16:00:08.040995+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
