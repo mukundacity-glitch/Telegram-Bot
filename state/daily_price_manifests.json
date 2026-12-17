@@ -238,6 +238,98 @@
     "sha256": "1db654a2f3b2f0331ab1ca63fcffed4c8ab244e3ffe7238cef9a4cb6cf82f792",
     "target_at": "2026-12-11T12:00:00+00:00"
   },
+  "daily-price-confirmed-20261217T1200Z": {
+    "caption": "FPL PRICE CHANGES | LAST 24H\n\nØdegaard rises to £6.7m. Maitland-Niles falls to £4.3m. 1 rise, 3 falls confirmed. Recheck your transfer budget; don't sell on price alone.\n\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "copy_version": 2,
+    "gameweek": 16,
+    "identity": "daily-price-confirmed-20261217T1200Z",
+    "payload": {
+      "compared_players": 683,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 154043,
+          "from_tenths": 44,
+          "name": "Maitland-Niles",
+          "to_tenths": 43
+        },
+        {
+          "code": 481624,
+          "from_tenths": 54,
+          "name": "Philogene",
+          "to_tenths": 53
+        },
+        {
+          "code": 531442,
+          "from_tenths": 54,
+          "name": "Fatawu",
+          "to_tenths": 53
+        }
+      ],
+      "first_after": "2026-12-17T01:57:06.731034+00:00",
+      "last_before": "2026-12-16T23:45:00.834666+00:00",
+      "older_falls": [
+        {
+          "code": 427623,
+          "from_tenths": 49,
+          "name": "Richards",
+          "observed_at": "2026-12-11T00:00:00+00:00",
+          "to_tenths": 48
+        },
+        {
+          "code": 482609,
+          "from_tenths": 48,
+          "name": "Gusto",
+          "observed_at": "2026-12-11T00:00:00+00:00",
+          "to_tenths": 47
+        },
+        {
+          "code": 106611,
+          "from_tenths": 47,
+          "name": "Keane",
+          "observed_at": "2026-12-10T00:00:00+00:00",
+          "to_tenths": 46
+        },
+        {
+          "code": 121709,
+          "from_tenths": 45,
+          "name": "Benitez",
+          "observed_at": "2026-12-10T00:00:00+00:00",
+          "to_tenths": 44
+        },
+        {
+          "code": 466075,
+          "from_tenths": 57,
+          "name": "Calafiori",
+          "observed_at": "2026-12-10T00:00:00+00:00",
+          "to_tenths": 56
+        }
+      ],
+      "older_rises": [
+        {
+          "code": 222531,
+          "from_tenths": 79,
+          "name": "Gibbs-White",
+          "observed_at": "2026-12-08T00:00:00+00:00",
+          "to_tenths": 80
+        }
+      ],
+      "rises": [
+        {
+          "code": 184029,
+          "from_tenths": 66,
+          "name": "Ødegaard",
+          "to_tenths": 67
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-17T00:00:00+00:00"
+    },
+    "prepared_at": "2026-12-17T11:50:01.346344+00:00",
+    "sha256": "5e957129df55905bbc9536b7e56347ec8265a6822a508d633cb342c272fd65a7",
+    "target_at": "2026-12-17T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
