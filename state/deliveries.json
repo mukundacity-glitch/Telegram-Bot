@@ -3408,6 +3408,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-16T22:40:40.574368+00:00"
   },
+  "2026-12-17:fri-fixture-run": {
+    "caption_sha256": "fe5eefe7753e8e0033e619b50667fbf204712ec1d1dd64643b6869b5c9389ac1",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-17T23:00:28.428007+00:00",
+    "discord_message_id": "1583257600588517497",
+    "gameweek": 16,
+    "manager_copy": "GW16 FIXTURE RUN\n\nGW16–20 | ARS lowest official FDR (2.20 per match). 4 of 5 fixtures rated 1–2. Check recent starts before spending a transfer.\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-17T23:00:26.541779+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 877,
+    "telegram_photo_message_id": 877,
+    "telegram_text_message_id": 878,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-17T23:00:22.787889+00:00"
+  },
   "2026-12-17:thu-ball-box": {
     "caption_sha256": "a2ff03dec0f1b0178ca9b83c17b683db49a686f54a6ab940f20583f50504b23c",
     "delivered": true,

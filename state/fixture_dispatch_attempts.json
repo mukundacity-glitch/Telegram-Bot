@@ -523,6 +523,23 @@
       "telegram_delivered_at": "2026-12-16T17:40:44.322940-05:00"
     }
   },
+  "2026-12-17:fri-fixture-run": {
+    "at": "2026-12-17T23:00:19.049160+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -873.458,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-17T18:00:28.428007-05:00",
+      "dispatch_elapsed_seconds": 9.353,
+      "dispatch_finished_at": "2026-12-17T23:00:28.432588+00:00",
+      "dispatch_started_at": "2026-12-17T23:00:19.049160+00:00",
+      "scheduled_at": "2026-12-17T18:15:00-05:00",
+      "start_offset_seconds": -880.951,
+      "telegram_delivered_at": "2026-12-17T18:00:26.541779-05:00"
+    }
+  },
   "2026-12-17:thu-ball-box": {
     "at": "2026-12-17T12:45:07.812153+00:00",
     "attempts": 1,
