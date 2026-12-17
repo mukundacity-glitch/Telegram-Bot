@@ -2859,31 +2859,81 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-11T00:00:00+00:00"
+    },
+    "2026-12-17T00:00:00+00:00": {
+      "compared_players": 683,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 154043,
+          "from_tenths": 44,
+          "name": "Maitland-Niles",
+          "to_tenths": 43
+        },
+        {
+          "code": 481624,
+          "from_tenths": 54,
+          "name": "Philogene",
+          "to_tenths": 53
+        },
+        {
+          "code": 531442,
+          "from_tenths": 54,
+          "name": "Fatawu",
+          "to_tenths": 53
+        }
+      ],
+      "first_after": "2026-12-17T00:15:20.747266+00:00",
+      "last_before": "2026-12-16T23:45:00.834666+00:00",
+      "rises": [
+        {
+          "code": 184029,
+          "from_tenths": 66,
+          "name": "Ødegaard",
+          "to_tenths": 67
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-17T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
-    "compared_players": 679,
+    "compared_players": 683,
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 427623,
-        "from_tenths": 49,
-        "name": "Richards",
-        "to_tenths": 48
+        "code": 154043,
+        "from_tenths": 44,
+        "name": "Maitland-Niles",
+        "to_tenths": 43
       },
       {
-        "code": 482609,
-        "from_tenths": 48,
-        "name": "Gusto",
-        "to_tenths": 47
+        "code": 481624,
+        "from_tenths": 54,
+        "name": "Philogene",
+        "to_tenths": 53
+      },
+      {
+        "code": 531442,
+        "from_tenths": 54,
+        "name": "Fatawu",
+        "to_tenths": 53
       }
     ],
-    "first_after": "2026-12-11T00:31:14.133917+00:00",
-    "last_before": "2026-12-10T23:16:04.057659+00:00",
-    "rises": [],
+    "first_after": "2026-12-17T00:15:20.747266+00:00",
+    "last_before": "2026-12-16T23:45:00.834666+00:00",
+    "rises": [
+      {
+        "code": 184029,
+        "from_tenths": 66,
+        "name": "Ødegaard",
+        "to_tenths": 67
+      }
+    ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-11T00:00:00+00:00"
+    "update_at": "2026-12-17T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",

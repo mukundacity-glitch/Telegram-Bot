@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-17T00:00:17.410775+00:00",
-  "eastern_at": "2026-12-16T19:00:17.410775-05:00",
+  "at": "2026-12-17T00:15:20.811890+00:00",
+  "eastern_at": "2026-12-16T19:15:20.811890-05:00",
   "edition": "sun-defcon-attack",
   "exit": 1,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -34,7 +34,7 @@
       "label": "30/32",
       "note": "",
       "number": 30,
-      "reason": "Retry interval",
+      "reason": "Delivery needs reconciliation",
       "status": "planned"
     },
     {
