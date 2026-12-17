@@ -3462,6 +3462,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-17T16:00:08.040995+00:00"
   },
+  "2026-12-17:thu-transfer-decisions": {
+    "caption_sha256": "adcb252c88472dedad45574867da9888b6b113517b4f76ecb585887d5794eedb",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-17T22:15:19.667161+00:00",
+    "discord_message_id": "1583246239225487521",
+    "gameweek": 16,
+    "manager_copy": "GW16 TRANSFER DECISIONS\n\nWirtz leads the shortlist; O.Dango is the differential at 2.5% ownership. Compare price, minutes and the fixture run before you move.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-17T22:15:17.447145+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 875,
+    "telegram_photo_message_id": 875,
+    "telegram_text_message_id": 876,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-17T22:15:13.399041+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

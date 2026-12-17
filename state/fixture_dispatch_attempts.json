@@ -573,5 +573,22 @@
       "start_offset_seconds": -3598.243,
       "telegram_delivered_at": "2026-12-17T11:00:12.547859-05:00"
     }
+  },
+  "2026-12-17:thu-transfer-decisions": {
+    "at": "2026-12-17T22:15:05.895278+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 17.447,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-17T17:15:19.667161-05:00",
+      "dispatch_elapsed_seconds": 13.731,
+      "dispatch_finished_at": "2026-12-17T22:15:19.674451+00:00",
+      "dispatch_started_at": "2026-12-17T22:15:05.895278+00:00",
+      "scheduled_at": "2026-12-17T17:15:00-05:00",
+      "start_offset_seconds": 5.895,
+      "telegram_delivered_at": "2026-12-17T17:15:17.447145-05:00"
+    }
   }
 }

@@ -166,5 +166,13 @@
     "semantic": "fcd1599246b144aefb8dd0f2f1f9574a49d0526d9cc0032d9a56ed674b79c613",
     "sha256": "c7a8a13b2ddca95407a7db986994fbcd9a1f654c0c5ecb007222ba6176d2032d",
     "title": "Goalkeeper Fixture Difficulty"
+  },
+  "2026-12-17:thu-transfer-decisions": {
+    "built_at": "2026-12-17T22:15:05.895278+00:00",
+    "caption": "22/32 · Availability & Transfer Decisions | GW16\nWirtz leads the shortlist; O.Dango is the differential at 2.5% ownership. Compare price, minutes and the fixture run before you move. Follow FPL Vortex on X for updates. #FPL #FantasyPremierLeague #FPLTransfers",
+    "gw": 16,
+    "semantic": "e2a991df774569c1edda56c24d1e0c941cca5e5d6848dfed3202f2e066d68578",
+    "sha256": "f41f4375d8aaf4f25e273d36618ea4dbb4b969e08a977a25762b685cf1045f89",
+    "title": "Availability & Transfer Decisions"
   }
 }
