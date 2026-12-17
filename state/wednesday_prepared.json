@@ -142,5 +142,13 @@
     "semantic": "343447fe99f730e156fcb7e59fd96df2e0d8d155523d6d6a9c726e4b09b01fdb",
     "sha256": "ee06af63245e5ce75f4275458866e7d64ad55c6b53017dab1848681424b51f15",
     "title": "Most Sold • Hold or Sell"
+  },
+  "2026-12-17:thu-ball-box": {
+    "built_at": "2026-12-17T12:45:07.812153+00:00",
+    "caption": "18/32 • Who wins the ball and still gets into the box? Through GW15, Estêvão tops the combined ranking among 165 qualifying midfielders. Follow FPL VORTEX on X for the next midfield shortlist. #FPL #FantasyPL #PremierLeague",
+    "gw": 16,
+    "semantic": "d7ec18e4e3d2d49f28c81c808fda5c5b7f523e8844812f6bf7adf52d971c9aac",
+    "sha256": "601ffc5530dc3b90814445142565608632a16039b5ad5bfdbbb907249849c4fb",
+    "title": "Ball Winning vs Box Involvement"
   }
 }
