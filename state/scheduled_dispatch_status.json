@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-17T21:46:13.187392+00:00",
-  "eastern_at": "2026-12-17T16:46:13.187392-05:00",
+  "at": "2026-12-17T22:00:01.635809+00:00",
+  "eastern_at": "2026-12-17T17:00:01.635809-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
@@ -62,6 +62,7 @@
       "label": "26/32",
       "note": "",
       "number": 26,
+      "reason": "Requeue after match traffic",
       "status": "planned",
       "tolerance_end": "2026-12-17T19:00:00-05:00"
     },
@@ -214,8 +215,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "fri-fixture-run",
-    "trigger": "2026-12-17T17:00:00-05:00"
+    "post": "thu-transfer-decisions",
+    "trigger": "2026-12-17T18:00:00-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
   "next_telegram_at": null,
