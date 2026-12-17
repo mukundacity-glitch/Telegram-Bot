@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-17T08:39:12.816278+00:00",
-  "eastern_at": "2026-12-17T03:39:12.816278-05:00",
+  "at": "2026-12-17T10:30:53.501340+00:00",
+  "eastern_at": "2026-12-17T05:30:53.501340-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
@@ -43,7 +43,7 @@
     {
       "at": "2026-12-17T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-17T07:00:00-05:00",
+      "eligible_at": "2026-12-17T08:00:00-05:00",
       "gameweek": null,
       "key": "thu-ball-box",
       "label": "18/32",
@@ -55,7 +55,7 @@
     {
       "at": "2026-12-17T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-17T09:00:00-05:00",
+      "eligible_at": "2026-12-17T10:00:00-05:00",
       "gameweek": null,
       "key": "thu-bonus",
       "label": "19/32",
@@ -67,7 +67,7 @@
     {
       "at": "2026-12-17T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-17T11:00:00-05:00",
+      "eligible_at": "2026-12-17T12:00:00-05:00",
       "gameweek": null,
       "key": "thu-goalkeepers",
       "label": "20/32",
@@ -79,7 +79,7 @@
     {
       "at": "2026-12-17T17:15:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-17T16:15:00-05:00",
+      "eligible_at": "2026-12-17T17:15:00-05:00",
       "gameweek": null,
       "key": "thu-transfer-decisions",
       "label": "22/32",
@@ -91,7 +91,7 @@
     {
       "at": "2026-12-17T18:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-17T17:00:00-05:00",
+      "eligible_at": "2026-12-17T18:00:00-05:00",
       "gameweek": null,
       "key": "fri-fixture-run",
       "label": "26/32",
@@ -115,7 +115,7 @@
     {
       "at": "2026-12-18T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T07:00:00-05:00",
+      "eligible_at": "2026-12-18T08:00:00-05:00",
       "gameweek": null,
       "key": "fri-season-against",
       "label": "23/32",
@@ -187,7 +187,7 @@
     {
       "at": "2026-12-18T16:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T15:00:00-05:00",
+      "eligible_at": "2026-12-18T16:00:00-05:00",
       "gameweek": null,
       "key": "daily_stats",
       "label": "2/32",
@@ -199,7 +199,7 @@
     {
       "at": "2026-12-18T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T15:45:00-05:00",
+      "eligible_at": "2026-12-18T16:45:00-05:00",
       "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
@@ -211,7 +211,7 @@
     {
       "at": "2026-12-18T17:30:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T16:30:00-05:00",
+      "eligible_at": "2026-12-18T17:30:00-05:00",
       "gameweek": null,
       "key": "fri-keeper-spotlight",
       "label": "27/32",
@@ -223,7 +223,7 @@
     {
       "at": "2026-12-18T18:15:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T17:15:00-05:00",
+      "eligible_at": "2026-12-18T18:15:00-05:00",
       "gameweek": null,
       "key": "elite",
       "label": "1/32",
@@ -235,7 +235,7 @@
     {
       "at": "2026-12-18T19:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T18:45:00-05:00",
+      "eligible_at": "2026-12-18T19:45:00-05:00",
       "gameweek": null,
       "key": "sun-rank-climb",
       "label": "32/32",
@@ -250,7 +250,7 @@
   "new_posts": 0,
   "next_due": {
     "post": "thu-ball-box",
-    "trigger": "2026-12-17T07:00:00-05:00"
+    "trigger": "2026-12-17T08:00:00-05:00"
   },
   "next_protected_check": "2026-12-17T06:50:00-05:00",
   "next_telegram_at": null,
@@ -267,7 +267,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "27 * * * *",
+  "scheduled_cron": "43 * * * *",
   "source_error": null,
   "status": "fixture-backlog",
   "telegram_messages_sent": 0
