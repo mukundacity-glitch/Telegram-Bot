@@ -1,12 +1,18 @@
 {
-  "at": "2026-12-17T00:30:10.671736+00:00",
-  "eastern_at": "2026-12-16T19:30:10.671736-05:00",
+  "at": "2026-12-17T00:54:20.143520+00:00",
+  "eastern_at": "2026-12-16T19:54:20.143520-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
       "key": "wildcard-pitch",
       "number": 9,
       "reason": "Waiting for original WC/FH pitch preparation"
+    },
+    {
+      "at": "2026-12-16T19:45:00-05:00",
+      "key": "sun-defcon-attack",
+      "number": 30,
+      "reason": "Delivery needs reconciliation"
     }
   ],
   "fixture_pending": [
@@ -261,7 +267,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "58 * * * *",
+  "scheduled_cron": "13 * * * *",
   "source_error": null,
   "status": "fixture-backlog",
   "telegram_messages_sent": 0
