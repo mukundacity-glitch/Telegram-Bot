@@ -1,21 +1,4 @@
 {
-  "2026-12-02:sell": {
-    "attempts": 1,
-    "completed_at": "2026-12-03T00:04:26.296195+00:00",
-    "confirmed_telegram_message_ids": [
-      718
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-02:sell",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      718
-    ],
-    "timestamp": "2026-12-03T00:04:20.856802+00:00",
-    "trigger": "2026-12-02T18:30:00-05:00",
-    "type": "sell"
-  },
   "2026-12-02:task2:wednesday-predicted-xg": {
     "attempts": 1,
     "completed_at": "2026-12-03T01:00:14.795640+00:00",
@@ -204,29 +187,6 @@
     "timestamp": "2026-12-04T02:34:39.835372+00:00",
     "trigger": "2026-12-03T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-12-03T00:04:20.856802+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-03T00:04:26.296195+00:00",
-        "confirmed_telegram_message_ids": [
-          718
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-02:sell",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          718
-        ],
-        "timestamp": "2026-12-03T00:04:20.856802+00:00",
-        "trigger": "2026-12-02T18:30:00-05:00",
-        "type": "sell"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-03T00:04:20.856802+00:00"
   },
   "2026-12-03T00:50:00.906368+00:00": {
     "posts": [
@@ -4371,6 +4331,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-16T23:42:04.558050+00:00"
+  },
+  "2026-12-17T00:30:10.671736+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-17T00:30:10.671736+00:00"
   },
   "2026-27:GW12:task2:weekly-analysis:day4": {
     "attempts": 1,
