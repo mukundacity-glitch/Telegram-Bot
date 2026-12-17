@@ -1,21 +1,4 @@
 {
-  "2026-12-02:three_daily:vortex-captain:GW14": {
-    "attempts": 1,
-    "completed_at": "2026-12-03T02:01:16.646628+00:00",
-    "confirmed_telegram_message_ids": [
-      721
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-02:three_daily:vortex-captain:GW14",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      721
-    ],
-    "timestamp": "2026-12-03T02:01:09.807482+00:00",
-    "trigger": "2026-12-02T21:00:00-05:00",
-    "type": "vortex-captain"
-  },
   "2026-12-03:daily_stats": {
     "attempts": 1,
     "completed_at": "2026-12-03T12:30:58.993708+00:00",
@@ -169,29 +152,6 @@
     "timestamp": "2026-12-04T02:34:39.835372+00:00",
     "trigger": "2026-12-03T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-12-03T02:01:09.807482+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-03T02:01:16.646628+00:00",
-        "confirmed_telegram_message_ids": [
-          721
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-02:three_daily:vortex-captain:GW14",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          721
-        ],
-        "timestamp": "2026-12-03T02:01:09.807482+00:00",
-        "trigger": "2026-12-02T21:00:00-05:00",
-        "type": "vortex-captain"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-03T02:01:09.807482+00:00"
   },
   "2026-12-03T11:00:27.215353+00:00": {
     "posts": [
@@ -4282,6 +4242,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-17T01:57:06.814167+00:00"
+  },
+  "2026-12-17T02:47:37.752204+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-17T02:47:37.752204+00:00"
   },
   "2026-27:GW12:task2:weekly-analysis:day4": {
     "attempts": 1,
