@@ -1,5 +1,6 @@
 """One current branded BUY/HOLD comparison, delivered unchanged to either platform."""
 from hashlib import sha256
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .graphic_numbers import updated_label
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,7 +17,7 @@ def publish(snapshot, now, *, journal, assets, telegram, discord, preview=False,
             planner=build, renderer=None):
     if not preview:
         assert_allowed(now)
-        if not weekly_board_due(KEY, now) or telegram is None or discord is None:
+        if not weekly_board_due(KEY, now) or telegram is None or (discord is None and not telegram_only()):
             raise ValueError("Monday 07:00 Eastern and both destinations are required")
     day = now.astimezone(TIMEZONE).date()
     key = f"{day}:{KEY}"
@@ -66,6 +67,6 @@ def publish(snapshot, now, *, journal, assets, telegram, discord, preview=False,
     receipts = publish_shared(NewsPost(key, "Mini-League Edge: Buy vs Hold", record["caption"],
                                        record["gw"], out, source="Official FPL", telegram_document=True),
                               journal, telegram, discord, now_iso=now.isoformat())
-    if not receipts.get("delivered") or not receipts.get("discord_delivered"):
+    if not delivery_complete(receipts):
         raise RuntimeError("The #14 comparison requires both platform receipts")
     return 0

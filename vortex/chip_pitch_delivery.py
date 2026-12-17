@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .graphic_numbers import updated_label
 from .chip_pitch_slots import CHIP_SLOTS
 from .publishing_window import assert_allowed
@@ -48,7 +49,7 @@ def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
         assert_allowed(now)
         if not weekly_board_due(slot, now):
             raise ValueError("Chip pitch is not due on this Eastern day and time")
-        if telegram is None or discord is None:
+        if telegram is None or (discord is None and not telegram_only()):
             raise ValueError("Both Telegram and Discord destinations are required")
     if type(expected_gameweek) is not int or not 1 <= expected_gameweek <= 38:
         raise ValueError("Chip pitch requires a verified official gameweek")
@@ -117,7 +118,7 @@ def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
     receipts = publish_shared(NewsPost(identity, title, record["caption"], record["gw"], out,
                                        source="FPL VORTEX WC-FH", telegram_document=True),
                               journal, telegram, discord, now_iso=now.isoformat())
-    if not receipts.get("delivered") or not receipts.get("discord_delivered"):
+    if not delivery_complete(receipts):
         raise RuntimeError("Both WC-FH pitch delivery receipts are required")
     return 0
 

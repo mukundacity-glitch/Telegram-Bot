@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 from typing import Any
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .content import generate
 from .fpl import collect_snapshot, price_snapshot, upcoming_deadline
 from .render import render
@@ -82,9 +83,9 @@ def _publish_sunday_fdr(*, key, snapshot, now, journal, prior, client,
         audit["generated"] = True
     post = NewsPost(identity=key, title=TITLE, caption=caption,
                     gameweek=gw, image=path, source="Official FPL", telegram_document=True)
-    receipts = publish_shared(post, journal, client, DiscordWebhookClient() if dual_publish else None,
+    receipts = publish_shared(post, journal, client, discord_transport(DiscordWebhookClient) if dual_publish else None,
                               send_discord=dual_publish, now_iso=now.isoformat())
-    if not receipts.get("delivered") or (dual_publish and not receipts.get("discord_delivered")):
+    if not receipts.get("delivered") or (dual_publish and not delivery_complete(receipts)):
         raise RuntimeError("All Competitions FDR delivery requires all configured platform receipts")
     print(f"SHARED DELIVERY {key}: Telegram={bool(receipts.get('delivered'))}, "
           f"Discord={bool(receipts.get('discord_delivered'))}")
@@ -180,7 +181,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
     day = now.astimezone(ZoneInfo("America/New_York")).date()
     key = f"{day}:{publication_slot if publication_slot == POSITION_WATCH else slot}"
     if (scheduled_cron or daily_board) and not preview_only and slot != "projections" and delivery_state.get(key, {}).get("delivered") and (
-        not dual_publish or delivery_state.get(key, {}).get("discord_delivered")
+        not dual_publish or delivery_complete(delivery_state.get(key, {}))
     ):
         print(f"ALREADY DELIVERED {key}; skipping duplicate")
         return 0
@@ -193,7 +194,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
             return publish(publication_slot, official, checked_at, journal=delivery_state_path,
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
-                           discord=DiscordWebhookClient() if dual_publish else None,
+                           discord=discord_transport(DiscordWebhookClient) if dual_publish else None,
                            preview=preview_only, audit=audit)
         if publication_slot == MINI_LEAGUE:
             from .mini_league_delivery import publish
@@ -202,7 +203,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
             return publish(official, checked_at, journal=delivery_state_path,
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
-                           discord=DiscordWebhookClient() if dual_publish else None,
+                           discord=discord_transport(DiscordWebhookClient) if dual_publish else None,
                            preview=preview_only, audit=audit)
         if publication_slot in CHIP_SLOTS:
             from .chip_pitch_delivery import publish
@@ -210,14 +211,14 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
             return publish(publication_slot, now, journal=delivery_state_path,
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
-                           discord=DiscordWebhookClient() if dual_publish else None,
+                           discord=discord_transport(DiscordWebhookClient) if dual_publish else None,
                            expected_gameweek=official.gameweek(), preview=preview_only, audit=audit, snapshot=official)
         if publication_slot in NOTEBOOK_SLOTS:
             from .notebook_delivery import publish
             return publish(publication_slot, now, journal=delivery_state_path,
                            assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                            telegram=None if preview_only else TelegramClient(),
-                           discord=DiscordWebhookClient() if dual_publish else None,
+                           discord=discord_transport(DiscordWebhookClient) if dual_publish else None,
                            preview=preview_only, audit=audit)
         if publication_slot == "elite":
             return _publish_sunday_fdr(
@@ -231,7 +232,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
                 snapshot=snapshot or collect_snapshot(), now=now, key=key, journal=delivery_state_path,
                 manifest=STATE / "weekly_stats.json",
                 assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
-                telegram=client, discord=DiscordWebhookClient() if dual_publish else None,
+                telegram=client, discord=discord_transport(DiscordWebhookClient) if dual_publish else None,
                 preview=preview_only, audit=audit,
             )
         if publication_slot == POSITION_WATCH:
@@ -249,7 +250,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
                 snapshot=snapshot or collect_snapshot(), now=now, key=key, journal=delivery_state_path,
                 assets=OUTPUT if preview_only else ROOT / "outbox" / "assets",
                 telegram=None if preview_only else TelegramClient(),
-                discord=DiscordWebhookClient() if dual_publish else None,
+                discord=discord_transport(DiscordWebhookClient) if dual_publish else None,
                 preview=preview_only, audit=audit,
             )
         snapshot = snapshot or collect_snapshot()
@@ -293,7 +294,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
             # Existing slots retain their original dedup keys and publish behavior.
             key += f":GW{article.gw}"
             if scheduled_cron and not preview_only and delivery_state.get(key, {}).get("delivered") and (
-                not dual_publish or delivery_state.get(key, {}).get("discord_delivered")
+                not dual_publish or delivery_complete(delivery_state.get(key, {}))
             ):
                 if publication_slot != "projections":
                     print(f"ALREADY DELIVERED {key}; skipping duplicate")
@@ -376,7 +377,7 @@ def run(requested: str, scheduled_cron: str | None = None, *, snapshot=None, now
                             gameweek=article.gw, image=path, source="Official FPL")
             try:
                 receipts = publish_shared(post, delivery_state_path, client,
-                                          DiscordWebhookClient() if dual_publish else None,
+                                          discord_transport(DiscordWebhookClient) if dual_publish else None,
                                           send_discord=dual_publish, now_iso=now.isoformat())
             finally:
                 # publish_shared checkpoints each platform even on a partial

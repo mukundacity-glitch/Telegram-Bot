@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .autonomous_schedule import publication_key, season_id
 from .deadline_priority import LEAD as VALUE_LEAD, VALUE_BOARD
 from .fpl import upcoming_deadline
@@ -118,6 +119,12 @@ def forecast(snapshot):
             if complete(rates):
                 odds[f["id"]]={**rates,**most_likely_score(rates["home_goals"],rates["away_goals"]),
                                "forecast_source":"S"}
+    from .odds_recovery import recover
+    missing = [f for f in fixtures if not complete(odds.get(f["id"], {}))]
+    if missing:
+        for fid, rates in recover(snapshot, missing).items():
+            if complete(rates):
+                odds[fid] = rates
     return table(snapshot,fixtures,odds)
 
 
@@ -144,8 +151,6 @@ def table(snapshot,fixtures,quotes):
                          "score":f"{score[0]}–{score[1]}" if good and venue=="H" else
                                  f"{score[1]}–{score[0]}" if good else "—",
                          "prob":odds["model_score_pct"] if good else None})
-    if not covered:
-        raise ValueError("No fresh complete bookmaker coverage was verified")
     rows.sort(key=lambda r:(r["cs"] is None,-(r["cs"] or 0),r["team"],r["opp"]))
     return rows,covered,len(fixtures)
 
@@ -176,14 +181,13 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
         checks=[delivered.get(f'{value["identity"]}:page{i+1}',{}) for i in range(value["pages"])]
         stamps=[]
         for i,receipt in enumerate(checks):
-            for flag,field in (("delivered","telegram_delivered_at"),
-                               ("discord_delivered","discord_delivered_at")):
+            for flag,_,field in required_platforms():
                 if receipt.get(flag):
                     seen=state.setdefault(f"value-receipt:GW{gw}:{i}:{flag}",{"at":now.isoformat()})
                     stamps.append(when(receipt.get(field)) or when(seen["at"]))
         if stamps:
             value["last_platform_at"]=max(stamps).isoformat()
-        if len(stamps)==2*len(checks):
+        if len(stamps)==len(required_platforms())*len(checks):
             value["confirmed_at"]=value["last_platform_at"]
     slots=opportunities(snapshot,now,state,value)
     if old_state!=state:
@@ -192,8 +196,7 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
     for phase,due,cut in slots:
         ident=f"market-vortex:{season}:GW{gw}:{phase}"
         prior=receipts.get(ident,{})
-        if ((prior.get("delivered") and prior.get("discord_delivered"))
-                or prior.get("telegram_send_pending") or prior.get("discord_send_pending")):
+        if (delivery_complete(prior) or delivery_uncertain(prior)):
             continue
         live=clock()
         if live_enabled_for_market(live) and not fixture_hours(live):
@@ -220,9 +223,10 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
                     name="Final Market Odds" if phase=="final" else "Early Market Odds"
                     lead=rows[0]
                     solio=sum(r["source"]=="S" for r in rows)//2
-                    text=(f"{EDITION} • GW{gw} {name}\n"
-                          f"{lead['team']} leads for modeled clean sheets ({lead['cs']:.0f}%). "
-                          f"{covered-solio} bookmaker and {solio} Solio model fixtures ({covered}/{total}). "
+                    counts = {k: sum(r["source"] == k for r in rows)//2 for k in ("M","S","W","F")}
+                    summary = (f"{lead['team']} leads for modeled clean sheets ({lead['cs']:.0f}%). " if covered else "Forecast sources unavailable; official fixtures shown. ")
+                    text=(f"{EDITION} • GW{gw} {name}\n" + summary +
+                          f"{counts['M']} market, {counts['S']} Solio, {counts['W']} web, {counts['F']} FPL model ({covered}/{total}). "
                           "Exact scores are model probabilities, not quoted prices.\n"
                           "#FPL #PremierLeague #FPLVortex")
                     from .deadline_market_graphic import render
@@ -238,9 +242,9 @@ def tick(snapshot,now,root,editorial,telegram_factory,discord_factory,*,clock):
                 if (not asset.is_file() or sha256(asset.read_bytes()).hexdigest()!=item["digest"]
                         or not prepared or clock()-prepared>timedelta(hours=2) or clock()>=cut):
                     raise ValueError("Frozen market board missing, stale or outside its deadline")
-                post=NewsPost(ident,item["name"],item["caption"],gw,asset,"The Odds API / Solio Analytics / VORTEX",
+                post=NewsPost(ident,item["name"],item["caption"],gw,asset,"The Odds API / Solio Analytics / Football-Data.co.uk / Official FPL",
                               telegram_document=True)
-                done=publish_shared(post,receipts_path,telegram_factory(),discord_factory(),now_iso=clock().isoformat())
+                done=publish_shared(post,receipts_path,telegram_factory(),discord_transport(discord_factory),now_iso=clock().isoformat())
                 now=clock()
                 return {"status":"vortex-market-"+phase,"at":now.isoformat(),"eastern_at":now.astimezone(ET).isoformat(),
                         "queue_enumerated":False,"new_posts":int(done.get("delivered",False)),
