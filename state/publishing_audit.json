@@ -16,23 +16,6 @@
     "trigger": "2026-12-04T07:30:00-05:00",
     "type": "daily_stats"
   },
-  "2026-12-04:elite": {
-    "attempts": 1,
-    "completed_at": "2026-12-04T11:30:18.846729+00:00",
-    "confirmed_telegram_message_ids": [
-      733
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-04:elite",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      733
-    ],
-    "timestamp": "2026-12-04T11:30:04.234590+00:00",
-    "trigger": "2026-12-04T06:30:00-05:00",
-    "type": "elite"
-  },
   "2026-12-04:review": {
     "attempts": 1,
     "completed_at": "2026-12-04T22:30:52.355133+00:00",
@@ -152,42 +135,6 @@
     "timestamp": "2026-12-05T02:27:42.943879+00:00",
     "trigger": "2026-12-04T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-12-04T11:30:04.234590+00:00": {
-    "posts": [
-      {
-        "attempts": 2,
-        "completed_at": "2026-12-04T11:30:13.655458+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": "RequiredInput: Original Day 3 / FPL Core verified forecast unavailable: RuntimeError",
-        "generated": false,
-        "post_id": "2026-27:GW14:task1:value-board",
-        "status": "RETRY",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-04T11:30:04.234590+00:00",
-        "trigger": "2026-12-04T09:30:00+00:00",
-        "type": "value-board"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-04T11:30:18.846729+00:00",
-        "confirmed_telegram_message_ids": [
-          733
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-04:elite",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          733
-        ],
-        "timestamp": "2026-12-04T11:30:04.234590+00:00",
-        "trigger": "2026-12-04T06:30:00-05:00",
-        "type": "elite"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-04T11:30:04.234590+00:00"
   },
   "2026-12-04T12:15:57.964301+00:00": {
     "posts": [
@@ -3956,6 +3903,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-18T11:15:42.603494+00:00"
+  },
+  "2026-12-18T11:30:46.882925+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-18T11:30:46.882925+00:00"
   },
   "2026-27:GW13:task2:weekly-analysis:day5": {
     "attempts": 3,
