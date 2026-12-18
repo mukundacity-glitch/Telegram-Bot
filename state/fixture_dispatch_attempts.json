@@ -625,6 +625,23 @@
       "telegram_delivered_at": "2026-12-18T15:45:38.622782-05:00"
     }
   },
+  "2026-12-18:elite": {
+    "at": "2026-12-18T22:15:29.109163+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -3423.693,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-18T17:17:58.373516-05:00",
+      "dispatch_elapsed_seconds": 149.252,
+      "dispatch_finished_at": "2026-12-18T22:17:58.378432+00:00",
+      "dispatch_started_at": "2026-12-18T22:15:29.109163+00:00",
+      "scheduled_at": "2026-12-18T18:15:00-05:00",
+      "start_offset_seconds": -3570.891,
+      "telegram_delivered_at": "2026-12-18T17:17:56.307443-05:00"
+    }
+  },
   "2026-12-18:fri-fh-spotlight": {
     "at": "2026-12-18T16:00:01.296010+00:00",
     "attempts": 1,
