@@ -642,6 +642,23 @@
       "telegram_delivered_at": "2026-12-18T11:00:09.985679-05:00"
     }
   },
+  "2026-12-18:fri-keeper-spotlight": {
+    "at": "2026-12-18T21:31:41.169300+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -375460.118,
+      "delivery_within_tolerance": false,
+      "discord_delivered_at": "2026-12-14T09:12:21.735868-05:00",
+      "dispatch_elapsed_seconds": 5.964,
+      "dispatch_finished_at": "2026-12-18T21:31:47.160126+00:00",
+      "dispatch_started_at": "2026-12-18T21:31:41.169300+00:00",
+      "scheduled_at": "2026-12-18T17:30:00-05:00",
+      "start_offset_seconds": -3498.831,
+      "telegram_delivered_at": "2026-12-14T09:12:19.881881-05:00"
+    }
+  },
   "2026-12-18:fri-season-against": {
     "at": "2026-12-18T12:45:06.671044+00:00",
     "attempts": 1,

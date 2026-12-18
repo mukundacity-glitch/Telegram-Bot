@@ -3533,6 +3533,19 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-18T16:00:05.893769+00:00"
   },
+  "2026-12-18:fri-keeper-spotlight": {
+    "caption_sha256": "778d46bd25834c28d4ccf9421f67c82ca36e6a6f9de680d144e88502a616910e",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-14T14:12:21.735868+00:00",
+    "discord_message_id": "1582037534458777690",
+    "telegram_delivered_at": "2026-12-14T14:12:19.881881+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 832,
+    "telegram_photo_message_id": 832,
+    "telegram_text_message_id": 833,
+    "telegram_verification_source": "telegram-bot-api"
+  },
   "2026-12-18:fri-season-against": {
     "caption_sha256": "e0e8b6d9383e37f7d9492209c0d06da5787251328e8a556736dcfc14194b8ca9",
     "delivered": true,

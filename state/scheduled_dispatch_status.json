@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-18T21:30:39.504301+00:00",
-  "edition": "mini-league-buy-hold",
-  "exit": 1,
+  "at": "2026-12-18T21:31:41.169300+00:00",
+  "edition": "fri-keeper-spotlight",
+  "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -62,6 +62,17 @@
       "tolerance_end": null
     },
     {
+      "at": "2026-12-18T16:45:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "mini-league-buy-hold",
+      "label": "14/32",
+      "note": "",
+      "number": 14,
+      "reason": "Retry interval",
+      "status": "planned"
+    },
+    {
       "at": "2026-12-18T18:15:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-18T17:15:00-05:00",
@@ -84,36 +95,16 @@
       "number": 32,
       "status": "planned",
       "tolerance_end": "2026-12-18T20:45:00-05:00"
-    },
-    {
-      "at": "2026-12-18T17:30:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T16:30:00-05:00",
-      "gameweek": null,
-      "key": "fri-keeper-spotlight",
-      "label": "27/32",
-      "note": "",
-      "number": 27,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T18:30:00-05:00"
-    },
-    {
-      "at": "2026-12-18T16:45:00-05:00",
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "number": 14,
-      "reason": "Retry interval",
-      "status": "planned"
     }
   ],
-  "fixture_pending_count": 7,
-  "new_posts": 0,
+  "fixture_pending_count": 6,
+  "new_posts": 1,
   "next_due": {
-    "post": "fri-keeper-spotlight",
-    "trigger": "2026-12-18T16:31:39.504301-05:00"
+    "post": "mini-league-buy-hold",
+    "trigger": "2026-12-18T16:51:41.169300-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "number": 14,
+  "number": 27,
   "pending": [
     {
       "at": "2026-12-16T19:00:00-05:00",
@@ -153,6 +144,17 @@
       "tolerance_end": null
     },
     {
+      "at": "2026-12-18T16:45:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "mini-league-buy-hold",
+      "label": "14/32",
+      "note": "",
+      "number": 14,
+      "reason": "Retry interval",
+      "status": "planned"
+    },
+    {
       "at": "2026-12-18T18:15:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-18T17:15:00-05:00",
@@ -175,39 +177,23 @@
       "number": 32,
       "status": "planned",
       "tolerance_end": "2026-12-18T20:45:00-05:00"
-    },
-    {
-      "at": "2026-12-18T17:30:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T16:30:00-05:00",
-      "gameweek": null,
-      "key": "fri-keeper-spotlight",
-      "label": "27/32",
-      "note": "",
-      "number": 27,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T18:30:00-05:00"
-    },
-    {
-      "at": "2026-12-18T16:45:00-05:00",
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "number": 14,
-      "reason": "Retry interval",
-      "status": "planned"
     }
   ],
-  "posts_failed": 1,
-  "posts_generated": 0,
+  "posts_failed": 0,
+  "posts_generated": 1,
   "posts_processed": 1,
   "queue_enumerated": true,
-  "reason": "No dual receipt",
-  "status": "fixture-held",
+  "reason": null,
+  "status": "fixture-published",
   "timing": {
-    "dispatch_elapsed_seconds": 0.01,
-    "dispatch_finished_at": "2026-12-18T21:30:39.541435+00:00",
-    "dispatch_started_at": "2026-12-18T21:30:39.504301+00:00",
-    "scheduled_at": "2026-12-18T16:45:00-05:00",
-    "start_offset_seconds": -860.496
+    "delivery_offset_seconds": -375460.118,
+    "delivery_within_tolerance": false,
+    "discord_delivered_at": "2026-12-14T09:12:21.735868-05:00",
+    "dispatch_elapsed_seconds": 5.964,
+    "dispatch_finished_at": "2026-12-18T21:31:47.160126+00:00",
+    "dispatch_started_at": "2026-12-18T21:31:41.169300+00:00",
+    "scheduled_at": "2026-12-18T17:30:00-05:00",
+    "start_offset_seconds": -3498.831,
+    "telegram_delivered_at": "2026-12-14T09:12:19.881881-05:00"
   }
 }
