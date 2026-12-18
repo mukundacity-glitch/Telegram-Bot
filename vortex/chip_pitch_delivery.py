@@ -102,6 +102,8 @@ def publish(slot, now, *, journal, assets, telegram, discord, expected_gameweek,
                   "number": label, "image": out.name,
                   "prepared_at": (clock() if clock else now).isoformat(),
                   "checked_deadline": meta.get("deadline"), "player_facts": meta.get("player_facts")}
+        if meta.get("hub"):
+            record["hub"] = meta["hub"]
         if not preview:
             prepared[identity] = record
             save_journal(manifest, prepared)

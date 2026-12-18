@@ -48,6 +48,27 @@ def render_pitch(chip, output_dir, *, expected_gameweek=None):
             stage.replace(path)
         finally:
             stage.unlink(missing_ok=True)
+        # The original optimizer owns selection. Retain independent GW inputs
+        # for the selected players alongside the preparation receipt.
+        from hub_inputs import planning
+        import requests
+        try:
+            def official(route):
+                response = requests.get("https://fantasy.premierleague.com/api/"+route, timeout=10)
+                response.raise_for_status()
+                return response.json()
+            view = planning(official("bootstrap-static/"), official("fixtures/"))
+            if view["receipt"]["start_gameweek"] != meta["gameweek"]:
+                raise ValueError("Pitch and hub gameweek differ")
+            selected = {str(p["player_id"]): [p["analytical_xpts"],p["expected_minutes"]]
+                        for p in view["players"] if p["player_id"] in meta["player_ids"]
+                        and p["coverage"] == "complete"}
+            if len(selected) != 15:
+                raise ValueError("Incomplete hub squad coverage")
+            meta["hub"] = dict(digest=view["receipt"]["forecast_sha256"],
+                               through=max(view["settled"]), xpts_minutes=selected)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print("::warning::Pitch comparison unavailable:", type(exc).__name__)
         return path, meta
 
 def work(chip, target, expected=None):

@@ -40,6 +40,18 @@ def load(snapshot, now, weeks):
     from ..local_projection import configured
     if configured():
         return None  # A private staged edition takes precedence over a remote one.
+    from hub_inputs import planning, full
+    try:
+        view = planning(dict(events=snapshot.events, elements=snapshot.players),
+                        snapshot.fixtures, now=now)
+        if view["receipt"]["start_gameweek"] != snapshot.gameweek():
+            raise ValueError("Hub gameweek mismatch")
+        edition = align(full(view), snapshot, weeks)
+        edition["digest"] = view["receipt"]["forecast_sha256"]
+        print("MY-FPL-DATA verified planning inputs", edition["digest"])
+        return edition
+    except (OSError, ValueError, KeyError, TypeError, EOFError) as exc:
+        print("::warning::Planning inputs rejected. Trying full artifact:", type(exc).__name__)
     token = os.getenv("FPL_DATA_READ_TOKEN", "").strip()
     if not token:
         return None
