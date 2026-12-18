@@ -33,23 +33,6 @@
     "trigger": "2026-12-04T18:30:00-05:00",
     "type": "sell"
   },
-  "2026-12-04:task2:afternoon-rotation": {
-    "attempts": 1,
-    "completed_at": "2026-12-04T18:31:32.053131+00:00",
-    "confirmed_telegram_message_ids": [
-      739
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-04:task2:afternoon-rotation",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      739
-    ],
-    "timestamp": "2026-12-04T18:31:25.763906+00:00",
-    "trigger": "2026-12-04T13:30:00-05:00",
-    "type": "afternoon-rotation"
-  },
   "2026-12-04:task2:scouting-rotation": {
     "attempts": 1,
     "completed_at": "2026-12-04T19:30:35.943656+00:00",
@@ -84,42 +67,6 @@
     "timestamp": "2026-12-05T02:27:42.943879+00:00",
     "trigger": "2026-12-04T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-12-04T18:31:25.763906+00:00": {
-    "posts": [
-      {
-        "attempts": 2,
-        "completed_at": "2026-12-04T18:31:25.896678+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": "RuntimeError: Telegram acceptance uncertain; reconcile the original upload",
-        "generated": true,
-        "post_id": "2026-27:GW13:task2:weekly-analysis:day5",
-        "status": "RETRY",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-04T18:31:25.763906+00:00",
-        "trigger": "2026-12-04T12:30:00-05:00",
-        "type": "weekly-analysis"
-      },
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-04T18:31:32.053131+00:00",
-        "confirmed_telegram_message_ids": [
-          739
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-04:task2:afternoon-rotation",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          739
-        ],
-        "timestamp": "2026-12-04T18:31:25.763906+00:00",
-        "trigger": "2026-12-04T13:30:00-05:00",
-        "type": "afternoon-rotation"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-04T18:31:25.763906+00:00"
   },
   "2026-12-04T19:16:35.708966+00:00": {
     "posts": [
@@ -3773,6 +3720,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-18T17:45:11.707543+00:00"
+  },
+  "2026-12-18T18:45:11.937231+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-18T18:45:11.937231+00:00"
   },
   "2026-27:GW13:task2:weekly-analysis:day5": {
     "attempts": 3,
