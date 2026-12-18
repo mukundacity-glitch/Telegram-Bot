@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-18T17:15:19.088351+00:00",
-  "eastern_at": "2026-12-18T12:15:19.088351-05:00",
+  "at": "2026-12-18T17:30:32.321666+00:00",
+  "eastern_at": "2026-12-18T12:30:32.321666-05:00",
   "edition": "fri-transfer-radar",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -101,7 +101,7 @@
     {
       "at": "2026-12-18T16:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T15:00:00-05:00",
+      "eligible_at": "2026-12-18T16:00:00-05:00",
       "gameweek": null,
       "key": "daily_stats",
       "label": "2/32",
@@ -113,7 +113,7 @@
     {
       "at": "2026-12-18T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T15:45:00-05:00",
+      "eligible_at": "2026-12-18T16:45:00-05:00",
       "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
@@ -125,7 +125,7 @@
     {
       "at": "2026-12-18T17:30:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T16:30:00-05:00",
+      "eligible_at": "2026-12-18T17:30:00-05:00",
       "gameweek": null,
       "key": "fri-keeper-spotlight",
       "label": "27/32",
@@ -137,7 +137,7 @@
     {
       "at": "2026-12-18T18:15:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T17:15:00-05:00",
+      "eligible_at": "2026-12-18T18:15:00-05:00",
       "gameweek": null,
       "key": "elite",
       "label": "1/32",
@@ -149,7 +149,7 @@
     {
       "at": "2026-12-18T19:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T18:45:00-05:00",
+      "eligible_at": "2026-12-18T19:45:00-05:00",
       "gameweek": null,
       "key": "sun-rank-climb",
       "label": "32/32",
