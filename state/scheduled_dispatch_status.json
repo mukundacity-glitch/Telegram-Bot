@@ -1,8 +1,6 @@
 {
-  "at": "2026-12-18T23:02:56.291698+00:00",
-  "edition": "mini-league-buy-hold",
-  "exit": 1,
-  "fixture_coverage": "ESPN cup/Europe listings from FDR",
+  "at": "2026-12-18T23:17:59.396328+00:00",
+  "eastern_at": "2026-12-18T18:17:59.396328-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
@@ -68,6 +66,17 @@
       "tolerance_end": null
     },
     {
+      "at": "2026-12-18T10:15:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "mini-league-buy-hold",
+      "label": "14/32",
+      "note": "",
+      "number": 14,
+      "reason": "Retry limit for today",
+      "status": "planned"
+    },
+    {
       "at": "2026-12-18T19:45:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-18T18:45:00-05:00",
@@ -78,94 +87,32 @@
       "number": 32,
       "status": "planned",
       "tolerance_end": "2026-12-18T20:45:00-05:00"
-    },
-    {
-      "at": "2026-12-18T10:15:00-05:00",
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "number": 14,
-      "reason": "Retry limit for today",
-      "status": "planned"
     }
   ],
   "fixture_pending_count": 5,
+  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
     "post": "sun-rank-climb",
     "trigger": "2026-12-18T18:45:00-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "number": 14,
-  "pending": [
-    {
-      "at": "2026-12-16T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-16T19:00:00-05:00",
-      "gameweek": 16,
-      "key": "wildcard-pitch",
-      "label": "9/32",
-      "note": "Approved timed edition",
-      "number": 9,
-      "reason": "Waiting for original WC/FH pitch preparation",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-16T19:45:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "sun-defcon-attack",
-      "label": "30/32",
-      "note": "",
-      "number": 30,
-      "reason": "Delivery needs reconciliation",
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-17T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T19:00:00-05:00",
-      "gameweek": 16,
-      "key": "free-hit-pitch",
-      "label": "10/32",
-      "note": "Approved timed edition",
-      "number": 10,
-      "reason": "Waiting for original WC/FH pitch preparation",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T19:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-18T18:45:00-05:00",
-      "gameweek": null,
-      "key": "sun-rank-climb",
-      "label": "32/32",
-      "note": "",
-      "number": 32,
-      "status": "planned",
-      "tolerance_end": "2026-12-18T20:45:00-05:00"
-    },
-    {
-      "at": "2026-12-18T10:15:00-05:00",
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "number": 14,
-      "reason": "Retry limit for today",
-      "status": "planned"
-    }
-  ],
-  "posts_failed": 1,
+  "next_telegram_at": null,
+  "pending_triggers": [],
+  "posts_due": 0,
+  "posts_failed": 0,
   "posts_generated": 0,
-  "posts_processed": 1,
+  "posts_pending_trigger": 0,
+  "posts_processed": 0,
+  "posts_retried": 0,
+  "posts_retry_pending": 0,
+  "price_prediction": {
+    "status": "unavailable"
+  },
   "queue_enumerated": true,
-  "reason": "No dual receipt",
-  "status": "fixture-held",
-  "timing": {
-    "dispatch_elapsed_seconds": 0.007,
-    "dispatch_finished_at": "2026-12-18T23:02:56.314356+00:00",
-    "dispatch_started_at": "2026-12-18T23:02:56.291698+00:00",
-    "scheduled_at": "2026-12-18T10:15:00-05:00",
-    "start_offset_seconds": 28076.292
-  }
+  "queue_items_unprocessed": 0,
+  "scheduled_cron": "27 * * * *",
+  "source_error": null,
+  "status": "fixture-backlog",
+  "telegram_messages_sent": 0
 }
