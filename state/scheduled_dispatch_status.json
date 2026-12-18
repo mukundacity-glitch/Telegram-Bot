@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-18T07:24:51.691007+00:00",
-  "eastern_at": "2026-12-18T02:24:51.691007-05:00",
+  "at": "2026-12-18T11:15:42.603494+00:00",
+  "eastern_at": "2026-12-18T06:15:42.603494-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
@@ -62,7 +62,7 @@
     {
       "at": "2026-12-18T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T07:00:00-05:00",
+      "eligible_at": "2026-12-18T08:00:00-05:00",
       "gameweek": null,
       "key": "fri-season-against",
       "label": "23/32",
@@ -134,7 +134,7 @@
     {
       "at": "2026-12-18T16:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T15:00:00-05:00",
+      "eligible_at": "2026-12-18T16:00:00-05:00",
       "gameweek": null,
       "key": "daily_stats",
       "label": "2/32",
@@ -146,7 +146,7 @@
     {
       "at": "2026-12-18T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T15:45:00-05:00",
+      "eligible_at": "2026-12-18T16:45:00-05:00",
       "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
@@ -158,7 +158,7 @@
     {
       "at": "2026-12-18T17:30:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T16:30:00-05:00",
+      "eligible_at": "2026-12-18T17:30:00-05:00",
       "gameweek": null,
       "key": "fri-keeper-spotlight",
       "label": "27/32",
@@ -170,7 +170,7 @@
     {
       "at": "2026-12-18T18:15:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T17:15:00-05:00",
+      "eligible_at": "2026-12-18T18:15:00-05:00",
       "gameweek": null,
       "key": "elite",
       "label": "1/32",
@@ -182,7 +182,7 @@
     {
       "at": "2026-12-18T19:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-18T18:45:00-05:00",
+      "eligible_at": "2026-12-18T19:45:00-05:00",
       "gameweek": null,
       "key": "sun-rank-climb",
       "label": "32/32",
@@ -197,7 +197,7 @@
   "new_posts": 0,
   "next_due": {
     "post": "fri-season-against",
-    "trigger": "2026-12-18T07:00:00-05:00"
+    "trigger": "2026-12-18T08:00:00-05:00"
   },
   "next_protected_check": "2026-12-18T06:50:00-05:00",
   "next_telegram_at": null,
@@ -214,7 +214,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "58 * * * *",
+  "scheduled_cron": "13 * * * *",
   "source_error": null,
   "status": "fixture-backlog",
   "telegram_messages_sent": 0
