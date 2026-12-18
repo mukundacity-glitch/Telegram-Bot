@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-17T23:45:27.073466+00:00",
-  "eastern_at": "2026-12-17T18:45:27.073466-05:00",
+  "at": "2026-12-18T00:00:01.639123+00:00",
+  "eastern_at": "2026-12-17T19:00:01.639123-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
@@ -13,6 +13,12 @@
       "key": "sun-defcon-attack",
       "number": 30,
       "reason": "Delivery needs reconciliation"
+    },
+    {
+      "at": "2026-12-17T19:00:00-05:00",
+      "key": "free-hit-pitch",
+      "number": 10,
+      "reason": "Waiting for original WC/FH pitch preparation"
     }
   ],
   "fixture_pending": [
@@ -49,6 +55,7 @@
       "label": "10/32",
       "note": "Approved timed edition",
       "number": 10,
+      "reason": "Waiting for original WC/FH pitch preparation",
       "status": "planned",
       "tolerance_end": null
     },
@@ -189,8 +196,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "free-hit-pitch",
-    "trigger": "2026-12-17T19:00:00-05:00"
+    "post": "fri-season-against",
+    "trigger": "2026-12-18T07:00:00-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
   "next_telegram_at": null,
