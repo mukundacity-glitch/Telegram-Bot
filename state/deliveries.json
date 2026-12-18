@@ -3569,6 +3569,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-18T18:00:06.879362+00:00"
   },
+  "2026-12-18:thu-injuries": {
+    "caption_sha256": "b4fb4860631aefe5bd6d4feb3f818a8404bb3ab5f786dfd9f6f77bd64d88174a",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-18T19:00:35.527469+00:00",
+    "discord_message_id": "1583559619735986287",
+    "gameweek": 16,
+    "manager_copy": "GW16 INJURIES & AVAILABILITY\n\nGW16 | Injury & Availability Update Check the official flags before making a transfer. Haaland started all three of their club’s last league matches. Check confirmed team news before the deadline.\n\n#FPL #FPLTeamNews #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-18T19:00:33.693823+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 889,
+    "telegram_photo_message_id": 889,
+    "telegram_text_message_id": 890,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-18T19:00:29.560601+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

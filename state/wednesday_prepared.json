@@ -214,5 +214,13 @@
     "semantic": "7231fe9ed165366d13c43908e6c249e00b40375b82355bdd0328ee60d8adae54",
     "sha256": "cf8f5c4acce7904d6336e7bb0e001128aae0564a206c0a8b59a1e895c4fbbe52",
     "title": "Suspension Watch"
+  },
+  "2026-12-18:thu-injuries": {
+    "built_at": "2026-12-18T19:00:00.884707+00:00",
+    "caption": "21/32 • GW16 | Injury & Availability Update\nCheck the official flags before making a transfer. Haaland started all three of their club’s last league matches. That’s evidence of a role, not a confirmed lineup. Follow @FPLVORTEXM on X for FPL updates.\n#FPL #FPLTeamNews #FantasyPremierLeague\n\nClub press updates (verified, partial):\nLIV: The Liverpool captain has been absent from the Reds’ last three fixtures, though will continue to be assessed ahead of Saturday's meeting with Sp https://www.liverpoolfc.com/news/liverpool-v-tottenham-hotspur-team-news-dec-2026",
+    "gw": 16,
+    "semantic": "4333fef3e4f6b323a20d1d0babb6700e0d5ac9498078dd2d3be7405162a26301",
+    "sha256": "d833e72ff6bdfb30b118b961d4cee9be6254707bdaf854a2abf6c5532b876311",
+    "title": "Injury & Availability Update"
   }
 }
