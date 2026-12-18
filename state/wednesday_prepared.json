@@ -215,6 +215,14 @@
     "sha256": "ccd25c08567e9e0973e42ab983b9af7cb611d694532b00388add6310b3a2f60b",
     "title": "Transfer radar"
   },
+  "2026-12-18:sun-rank-climb": {
+    "built_at": "2026-12-18T23:45:01.083106+00:00",
+    "caption": "32/32 • GW16–21 | ARS lowest mean FDR (2.33, no blanks). NEW by two-week block: 4.00 → 3.00 → 2.50. Check starters before GW20, their easiest block. #FPL #FPLTips #FantasyPremierLeague",
+    "gw": 16,
+    "semantic": "e67fdef6fdcbe2156a643f352a91730a6bb29f9bf304dcf0b3d9a4d85118e9eb",
+    "sha256": "881ad73b50ce9f8eb9ec20e1eb104ccdb74c393a3f6adcc77726f14149c5c5b6",
+    "title": "Six-Gameweek Rank-Climb Plan"
+  },
   "2026-12-18:sun-suspension-watch": {
     "built_at": "2026-12-18T18:00:00.803551+00:00",
     "caption": "31/32 • GW16 suspension check: Murillo misses league action. A player one booking away is not banned. Check your bench before locking in. #FPL #PremierLeague #FPLVortex",

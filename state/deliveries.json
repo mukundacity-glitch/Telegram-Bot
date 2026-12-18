@@ -3600,6 +3600,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-18T17:00:06.819995+00:00"
   },
+  "2026-12-18:sun-rank-climb": {
+    "caption_sha256": "199ebd0f54b465d222c8c53cc374f4241927664ac24d2015d73a19fd7e2a3a01",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-18T23:45:11.522593+00:00",
+    "discord_message_id": "1583631243239628915",
+    "gameweek": 16,
+    "manager_copy": "GW16 RANK CLIMB\n\nGW16–21 | ARS lowest mean FDR (2.33, no blanks). NEW by two-week block: 4.00 → 3.00 → 2.50. Check starters before GW20, their easiest block.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-18T23:45:10.065640+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 897,
+    "telegram_photo_message_id": 897,
+    "telegram_text_message_id": 898,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-18T23:45:06.104241+00:00"
+  },
   "2026-12-18:sun-suspension-watch": {
     "caption_sha256": "d17a3424dcacd8f2cc3c231a406ee111d265a5153594bc262330a717721c2247",
     "delivered": true,
