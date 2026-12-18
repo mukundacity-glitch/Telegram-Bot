@@ -3498,6 +3498,23 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-17T22:15:13.399041+00:00"
   },
+  "2026-12-18:fri-fh-spotlight": {
+    "caption_sha256": "91efabc3ebf20097e06264ef3e2390505b19153caf774ba5386044c68b8100e0",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-18T16:00:12.493102+00:00",
+    "discord_message_id": "1583514223525236786",
+    "gameweek": 16,
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-18T16:00:09.985679+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 883,
+    "telegram_photo_message_id": 883,
+    "telegram_text_message_id": 884,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-18T16:00:05.893769+00:00"
+  },
   "2026-12-18:fri-season-against": {
     "caption_sha256": "e0e8b6d9383e37f7d9492209c0d06da5787251328e8a556736dcfc14194b8ca9",
     "delivered": true,
