@@ -3587,6 +3587,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-18T19:00:29.560601+00:00"
   },
+  "2026-12-18:wed-team-desk": {
+    "caption_sha256": "6a59a3d5708368a5e02b4bd9805c75f806e1cec3cb402b56cfb4036dab7ffd2f",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-18T20:00:20.792458+00:00",
+    "discord_message_id": "1583574653232873502",
+    "gameweek": 16,
+    "manager_copy": "GW16 TEAM DECISION DESK\n\nArsenal face MUN (H) in GW16. Across their last 9 league matches: 15 scored, 7 conceded. Value Board: 4-5-1, £94.6m, 79.2 FPL PROJECTED PTS incl. captain. Compare roles and fixtures before investing.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-18T20:00:16.865927+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 891,
+    "telegram_photo_message_id": 891,
+    "telegram_text_message_id": 892,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-18T20:00:11.877245+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

@@ -222,5 +222,13 @@
     "semantic": "4333fef3e4f6b323a20d1d0babb6700e0d5ac9498078dd2d3be7405162a26301",
     "sha256": "d833e72ff6bdfb30b118b961d4cee9be6254707bdaf854a2abf6c5532b876311",
     "title": "Injury & Availability Update"
+  },
+  "2026-12-18:wed-team-desk": {
+    "built_at": "2026-12-18T20:00:01.219653+00:00",
+    "caption": "17/32 • Arsenal face MUN (H) in GW16. Across their last 9 league matches: 15 scored, 7 conceded. Which position would you invest in? Follow FPL VORTEX on X for the next club breakdown. #FPL #FantasyPL #PremierLeague\n\nValue Board: 4-5-1, £94.6m, 79.2 FPL PROJECTED PTS incl. captain. C: Wirtz; VC: Barnes.\nTzolakis, Hill, Ajayi, Thiaw, O'Nien, Wirtz, Barnes, O.Dango, Lewis-Potter, Rudoni, Haaland",
+    "gw": 16,
+    "semantic": "81f6b665adc7b523fd324ad492b5b9d396e2a038055d6593d1ac7029448c287e",
+    "sha256": "52911bf276617224b0833b5cff898ae773db459b9721b1f510a78c31a6fa4d55",
+    "title": "Team Decision Desk"
   }
 }
