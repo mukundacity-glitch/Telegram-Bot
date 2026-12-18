@@ -198,5 +198,13 @@
     "semantic": "24d850d2a5911b0848c539fb1d0edb29115c770be4e4bf7fdc02767fb98e4500",
     "sha256": "9f790674abf478baadcb05a1390016eef55ac13d394f480133b1aabff0a4fb69",
     "title": "Season to Date • DC Awards and FPL Points Against"
+  },
+  "2026-12-18:fri-transfer-radar": {
+    "built_at": "2026-12-18T17:00:01.066590+00:00",
+    "caption": "25/32 • GW16 TRANSFER RADAR\nVerified next-GW forecasts: Groß leads these four with 6.2 xPts. Check team news before buying. #FPL #FPLTips #FantasyPremierLeague",
+    "gw": 16,
+    "semantic": "8ee5f4a1e0062c3d7d3f965a529156f6fa285660ae1166157c4d05189c15554d",
+    "sha256": "ccd25c08567e9e0973e42ab983b9af7cb611d694532b00388add6310b3a2f60b",
+    "title": "Transfer radar"
   }
 }

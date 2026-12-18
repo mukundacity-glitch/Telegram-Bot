@@ -3533,6 +3533,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-18T12:45:10.667174+00:00"
   },
+  "2026-12-18:fri-transfer-radar": {
+    "caption_sha256": "de1cf774607c534509097e7164ff5ba5a55d02bf99d75278fbdfed9db4db5880",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-18T17:00:13.042642+00:00",
+    "discord_message_id": "1583529327402815579",
+    "gameweek": 16,
+    "manager_copy": "GW16 TRANSFER RADAR\n\nVerified next-GW forecasts: Groß leads these four with 6.2 xPts. Check team news before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-18T17:00:11.072142+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 885,
+    "telegram_photo_message_id": 885,
+    "telegram_text_message_id": 886,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-18T17:00:06.819995+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
