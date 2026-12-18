@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-18T17:30:32.321666+00:00",
-  "eastern_at": "2026-12-18T12:30:32.321666-05:00",
+  "at": "2026-12-18T17:31:34.955456+00:00",
+  "eastern_at": "2026-12-18T12:31:34.955456-05:00",
   "edition": "fri-transfer-radar",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -312,7 +312,7 @@
   "queue_enumerated": false,
   "queue_items_unprocessed": null,
   "reason": null,
-  "scheduled_cron": "58 * * * *",
+  "scheduled_cron": "50 8,9,10,11,21,22 * * *",
   "source_error": null,
   "status": "deferred-telegram-spacing",
   "telegram_messages_sent": 0,
