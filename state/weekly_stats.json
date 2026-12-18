@@ -1,0 +1,72 @@
+{
+  "2026-12-18:daily_stats": {
+    "caption": "2/32 • 10 FPL STATS OF THE WEEK 📊 | 18 Dec\nTen different players, from officially settled GW15.\nAttack: Ødegaard · 2 goals scored\nDefence: Egan · 1 clean sheets\nFPL returns: N.Jackson · 20 fpl points\nWhich number changes your next decision?\n#FPL #FantasyPremierLeague #GW15 #FPLVORTEX",
+    "facts": [
+      {
+        "code": 184029,
+        "family": "Attack",
+        "metric": "goals_scored",
+        "value": 2.0
+      },
+      {
+        "code": 114243,
+        "family": "Attack",
+        "metric": "assists",
+        "value": 2.0
+      },
+      {
+        "code": 223094,
+        "family": "Attack",
+        "metric": "expected_goals",
+        "value": 1.69
+      },
+      {
+        "code": 494595,
+        "family": "Attack",
+        "metric": "expected_assists",
+        "value": 0.96
+      },
+      {
+        "code": 108416,
+        "family": "Defence",
+        "metric": "clean_sheets",
+        "value": 1.0
+      },
+      {
+        "code": 172649,
+        "family": "Defence",
+        "metric": "saves",
+        "value": 7.0
+      },
+      {
+        "code": 78916,
+        "family": "Defence",
+        "metric": "defensive_contribution",
+        "value": 24.0
+      },
+      {
+        "code": 517052,
+        "family": "FPL returns",
+        "metric": "total_points",
+        "value": 20.0
+      },
+      {
+        "code": 60307,
+        "family": "FPL returns",
+        "metric": "bonus",
+        "value": 3.0
+      },
+      {
+        "code": 231747,
+        "family": "FPL returns",
+        "metric": "points_differential",
+        "value": 13.0
+      }
+    ],
+    "image_sha256": "dd36f42a369e980854b430368dafe1a871dfc0a27913ce4175fa6c4df035f6db",
+    "season": "2026-27",
+    "source_gw": 15,
+    "source_url": "https://fantasy.premierleague.com/api/event/15/live/",
+    "state": "prepared"
+  }
+}

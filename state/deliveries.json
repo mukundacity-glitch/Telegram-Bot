@@ -3498,6 +3498,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-17T22:15:13.399041+00:00"
   },
+  "2026-12-18:daily_stats": {
+    "caption_sha256": "f87762afeceaa01b1fea380097c7426086f8ec4d2b41a64e7d357f80c5b6b0cd",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-18T20:45:40.524836+00:00",
+    "discord_message_id": "1583586066735046770",
+    "gameweek": 15,
+    "manager_copy": "GW15 FPL STATS OF THE WEEK\n\nTen different players, from officially settled GW15. Attack: Ødegaard · 2 goals scored Defence: Egan · 1 clean sheets FPL returns: N.Jackson · 20 fpl points Check whether the player started and kept the same role.\n\n#FPL #FPLStats #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "https://fantasy.premierleague.com/api/event/15/live/",
+    "telegram_delivered_at": "2026-12-18T20:45:38.622782+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 893,
+    "telegram_photo_message_id": 893,
+    "telegram_text_message_id": 894,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-18T20:45:17.919551+00:00"
+  },
   "2026-12-18:fri-fh-spotlight": {
     "caption_sha256": "91efabc3ebf20097e06264ef3e2390505b19153caf774ba5386044c68b8100e0",
     "delivered": true,
