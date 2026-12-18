@@ -206,5 +206,13 @@
     "semantic": "8ee5f4a1e0062c3d7d3f965a529156f6fa285660ae1166157c4d05189c15554d",
     "sha256": "ccd25c08567e9e0973e42ab983b9af7cb611d694532b00388add6310b3a2f60b",
     "title": "Transfer radar"
+  },
+  "2026-12-18:sun-suspension-watch": {
+    "built_at": "2026-12-18T18:00:00.803551+00:00",
+    "caption": "31/32 • GW16 suspension check: Murillo misses league action. A player one booking away is not banned. Check your bench before locking in. #FPL #PremierLeague #FPLVortex",
+    "gw": 16,
+    "semantic": "7231fe9ed165366d13c43908e6c249e00b40375b82355bdd0328ee60d8adae54",
+    "sha256": "cf8f5c4acce7904d6336e7bb0e001128aae0564a206c0a8b59a1e895c4fbbe52",
+    "title": "Suspension Watch"
   }
 }

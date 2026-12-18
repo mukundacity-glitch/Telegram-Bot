@@ -3551,6 +3551,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-18T17:00:06.819995+00:00"
   },
+  "2026-12-18:sun-suspension-watch": {
+    "caption_sha256": "d17a3424dcacd8f2cc3c231a406ee111d265a5153594bc262330a717721c2247",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-18T18:00:13.236963+00:00",
+    "discord_message_id": "1583544424128839822",
+    "gameweek": 16,
+    "manager_copy": "GW16 SUSPENSION WATCH\n\nGW16 suspension check: Murillo misses league action. A player one booking away is not banned. Check your bench before locking in.\n\n#FPL #FPLTeamNews #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-18T18:00:10.791910+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 887,
+    "telegram_photo_message_id": 887,
+    "telegram_text_message_id": 888,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-18T18:00:06.879362+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
