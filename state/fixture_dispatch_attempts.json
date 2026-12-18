@@ -711,16 +711,16 @@
     }
   },
   "2026-12-18:mini-league-buy-hold": {
-    "at": "2026-12-18T22:01:58.264993+00:00",
-    "attempts": 2,
+    "at": "2026-12-18T23:02:56.291698+00:00",
+    "attempts": 3,
     "error": "No dual receipt",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 0.008,
-      "dispatch_finished_at": "2026-12-18T22:01:58.300521+00:00",
-      "dispatch_started_at": "2026-12-18T22:01:58.264993+00:00",
-      "scheduled_at": "2026-12-18T16:45:00-05:00",
-      "start_offset_seconds": 1018.265
+      "dispatch_elapsed_seconds": 0.007,
+      "dispatch_finished_at": "2026-12-18T23:02:56.314356+00:00",
+      "dispatch_started_at": "2026-12-18T23:02:56.291698+00:00",
+      "scheduled_at": "2026-12-18T10:15:00-05:00",
+      "start_offset_seconds": 28076.292
     }
   },
   "2026-12-18:sun-suspension-watch": {
