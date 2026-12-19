@@ -1,8 +1,5 @@
 {
-  "at": "2026-12-19T05:12:27.273525+00:00",
-  "edition": "mini-league-buy-hold",
-  "exit": 1,
-  "fixture_coverage": "ESPN cup/Europe listings from FDR",
+  "edition": "most-transferred-in",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
@@ -69,8 +66,11 @@
     },
     {
       "at": "2026-12-18T09:30:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
+      "note": "",
       "number": 14,
       "reason": "Retry interval",
       "status": "planned"
@@ -80,68 +80,8 @@
   "new_posts": 0,
   "next_due": {
     "post": "mini-league-buy-hold",
-    "trigger": "2026-12-19T00:32:27.273525-05:00"
+    "trigger": "2026-12-19T00:47:31.016270-05:00"
   },
   "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "number": 14,
-  "pending": [
-    {
-      "at": "2026-12-16T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-16T19:00:00-05:00",
-      "gameweek": 16,
-      "key": "wildcard-pitch",
-      "label": "9/32",
-      "note": "Approved timed edition",
-      "number": 9,
-      "reason": "Waiting for original WC/FH pitch preparation",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-16T19:45:00-05:00",
-      "edition": "weekly",
-      "gameweek": null,
-      "key": "sun-defcon-attack",
-      "label": "30/32",
-      "note": "",
-      "number": 30,
-      "reason": "Delivery needs reconciliation",
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-17T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-17T19:00:00-05:00",
-      "gameweek": 16,
-      "key": "free-hit-pitch",
-      "label": "10/32",
-      "note": "Approved timed edition",
-      "number": 10,
-      "reason": "Waiting for original WC/FH pitch preparation",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-18T09:30:00-05:00",
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "number": 14,
-      "reason": "Retry interval",
-      "status": "planned"
-    }
-  ],
-  "posts_failed": 1,
-  "posts_generated": 0,
-  "posts_processed": 1,
-  "queue_enumerated": true,
-  "reason": "No dual receipt",
-  "status": "fixture-held",
-  "timing": {
-    "dispatch_elapsed_seconds": 0.005,
-    "dispatch_finished_at": "2026-12-19T05:12:27.291598+00:00",
-    "dispatch_started_at": "2026-12-19T05:12:27.273525+00:00",
-    "scheduled_at": "2026-12-18T09:30:00-05:00",
-    "start_offset_seconds": 52947.274
-  }
+  "status": "research-verified"
 }
