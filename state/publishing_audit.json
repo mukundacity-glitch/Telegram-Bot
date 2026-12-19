@@ -181,38 +181,6 @@
     "trigger": "2026-12-05T21:00:00-05:00",
     "type": "vortex-captain"
   },
-  "2026-12-05T03:12:52.099656+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-12-05T03:12:52.344877+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-12-05T03:12:52.099656+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-05T03:12:52.099656+00:00",
-        "trigger": "2026-12-05T03:12:52.099656+00:00",
-        "type": "2026-12-05T03:12:52.099656+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-05T03:12:52.099656+00:00"
-  },
-  "2026-12-05T03:12:52.099656+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-12-05T03:12:52.344877+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-12-05T03:12:52.099656+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-12-05T03:12:52.099656+00:00",
-    "trigger": "2026-12-05T03:12:52.099656+00:00",
-    "type": "2026-12-05T03:12:52.099656+00:00:news"
-  },
   "2026-12-05T03:58:44.197949+00:00": {
     "posts": [],
     "status": "RUN",
@@ -3529,6 +3497,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-19T02:46:18.079491+00:00"
+  },
+  "2026-12-19T03:56:08.275221+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-19T03:56:08.275221+00:00"
   },
   "2026-27:GW13:task2:weekly-analysis:day6": {
     "attempts": 1,
