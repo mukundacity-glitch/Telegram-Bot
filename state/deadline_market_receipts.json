@@ -34,5 +34,23 @@
     "telegram_text_message_id": 845,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-15T16:00:32.616607+00:00"
+  },
+  "market-vortex:2026-27:GW16:final": {
+    "caption_sha256": "96ac37192ea0e04b0188e988ad6ecc5e3b667fdf3b0fe443d6780a77913508d1",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-19T00:30:19.448285+00:00",
+    "discord_message_id": "1583642601561788597",
+    "gameweek": 16,
+    "manager_copy": "GW16 DEADLINE MARKET FORECAST\n\nGW16 Final Market Odds MCI leads for modeled clean sheets (47%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n\n#FPL #FPLPredictions #FantasyPremierLeague",
+    "source": "The Odds API / Solio Analytics / VORTEX",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-19T00:30:17.851395+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 899,
+    "telegram_photo_message_id": 899,
+    "telegram_text_message_id": 900,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-19T00:30:13.581187+00:00"
   }
 }

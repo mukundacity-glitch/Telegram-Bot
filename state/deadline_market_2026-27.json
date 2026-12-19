@@ -17,5 +17,13 @@
     "digest": "9fb4ea0c95da9dcca06dbe744a56c8d185d641b94f404062ac9c7dd5e46f5f2c",
     "name": "Early Market Odds",
     "prepared": "2026-12-15T16:00:30.529534+00:00"
+  },
+  "market-vortex:2026-27:GW16:final": {
+    "asset": "vortex-4a6f063cae6e7b2f02.png",
+    "attempted": "2026-12-19T00:30:11.086792+00:00",
+    "caption": "29/32 • GW16 Final Market Odds\nMCI leads for modeled clean sheets (47%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n#FPL #PremierLeague #FPLVortex",
+    "digest": "23188a93072f14267d36b830e3364b5f1e8e55be9975cf55a30a85e6dec18640",
+    "name": "Final Market Odds",
+    "prepared": "2026-12-19T00:30:11.086792+00:00"
   }
 }
