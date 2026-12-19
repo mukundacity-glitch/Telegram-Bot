@@ -790,5 +790,18 @@
       "start_offset_seconds": 1.22,
       "telegram_delivered_at": "2026-12-18T15:00:16.865927-05:00"
     }
+  },
+  "2026-12-19:mini-league-buy-hold": {
+    "at": "2026-12-19T05:12:27.273525+00:00",
+    "attempts": 1,
+    "error": "No dual receipt",
+    "status": "held",
+    "timing": {
+      "dispatch_elapsed_seconds": 0.005,
+      "dispatch_finished_at": "2026-12-19T05:12:27.291598+00:00",
+      "dispatch_started_at": "2026-12-19T05:12:27.273525+00:00",
+      "scheduled_at": "2026-12-18T09:30:00-05:00",
+      "start_offset_seconds": 52947.274
+    }
   }
 }
