@@ -16,5 +16,23 @@
     "telegram_text_message_id": 835,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-14T15:28:36.490560+00:00"
+  },
+  "transfer-desk:weekly-status:2026-12-15": {
+    "caption_sha256": "70096e0bc9c6dea46d3ffb4ab990ce72dec649d4d5129da947cd0a249c5ae736",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-19T18:21:32.961243+00:00",
+    "discord_message_id": "1583912183333396561",
+    "gameweek": 17,
+    "manager_copy": "GW17 CONFIRMED TRANSFERS\n\nTransfer Desk | No confirmed permanent or loan moves listed by FotMob since 15 Dec, checked 19 Dec 18:21 UK. Official FPL roster checked. Check FPL availability and roles before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "FotMob Confirmed / Official FPL",
+    "source_url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+    "telegram_delivered_at": "2026-12-19T18:21:31.473594+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 901,
+    "telegram_photo_message_id": 901,
+    "telegram_text_message_id": 902,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-19T18:21:27.562851+00:00"
   }
 }
