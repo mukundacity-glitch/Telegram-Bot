@@ -2920,6 +2920,85 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-18T00:00:00+00:00"
+    },
+    "2026-12-19T00:00:00+00:00": {
+      "compared_players": 683,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 97032,
+          "from_tenths": 65,
+          "name": "Virgil",
+          "to_tenths": 64
+        },
+        {
+          "code": 216051,
+          "from_tenths": 47,
+          "name": "Dalot",
+          "to_tenths": 46
+        },
+        {
+          "code": 435997,
+          "from_tenths": 57,
+          "name": "Okafor",
+          "to_tenths": 56
+        },
+        {
+          "code": 469142,
+          "from_tenths": 53,
+          "name": "Van Hecke",
+          "to_tenths": 52
+        },
+        {
+          "code": 477064,
+          "from_tenths": 43,
+          "name": "Lewis",
+          "to_tenths": 42
+        },
+        {
+          "code": 577725,
+          "from_tenths": 52,
+          "name": "King",
+          "to_tenths": 51
+        },
+        {
+          "code": 614071,
+          "from_tenths": 63,
+          "name": "Manzambi",
+          "to_tenths": 62
+        }
+      ],
+      "first_after": "2026-12-19T00:16:37.828299+00:00",
+      "last_before": "2026-12-18T23:46:29.662795+00:00",
+      "rises": [
+        {
+          "code": 60307,
+          "from_tenths": 63,
+          "name": "Groß",
+          "to_tenths": 64
+        },
+        {
+          "code": 444102,
+          "from_tenths": 67,
+          "name": "Evanilson",
+          "to_tenths": 68
+        },
+        {
+          "code": 502500,
+          "from_tenths": 77,
+          "name": "Thiago",
+          "to_tenths": 78
+        },
+        {
+          "code": 610799,
+          "from_tenths": 55,
+          "name": "Vuskovic",
+          "to_tenths": 56
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-19T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -2927,24 +3006,79 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 232185,
-        "from_tenths": 62,
-        "name": "Sarr",
-        "to_tenths": 61
+        "code": 97032,
+        "from_tenths": 65,
+        "name": "Virgil",
+        "to_tenths": 64
       },
       {
-        "code": 455084,
-        "from_tenths": 40,
-        "name": "Davis",
-        "to_tenths": 39
+        "code": 216051,
+        "from_tenths": 47,
+        "name": "Dalot",
+        "to_tenths": 46
+      },
+      {
+        "code": 435997,
+        "from_tenths": 57,
+        "name": "Okafor",
+        "to_tenths": 56
+      },
+      {
+        "code": 469142,
+        "from_tenths": 53,
+        "name": "Van Hecke",
+        "to_tenths": 52
+      },
+      {
+        "code": 477064,
+        "from_tenths": 43,
+        "name": "Lewis",
+        "to_tenths": 42
+      },
+      {
+        "code": 577725,
+        "from_tenths": 52,
+        "name": "King",
+        "to_tenths": 51
+      },
+      {
+        "code": 614071,
+        "from_tenths": 63,
+        "name": "Manzambi",
+        "to_tenths": 62
       }
     ],
-    "first_after": "2026-12-18T01:03:49.455753+00:00",
-    "last_before": "2026-12-17T23:45:27.015622+00:00",
-    "rises": [],
+    "first_after": "2026-12-19T00:16:37.828299+00:00",
+    "last_before": "2026-12-18T23:46:29.662795+00:00",
+    "rises": [
+      {
+        "code": 60307,
+        "from_tenths": 63,
+        "name": "Groß",
+        "to_tenths": 64
+      },
+      {
+        "code": 444102,
+        "from_tenths": 67,
+        "name": "Evanilson",
+        "to_tenths": 68
+      },
+      {
+        "code": 502500,
+        "from_tenths": 77,
+        "name": "Thiago",
+        "to_tenths": 78
+      },
+      {
+        "code": 610799,
+        "from_tenths": 55,
+        "name": "Vuskovic",
+        "to_tenths": 56
+      }
+    ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-18T00:00:00+00:00"
+    "update_at": "2026-12-19T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
