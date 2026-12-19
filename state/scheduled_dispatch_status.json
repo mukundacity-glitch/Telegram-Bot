@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-19T08:43:57.806338+00:00",
-  "eastern_at": "2026-12-19T03:43:57.806338-05:00",
+  "at": "2026-12-19T14:05:34.706341+00:00",
+  "eastern_at": "2026-12-19T09:05:34.706341-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-16T19:00:00-05:00",
       "key": "wildcard-pitch",
       "number": 9,
-      "reason": "Waiting for original WC/FH pitch preparation"
+      "reason": "Official gameweek changed or kickoff pending"
     },
     {
       "at": "2026-12-16T19:45:00-05:00",
@@ -18,7 +18,7 @@
       "at": "2026-12-17T19:00:00-05:00",
       "key": "free-hit-pitch",
       "number": 10,
-      "reason": "Waiting for original WC/FH pitch preparation"
+      "reason": "Official gameweek changed or kickoff pending"
     },
     {
       "at": "2026-12-18T09:30:00-05:00",
@@ -37,7 +37,7 @@
       "label": "9/32",
       "note": "Approved timed edition",
       "number": 9,
-      "reason": "Waiting for original WC/FH pitch preparation",
+      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -61,7 +61,7 @@
       "label": "10/32",
       "note": "Approved timed edition",
       "number": 10,
-      "reason": "Waiting for original WC/FH pitch preparation",
+      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -80,11 +80,14 @@
   "fixture_pending_count": 4,
   "last_news_scan": null,
   "new_posts": 0,
-  "next_due": null,
-  "next_protected_check": "2026-12-19T10:00:00+00:00",
-  "next_telegram_at": null,
+  "next_due": {
+    "post": "due-queue",
+    "trigger": "2026-12-19T14:50:22.228515+00:00"
+  },
+  "next_protected_check": "2026-12-26T10:00:00+00:00",
+  "next_telegram_at": "2026-12-19T14:50:22.228515+00:00",
   "pending_triggers": [],
-  "posts_due": 0,
+  "posts_due": null,
   "posts_failed": 0,
   "posts_generated": 0,
   "posts_pending_trigger": 0,
@@ -94,10 +97,10 @@
   "price_prediction": {
     "status": "unavailable"
   },
-  "queue_enumerated": true,
-  "queue_items_unprocessed": 0,
-  "scheduled_cron": "58 * * * *",
+  "queue_enumerated": false,
+  "queue_items_unprocessed": null,
+  "scheduled_cron": "13 * * * *",
   "source_error": null,
-  "status": "fixture-backlog",
+  "status": "deferred-telegram-spacing",
   "telegram_messages_sent": 0
 }
