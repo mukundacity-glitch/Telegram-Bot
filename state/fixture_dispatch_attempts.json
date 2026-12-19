@@ -792,16 +792,16 @@
     }
   },
   "2026-12-19:mini-league-buy-hold": {
-    "at": "2026-12-19T07:00:40.221885+00:00",
-    "attempts": 2,
+    "at": "2026-12-19T07:30:58.018045+00:00",
+    "attempts": 3,
     "error": "No dual receipt",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 0.007,
-      "dispatch_finished_at": "2026-12-19T07:00:51.518210+00:00",
-      "dispatch_started_at": "2026-12-19T07:00:40.221885+00:00",
+      "dispatch_elapsed_seconds": 0.005,
+      "dispatch_finished_at": "2026-12-19T07:30:58.037277+00:00",
+      "dispatch_started_at": "2026-12-19T07:30:58.018045+00:00",
       "scheduled_at": "2026-12-18T09:30:00-05:00",
-      "start_offset_seconds": 59440.222
+      "start_offset_seconds": 61258.018
     }
   }
 }
