@@ -246,5 +246,13 @@
     "semantic": "81f6b665adc7b523fd324ad492b5b9d396e2a038055d6593d1ac7029448c287e",
     "sha256": "52911bf276617224b0833b5cff898ae773db459b9721b1f510a78c31a6fa4d55",
     "title": "Team Decision Desk"
+  },
+  "2026-12-20:sun-rank-climb": {
+    "built_at": "2026-12-20T12:00:01.540404+00:00",
+    "caption": "32/32 • GW17–22 | ARS lowest mean FDR (2.50, no blanks). AVL by two-week block: 3.50 → 3.00 → 2.00. Check starters before GW21, their easiest block. #FPL #FPLTips #FantasyPremierLeague",
+    "gw": 17,
+    "semantic": "dd7daad598ffccb900c597d9112f3c13456f14836ca130ca975494bbf676d935",
+    "sha256": "bf55d62b7ee742d8a3229069d21d9bff70dccfe50d6604a46aafb2b1986697bd",
+    "title": "Six-Gameweek Rank-Climb Plan"
   }
 }
