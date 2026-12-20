@@ -50,24 +50,6 @@
     "trigger": "2026-12-06T18:30:00-05:00",
     "type": "sell"
   },
-  "2026-12-06:task2:assists-vs-shot-quality": {
-    "attempts": 1,
-    "completed_at": "2026-12-06T21:30:06.166071+00:00",
-    "confirmed_telegram_message_ids": [
-      766
-    ],
-    "display_name": "Assists per 90 vs xG per Shot",
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-06:task2:assists-vs-shot-quality",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      766
-    ],
-    "timestamp": "2026-12-06T21:30:00.871833+00:00",
-    "trigger": "2026-12-06T16:30:00-05:00",
-    "type": "assists-vs-shot-quality"
-  },
   "2026-12-06:task2:sunday-chance-watch": {
     "attempts": 1,
     "completed_at": "2026-12-07T01:00:06.668857+00:00",
@@ -102,62 +84,6 @@
     "timestamp": "2026-12-07T02:00:01.214201+00:00",
     "trigger": "2026-12-06T21:00:00-05:00",
     "type": "vortex-captain"
-  },
-  "2026-12-06T20:45:28.156145+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-12-06T20:45:28.321372+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-12-06T20:45:28.156145+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-06T20:45:28.156145+00:00",
-        "trigger": "2026-12-06T20:45:28.156145+00:00",
-        "type": "2026-12-06T20:45:28.156145+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-06T20:45:28.156145+00:00"
-  },
-  "2026-12-06T20:45:28.156145+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-12-06T20:45:28.321372+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-12-06T20:45:28.156145+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-12-06T20:45:28.156145+00:00",
-    "trigger": "2026-12-06T20:45:28.156145+00:00",
-    "type": "2026-12-06T20:45:28.156145+00:00:news"
-  },
-  "2026-12-06T21:30:00.871833+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-06T21:30:06.166071+00:00",
-        "confirmed_telegram_message_ids": [
-          766
-        ],
-        "display_name": "Assists per 90 vs xG per Shot",
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-06:task2:assists-vs-shot-quality",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          766
-        ],
-        "timestamp": "2026-12-06T21:30:00.871833+00:00",
-        "trigger": "2026-12-06T16:30:00-05:00",
-        "type": "assists-vs-shot-quality"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-06T21:30:00.871833+00:00"
   },
   "2026-12-06T22:15:06.475806+00:00": {
     "posts": [
@@ -2604,6 +2530,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-20T20:21:39.188354+00:00"
+  },
+  "2026-12-20T21:30:47.569117+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-20T21:30:47.569117+00:00"
   },
   "2026-27:GW14:task2:weekly-analysis:day1": {
     "attempts": 1,
