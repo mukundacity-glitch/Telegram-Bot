@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-20T07:07:38.504352+00:00",
-  "eastern_at": "2026-12-20T02:07:38.504352-05:00",
+  "at": "2026-12-20T11:16:00.269576+00:00",
+  "eastern_at": "2026-12-20T06:16:00.269576-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
       "at": "2026-12-20T07:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-20T06:45:00-05:00",
+      "eligible_at": "2026-12-20T07:45:00-05:00",
       "gameweek": null,
       "key": "sun-rank-climb",
       "label": "32/32",
@@ -18,7 +18,7 @@
     {
       "at": "2026-12-21T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-21T07:00:00-05:00",
+      "eligible_at": "2026-12-21T08:00:00-05:00",
       "gameweek": null,
       "key": "elite",
       "label": "1/32",
@@ -30,7 +30,7 @@
     {
       "at": "2026-12-21T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-21T09:00:00-05:00",
+      "eligible_at": "2026-12-21T10:00:00-05:00",
       "gameweek": null,
       "key": "fri-keeper-spotlight",
       "label": "27/32",
@@ -42,7 +42,7 @@
     {
       "at": "2026-12-21T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-21T11:00:00-05:00",
+      "eligible_at": "2026-12-21T12:00:00-05:00",
       "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
@@ -54,7 +54,7 @@
     {
       "at": "2026-12-21T19:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-21T18:00:00-05:00",
+      "eligible_at": "2026-12-21T19:00:00-05:00",
       "gameweek": null,
       "key": "daily_stats",
       "label": "2/32",
@@ -66,7 +66,7 @@
     {
       "at": "2026-12-22T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-22T07:00:00-05:00",
+      "eligible_at": "2026-12-22T08:00:00-05:00",
       "gameweek": null,
       "key": "form-minutes-targets",
       "label": "3/32",
@@ -78,7 +78,7 @@
     {
       "at": "2026-12-22T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-22T09:00:00-05:00",
+      "eligible_at": "2026-12-22T10:00:00-05:00",
       "gameweek": null,
       "key": "notebook-xg",
       "label": "4/32",
@@ -90,7 +90,7 @@
     {
       "at": "2026-12-22T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-22T11:00:00-05:00",
+      "eligible_at": "2026-12-22T12:00:00-05:00",
       "gameweek": null,
       "key": "notebook-defcon",
       "label": "5/32",
@@ -102,7 +102,7 @@
     {
       "at": "2026-12-22T15:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-22T14:00:00-05:00",
+      "eligible_at": "2026-12-22T15:00:00-05:00",
       "gameweek": null,
       "key": "notebook-game-state",
       "label": "6/32",
@@ -114,7 +114,7 @@
     {
       "at": "2026-12-22T19:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-22T18:00:00-05:00",
+      "eligible_at": "2026-12-22T19:00:00-05:00",
       "gameweek": null,
       "key": "notebook-opponent-exploit",
       "label": "7/32",
@@ -126,7 +126,7 @@
     {
       "at": "2026-12-23T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-23T07:00:00-05:00",
+      "eligible_at": "2026-12-23T08:00:00-05:00",
       "gameweek": null,
       "key": "notebook-chip-strategy",
       "label": "8/32",
@@ -138,7 +138,7 @@
     {
       "at": "2026-12-23T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-23T09:00:00-05:00",
+      "eligible_at": "2026-12-23T10:00:00-05:00",
       "gameweek": null,
       "key": "wed-fixture-guide",
       "label": "15/32",
@@ -150,7 +150,7 @@
     {
       "at": "2026-12-23T15:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-23T14:00:00-05:00",
+      "eligible_at": "2026-12-23T15:00:00-05:00",
       "gameweek": null,
       "key": "wed-most-sold",
       "label": "16/32",
@@ -174,7 +174,7 @@
     {
       "at": "2026-12-23T19:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-23T18:45:00-05:00",
+      "eligible_at": "2026-12-23T19:45:00-05:00",
       "gameweek": null,
       "key": "sun-defcon-attack",
       "label": "30/32",
@@ -186,7 +186,7 @@
     {
       "at": "2026-12-24T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T07:00:00-05:00",
+      "eligible_at": "2026-12-24T08:00:00-05:00",
       "gameweek": null,
       "key": "thu-ball-box",
       "label": "18/32",
@@ -198,7 +198,7 @@
     {
       "at": "2026-12-24T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T09:00:00-05:00",
+      "eligible_at": "2026-12-24T10:00:00-05:00",
       "gameweek": null,
       "key": "thu-bonus",
       "label": "19/32",
@@ -210,7 +210,7 @@
     {
       "at": "2026-12-24T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T11:00:00-05:00",
+      "eligible_at": "2026-12-24T12:00:00-05:00",
       "gameweek": null,
       "key": "thu-goalkeepers",
       "label": "20/32",
@@ -222,7 +222,7 @@
     {
       "at": "2026-12-24T15:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T14:00:00-05:00",
+      "eligible_at": "2026-12-24T15:00:00-05:00",
       "gameweek": null,
       "key": "thu-transfer-decisions",
       "label": "22/32",
@@ -234,7 +234,7 @@
     {
       "at": "2026-12-24T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T15:45:00-05:00",
+      "eligible_at": "2026-12-24T16:45:00-05:00",
       "gameweek": null,
       "key": "fri-fixture-run",
       "label": "26/32",
@@ -258,7 +258,7 @@
     {
       "at": "2026-12-25T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-25T07:00:00-05:00",
+      "eligible_at": "2026-12-25T08:00:00-05:00",
       "gameweek": null,
       "key": "fri-season-against",
       "label": "23/32",
@@ -333,7 +333,7 @@
   "new_posts": 0,
   "next_due": {
     "post": "sun-rank-climb",
-    "trigger": "2026-12-20T06:45:00-05:00"
+    "trigger": "2026-12-20T07:45:00-05:00"
   },
   "next_protected_check": "2026-12-20T06:50:00-05:00",
   "next_telegram_at": null,
@@ -350,7 +350,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "45 1,2 * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
