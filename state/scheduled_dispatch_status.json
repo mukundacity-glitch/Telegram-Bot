@@ -1,7 +1,5 @@
 {
-  "at": "2026-12-21T17:55:17.151100+00:00",
-  "edition": "fri-keeper-spotlight",
-  "exit": 0,
+  "at": "2026-12-21T17:56:50.591744+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [],
   "fixture_pending": [
@@ -280,28 +278,14 @@
       "number": 17,
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-21T13:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-21T12:00:00-05:00",
-      "gameweek": null,
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "note": "",
-      "number": 14,
-      "status": "planned",
-      "tolerance_end": "2026-12-21T14:00:00-05:00"
     }
   ],
-  "fixture_pending_count": 24,
-  "new_posts": 1,
+  "fixture_pending_count": 23,
+  "new_posts": 0,
   "next_due": {
-    "post": "mini-league-buy-hold",
-    "trigger": "2026-12-21T12:56:17.151100-05:00"
+    "trigger": "2026-12-21T18:40:26.045615+00:00"
   },
   "next_protected_check": "2026-12-26T10:00:00+00:00",
-  "number": 27,
   "pending": [
     {
       "at": "2026-12-21T19:00:00-05:00",
@@ -578,35 +562,9 @@
       "number": 17,
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-21T13:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-21T12:00:00-05:00",
-      "gameweek": null,
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "note": "",
-      "number": 14,
-      "status": "planned",
-      "tolerance_end": "2026-12-21T14:00:00-05:00"
     }
   ],
-  "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published",
-  "timing": {
-    "delivery_offset_seconds": 10526.647,
-    "delivery_within_tolerance": false,
-    "discord_delivered_at": "2026-12-21T12:55:28.640503-05:00",
-    "dispatch_elapsed_seconds": 11.383,
-    "dispatch_finished_at": "2026-12-21T17:55:28.645601+00:00",
-    "dispatch_started_at": "2026-12-21T17:55:17.151100+00:00",
-    "scheduled_at": "2026-12-21T10:00:00-05:00",
-    "start_offset_seconds": 10517.151,
-    "telegram_delivered_at": "2026-12-21T12:55:26.646546-05:00"
-  }
+  "status": "fixture-spacing"
 }
