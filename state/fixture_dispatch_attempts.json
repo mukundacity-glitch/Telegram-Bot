@@ -822,16 +822,16 @@
     }
   },
   "2026-12-21:daily_stats": {
-    "at": "2026-12-21T23:19:13.596975+00:00",
-    "attempts": 1,
+    "at": "2026-12-21T23:49:31.567131+00:00",
+    "attempts": 2,
     "error": "ValueError: This settled gameweek was already covered; no stale repeat",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 0.063,
-      "dispatch_finished_at": "2026-12-21T23:19:22.851505+00:00",
-      "dispatch_started_at": "2026-12-21T23:19:13.596975+00:00",
+      "dispatch_elapsed_seconds": 0.049,
+      "dispatch_finished_at": "2026-12-21T23:49:31.717474+00:00",
+      "dispatch_started_at": "2026-12-21T23:49:31.567131+00:00",
       "scheduled_at": "2026-12-21T19:00:00-05:00",
-      "start_offset_seconds": -2446.403
+      "start_offset_seconds": -628.433
     }
   },
   "2026-12-21:elite": {
