@@ -3726,6 +3726,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-21T17:55:21.966278+00:00"
   },
+  "2026-12-21:mini-league-buy-hold": {
+    "caption_sha256": "2a030cdca095b27e596cc585c85a3f63ed0eca4ef834031bd6b9deaf1aa601c2",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-21T18:40:36.847880+00:00",
+    "discord_message_id": "1584641757075734568",
+    "gameweek": 17,
+    "manager_copy": "GW17 BUY vs HOLD\n\nColwill has the easier five-week run (2.2 vs 3.4). If you already own Hume, EVE (A) makes a hold reasonable. Check team news before the deadline. FDR is fixture difficulty, not a points prediction.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-21T18:40:34.247914+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 913,
+    "telegram_photo_message_id": 913,
+    "telegram_text_message_id": 914,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-21T18:40:27.547475+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
