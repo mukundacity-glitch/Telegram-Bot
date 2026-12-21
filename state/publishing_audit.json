@@ -1,21 +1,4 @@
 {
-  "2026-12-06:cutover:team-decision-desk": {
-    "attempts": 1,
-    "completed_at": "2026-12-07T03:00:06.670396+00:00",
-    "confirmed_telegram_message_ids": [
-      771
-    ],
-    "error": null,
-    "generated": true,
-    "post_id": "2026-12-06:cutover:team-decision-desk",
-    "status": "POSTED",
-    "telegram_message_ids": [
-      771
-    ],
-    "timestamp": "2026-12-07T03:00:01.546951+00:00",
-    "trigger": "2026-12-06T22:00:00-05:00",
-    "type": "team-decision-desk"
-  },
   "2026-12-07:daily_stats": {
     "attempts": 1,
     "completed_at": "2026-12-07T14:39:35.490856+00:00",
@@ -113,103 +96,6 @@
     "timestamp": "2026-12-07T16:57:29.763465+00:00",
     "trigger": "2026-12-07T10:30:00-05:00",
     "type": "goalkeeper-striker-watch"
-  },
-  "2026-12-07T02:45:06.817344+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-12-07T02:45:07.062115+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-12-07T02:45:06.817344+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-07T02:45:06.817344+00:00",
-        "trigger": "2026-12-07T02:45:06.817344+00:00",
-        "type": "2026-12-07T02:45:06.817344+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-07T02:45:06.817344+00:00"
-  },
-  "2026-12-07T02:45:06.817344+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-12-07T02:45:07.062115+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-12-07T02:45:06.817344+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-12-07T02:45:06.817344+00:00",
-    "trigger": "2026-12-07T02:45:06.817344+00:00",
-    "type": "2026-12-07T02:45:06.817344+00:00:news"
-  },
-  "2026-12-07T03:00:01.546951+00:00": {
-    "posts": [
-      {
-        "attempts": 1,
-        "completed_at": "2026-12-07T03:00:06.670396+00:00",
-        "confirmed_telegram_message_ids": [
-          771
-        ],
-        "error": null,
-        "generated": true,
-        "post_id": "2026-12-06:cutover:team-decision-desk",
-        "status": "POSTED",
-        "telegram_message_ids": [
-          771
-        ],
-        "timestamp": "2026-12-07T03:00:01.546951+00:00",
-        "trigger": "2026-12-06T22:00:00-05:00",
-        "type": "team-decision-desk"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-07T03:00:01.546951+00:00"
-  },
-  "2026-12-07T03:45:06.131852+00:00": {
-    "posts": [],
-    "status": "RUN",
-    "timestamp": "2026-12-07T03:45:06.131852+00:00"
-  },
-  "2026-12-07T03:45:57.417827+00:00": {
-    "posts": [
-      {
-        "attempts": 0,
-        "completed_at": "2026-12-07T03:45:57.682866+00:00",
-        "confirmed_telegram_message_ids": [],
-        "error": null,
-        "generated": false,
-        "post_id": "2026-12-07T03:45:57.417827+00:00:news",
-        "status": "CHECKED",
-        "telegram_message_ids": [],
-        "timestamp": "2026-12-07T03:45:57.417827+00:00",
-        "trigger": "2026-12-07T03:45:57.417827+00:00",
-        "type": "2026-12-07T03:45:57.417827+00:00:news"
-      }
-    ],
-    "status": "RUN",
-    "timestamp": "2026-12-07T03:45:57.417827+00:00"
-  },
-  "2026-12-07T03:45:57.417827+00:00:news": {
-    "attempts": 0,
-    "completed_at": "2026-12-07T03:45:57.682866+00:00",
-    "confirmed_telegram_message_ids": [],
-    "error": null,
-    "generated": false,
-    "post_id": "2026-12-07T03:45:57.417827+00:00:news",
-    "status": "CHECKED",
-    "telegram_message_ids": [],
-    "timestamp": "2026-12-07T03:45:57.417827+00:00",
-    "trigger": "2026-12-07T03:45:57.417827+00:00",
-    "type": "2026-12-07T03:45:57.417827+00:00:news"
-  },
-  "2026-12-07T03:50:54.608446+00:00": {
-    "posts": [],
-    "status": "RUN",
-    "timestamp": "2026-12-07T03:50:54.608446+00:00"
   },
   "2026-12-07T10:33:44.234187+00:00": {
     "posts": [],
@@ -2322,6 +2208,11 @@
     "posts": [],
     "status": "RUN",
     "timestamp": "2026-12-21T02:38:41.905916+00:00"
+  },
+  "2026-12-21T06:31:40.216581+00:00": {
+    "posts": [],
+    "status": "RUN",
+    "timestamp": "2026-12-21T06:31:40.216581+00:00"
   },
   "2026-27:GW14:task2:weekly-analysis:day1": {
     "attempts": 1,
