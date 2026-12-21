@@ -3690,6 +3690,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-20T12:00:05.694774+00:00"
   },
+  "2026-12-21:elite": {
+    "caption_sha256": "bafafc7f4d62ee3bee5b629e76ed3e3b6b876c25093a113d805592a8a8a337f7",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-21T17:10:19.122040+00:00",
+    "discord_message_id": "1584619029971079242",
+    "gameweek": 17,
+    "manager_copy": "GW17 ELITE FPL PICKS\n\nCheck the league and listed cup matches for GW17–23 before you commit. com/FPLVORTEXM Compare minutes, fixtures and price before buying.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-21T17:10:16.236020+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 909,
+    "telegram_photo_message_id": 909,
+    "telegram_text_message_id": 910,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-21T17:07:42.051101+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

@@ -820,5 +820,22 @@
       "start_offset_seconds": -2698.46,
       "telegram_delivered_at": "2026-12-20T07:00:11.274531-05:00"
     }
+  },
+  "2026-12-21:elite": {
+    "at": "2026-12-21T17:07:42.051101+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 15016.236,
+      "delivery_within_tolerance": false,
+      "discord_delivered_at": "2026-12-21T12:10:19.122040-05:00",
+      "dispatch_elapsed_seconds": 156.955,
+      "dispatch_finished_at": "2026-12-21T17:10:19.127608+00:00",
+      "dispatch_started_at": "2026-12-21T17:07:42.051101+00:00",
+      "scheduled_at": "2026-12-21T08:00:00-05:00",
+      "start_offset_seconds": 14862.051,
+      "telegram_delivered_at": "2026-12-21T12:10:16.236020-05:00"
+    }
   }
 }
