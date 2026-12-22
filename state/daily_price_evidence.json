@@ -3096,6 +3096,49 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-21T00:00:00+00:00"
+    },
+    "2026-12-22T00:00:00+00:00": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 201658,
+          "from_tenths": 69,
+          "name": "Tavernier",
+          "to_tenths": 68
+        },
+        {
+          "code": 226944,
+          "from_tenths": 50,
+          "name": "Kamara",
+          "to_tenths": 49
+        },
+        {
+          "code": 466075,
+          "from_tenths": 56,
+          "name": "Calafiori",
+          "to_tenths": 55
+        },
+        {
+          "code": 611695,
+          "from_tenths": 43,
+          "name": "Yalcouyé",
+          "to_tenths": 42
+        }
+      ],
+      "first_after": "2026-12-22T00:19:39.613653+00:00",
+      "last_before": "2026-12-21T23:49:31.454902+00:00",
+      "rises": [
+        {
+          "code": 489639,
+          "from_tenths": 49,
+          "name": "Verbruggen",
+          "to_tenths": 50
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-22T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -3103,85 +3146,43 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 169432,
-        "from_tenths": 56,
-        "name": "McBurnie",
-        "to_tenths": 55
-      },
-      {
-        "code": 171314,
-        "from_tenths": 55,
-        "name": "Rúben",
-        "to_tenths": 54
-      },
-      {
-        "code": 209244,
-        "from_tenths": 68,
-        "name": "Foden",
-        "to_tenths": 67
-      },
-      {
-        "code": 218543,
-        "from_tenths": 50,
-        "name": "Palacios",
-        "to_tenths": 49
-      },
-      {
-        "code": 446008,
-        "from_tenths": 76,
-        "name": "Mbeumo",
-        "to_tenths": 75
-      },
-      {
-        "code": 466052,
-        "from_tenths": 75,
-        "name": "Cherki",
-        "to_tenths": 74
-      },
-      {
-        "code": 547701,
-        "from_tenths": 49,
-        "name": "Gray",
-        "to_tenths": 48
-      },
-      {
-        "code": 608227,
-        "from_tenths": 49,
-        "name": "Stroud",
-        "to_tenths": 48
-      },
-      {
-        "code": 629068,
-        "from_tenths": 44,
-        "name": "Graham",
-        "to_tenths": 43
-      }
-    ],
-    "first_after": "2026-12-21T01:49:48.532917+00:00",
-    "last_before": "2026-12-20T23:59:18.071014+00:00",
-    "rises": [
-      {
-        "code": 177815,
-        "from_tenths": 64,
-        "name": "Calvert-Lewin",
-        "to_tenths": 65
-      },
-      {
-        "code": 184029,
-        "from_tenths": 67,
-        "name": "Ødegaard",
+        "code": 201658,
+        "from_tenths": 69,
+        "name": "Tavernier",
         "to_tenths": 68
       },
       {
-        "code": 247632,
-        "from_tenths": 65,
-        "name": "Neto",
-        "to_tenths": 66
+        "code": 226944,
+        "from_tenths": 50,
+        "name": "Kamara",
+        "to_tenths": 49
+      },
+      {
+        "code": 466075,
+        "from_tenths": 56,
+        "name": "Calafiori",
+        "to_tenths": 55
+      },
+      {
+        "code": 611695,
+        "from_tenths": 43,
+        "name": "Yalcouyé",
+        "to_tenths": 42
+      }
+    ],
+    "first_after": "2026-12-22T00:19:39.613653+00:00",
+    "last_before": "2026-12-21T23:49:31.454902+00:00",
+    "rises": [
+      {
+        "code": 489639,
+        "from_tenths": 49,
+        "name": "Verbruggen",
+        "to_tenths": 50
       }
     ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-21T00:00:00+00:00"
+    "update_at": "2026-12-22T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
