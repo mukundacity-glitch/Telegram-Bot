@@ -884,5 +884,18 @@
       "start_offset_seconds": -272.453,
       "telegram_delivered_at": "2026-12-21T13:40:34.247914-05:00"
     }
+  },
+  "2026-12-22:daily_stats": {
+    "at": "2026-12-22T07:30:20.525886+00:00",
+    "attempts": 1,
+    "error": "ValueError: This settled gameweek was already covered; no stale repeat",
+    "status": "held",
+    "timing": {
+      "dispatch_elapsed_seconds": 0.026,
+      "dispatch_finished_at": "2026-12-22T07:30:29.678525+00:00",
+      "dispatch_started_at": "2026-12-22T07:30:20.525886+00:00",
+      "scheduled_at": "2026-12-21T19:00:00-05:00",
+      "start_offset_seconds": 27020.526
+    }
   }
 }
