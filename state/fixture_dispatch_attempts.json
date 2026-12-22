@@ -932,6 +932,23 @@
       "telegram_delivered_at": "2026-12-22T11:35:49.373757-05:00"
     }
   },
+  "2026-12-22:notebook-game-state": {
+    "at": "2026-12-22T19:00:01.008640+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -3588.354,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-22T14:00:13.030621-05:00",
+      "dispatch_elapsed_seconds": 11.959,
+      "dispatch_finished_at": "2026-12-22T19:00:13.035567+00:00",
+      "dispatch_started_at": "2026-12-22T19:00:01.008640+00:00",
+      "scheduled_at": "2026-12-22T15:00:00-05:00",
+      "start_offset_seconds": -3598.991,
+      "telegram_delivered_at": "2026-12-22T14:00:11.646308-05:00"
+    }
+  },
   "2026-12-22:notebook-xg": {
     "at": "2026-12-22T15:50:22.133676+00:00",
     "attempts": 1,

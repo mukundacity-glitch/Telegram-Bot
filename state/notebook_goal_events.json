@@ -1710,6 +1710,291 @@
     ],
     "time_basis": "regulation_90"
   },
+  "151": {
+    "away": "Man Utd",
+    "fixture_id": "151",
+    "goals": [
+      {
+        "minute": 7.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 32.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 45.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 49.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 52.0,
+        "own_goal": false,
+        "side": "a"
+      }
+    ],
+    "home": "Arsenal",
+    "kickoff": "2026-12-20T16:30:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      3,
+      2
+    ],
+    "time_basis": "regulation_90"
+  },
+  "152": {
+    "away": "Coventry City",
+    "fixture_id": "152",
+    "goals": [
+      {
+        "minute": 45.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 89.0,
+        "own_goal": false,
+        "side": "a"
+      }
+    ],
+    "home": "Bournemouth",
+    "kickoff": "2026-12-19T15:00:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      1,
+      1
+    ],
+    "time_basis": "regulation_90"
+  },
+  "153": {
+    "away": "Newcastle",
+    "fixture_id": "153",
+    "goals": [
+      {
+        "minute": 4.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 34.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 47.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 51.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 57.0,
+        "own_goal": false,
+        "side": "a"
+      }
+    ],
+    "home": "Brentford",
+    "kickoff": "2026-12-19T12:30:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      1,
+      4
+    ],
+    "time_basis": "regulation_90"
+  },
+  "154": {
+    "away": "Ipswich Town",
+    "fixture_id": "154",
+    "goals": [
+      {
+        "minute": 36.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 59.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 68.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 82.0,
+        "own_goal": false,
+        "side": "h"
+      }
+    ],
+    "home": "Brighton",
+    "kickoff": "2026-12-20T14:00:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      4,
+      0
+    ],
+    "time_basis": "regulation_90"
+  },
+  "155": {
+    "away": "Aston Villa",
+    "fixture_id": "155",
+    "goals": [
+      {
+        "minute": 9.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 37.0,
+        "own_goal": false,
+        "side": "a"
+      }
+    ],
+    "home": "Chelsea",
+    "kickoff": "2026-12-21T20:00:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      0,
+      2
+    ],
+    "time_basis": "regulation_90"
+  },
+  "156": {
+    "away": "Fulham",
+    "fixture_id": "156",
+    "goals": [
+      {
+        "minute": 78.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 86.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 90.0,
+        "own_goal": false,
+        "side": "h"
+      }
+    ],
+    "home": "Leeds",
+    "kickoff": "2026-12-19T15:00:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      3,
+      0
+    ],
+    "time_basis": "regulation_90"
+  },
+  "157": {
+    "away": "Spurs",
+    "fixture_id": "157",
+    "goals": [
+      {
+        "minute": 37.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 55.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 83.0,
+        "own_goal": false,
+        "side": "h"
+      }
+    ],
+    "home": "Liverpool",
+    "kickoff": "2026-12-19T17:30:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      2,
+      1
+    ],
+    "time_basis": "regulation_90"
+  },
+  "158": {
+    "away": "Hull City",
+    "fixture_id": "158",
+    "goals": [
+      {
+        "minute": 42.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 76.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 86.0,
+        "own_goal": false,
+        "side": "a"
+      }
+    ],
+    "home": "Man City",
+    "kickoff": "2026-12-19T15:00:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      2,
+      1
+    ],
+    "time_basis": "regulation_90"
+  },
+  "159": {
+    "away": "Everton",
+    "fixture_id": "159",
+    "goals": [
+      {
+        "minute": 42.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 60.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 75.0,
+        "own_goal": false,
+        "side": "a"
+      }
+    ],
+    "home": "Nott'm Forest",
+    "kickoff": "2026-12-20T14:00:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      2,
+      1
+    ],
+    "time_basis": "regulation_90"
+  },
   "16": {
     "away": "Brighton",
     "fixture_id": "16",
@@ -1757,6 +2042,41 @@
     "score": [
       4,
       3
+    ],
+    "time_basis": "regulation_90"
+  },
+  "160": {
+    "away": "Crystal Palace",
+    "fixture_id": "160",
+    "goals": [
+      {
+        "minute": 18.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 45.0,
+        "own_goal": false,
+        "side": "a"
+      },
+      {
+        "minute": 54.0,
+        "own_goal": false,
+        "side": "h"
+      },
+      {
+        "minute": 90.0,
+        "own_goal": false,
+        "side": "h"
+      }
+    ],
+    "home": "Sunderland",
+    "kickoff": "2026-12-20T14:00:00Z",
+    "provider": "ESPN",
+    "schema_version": 2,
+    "score": [
+      2,
+      2
     ],
     "time_basis": "regulation_90"
   },
