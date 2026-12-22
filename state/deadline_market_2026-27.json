@@ -2,6 +2,9 @@
   "close:15": {
     "confirmed": "2026-12-15T12:00:01.701896+00:00"
   },
+  "close:16": {
+    "confirmed": "2026-12-22T09:16:31.617676+00:00"
+  },
   "market-vortex:2026-27:GW15:final": {
     "asset": "vortex-dd7e84f93c4df22ac4.png",
     "attempted": "2026-12-12T12:00:00.761024+00:00",
