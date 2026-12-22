@@ -668,6 +668,139 @@
     "sha256": "6d68b377dbc2b02d8443d659f0104eb6fd896aa177e352964c80d2533b5690b2",
     "target_at": "2026-12-21T12:00:00+00:00"
   },
+  "daily-price-confirmed-20261222T1200Z": {
+    "caption": "FPL PRICE CHANGES | LAST 24H\n\nVerbruggen rises to £5.0m. Tavernier falls to £6.8m. 1 rise, 4 falls confirmed. Recheck your transfer budget; don't sell on price alone.\n\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "copy_version": 2,
+    "gameweek": 17,
+    "identity": "daily-price-confirmed-20261222T1200Z",
+    "payload": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 201658,
+          "from_tenths": 69,
+          "name": "Tavernier",
+          "to_tenths": 68
+        },
+        {
+          "code": 226944,
+          "from_tenths": 50,
+          "name": "Kamara",
+          "to_tenths": 49
+        },
+        {
+          "code": 466075,
+          "from_tenths": 56,
+          "name": "Calafiori",
+          "to_tenths": 55
+        },
+        {
+          "code": 611695,
+          "from_tenths": 43,
+          "name": "Yalcouyé",
+          "to_tenths": 42
+        }
+      ],
+      "first_after": "2026-12-22T01:51:48.879087+00:00",
+      "last_before": "2026-12-21T23:49:31.454902+00:00",
+      "older_falls": [
+        {
+          "code": 169432,
+          "from_tenths": 56,
+          "name": "McBurnie",
+          "observed_at": "2026-12-21T00:00:00+00:00",
+          "to_tenths": 55
+        },
+        {
+          "code": 171314,
+          "from_tenths": 55,
+          "name": "Rúben",
+          "observed_at": "2026-12-21T00:00:00+00:00",
+          "to_tenths": 54
+        },
+        {
+          "code": 209244,
+          "from_tenths": 68,
+          "name": "Foden",
+          "observed_at": "2026-12-21T00:00:00+00:00",
+          "to_tenths": 67
+        },
+        {
+          "code": 218543,
+          "from_tenths": 50,
+          "name": "Palacios",
+          "observed_at": "2026-12-21T00:00:00+00:00",
+          "to_tenths": 49
+        }
+      ],
+      "older_rises": [
+        {
+          "code": 177815,
+          "from_tenths": 64,
+          "name": "Calvert-Lewin",
+          "observed_at": "2026-12-21T00:00:00+00:00",
+          "to_tenths": 65
+        },
+        {
+          "code": 184029,
+          "from_tenths": 67,
+          "name": "Ødegaard",
+          "observed_at": "2026-12-21T00:00:00+00:00",
+          "to_tenths": 68
+        },
+        {
+          "code": 247632,
+          "from_tenths": 65,
+          "name": "Neto",
+          "observed_at": "2026-12-21T00:00:00+00:00",
+          "to_tenths": 66
+        },
+        {
+          "code": 60307,
+          "from_tenths": 63,
+          "name": "Groß",
+          "observed_at": "2026-12-19T00:00:00+00:00",
+          "to_tenths": 64
+        },
+        {
+          "code": 444102,
+          "from_tenths": 67,
+          "name": "Evanilson",
+          "observed_at": "2026-12-19T00:00:00+00:00",
+          "to_tenths": 68
+        },
+        {
+          "code": 502500,
+          "from_tenths": 77,
+          "name": "Thiago",
+          "observed_at": "2026-12-19T00:00:00+00:00",
+          "to_tenths": 78
+        },
+        {
+          "code": 610799,
+          "from_tenths": 55,
+          "name": "Vuskovic",
+          "observed_at": "2026-12-19T00:00:00+00:00",
+          "to_tenths": 56
+        }
+      ],
+      "rises": [
+        {
+          "code": 489639,
+          "from_tenths": 49,
+          "name": "Verbruggen",
+          "to_tenths": 50
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-22T00:00:00+00:00"
+    },
+    "prepared_at": "2026-12-22T12:12:54.363491+00:00",
+    "sha256": "083ef172568c27c3f043ac8a58a0fdae6cf5b428e6ef73c2b09ae3f7e7eca93b",
+    "target_at": "2026-12-22T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
