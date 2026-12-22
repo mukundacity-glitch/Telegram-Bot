@@ -95,6 +95,14 @@
     "report": "GAME_STATE",
     "sha256": "d40a6adb2df9d346393c1cb45a5af2f038310a5acdb66448697ff27854581642"
   },
+  "2026-12-22:notebook-opponent-exploit": {
+    "caption": "7/32 • Opponent Exploit Matrix • 22 Dec 2026\n\nGW17 fixture watch: De Cuyper, Hinshelwood, Haaland stand out in the positional attacking screen. The matrix shows which defences allow chances to each position, split by venue.\n\n#FPL #FPLTransfers #PremierLeague",
+    "gw": 16,
+    "image": "2026-12-22-notebook-opponent-exploit.png",
+    "number": "7/32",
+    "report": "OPPONENT_EXPLOIT",
+    "sha256": "b7f1793cf69a2029e87487ff44809a349261bf62f2b81f2bcd7d7852eaea47f5"
+  },
   "2026-12-22:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 22 Dec 2026\n\nGW16 xG check: Man City lead with 32.1 xG. Chelsea are +6.3 against xG, while Nott'm Forest are -9.9. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 16,

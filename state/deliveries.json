@@ -3798,6 +3798,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-22T19:00:01.008640+00:00"
   },
+  "2026-12-22:notebook-opponent-exploit": {
+    "caption_sha256": "490015db1aa4cd13488c21e2ad4551cd132cac1afe49980cda3e3a7c7a25bfe0",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-22T23:00:14.226959+00:00",
+    "discord_message_id": "1585069479119818914",
+    "gameweek": 16,
+    "manager_copy": "GW17 OPPONENT EXPLOIT MATRIX\n\nGW17 fixture watch: De Cuyper, Hinshelwood, Haaland stand out in the positional attacking screen. Check opponents and minutes before transferring.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-22T23:00:11.904622+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 927,
+    "telegram_photo_message_id": 927,
+    "telegram_text_message_id": 928,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-22T23:00:02.005003+00:00"
+  },
   "2026-12-22:notebook-xg": {
     "caption_sha256": "ade5e2a853552283a2b2cdee9573167bdd94ded3fc015659ad7530a295f9f883",
     "delivered": true,

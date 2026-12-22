@@ -949,6 +949,23 @@
       "telegram_delivered_at": "2026-12-22T14:00:11.646308-05:00"
     }
   },
+  "2026-12-22:notebook-opponent-exploit": {
+    "at": "2026-12-22T23:00:02.005003+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -3588.095,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-22T18:00:14.226959-05:00",
+      "dispatch_elapsed_seconds": 12.13,
+      "dispatch_finished_at": "2026-12-22T23:00:14.233506+00:00",
+      "dispatch_started_at": "2026-12-22T23:00:02.005003+00:00",
+      "scheduled_at": "2026-12-22T19:00:00-05:00",
+      "start_offset_seconds": -3597.995,
+      "telegram_delivered_at": "2026-12-22T18:00:11.904622-05:00"
+    }
+  },
   "2026-12-22:notebook-xg": {
     "at": "2026-12-22T15:50:22.133676+00:00",
     "attempts": 1,
