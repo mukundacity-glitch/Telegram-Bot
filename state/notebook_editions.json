@@ -78,5 +78,13 @@
     "number": "8/32",
     "report": "CHIP_STRATEGY",
     "sha256": "393a4302186ca6bd24cfb02f18957db13bd940a55cf836b3a1afb2ea8112077f"
+  },
+  "2026-12-22:notebook-xg": {
+    "caption": "4/32 • FPL Expected Goals (xG) • 22 Dec 2026\n\nGW16 xG check: Man City lead with 32.1 xG. Chelsea are +6.3 against xG, while Nott'm Forest are -9.9. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
+    "gw": 16,
+    "image": "2026-12-22-notebook-xg.png",
+    "number": "4/32",
+    "report": "xG",
+    "sha256": "160f3705ef716cf8fe3a88ffd2e2108f20db0d929629c9ee8c714c6202b02702"
   }
 }
