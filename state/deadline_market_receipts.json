@@ -52,5 +52,23 @@
     "telegram_text_message_id": 900,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-19T00:30:13.581187+00:00"
+  },
+  "market-vortex:2026-27:GW17:early": {
+    "caption_sha256": "2925c6e075b2dfb35fe5a42e996d5c86ffb98cd1518094224f1575b023005103",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-22T13:43:41.419085+00:00",
+    "discord_message_id": "1584929420467118101",
+    "gameweek": 17,
+    "manager_copy": "GW17 DEADLINE MARKET FORECAST\n\nGW17 Early Market Odds EVE leads for modeled clean sheets (41%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n\n#FPL #FPLPredictions #FantasyPremierLeague",
+    "source": "The Odds API / Solio Analytics / VORTEX",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-22T13:43:38.585841+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 919,
+    "telegram_photo_message_id": 919,
+    "telegram_text_message_id": 920,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-22T13:43:34.358637+00:00"
   }
 }

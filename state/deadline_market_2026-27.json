@@ -28,5 +28,13 @@
     "digest": "23188a93072f14267d36b830e3364b5f1e8e55be9975cf55a30a85e6dec18640",
     "name": "Final Market Odds",
     "prepared": "2026-12-19T00:30:11.086792+00:00"
+  },
+  "market-vortex:2026-27:GW17:early": {
+    "asset": "vortex-9ff3312c327506fe49.png",
+    "attempted": "2026-12-22T13:43:32.551356+00:00",
+    "caption": "29/32 • GW17 Early Market Odds\nEVE leads for modeled clean sheets (41%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n#FPL #PremierLeague #FPLVortex",
+    "digest": "fbd3b798976da60bd35c0950d9b8cc3d69b39137a8e43f5cf3720c66d2a34809",
+    "name": "Early Market Odds",
+    "prepared": "2026-12-22T13:43:32.551356+00:00"
   }
 }
