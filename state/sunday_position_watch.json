@@ -8,5 +8,10 @@
     "day": "2026-12-15",
     "gw": 16,
     "image_sha256": "d37f9aa44cc0a67c0c0e1f0b8e7796a938f60ff0e32ab8da8655b79b4fb16e4e"
+  },
+  "2026-12-22:form-minutes-targets": {
+    "day": "2026-12-22",
+    "gw": 17,
+    "image_sha256": "2611870515c2f882f0ba32b371577c5cdfc9730659692f6fee59443867ecc06f"
   }
 }
