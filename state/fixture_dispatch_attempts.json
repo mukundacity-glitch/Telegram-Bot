@@ -915,6 +915,23 @@
       "telegram_delivered_at": "2026-12-22T07:58:31.351524-05:00"
     }
   },
+  "2026-12-22:notebook-defcon": {
+    "at": "2026-12-22T16:35:40.969292+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -1450.626,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-22T11:35:52.165809-05:00",
+      "dispatch_elapsed_seconds": 11.092,
+      "dispatch_finished_at": "2026-12-22T16:35:52.172339+00:00",
+      "dispatch_started_at": "2026-12-22T16:35:40.969292+00:00",
+      "scheduled_at": "2026-12-22T12:00:00-05:00",
+      "start_offset_seconds": -1459.031,
+      "telegram_delivered_at": "2026-12-22T11:35:49.373757-05:00"
+    }
+  },
   "2026-12-22:notebook-xg": {
     "at": "2026-12-22T15:50:22.133676+00:00",
     "attempts": 1,
