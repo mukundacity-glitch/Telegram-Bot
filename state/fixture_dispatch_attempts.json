@@ -1016,5 +1016,22 @@
       "start_offset_seconds": -892.236,
       "telegram_delivered_at": "2026-12-23T07:45:18.813672-05:00"
     }
+  },
+  "2026-12-23:wed-fixture-guide": {
+    "at": "2026-12-23T14:28:07.428277+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -1903.644,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-23T09:28:19.245447-05:00",
+      "dispatch_elapsed_seconds": 11.724,
+      "dispatch_finished_at": "2026-12-23T14:28:19.249907+00:00",
+      "dispatch_started_at": "2026-12-23T14:28:07.428277+00:00",
+      "scheduled_at": "2026-12-23T10:00:00-05:00",
+      "start_offset_seconds": -1912.572,
+      "telegram_delivered_at": "2026-12-23T09:28:16.356092-05:00"
+    }
   }
 }

@@ -262,5 +262,13 @@
     "semantic": "d1767d1b4cbf51bf38e8e5d44cde4a6b43fdd30bce524acf16554d567678ffec",
     "sha256": "de136867dcdc14eb34982eebf35e48d9be46d845e4a882875817ba3c4f082b6e",
     "title": "Goalkeeper Spotlight"
+  },
+  "2026-12-23:wed-fixture-guide": {
+    "built_at": "2026-12-23T14:28:07.428277+00:00",
+    "caption": "15/32 · GW17–22 | Lowest average FDR per match: Arsenal (2.50, 3 home). Highest: Crystal Palace (3.50). Check starts and blanks before switching. #FPL #FantasyPremierLeague #FixtureGuide",
+    "gw": 17,
+    "semantic": "7ec7457bc707bc38011d63ddfcf5e29dcf68928ce98d2202cfb6a9caaf5a8f11",
+    "sha256": "407a1424d98a2e3c5c42f406bd8253d25e0467534525c8c61090eeda45337398",
+    "title": "FPL Gameweek 17 Fixture Guide"
   }
 }

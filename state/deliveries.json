@@ -3870,6 +3870,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-23T12:45:07.763649+00:00"
   },
+  "2026-12-23:wed-fixture-guide": {
+    "caption_sha256": "f82bf25638a2b2460c4dc059b1c073b1d2db90002914e65255fae762a7eb6838",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-23T14:28:19.245447+00:00",
+    "discord_message_id": "1585303037126254633",
+    "gameweek": 17,
+    "manager_copy": "GW17 FIXTURE GUIDE\n\nGW17–22 | Lowest average FDR per match: Arsenal (2.50, 3 home). Highest: Crystal Palace (3.50). Check starts and blanks before switching.\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-23T14:28:16.356092+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 935,
+    "telegram_photo_message_id": 935,
+    "telegram_text_message_id": 936,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-23T14:28:12.489116+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
