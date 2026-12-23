@@ -2751,67 +2751,6 @@
     "season": "2026-27"
   },
   "confirmed_history": {
-    "2026-12-08T00:00:00+00:00": {
-      "compared_players": 679,
-      "edition": "daily-price-confirmed",
-      "falls": [
-        {
-          "code": 88894,
-          "from_tenths": 49,
-          "name": "Barkley",
-          "to_tenths": 48
-        },
-        {
-          "code": 169528,
-          "from_tenths": 44,
-          "name": "Robinson",
-          "to_tenths": 43
-        },
-        {
-          "code": 198869,
-          "from_tenths": 53,
-          "name": "White",
-          "to_tenths": 52
-        },
-        {
-          "code": 226965,
-          "from_tenths": 53,
-          "name": "Torp",
-          "to_tenths": 52
-        },
-        {
-          "code": 532529,
-          "from_tenths": 59,
-          "name": "Hinshelwood",
-          "to_tenths": 58
-        },
-        {
-          "code": 539142,
-          "from_tenths": 39,
-          "name": "Amenda",
-          "to_tenths": 38
-        },
-        {
-          "code": 551466,
-          "from_tenths": 57,
-          "name": "Gonzalo",
-          "to_tenths": 56
-        }
-      ],
-      "first_after": "2026-12-08T00:30:13.758127+00:00",
-      "last_before": "2026-12-07T23:45:06.604321+00:00",
-      "rises": [
-        {
-          "code": 222531,
-          "from_tenths": 79,
-          "name": "Gibbs-White",
-          "to_tenths": 80
-        }
-      ],
-      "season": "2026-27",
-      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-      "update_at": "2026-12-08T00:00:00+00:00"
-    },
     "2026-12-10T00:00:00+00:00": {
       "compared_players": 679,
       "edition": "daily-price-confirmed",
@@ -3139,6 +3078,109 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-22T00:00:00+00:00"
+    },
+    "2026-12-23T00:00:00+00:00": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 83299,
+          "from_tenths": 45,
+          "name": "Dunk",
+          "to_tenths": 44
+        },
+        {
+          "code": 166989,
+          "from_tenths": 56,
+          "name": "Tielemans",
+          "to_tenths": 55
+        },
+        {
+          "code": 204936,
+          "from_tenths": 54,
+          "name": "Donnarumma",
+          "to_tenths": 53
+        },
+        {
+          "code": 444102,
+          "from_tenths": 68,
+          "name": "Evanilson",
+          "to_tenths": 67
+        },
+        {
+          "code": 463067,
+          "from_tenths": 52,
+          "name": "Georginio",
+          "to_tenths": 51
+        },
+        {
+          "code": 493250,
+          "from_tenths": 57,
+          "name": "Amad",
+          "to_tenths": 56
+        },
+        {
+          "code": 517052,
+          "from_tenths": 71,
+          "name": "N.Jackson",
+          "to_tenths": 70
+        },
+        {
+          "code": 684268,
+          "from_tenths": 43,
+          "name": "Shepherd",
+          "to_tenths": 42
+        }
+      ],
+      "first_after": "2026-12-23T00:30:04.862426+00:00",
+      "last_before": "2026-12-22T23:59:26.920134+00:00",
+      "rises": [
+        {
+          "code": 201666,
+          "from_tenths": 65,
+          "name": "Barnes",
+          "to_tenths": 66
+        },
+        {
+          "code": 219847,
+          "from_tenths": 74,
+          "name": "Havertz",
+          "to_tenths": 75
+        },
+        {
+          "code": 463981,
+          "from_tenths": 59,
+          "name": "Hill",
+          "to_tenths": 60
+        },
+        {
+          "code": 502500,
+          "from_tenths": 78,
+          "name": "Thiago",
+          "to_tenths": 79
+        },
+        {
+          "code": 522047,
+          "from_tenths": 54,
+          "name": "Muharemović",
+          "to_tenths": 55
+        },
+        {
+          "code": 533463,
+          "from_tenths": 63,
+          "name": "O.Dango",
+          "to_tenths": 64
+        },
+        {
+          "code": 653481,
+          "from_tenths": 50,
+          "name": "Alysson",
+          "to_tenths": 51
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-23T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -3146,43 +3188,103 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 201658,
-        "from_tenths": 69,
-        "name": "Tavernier",
-        "to_tenths": 68
+        "code": 83299,
+        "from_tenths": 45,
+        "name": "Dunk",
+        "to_tenths": 44
       },
       {
-        "code": 226944,
-        "from_tenths": 50,
-        "name": "Kamara",
-        "to_tenths": 49
-      },
-      {
-        "code": 466075,
+        "code": 166989,
         "from_tenths": 56,
-        "name": "Calafiori",
+        "name": "Tielemans",
         "to_tenths": 55
       },
       {
-        "code": 611695,
+        "code": 204936,
+        "from_tenths": 54,
+        "name": "Donnarumma",
+        "to_tenths": 53
+      },
+      {
+        "code": 444102,
+        "from_tenths": 68,
+        "name": "Evanilson",
+        "to_tenths": 67
+      },
+      {
+        "code": 463067,
+        "from_tenths": 52,
+        "name": "Georginio",
+        "to_tenths": 51
+      },
+      {
+        "code": 493250,
+        "from_tenths": 57,
+        "name": "Amad",
+        "to_tenths": 56
+      },
+      {
+        "code": 517052,
+        "from_tenths": 71,
+        "name": "N.Jackson",
+        "to_tenths": 70
+      },
+      {
+        "code": 684268,
         "from_tenths": 43,
-        "name": "Yalcouyé",
+        "name": "Shepherd",
         "to_tenths": 42
       }
     ],
-    "first_after": "2026-12-22T01:51:48.879087+00:00",
-    "last_before": "2026-12-21T23:49:31.454902+00:00",
+    "first_after": "2026-12-23T00:30:04.862426+00:00",
+    "last_before": "2026-12-22T23:59:26.920134+00:00",
     "rises": [
       {
-        "code": 489639,
-        "from_tenths": 49,
-        "name": "Verbruggen",
-        "to_tenths": 50
+        "code": 201666,
+        "from_tenths": 65,
+        "name": "Barnes",
+        "to_tenths": 66
+      },
+      {
+        "code": 219847,
+        "from_tenths": 74,
+        "name": "Havertz",
+        "to_tenths": 75
+      },
+      {
+        "code": 463981,
+        "from_tenths": 59,
+        "name": "Hill",
+        "to_tenths": 60
+      },
+      {
+        "code": 502500,
+        "from_tenths": 78,
+        "name": "Thiago",
+        "to_tenths": 79
+      },
+      {
+        "code": 522047,
+        "from_tenths": 54,
+        "name": "Muharemović",
+        "to_tenths": 55
+      },
+      {
+        "code": 533463,
+        "from_tenths": 63,
+        "name": "O.Dango",
+        "to_tenths": 64
+      },
+      {
+        "code": 653481,
+        "from_tenths": 50,
+        "name": "Alysson",
+        "to_tenths": 51
       }
     ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-22T00:00:00+00:00"
+    "update_at": "2026-12-23T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
