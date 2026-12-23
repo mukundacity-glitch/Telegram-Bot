@@ -3888,6 +3888,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-23T14:28:12.489116+00:00"
   },
+  "2026-12-23:wed-most-sold": {
+    "caption_sha256": "2bdc25089bb85f24521fad6a7b5cf4988e9f6ae103d9c9fc8a64ec8bc3e0a654",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-23T19:00:12.336969+00:00",
+    "discord_message_id": "1585371461055418592",
+    "gameweek": 17,
+    "manager_copy": "GW17 MOST SOLD PLAYERS\n\nGW17 | Most Sold • Hold or Sell Evanilson has been sold by 418,560 managers. Check the fixtures before following the crowd.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-23T19:00:09.944823+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 939,
+    "telegram_photo_message_id": 939,
+    "telegram_text_message_id": 940,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-23T19:00:05.450747+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

@@ -270,5 +270,13 @@
     "semantic": "7ec7457bc707bc38011d63ddfcf5e29dcf68928ce98d2202cfb6a9caaf5a8f11",
     "sha256": "407a1424d98a2e3c5c42f406bd8253d25e0467534525c8c61090eeda45337398",
     "title": "FPL Gameweek 17 Fixture Guide"
+  },
+  "2026-12-23:wed-most-sold": {
+    "built_at": "2026-12-23T19:00:01.837038+00:00",
+    "caption": "16/32 • GW17 | Most Sold • Hold or Sell\nEvanilson has been sold by 418,560 managers. Check the fixtures before following the crowd. Follow @FPLVORTEXM on X for more.\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "gw": 17,
+    "semantic": "a2e9f425d343ec4848e0e050018d69b21120899daba063cc859bbe028726074e",
+    "sha256": "4200cb9811d7250a53aaa5bb86dc1ba8fcfe7827e9da5e0f8ea02745fb1202f4",
+    "title": "Most Sold • Hold or Sell"
   }
 }
