@@ -801,6 +801,128 @@
     "sha256": "083ef172568c27c3f043ac8a58a0fdae6cf5b428e6ef73c2b09ae3f7e7eca93b",
     "target_at": "2026-12-22T12:00:00+00:00"
   },
+  "daily-price-confirmed-20261223T1200Z": {
+    "caption": "FPL PRICE CHANGES | LAST 24H\n\nBarnes rises to £6.6m. Dunk falls to £4.4m. 7 rises, 8 falls confirmed. Recheck your transfer budget; don't sell on price alone.\n\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "copy_version": 2,
+    "gameweek": 17,
+    "identity": "daily-price-confirmed-20261223T1200Z",
+    "payload": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 83299,
+          "from_tenths": 45,
+          "name": "Dunk",
+          "to_tenths": 44
+        },
+        {
+          "code": 166989,
+          "from_tenths": 56,
+          "name": "Tielemans",
+          "to_tenths": 55
+        },
+        {
+          "code": 204936,
+          "from_tenths": 54,
+          "name": "Donnarumma",
+          "to_tenths": 53
+        },
+        {
+          "code": 444102,
+          "from_tenths": 68,
+          "name": "Evanilson",
+          "to_tenths": 67
+        },
+        {
+          "code": 463067,
+          "from_tenths": 52,
+          "name": "Georginio",
+          "to_tenths": 51
+        },
+        {
+          "code": 493250,
+          "from_tenths": 57,
+          "name": "Amad",
+          "to_tenths": 56
+        },
+        {
+          "code": 517052,
+          "from_tenths": 71,
+          "name": "N.Jackson",
+          "to_tenths": 70
+        },
+        {
+          "code": 684268,
+          "from_tenths": 43,
+          "name": "Shepherd",
+          "to_tenths": 42
+        }
+      ],
+      "first_after": "2026-12-23T01:57:57.838716+00:00",
+      "last_before": "2026-12-22T23:59:26.920134+00:00",
+      "older_falls": [],
+      "older_rises": [
+        {
+          "code": 489639,
+          "from_tenths": 49,
+          "name": "Verbruggen",
+          "observed_at": "2026-12-22T00:00:00+00:00",
+          "to_tenths": 50
+        }
+      ],
+      "rises": [
+        {
+          "code": 201666,
+          "from_tenths": 65,
+          "name": "Barnes",
+          "to_tenths": 66
+        },
+        {
+          "code": 219847,
+          "from_tenths": 74,
+          "name": "Havertz",
+          "to_tenths": 75
+        },
+        {
+          "code": 463981,
+          "from_tenths": 59,
+          "name": "Hill",
+          "to_tenths": 60
+        },
+        {
+          "code": 502500,
+          "from_tenths": 78,
+          "name": "Thiago",
+          "to_tenths": 79
+        },
+        {
+          "code": 522047,
+          "from_tenths": 54,
+          "name": "Muharemović",
+          "to_tenths": 55
+        },
+        {
+          "code": 533463,
+          "from_tenths": 63,
+          "name": "O.Dango",
+          "to_tenths": 64
+        },
+        {
+          "code": 653481,
+          "from_tenths": 50,
+          "name": "Alysson",
+          "to_tenths": 51
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-23T00:00:00+00:00"
+    },
+    "prepared_at": "2026-12-23T11:50:01.472893+00:00",
+    "sha256": "11946933ba7cc1b94a32f0ca165ed91675bb64e7ec9114022c127b532a047cf5",
+    "target_at": "2026-12-23T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
