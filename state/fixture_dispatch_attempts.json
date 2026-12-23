@@ -999,5 +999,22 @@
       "start_offset_seconds": 110456.816,
       "telegram_delivered_at": "2026-12-23T01:41:24.596429-05:00"
     }
+  },
+  "2026-12-23:notebook-chip-strategy": {
+    "at": "2026-12-23T12:45:07.763649+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -881.186,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-23T07:45:20.166781-05:00",
+      "dispatch_elapsed_seconds": 12.354,
+      "dispatch_finished_at": "2026-12-23T12:45:20.172192+00:00",
+      "dispatch_started_at": "2026-12-23T12:45:07.763649+00:00",
+      "scheduled_at": "2026-12-23T08:00:00-05:00",
+      "start_offset_seconds": -892.236,
+      "telegram_delivered_at": "2026-12-23T07:45:18.813672-05:00"
+    }
   }
 }

@@ -3852,6 +3852,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-23T06:40:56.815778+00:00"
   },
+  "2026-12-23:notebook-chip-strategy": {
+    "caption_sha256": "ec2939fb758a959766659a4edf29ccc391834cd0ebad2bea033bbed1c5902a73",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-23T12:45:20.166781+00:00",
+    "discord_message_id": "1585277124456087714",
+    "gameweek": 16,
+    "manager_copy": "GW17 CHIP STRATEGY\n\nGW17–21 chip watch: Bench Boost GW18 (+13.0); Wildcard GW17 (+19.1); Triple Captain GW19 (+7.7). VORTEX estimates for a reference squad. Check your own XI first.\n\n#FPL #FPLChips #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-23T12:45:18.813672+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 933,
+    "telegram_photo_message_id": 933,
+    "telegram_text_message_id": 934,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-23T12:45:07.763649+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
