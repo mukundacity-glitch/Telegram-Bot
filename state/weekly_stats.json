@@ -68,5 +68,75 @@
     "source_gw": 15,
     "source_url": "https://fantasy.premierleague.com/api/event/15/live/",
     "state": "prepared"
+  },
+  "2026-12-23:daily_stats": {
+    "caption": "2/32 • 10 FPL STATS OF THE WEEK 📊 | 23 Dec\nTen different players, from officially settled GW16.\nAttack: B.Fernandes · 2 goals scored\nDefence: Smith · 1 clean sheets\nFPL returns: Barnes · 18 fpl points\nWhich number changes your next decision?\n#FPL #FantasyPremierLeague #GW16 #FPLVORTEX",
+    "facts": [
+      {
+        "code": 141746,
+        "family": "Attack",
+        "metric": "goals_scored",
+        "value": 2.0
+      },
+      {
+        "code": 198869,
+        "family": "Attack",
+        "metric": "assists",
+        "value": 2.0
+      },
+      {
+        "code": 483067,
+        "family": "Attack",
+        "metric": "expected_goals",
+        "value": 0.93
+      },
+      {
+        "code": 153682,
+        "family": "Attack",
+        "metric": "expected_assists",
+        "value": 0.78
+      },
+      {
+        "code": 54469,
+        "family": "Defence",
+        "metric": "clean_sheets",
+        "value": 1.0
+      },
+      {
+        "code": 116535,
+        "family": "Defence",
+        "metric": "saves",
+        "value": 6.0
+      },
+      {
+        "code": 461102,
+        "family": "Defence",
+        "metric": "defensive_contribution",
+        "value": 19.0
+      },
+      {
+        "code": 201666,
+        "family": "FPL returns",
+        "metric": "total_points",
+        "value": 18.0
+      },
+      {
+        "code": 177815,
+        "family": "FPL returns",
+        "metric": "bonus",
+        "value": 3.0
+      },
+      {
+        "code": 514254,
+        "family": "FPL returns",
+        "metric": "points_differential",
+        "value": 16.0
+      }
+    ],
+    "image_sha256": "c7ec912d045f63e403f65cb0580ab1bbe3fef780146ad46fe83218ae221d19a5",
+    "season": "2026-27",
+    "source_gw": 16,
+    "source_url": "https://fantasy.premierleague.com/api/event/16/live/",
+    "state": "prepared"
   }
 }

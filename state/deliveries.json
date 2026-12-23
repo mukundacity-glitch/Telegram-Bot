@@ -3834,6 +3834,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-22T15:50:22.133676+00:00"
   },
+  "2026-12-23:daily_stats": {
+    "caption_sha256": "8bce633afee5741abe044abbd2af3ff519f4de9edc18d1923c9f695833ff78b1",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-23T06:41:28.109721+00:00",
+    "discord_message_id": "1585185549290053652",
+    "gameweek": 16,
+    "manager_copy": "GW16 FPL STATS OF THE WEEK\n\nTen different players, from officially settled GW16. Attack: B.Fernandes · 2 goals scored Defence: Smith · 1 clean sheets FPL returns: Barnes · 18 fpl points Check whether the player started and kept the same role.\n\n#FPL #FPLStats #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "https://fantasy.premierleague.com/api/event/16/live/",
+    "telegram_delivered_at": "2026-12-23T06:41:24.596429+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 929,
+    "telegram_photo_message_id": 929,
+    "telegram_text_message_id": 930,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-23T06:40:56.815778+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
