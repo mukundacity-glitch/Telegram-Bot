@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-24T00:58:27.192405+00:00",
-  "eastern_at": "2026-12-23T19:58:27.192405-05:00",
+  "at": "2026-12-24T01:42:44.424290+00:00",
+  "eastern_at": "2026-12-23T20:42:44.424290-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -159,8 +159,9 @@
     }
   ],
   "fixture_pending_count": 13,
+  "identity": "official-fpl-news:222:d:1798047006",
   "last_news_scan": null,
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
     "post": "thu-ball-box",
     "trigger": "2026-12-24T07:00:00-05:00"
@@ -180,8 +181,9 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "58 * * * *",
+  "scheduled_cron": "0,30 0-3,9-23 * * *",
   "source_error": null,
-  "status": "no-new-verified-content",
+  "status": "official-news-published",
+  "telegram_message_id": 943,
   "telegram_messages_sent": 0
 }
