@@ -302,5 +302,13 @@
     "semantic": "a96f718488cd423e6f59d44c1e9d1297e4a6f9661905118b19ecb631ea36983a",
     "sha256": "02641f70c14627615472e68e2aa59fee09720c8feda9775c2abd04886e18753a",
     "title": "FPL Bonus Magnets"
+  },
+  "2026-12-24:thu-goalkeepers": {
+    "built_at": "2026-12-24T16:10:42.206907+00:00",
+    "caption": "20/32 · Goalkeeper Fixture Difficulty\nShopping for a keeper? Martinez starts at £4.9m with a 2.43 average fixture difficulty across the GW17–23 window. Compare four starters' saves, clean sheets and opponents before you spend a transfer. Follow FPL Vortex on X for the next shortlist. #FPL #FantasyPremierLeague #FPLGoalkeepers",
+    "gw": 17,
+    "semantic": "1c0e77da5e42b4b0fde938d6de94deee76645d5333fee1b64f8df6e6f0dcdf2b",
+    "sha256": "1d5266d800765c70728647327dbbafb4219e78241d0624190a6f3949964cc384",
+    "title": "Goalkeeper Fixture Difficulty"
   }
 }
