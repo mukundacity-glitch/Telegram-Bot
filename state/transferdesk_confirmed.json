@@ -1,6 +1,21 @@
 {
+  "49cb0518aafa8df13ca02589": {
+    "row": {
+      "fee": "€10,000,000",
+      "from": "Tottenham Hotspur",
+      "kind": "Permanent",
+      "name": "Richarlison",
+      "position": "ST",
+      "provider": "FotMob",
+      "published": "2026-12-24T13:15:56+00:00",
+      "source": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+      "term": "Through Jun 2029",
+      "to": "Trabzonspor"
+    },
+    "seen": "2026-12-24T15:10:28.347856+00:00"
+  },
   "_source": {
-    "checked": "2026-12-24T13:15:29.814601+00:00",
+    "checked": "2026-12-24T15:10:28.347856+00:00",
     "url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players"
   },
   "_weekly_status": {
