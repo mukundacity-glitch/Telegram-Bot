@@ -3942,6 +3942,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-24T12:45:13.808685+00:00"
   },
+  "2026-12-24:thu-bonus": {
+    "caption_sha256": "d76f8a06280e622ea482c2dfcffc1cb4ccd188de4e45e088f323cf62b88acedd",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-24T14:00:16.532730+00:00",
+    "discord_message_id": "1585658368461111398",
+    "gameweek": 17,
+    "manager_copy": "GW1 BONUS MAGNETS\n\nHaaland ranks first with 22 awarded bonus points. Break close calls on minutes first, then bonus.\n\n#FPL #FPLBonus #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-24T14:00:12.368074+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 949,
+    "telegram_photo_message_id": 949,
+    "telegram_text_message_id": 950,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-24T14:00:07.288157+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
