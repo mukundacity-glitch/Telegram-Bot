@@ -1,4 +1,22 @@
 {
+  "transfer-desk:3e57ff0e2620e8fb27512c91": {
+    "caption_sha256": "5105c1bb69b7f1ed27c9530a05ef81c1fedfaf5f6f37d7db4d2db1c206d51a90",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-24T15:25:43.556729+00:00",
+    "discord_message_id": "1585679875753115648",
+    "gameweek": 17,
+    "manager_copy": "GW17 CONFIRMED TRANSFERS\n\nConfirmed Transfer Desk 📝 Richarlison moves from Tottenham Hotspur to Trabzonspor. Check FPL availability and roles before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "FotMob Confirmed",
+    "source_url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+    "telegram_delivered_at": "2026-12-24T15:25:41.671596+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 951,
+    "telegram_photo_message_id": 951,
+    "telegram_text_message_id": 952,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-24T15:25:36.865846+00:00"
+  },
   "transfer-desk:weekly-status:2026-12-08": {
     "caption_sha256": "ec9f25c37fc2424cea1d8256a9da5ab7310788fba170d6d9ed2391562d7ce5cf",
     "delivered": true,

@@ -1,5 +1,7 @@
 {
   "49cb0518aafa8df13ca02589": {
+    "batch": "transfer-desk:3e57ff0e2620e8fb27512c91",
+    "image_sha": "fed96d1441f961a2f12cb98e722ee40a3436ae3ccd4024f0b70e1417b25d1464",
     "row": {
       "fee": "€10,000,000",
       "from": "Tottenham Hotspur",
