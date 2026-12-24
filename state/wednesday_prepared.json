@@ -310,5 +310,13 @@
     "semantic": "1c0e77da5e42b4b0fde938d6de94deee76645d5333fee1b64f8df6e6f0dcdf2b",
     "sha256": "1d5266d800765c70728647327dbbafb4219e78241d0624190a6f3949964cc384",
     "title": "Goalkeeper Fixture Difficulty"
+  },
+  "2026-12-24:thu-transfer-decisions": {
+    "built_at": "2026-12-24T19:00:01.632589+00:00",
+    "caption": "22/32 · Availability & Transfer Decisions | GW17\nBarnes leads the shortlist; Alysson is the differential at 3.8% ownership. Compare price, minutes and the fixture run before you move. Follow FPL Vortex on X for updates. #FPL #FantasyPremierLeague #FPLTransfers",
+    "gw": 17,
+    "semantic": "c4adee11d98a856fb6f93d57a9184ff116bdd25f84abed3c52297647bf48b49f",
+    "sha256": "cf31388bf8769c3aac8bd558ab7faa136f766b9518ae0c6a6c060e1cef3a2245",
+    "title": "Availability & Transfer Decisions"
   }
 }

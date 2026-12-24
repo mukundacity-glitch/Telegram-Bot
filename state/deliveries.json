@@ -3978,6 +3978,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-24T16:10:48.771225+00:00"
   },
+  "2026-12-24:thu-transfer-decisions": {
+    "caption_sha256": "678e9b2422dd2f1d04cdd4be1da8e3a856a611f39edc4153b617b35b786a44f3",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-24T19:00:12.806575+00:00",
+    "discord_message_id": "1585733851987054722",
+    "gameweek": 17,
+    "manager_copy": "GW17 TRANSFER DECISIONS\n\nBarnes leads the shortlist; Alysson is the differential at 3.8% ownership. Compare price, minutes and the fixture run before you move.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-24T19:00:10.607249+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 955,
+    "telegram_photo_message_id": 955,
+    "telegram_text_message_id": 956,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-24T19:00:06.749775+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
