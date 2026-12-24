@@ -3181,6 +3181,49 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-23T00:00:00+00:00"
+    },
+    "2026-12-24T00:00:00+00:00": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 80178,
+          "from_tenths": 40,
+          "name": "Bidwell",
+          "to_tenths": 39
+        },
+        {
+          "code": 115556,
+          "from_tenths": 39,
+          "name": "Davies",
+          "to_tenths": 38
+        },
+        {
+          "code": 496221,
+          "from_tenths": 53,
+          "name": "Wharton",
+          "to_tenths": 52
+        },
+        {
+          "code": 509416,
+          "from_tenths": 53,
+          "name": "Ayari",
+          "to_tenths": 52
+        }
+      ],
+      "first_after": "2026-12-24T00:15:24.705392+00:00",
+      "last_before": "2026-12-23T23:45:01.798443+00:00",
+      "rises": [
+        {
+          "code": 514254,
+          "from_tenths": 50,
+          "name": "Gomez",
+          "to_tenths": 51
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-24T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -3188,103 +3231,43 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 83299,
-        "from_tenths": 45,
-        "name": "Dunk",
-        "to_tenths": 44
+        "code": 80178,
+        "from_tenths": 40,
+        "name": "Bidwell",
+        "to_tenths": 39
       },
       {
-        "code": 166989,
-        "from_tenths": 56,
-        "name": "Tielemans",
-        "to_tenths": 55
+        "code": 115556,
+        "from_tenths": 39,
+        "name": "Davies",
+        "to_tenths": 38
       },
       {
-        "code": 204936,
-        "from_tenths": 54,
-        "name": "Donnarumma",
-        "to_tenths": 53
+        "code": 496221,
+        "from_tenths": 53,
+        "name": "Wharton",
+        "to_tenths": 52
       },
       {
-        "code": 444102,
-        "from_tenths": 68,
-        "name": "Evanilson",
-        "to_tenths": 67
-      },
-      {
-        "code": 463067,
-        "from_tenths": 52,
-        "name": "Georginio",
-        "to_tenths": 51
-      },
-      {
-        "code": 493250,
-        "from_tenths": 57,
-        "name": "Amad",
-        "to_tenths": 56
-      },
-      {
-        "code": 517052,
-        "from_tenths": 71,
-        "name": "N.Jackson",
-        "to_tenths": 70
-      },
-      {
-        "code": 684268,
-        "from_tenths": 43,
-        "name": "Shepherd",
-        "to_tenths": 42
+        "code": 509416,
+        "from_tenths": 53,
+        "name": "Ayari",
+        "to_tenths": 52
       }
     ],
-    "first_after": "2026-12-23T01:57:57.838716+00:00",
-    "last_before": "2026-12-22T23:59:26.920134+00:00",
+    "first_after": "2026-12-24T00:15:24.705392+00:00",
+    "last_before": "2026-12-23T23:45:01.798443+00:00",
     "rises": [
       {
-        "code": 201666,
-        "from_tenths": 65,
-        "name": "Barnes",
-        "to_tenths": 66
-      },
-      {
-        "code": 219847,
-        "from_tenths": 74,
-        "name": "Havertz",
-        "to_tenths": 75
-      },
-      {
-        "code": 463981,
-        "from_tenths": 59,
-        "name": "Hill",
-        "to_tenths": 60
-      },
-      {
-        "code": 502500,
-        "from_tenths": 78,
-        "name": "Thiago",
-        "to_tenths": 79
-      },
-      {
-        "code": 522047,
-        "from_tenths": 54,
-        "name": "Muharemović",
-        "to_tenths": 55
-      },
-      {
-        "code": 533463,
-        "from_tenths": 63,
-        "name": "O.Dango",
-        "to_tenths": 64
-      },
-      {
-        "code": 653481,
+        "code": 514254,
         "from_tenths": 50,
-        "name": "Alysson",
+        "name": "Gomez",
         "to_tenths": 51
       }
     ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-23T00:00:00+00:00"
+    "update_at": "2026-12-24T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
