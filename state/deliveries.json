@@ -3924,6 +3924,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-23T19:00:05.450747+00:00"
   },
+  "2026-12-24:fri-fixture-run": {
+    "caption_sha256": "77f490cf58734c4b88fd9240de188d8e2e548c5f27ea9536ed3e0b71ee5266e5",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-24T20:55:39.022308+00:00",
+    "discord_message_id": "1585762902407909531",
+    "gameweek": 17,
+    "manager_copy": "GW17 FIXTURE RUN\n\nGW17–21 VORTEX estimates. ARS average FDR 2.80 (attack 2.68, defence 2.91). Check starts before buying Gabriel (26.1 xPts) or Rice (23.9 xPts).\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-24T20:55:37.173253+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 957,
+    "telegram_photo_message_id": 957,
+    "telegram_text_message_id": 958,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-24T20:55:33.353379+00:00"
+  },
   "2026-12-24:thu-ball-box": {
     "caption_sha256": "c6b85ab03ebbde73d6567bf2c24053aec9fc3d2d3182760b1bf8a1a5939ab4b0",
     "delivered": true,
