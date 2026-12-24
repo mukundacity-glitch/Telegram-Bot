@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-24T03:41:48.886462+00:00",
-  "eastern_at": "2026-12-23T22:41:48.886462-05:00",
+  "at": "2026-12-24T07:04:13.792641+00:00",
+  "eastern_at": "2026-12-24T02:04:13.792641-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -165,7 +165,7 @@
     "post": "thu-ball-box",
     "trigger": "2026-12-24T07:00:00-05:00"
   },
-  "next_protected_check": "2026-12-26T10:00:00+00:00",
+  "next_protected_check": "2026-12-24T06:50:00-05:00",
   "next_telegram_at": null,
   "pending_triggers": [],
   "posts_due": 0,
@@ -180,7 +180,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "43 * * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
