@@ -1,11 +1,12 @@
 {
-  "edition": "team-decision-desk",
+  "at": "2026-12-24T10:56:23.260134+00:00",
+  "eastern_at": "2026-12-24T05:56:23.260134-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
       "at": "2026-12-24T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T07:00:00-05:00",
+      "eligible_at": "2026-12-24T08:00:00-05:00",
       "gameweek": null,
       "key": "thu-ball-box",
       "label": "18/32",
@@ -17,7 +18,7 @@
     {
       "at": "2026-12-24T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T09:00:00-05:00",
+      "eligible_at": "2026-12-24T10:00:00-05:00",
       "gameweek": null,
       "key": "thu-bonus",
       "label": "19/32",
@@ -29,7 +30,7 @@
     {
       "at": "2026-12-24T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T11:00:00-05:00",
+      "eligible_at": "2026-12-24T12:00:00-05:00",
       "gameweek": null,
       "key": "thu-goalkeepers",
       "label": "20/32",
@@ -41,7 +42,7 @@
     {
       "at": "2026-12-24T15:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T14:00:00-05:00",
+      "eligible_at": "2026-12-24T15:00:00-05:00",
       "gameweek": null,
       "key": "thu-transfer-decisions",
       "label": "22/32",
@@ -53,7 +54,7 @@
     {
       "at": "2026-12-24T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-24T15:45:00-05:00",
+      "eligible_at": "2026-12-24T16:45:00-05:00",
       "gameweek": null,
       "key": "fri-fixture-run",
       "label": "26/32",
@@ -77,7 +78,7 @@
     {
       "at": "2026-12-25T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-25T07:00:00-05:00",
+      "eligible_at": "2026-12-25T08:00:00-05:00",
       "gameweek": null,
       "key": "fri-season-against",
       "label": "23/32",
@@ -158,11 +159,29 @@
     }
   ],
   "fixture_pending_count": 13,
+  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
     "post": "thu-ball-box",
-    "trigger": "2026-12-24T07:00:00-05:00"
+    "trigger": "2026-12-24T08:00:00-05:00"
   },
   "next_protected_check": "2026-12-24T06:50:00-05:00",
-  "status": "research-verified"
+  "next_telegram_at": null,
+  "pending_triggers": [],
+  "posts_due": 0,
+  "posts_failed": 0,
+  "posts_generated": 0,
+  "posts_pending_trigger": 0,
+  "posts_processed": 0,
+  "posts_retried": 0,
+  "posts_retry_pending": 0,
+  "price_prediction": {
+    "status": "unavailable"
+  },
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 0,
+  "scheduled_cron": "43 * * * *",
+  "source_error": null,
+  "status": "no-new-verified-content",
+  "telegram_messages_sent": 0
 }
