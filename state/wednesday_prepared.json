@@ -358,5 +358,13 @@
     "semantic": "45e2df4ef3e357109b85a9540c44d6c86c45789105082c2a3dc72b2658a8ddce",
     "sha256": "7fa499e4e53706e79f00973ae580fd3a1f4aeabe593ccdf25a15ce1d5968a48d",
     "title": "Injury & Availability Update"
+  },
+  "2026-12-25:wed-team-desk": {
+    "built_at": "2026-12-25T20:00:01.037923+00:00",
+    "caption": "17/32 • Bournemouth face TOT (A) in GW17. Across their last 9 league matches: 13 scored, 9 conceded. Which position would you invest in? Follow FPL VORTEX on X for the next club breakdown. #FPL #FantasyPL #PremierLeague\n\nValue Board: 3-5-2, £99.4m, 89.4 FPL PROJECTED PTS incl. captain. C: Barnes; VC: Alysson.\nVerbruggen, Hall, Hume, De Cuyper, Barnes, Alysson, O.Dango, B.Fernandes, Gomez, Haaland, Calvert-Lewin",
+    "gw": 17,
+    "semantic": "6615736e4749ac2148d9da63aa688e14d78285990d7a651ed4581fc42c3f3507",
+    "sha256": "964ca5e4f66331ff8da258df36a012209b66983d56babd82cb76eabc33ffe7aa",
+    "title": "Team Decision Desk"
   }
 }

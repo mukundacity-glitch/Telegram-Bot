@@ -1233,5 +1233,22 @@
       "start_offset_seconds": 1.475,
       "telegram_delivered_at": "2026-12-25T13:45:37.109750-05:00"
     }
+  },
+  "2026-12-25:wed-team-desk": {
+    "at": "2026-12-25T20:00:01.037923+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 15.291,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-25T15:00:18.018003-05:00",
+      "dispatch_elapsed_seconds": 16.972,
+      "dispatch_finished_at": "2026-12-25T20:00:18.023898+00:00",
+      "dispatch_started_at": "2026-12-25T20:00:01.037923+00:00",
+      "scheduled_at": "2026-12-25T15:00:00-05:00",
+      "start_offset_seconds": 1.038,
+      "telegram_delivered_at": "2026-12-25T15:00:15.290710-05:00"
+    }
   }
 }

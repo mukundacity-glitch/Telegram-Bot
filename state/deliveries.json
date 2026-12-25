@@ -4085,6 +4085,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-25T18:45:33.041148+00:00"
   },
+  "2026-12-25:wed-team-desk": {
+    "caption_sha256": "464481d252473db7262aafdc15f3332881af226f4b60770bb4d1b13c234faab4",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-25T20:00:18.018003+00:00",
+    "discord_message_id": "1586111360402464800",
+    "gameweek": 17,
+    "manager_copy": "GW17 TEAM DECISION DESK\n\nBournemouth face TOT (A) in GW17. Across their last 9 league matches: 13 scored, 9 conceded. Value Board: 3-5-2, £99.4m, 89.4 FPL PROJECTED PTS incl. captain. Compare roles and fixtures before investing.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-25T20:00:15.290710+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 969,
+    "telegram_photo_message_id": 969,
+    "telegram_text_message_id": 970,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-25T20:00:10.347728+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
