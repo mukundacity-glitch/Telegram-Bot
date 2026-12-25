@@ -342,5 +342,13 @@
     "semantic": "9bc71bdf8ed50d4c4520485b9809aad2b49116fa107043e9d513925fd1578900",
     "sha256": "13cc662c1ebe40b7090d87ae950fac2b97577aea21c2049e69477aed9ed42e63",
     "title": "Season to Date • DC Awards and FPL Points Against"
+  },
+  "2026-12-25:fri-transfer-radar": {
+    "built_at": "2026-12-25T17:00:01.386958+00:00",
+    "caption": "25/32 • GW17 TRANSFER RADAR\nOfficial FPL snapshot: Calvert-Lewin has 450,516 transfers in as reported. Popularity, not an xPts forecast. Check starts and fixtures before buying. #FPL #FPLTips #FantasyPremierLeague",
+    "gw": 17,
+    "semantic": "0d217e893af7271978dd7bd44499622018377141c964122d6eec5201863e29a8",
+    "sha256": "0045da3818bea279c8116f591a714fd09792e60ae4e37b251d4bd467b43234f9",
+    "title": "Transfer radar"
   }
 }
