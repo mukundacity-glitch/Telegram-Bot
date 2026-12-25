@@ -1,7 +1,5 @@
 {
-  "at": "2026-12-25T18:45:01.475409+00:00",
-  "edition": "thu-injuries",
-  "exit": 0,
+  "at": "2026-12-25T19:00:45.461805+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -9,12 +7,6 @@
       "key": "free-hit-pitch",
       "number": 10,
       "reason": "Waiting for original WC/FH pitch preparation"
-    },
-    {
-      "at": "2026-12-25T13:00:00-05:00",
-      "key": "sun-suspension-watch",
-      "number": 31,
-      "reason": "Retry interval"
     }
   ],
   "fixture_pending": [
@@ -32,17 +24,6 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-25T13:00:00-05:00",
-      "edition": "weekly",
-      "gameweek": 17,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
-    },
-    {
       "at": "2026-12-25T15:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-25T15:00:00-05:00",
@@ -65,14 +46,12 @@
       "status": "held"
     }
   ],
-  "fixture_pending_count": 4,
-  "new_posts": 1,
+  "fixture_pending_count": 3,
+  "new_posts": 0,
   "next_due": {
-    "post": "sun-suspension-watch",
-    "trigger": "2026-12-25T14:05:01.475409-05:00"
+    "trigger": "2026-12-25T19:30:36.679901+00:00"
   },
   "next_protected_check": "2026-12-26T10:00:00+00:00",
-  "number": 21,
   "pending": [
     {
       "at": "2026-12-24T19:00:00-05:00",
@@ -88,17 +67,6 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-25T13:00:00-05:00",
-      "edition": "weekly",
-      "gameweek": 17,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
-    },
-    {
       "at": "2026-12-25T15:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-25T15:00:00-05:00",
@@ -121,21 +89,7 @@
       "status": "held"
     }
   ],
-  "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published",
-  "timing": {
-    "delivery_offset_seconds": 37.11,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-25T13:45:38.694150-05:00",
-    "dispatch_elapsed_seconds": 37.208,
-    "dispatch_finished_at": "2026-12-25T18:45:38.700634+00:00",
-    "dispatch_started_at": "2026-12-25T18:45:01.475409+00:00",
-    "scheduled_at": "2026-12-25T13:45:00-05:00",
-    "start_offset_seconds": 1.475,
-    "telegram_delivered_at": "2026-12-25T13:45:37.109750-05:00"
-  }
+  "status": "fixture-spacing"
 }
