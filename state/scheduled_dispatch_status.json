@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-25T16:30:17.958258+00:00",
-  "eastern_at": "2026-12-25T11:30:17.958258-05:00",
+  "at": "2026-12-25T16:31:20.396614+00:00",
+  "eastern_at": "2026-12-25T11:31:20.396614-05:00",
   "edition": "fri-fh-spotlight",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -176,7 +176,7 @@
   "queue_enumerated": false,
   "queue_items_unprocessed": null,
   "reason": null,
-  "scheduled_cron": "27 * * * *",
+  "scheduled_cron": "50 8,9,10,11,21,22 * * *",
   "source_error": null,
   "status": "deferred-telegram-spacing",
   "telegram_messages_sent": 0,
