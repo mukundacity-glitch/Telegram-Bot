@@ -1205,16 +1205,16 @@
     }
   },
   "2026-12-25:sun-suspension-watch": {
-    "at": "2026-12-25T18:00:01.047034+00:00",
-    "attempts": 1,
+    "at": "2026-12-25T18:31:26.843315+00:00",
+    "attempts": 2,
     "error": "ValueError: Cannot uniquely verify Nico Gonzalez at NEW",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 0.742,
-      "dispatch_finished_at": "2026-12-25T18:00:10.886751+00:00",
-      "dispatch_started_at": "2026-12-25T18:00:01.047034+00:00",
+      "dispatch_elapsed_seconds": 0.418,
+      "dispatch_finished_at": "2026-12-25T18:31:27.279320+00:00",
+      "dispatch_started_at": "2026-12-25T18:31:26.843315+00:00",
       "scheduled_at": "2026-12-25T13:00:00-05:00",
-      "start_offset_seconds": 1.047
+      "start_offset_seconds": 1886.843
     }
   }
 }
