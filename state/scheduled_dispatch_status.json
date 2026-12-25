@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-25T10:20:33.658493+00:00",
-  "eastern_at": "2026-12-25T05:20:33.658493-05:00",
+  "at": "2026-12-25T10:35:37.159717+00:00",
+  "eastern_at": "2026-12-25T05:35:37.159717-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-24T19:00:00-05:00",
@@ -26,7 +26,7 @@
     {
       "at": "2026-12-25T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-25T07:00:00-05:00",
+      "eligible_at": "2026-12-25T08:00:00-05:00",
       "gameweek": null,
       "key": "fri-season-against",
       "label": "23/32",
@@ -111,7 +111,7 @@
   "new_posts": 0,
   "next_due": {
     "post": "fri-season-against",
-    "trigger": "2026-12-25T07:00:00-05:00"
+    "trigger": "2026-12-25T08:00:00-05:00"
   },
   "next_protected_check": "2026-12-25T06:50:00-05:00",
   "next_telegram_at": null,
