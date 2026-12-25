@@ -2751,42 +2751,6 @@
     "season": "2026-27"
   },
   "confirmed_history": {
-    "2026-12-10T00:00:00+00:00": {
-      "compared_players": 679,
-      "edition": "daily-price-confirmed",
-      "falls": [
-        {
-          "code": 106611,
-          "from_tenths": 47,
-          "name": "Keane",
-          "to_tenths": 46
-        },
-        {
-          "code": 121709,
-          "from_tenths": 45,
-          "name": "Benitez",
-          "to_tenths": 44
-        },
-        {
-          "code": 466075,
-          "from_tenths": 57,
-          "name": "Calafiori",
-          "to_tenths": 56
-        },
-        {
-          "code": 502697,
-          "from_tenths": 48,
-          "name": "Alcaraz",
-          "to_tenths": 47
-        }
-      ],
-      "first_after": "2026-12-10T01:30:35.798332+00:00",
-      "last_before": "2026-12-09T23:55:06.586330+00:00",
-      "rises": [],
-      "season": "2026-27",
-      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-      "update_at": "2026-12-10T00:00:00+00:00"
-    },
     "2026-12-11T00:00:00+00:00": {
       "compared_players": 679,
       "edition": "daily-price-confirmed",
@@ -3224,6 +3188,36 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-24T00:00:00+00:00"
+    },
+    "2026-12-25T00:00:00+00:00": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 171270,
+          "from_tenths": 43,
+          "name": "Dowell",
+          "to_tenths": 42
+        },
+        {
+          "code": 199798,
+          "from_tenths": 46,
+          "name": "Konsa",
+          "to_tenths": 45
+        },
+        {
+          "code": 432422,
+          "from_tenths": 52,
+          "name": "Tonali",
+          "to_tenths": 51
+        }
+      ],
+      "first_after": "2026-12-25T00:15:36.842965+00:00",
+      "last_before": "2026-12-24T23:48:48.622181+00:00",
+      "rises": [],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-25T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -3231,43 +3225,30 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 80178,
-        "from_tenths": 40,
-        "name": "Bidwell",
-        "to_tenths": 39
+        "code": 171270,
+        "from_tenths": 43,
+        "name": "Dowell",
+        "to_tenths": 42
       },
       {
-        "code": 115556,
-        "from_tenths": 39,
-        "name": "Davies",
-        "to_tenths": 38
+        "code": 199798,
+        "from_tenths": 46,
+        "name": "Konsa",
+        "to_tenths": 45
       },
       {
-        "code": 496221,
-        "from_tenths": 53,
-        "name": "Wharton",
-        "to_tenths": 52
-      },
-      {
-        "code": 509416,
-        "from_tenths": 53,
-        "name": "Ayari",
-        "to_tenths": 52
-      }
-    ],
-    "first_after": "2026-12-24T01:42:44.329381+00:00",
-    "last_before": "2026-12-23T23:45:01.798443+00:00",
-    "rises": [
-      {
-        "code": 514254,
-        "from_tenths": 50,
-        "name": "Gomez",
+        "code": 432422,
+        "from_tenths": 52,
+        "name": "Tonali",
         "to_tenths": 51
       }
     ],
+    "first_after": "2026-12-25T00:15:36.842965+00:00",
+    "last_before": "2026-12-24T23:48:48.622181+00:00",
+    "rises": [],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-24T00:00:00+00:00"
+    "update_at": "2026-12-25T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
