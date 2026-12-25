@@ -350,5 +350,13 @@
     "semantic": "0d217e893af7271978dd7bd44499622018377141c964122d6eec5201863e29a8",
     "sha256": "0045da3818bea279c8116f591a714fd09792e60ae4e37b251d4bd467b43234f9",
     "title": "Transfer radar"
+  },
+  "2026-12-25:thu-injuries": {
+    "built_at": "2026-12-25T18:45:01.475409+00:00",
+    "caption": "21/32 • GW17 | Injury & Availability Update\nCheck the official flags before making a transfer. Haaland started all three of their club’s last league matches. That’s evidence of a role, not a confirmed lineup. Follow @FPLVORTEXM on X for FPL updates.\n#FPL #FPLTeamNews #FantasyPremierLeague\n\nClub press updates (verified, partial):\nLIV: Van Dijk has been forced to miss the Reds' past four matches because of injury and had not returned to team training when head coach Andoni Iraol https://www.liverpoolfc.com/news/hull-city-v-liverpool-team-news-boxing-day",
+    "gw": 17,
+    "semantic": "45e2df4ef3e357109b85a9540c44d6c86c45789105082c2a3dc72b2658a8ddce",
+    "sha256": "7fa499e4e53706e79f00973ae580fd3a1f4aeabe593ccdf25a15ce1d5968a48d",
+    "title": "Injury & Availability Update"
   }
 }
