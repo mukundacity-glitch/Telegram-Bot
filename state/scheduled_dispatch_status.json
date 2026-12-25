@@ -1,9 +1,6 @@
 {
-  "at": "2026-12-25T20:31:38.532738+00:00",
-  "eastern_at": "2026-12-25T15:31:38.532738-05:00",
-  "edition": "wed-team-desk",
-  "exit": 0,
-  "fixture_coverage": "ESPN cup/Europe listings from FDR",
+  "at": "2026-12-25T20:45:16.594889+00:00",
+  "eastern_at": "2026-12-25T15:45:16.594889-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-24T19:00:00-05:00",
@@ -55,72 +52,29 @@
     }
   ],
   "fixture_pending_count": 3,
+  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "due-queue",
-    "trigger": "2026-12-25T20:45:14.656074+00:00"
+    "post": "sun-suspension-watch",
+    "trigger": "2026-12-26T05:00:00-05:00"
   },
   "next_protected_check": "2026-12-26T10:00:00+00:00",
-  "next_telegram_at": "2026-12-25T20:45:14.656074+00:00",
-  "number": 17,
-  "pending": [
-    {
-      "at": "2026-12-24T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-24T19:00:00-05:00",
-      "gameweek": 17,
-      "key": "free-hit-pitch",
-      "label": "10/32",
-      "note": "Approved timed edition",
-      "number": 10,
-      "reason": "Waiting for original WC/FH pitch preparation",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-25T13:00:00-05:00",
-      "edition": "weekly",
-      "gameweek": 17,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry limit for today",
-      "status": "planned"
-    },
-    {
-      "at": null,
-      "edition": "weekly",
-      "gameweek": 17,
-      "key": "wildcard-pitch",
-      "label": "9/32",
-      "note": "Approved timed edition; no safe slot",
-      "number": 9,
-      "status": "held"
-    }
-  ],
-  "posts_due": null,
+  "next_telegram_at": null,
+  "pending_triggers": [],
+  "posts_due": 0,
   "posts_failed": 0,
   "posts_generated": 0,
+  "posts_pending_trigger": 0,
   "posts_processed": 0,
   "posts_retried": 0,
   "posts_retry_pending": 0,
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
-  "reason": null,
+  "price_prediction": {
+    "status": "unavailable"
+  },
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 0,
   "scheduled_cron": "13 * * * *",
   "source_error": null,
-  "status": "deferred-telegram-spacing",
-  "telegram_messages_sent": 0,
-  "timing": {
-    "delivery_offset_seconds": 15.291,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-25T15:00:18.018003-05:00",
-    "dispatch_elapsed_seconds": 16.972,
-    "dispatch_finished_at": "2026-12-25T20:00:18.023898+00:00",
-    "dispatch_started_at": "2026-12-25T20:00:01.037923+00:00",
-    "scheduled_at": "2026-12-25T15:00:00-05:00",
-    "start_offset_seconds": 1.038,
-    "telegram_delivered_at": "2026-12-25T15:00:15.290710-05:00"
-  }
+  "status": "fixture-backlog",
+  "telegram_messages_sent": 0
 }
