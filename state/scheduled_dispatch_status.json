@@ -1,6 +1,8 @@
 {
-  "at": "2026-12-26T03:21:33.895809+00:00",
-  "eastern_at": "2026-12-25T22:21:33.895809-05:00",
+  "at": "2026-12-26T05:53:30.572937+00:00",
+  "edition": "sun-suspension-watch",
+  "exit": 1,
+  "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
       "at": "2026-12-24T19:00:00-05:00",
@@ -12,7 +14,7 @@
       "at": "2026-12-25T13:00:00-05:00",
       "key": "sun-suspension-watch",
       "number": 31,
-      "reason": "Retry limit for today"
+      "reason": "Retry interval"
     }
   ],
   "fixture_pending": [
@@ -30,15 +32,45 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-25T13:00:00-05:00",
+      "at": null,
       "edition": "weekly",
       "gameweek": 17,
+      "key": "wildcard-pitch",
+      "label": "9/32",
+      "note": "Approved timed edition; no safe slot",
+      "number": 9,
+      "status": "held"
+    },
+    {
+      "at": "2026-12-25T13:00:00-05:00",
       "key": "sun-suspension-watch",
       "label": "31/32",
-      "note": "Suspension Watch",
       "number": 31,
-      "reason": "Retry limit for today",
+      "reason": "Retry interval",
       "status": "planned"
+    }
+  ],
+  "fixture_pending_count": 3,
+  "new_posts": 0,
+  "next_due": {
+    "post": "sun-suspension-watch",
+    "trigger": "2026-12-26T01:13:30.572937-05:00"
+  },
+  "next_protected_check": "2026-12-26T10:00:00+00:00",
+  "number": 31,
+  "pending": [
+    {
+      "at": "2026-12-24T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-24T19:00:00-05:00",
+      "gameweek": 17,
+      "key": "free-hit-pitch",
+      "label": "10/32",
+      "note": "Approved timed edition",
+      "number": 10,
+      "reason": "Waiting for original WC/FH pitch preparation",
+      "status": "planned",
+      "tolerance_end": null
     },
     {
       "at": null,
@@ -49,32 +81,27 @@
       "note": "Approved timed edition; no safe slot",
       "number": 9,
       "status": "held"
+    },
+    {
+      "at": "2026-12-25T13:00:00-05:00",
+      "key": "sun-suspension-watch",
+      "label": "31/32",
+      "number": 31,
+      "reason": "Retry interval",
+      "status": "planned"
     }
   ],
-  "fixture_pending_count": 3,
-  "last_news_scan": null,
-  "new_posts": 0,
-  "next_due": {
-    "post": "sun-suspension-watch",
-    "trigger": "2026-12-26T05:00:00-05:00"
-  },
-  "next_protected_check": "2026-12-26T10:00:00+00:00",
-  "next_telegram_at": null,
-  "pending_triggers": [],
-  "posts_due": 0,
-  "posts_failed": 0,
+  "posts_failed": 1,
   "posts_generated": 0,
-  "posts_pending_trigger": 0,
-  "posts_processed": 0,
-  "posts_retried": 0,
-  "posts_retry_pending": 0,
-  "price_prediction": {
-    "status": "unavailable"
-  },
+  "posts_processed": 1,
   "queue_enumerated": true,
-  "queue_items_unprocessed": 0,
-  "scheduled_cron": "43 * * * *",
-  "source_error": null,
-  "status": "fixture-backlog",
-  "telegram_messages_sent": 0
+  "reason": "ValueError: Cannot uniquely verify Nico Gonzalez at NEW",
+  "status": "fixture-held",
+  "timing": {
+    "dispatch_elapsed_seconds": 1.118,
+    "dispatch_finished_at": "2026-12-26T05:53:40.800812+00:00",
+    "dispatch_started_at": "2026-12-26T05:53:30.572937+00:00",
+    "scheduled_at": "2026-12-25T13:00:00-05:00",
+    "start_offset_seconds": 42810.573
+  }
 }
