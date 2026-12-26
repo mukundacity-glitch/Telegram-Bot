@@ -1,61 +1,9 @@
 {
-  "at": "2026-12-26T20:49:49.985193+00:00",
-  "eastern_at": "2026-12-26T15:49:49.985193-05:00",
-  "fixture_overdue": [
-    {
-      "at": "2026-12-24T19:00:00-05:00",
-      "key": "free-hit-pitch",
-      "number": 10,
-      "reason": "Official gameweek changed or kickoff pending"
-    },
-    {
-      "at": "2026-12-25T13:00:00-05:00",
-      "key": "sun-suspension-watch",
-      "number": 31,
-      "reason": "Retry limit for today"
-    }
-  ],
-  "fixture_pending": [
-    {
-      "at": "2026-12-24T19:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-24T19:00:00-05:00",
-      "gameweek": 17,
-      "key": "free-hit-pitch",
-      "label": "10/32",
-      "note": "Approved timed edition",
-      "number": 10,
-      "reason": "Official gameweek changed or kickoff pending",
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-25T13:00:00-05:00",
-      "edition": "weekly",
-      "gameweek": 17,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry limit for today",
-      "status": "planned"
-    },
-    {
-      "at": null,
-      "edition": "weekly",
-      "gameweek": 17,
-      "key": "wildcard-pitch",
-      "label": "9/32",
-      "note": "Approved timed edition; no safe slot",
-      "number": 9,
-      "status": "held"
-    }
-  ],
-  "fixture_pending_count": 3,
+  "at": "2026-12-26T23:10:05.925158+00:00",
+  "eastern_at": "2026-12-26T18:10:05.925158-05:00",
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": null,
-  "next_protected_check": "2026-12-29T16:15:00+00:00",
   "next_telegram_at": null,
   "pending_triggers": [],
   "posts_due": 0,
@@ -70,8 +18,8 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "13 * * * *",
-  "source_error": null,
-  "status": "fixture-backlog",
+  "scheduled_cron": "58 * * * *",
+  "source_error": "HTTPError: 403 Client Error: Forbidden for url: [URL]",
+  "status": "held",
   "telegram_messages_sent": 0
 }
