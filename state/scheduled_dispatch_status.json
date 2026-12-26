@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-26T10:50:35.491921+00:00",
-  "eastern_at": "2026-12-26T05:50:35.491921-05:00",
+  "at": "2026-12-26T11:05:40.217436+00:00",
+  "eastern_at": "2026-12-26T06:05:40.217436-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-24T19:00:00-05:00",
       "key": "free-hit-pitch",
       "number": 10,
-      "reason": "Editorial deadline passed"
+      "reason": "Official gameweek changed or kickoff pending"
     },
     {
       "at": "2026-12-25T13:00:00-05:00",
@@ -25,7 +25,7 @@
       "label": "10/32",
       "note": "Approved timed edition",
       "number": 10,
-      "reason": "Editorial deadline passed",
+      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
