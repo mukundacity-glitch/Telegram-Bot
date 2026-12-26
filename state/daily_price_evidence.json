@@ -2751,30 +2751,6 @@
     "season": "2026-27"
   },
   "confirmed_history": {
-    "2026-12-11T00:00:00+00:00": {
-      "compared_players": 679,
-      "edition": "daily-price-confirmed",
-      "falls": [
-        {
-          "code": 427623,
-          "from_tenths": 49,
-          "name": "Richards",
-          "to_tenths": 48
-        },
-        {
-          "code": 482609,
-          "from_tenths": 48,
-          "name": "Gusto",
-          "to_tenths": 47
-        }
-      ],
-      "first_after": "2026-12-11T00:31:14.133917+00:00",
-      "last_before": "2026-12-10T23:16:04.057659+00:00",
-      "rises": [],
-      "season": "2026-27",
-      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-      "update_at": "2026-12-11T00:00:00+00:00"
-    },
     "2026-12-17T00:00:00+00:00": {
       "compared_players": 683,
       "edition": "daily-price-confirmed",
@@ -3218,6 +3194,48 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-25T00:00:00+00:00"
+    },
+    "2026-12-26T00:00:00+00:00": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 195546,
+          "from_tenths": 57,
+          "name": "Buendía",
+          "to_tenths": 56
+        },
+        {
+          "code": 209036,
+          "from_tenths": 59,
+          "name": "Guéhi",
+          "to_tenths": 58
+        },
+        {
+          "code": 210156,
+          "from_tenths": 54,
+          "name": "Awoniyi",
+          "to_tenths": 53
+        },
+        {
+          "code": 449434,
+          "from_tenths": 60,
+          "name": "Elanga",
+          "to_tenths": 59
+        },
+        {
+          "code": 513418,
+          "from_tenths": 58,
+          "name": "Schade",
+          "to_tenths": 57
+        }
+      ],
+      "first_after": "2026-12-26T01:25:36.207137+00:00",
+      "last_before": "2026-12-25T23:59:59.056884+00:00",
+      "rises": [],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-26T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -3225,30 +3243,42 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 171270,
-        "from_tenths": 43,
-        "name": "Dowell",
-        "to_tenths": 42
+        "code": 195546,
+        "from_tenths": 57,
+        "name": "Buendía",
+        "to_tenths": 56
       },
       {
-        "code": 199798,
-        "from_tenths": 46,
-        "name": "Konsa",
-        "to_tenths": 45
+        "code": 209036,
+        "from_tenths": 59,
+        "name": "Guéhi",
+        "to_tenths": 58
       },
       {
-        "code": 432422,
-        "from_tenths": 52,
-        "name": "Tonali",
-        "to_tenths": 51
+        "code": 210156,
+        "from_tenths": 54,
+        "name": "Awoniyi",
+        "to_tenths": 53
+      },
+      {
+        "code": 449434,
+        "from_tenths": 60,
+        "name": "Elanga",
+        "to_tenths": 59
+      },
+      {
+        "code": 513418,
+        "from_tenths": 58,
+        "name": "Schade",
+        "to_tenths": 57
       }
     ],
-    "first_after": "2026-12-25T01:56:17.044896+00:00",
-    "last_before": "2026-12-24T23:48:48.622181+00:00",
+    "first_after": "2026-12-26T01:25:36.207137+00:00",
+    "last_before": "2026-12-25T23:59:59.056884+00:00",
     "rises": [],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-25T00:00:00+00:00"
+    "update_at": "2026-12-26T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
