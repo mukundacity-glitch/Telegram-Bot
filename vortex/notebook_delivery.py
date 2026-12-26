@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .notebook_slots import BY_KEY, ET
 from .publishing_window import assert_allowed
 from .syndication import NewsPost, load_journal, publish_shared, save_journal
@@ -40,7 +41,7 @@ def publish(key, now, *, journal, assets, telegram, discord, preview=False, audi
         from .fixture_dispatch import active_for
         if not (slot.due(now) or active_for(key,now)):
             raise ValueError("Notebook edition is outside its Eastern publication day or before its start time")
-        if telegram is None or discord is None:
+        if telegram is None or (discord is None and not telegram_only()):
             raise ValueError("Notebook editions require both Telegram and Discord destinations")
     assets = Path(assets)
     target = assets / f"{day}-{key}{'-preview' if preview else ''}.png"
@@ -87,6 +88,6 @@ def publish(key, now, *, journal, assets, telegram, discord, preview=False, audi
                                        source="FPL VORTEX approved analytics notebook",
                                        telegram_document=True),
                               journal, telegram, discord, now_iso=now.isoformat())
-    if not receipts.get("delivered") or not receipts.get("discord_delivered"):
+    if not delivery_complete(receipts):
         raise RuntimeError("Both notebook platform delivery receipts are required")
     return 0

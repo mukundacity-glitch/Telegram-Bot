@@ -100,20 +100,19 @@ def build_rotation(slot, snapshot, now, evidence, model=None):
     elif day in (2, 5):
         plan = build_odds_board(slot, snapshot, evidence, market_outlook=day == 2)
         rows = [row for row in plan.extra['rows'] if row['goals'] is not None]
-        attack = max(rows, key=lambda row: row['goals'])
-        defence = max(rows, key=lambda row: row['clean_sheet'])
+        attack = max(rows, key=lambda row: row['goals'], default=None)
+        defence = max(rows, key=lambda row: row['clean_sheet'], default=None)
         if day == 2:
             win = max((row for row in plan.extra['rows'] if row['win'] is not None),
                       key=lambda row: row['win'], default=None)
-            takeaway = (f"{win['team']} has the highest verified win probability ({win['win']:.0f}%)."
+            takeaway = (f"{win['team']} leads win probability ({win['win']:.0f}%; source {win.get('win_source') or 'M'})."
                         if win is not None else
                         "No verified bookmaker win probabilities; only sourced goals and clean sheets shown.")
-            if plan.extra['solio_count']:
-                takeaway += " Solio model forecasts are marked S."
+            takeaway += " M: market; S: Solio; W: web odds; F: FPL model."
         else:
             takeaway = 'Use official fixture difficulty to compare defender starts.'
-        lines = (f"{attack['team']} leads covered fixtures with {attack['goals']:.2f} projected goals.",
-                 f"{defence['team']} leads clean-sheet forecasts at {defence['clean_sheet']:.0f}%.",
+        lines = (f"{attack['team']} leads covered fixtures with {attack['goals']:.2f} projected goals." if attack else "Goal forecasts unavailable; official fixtures shown.",
+                 f"{defence['team']} leads clean-sheet forecasts at {defence['clean_sheet']:.0f}%." if defence else "No source-verified clean-sheet forecast available.",
                  takeaway)
     elif day == 3:
         plan = value_board(slot, snapshot, evidence, model, now)

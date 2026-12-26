@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from . import weekly_stats
 from .daily_stats_render import WEEKLY_SIZE, WEEKLY_MAX_BYTES, render_weekly_stats
 from .graphic_numbers import updated_label
@@ -105,6 +106,6 @@ def publish(*, snapshot, now, key, journal, manifest, assets, telegram, discord,
                     source_url=record["source_url"], telegram_document=True)
     receipts = publish_shared(post, journal, telegram, discord, send_discord=discord is not None,
                               now_iso=now.isoformat())
-    if not receipts.get("delivered") or (discord is not None and not receipts.get("discord_delivered")):
+    if not receipts.get("delivered") or ((telegram_only() or discord is not None) and not delivery_complete(receipts)):
         raise RuntimeError("Weekly stats delivery requires the configured platform receipts")
     return 0

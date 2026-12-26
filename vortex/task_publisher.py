@@ -14,6 +14,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .bot import ROOT, STATE, OUTPUT, read_state, write_state
 from .chatgpt_task_editions import CRONS, EDITIONS, COVERED_BY_ORIGINAL, due_editions, generate_edition
 from .fpl import collect_snapshot, upcoming_deadline
@@ -112,7 +113,7 @@ def run(*, cron: str | None = None, selected_name: str | None = None,
             canonical_version = semantic_fingerprint(post)
             identity = f"{topic}:{canonical_version[:16]}"
             receipt = deliveries.get(identity, {})
-            if receipt.get("delivered") and receipt.get("discord_delivered"):
+            if delivery_complete(receipt):
                 print(f"ALREADY DELIVERED {topic} version {canonical_version[:8]}")
                 report["skipped"] += 1
                 continue
@@ -142,22 +143,21 @@ def run(*, cron: str | None = None, selected_name: str | None = None,
             try:
                 result = publish_shared(message, RECEIPTS,
                                         telegram or TelegramClient(),
-                                        discord or DiscordWebhookClient(),
+                                        discord or discord_transport(DiscordWebhookClient),
                                         now_iso=now.isoformat())
             finally:
                 fresh = read_state(RECEIPTS).get(identity, {})
                 versions[topic] = {
                     "version": canonical_version,
                     "identity": identity,
-                    "confirmed": bool(fresh.get("delivered")) and
-                                 bool(fresh.get("discord_delivered")),
+                    "confirmed": delivery_complete(fresh),
                     "published_at": now.isoformat(),
                     "last_player_ids": [c.photo_code for c in post.cards] if
                                        hasattr(post, "cards") else [],
                 }
                 write_state(TASK_VERSIONS, versions)
             deliveries = read_state(RECEIPTS)
-            if not (result.get("delivered") and result.get("discord_delivered")):
+            if not (delivery_complete(result)):
                 raise RuntimeError("Both actual posting receipts were not received")
             if edition.kind == "projections":
                 from .projection_trends import record

@@ -74,6 +74,7 @@ def test_solio_is_used_only_for_uncovered_fixtures(monkeypatch):
         # The source for fixture 50 is already better and must not be overwritten.
         return {50:{**model,"home_goals":2.8},51:model}
     monkeypatch.setattr("vortex.solio.solio_match_projections",fallback)
+    monkeypatch.setattr("vortex.odds_recovery.recover",lambda *_: {})
     rows,covered,total=desk.forecast(s)
     assert calls==[51,52]
     assert (covered,total)==(2,3)

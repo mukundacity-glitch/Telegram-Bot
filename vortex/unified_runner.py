@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .fpl import collect_snapshot
 from .syndication import DiscordWebhookClient, NewsPost, load_journal, publish_shared, save_journal
 from .telegram import TelegramClient
@@ -113,8 +114,7 @@ def rotation_action(snapshot, now):
     identity = rotation_identity(snapshot,now)
     receipts, pending = load_journal(RECEIPTS), _read(PENDING)
     current = receipts.get(identity,{})
-    if (current.get("delivered") and current.get("discord_delivered")) or any(
-            current.get(flag) for flag in ("telegram_send_pending","discord_send_pending")):
+    if delivery_complete(current) or delivery_uncertain(current):
         return None
     if rotation_week_claimed({k:v for k,v in receipts.items() if k!=identity}, {}, now):
         return None
@@ -245,7 +245,7 @@ def _read(path: Path) -> dict[str, Any]:
 def _create_clients() -> tuple[TelegramClient, DiscordWebhookClient]:
     # Explicitly require both channels at cutover; do not pretend dual posting
     # works when a destination has no credentials.
-    return TelegramClient(), DiscordWebhookClient()
+    return TelegramClient(), discord_transport(DiscordWebhookClient)
 
 
 def run(dry_run: bool = False, *, snapshot=None,
@@ -289,8 +289,7 @@ def run(dry_run: bool = False, *, snapshot=None,
             and not rotation_week_claimed(receipt, pending, current_time)):
         identity = rotation.identity
         if identity not in pending and not (
-            receipt.get(identity, {}).get("delivered") and
-            receipt.get(identity, {}).get("discord_delivered")
+            delivery_complete(receipt.get(identity, {}))
         ):
             board = NewsPost(identity, rotation.title, rotation.caption,
                              rotation.gameweek, source="Official FPL",
@@ -317,7 +316,7 @@ def run(dry_run: bool = False, *, snapshot=None,
         eligible.sort(key=lambda item: item[1].get("queued_at", ""))
     if not eligible or (cap == 0 and not drain):
         return summary
-    if telegram is None or discord is None:
+    if telegram is None or (discord is None and not telegram_only()):
         from .delivery_preflight import assert_dual_destinations
         assert_dual_destinations()
         telegram, discord = _create_clients()
@@ -409,11 +408,11 @@ def run(dry_run: bool = False, *, snapshot=None,
         if audit_rows is not None:
             audit_rows.append({"post_id": identity, "type": "news",
                                "trigger": data.get("queued_at", current_time.isoformat()),
-                               "status": "POSTED" if result.get("delivered") and result.get("discord_delivered") else "RETRY",
+                               "status": "POSTED" if delivery_complete(result) else "RETRY",
                                "generated": generated, "attempts": data.get("attempts", 0) + 1,
                                "telegram_message_id": result.get("telegram_message_id"),
                                "timestamp": current_time.isoformat()})
-        if result.get("delivered") and result.get("discord_delivered"):
+        if delivery_complete(result):
             pending.pop(identity, None)
             save_journal(PENDING, pending)
             summary["sent"] += 1
