@@ -1190,6 +1190,138 @@
     "sha256": "d0073aa6b07333d2129998247326b38634d510120472d08a636b1615789af12a",
     "target_at": "2026-12-25T12:00:00+00:00"
   },
+  "daily-price-confirmed-20261226T1200Z": {
+    "caption": "FPL PRICE CHANGES | LAST 24H\n\nBuendía falls to £5.6m. 0 rises, 5 falls confirmed. Recheck your transfer budget; don't sell on price alone.\n\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "copy_version": 2,
+    "gameweek": 18,
+    "identity": "daily-price-confirmed-20261226T1200Z",
+    "payload": {
+      "compared_players": 686,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 195546,
+          "from_tenths": 57,
+          "name": "Buendía",
+          "to_tenths": 56
+        },
+        {
+          "code": 209036,
+          "from_tenths": 59,
+          "name": "Guéhi",
+          "to_tenths": 58
+        },
+        {
+          "code": 210156,
+          "from_tenths": 54,
+          "name": "Awoniyi",
+          "to_tenths": 53
+        },
+        {
+          "code": 449434,
+          "from_tenths": 60,
+          "name": "Elanga",
+          "to_tenths": 59
+        },
+        {
+          "code": 513418,
+          "from_tenths": 58,
+          "name": "Schade",
+          "to_tenths": 57
+        }
+      ],
+      "first_after": "2026-12-26T01:53:30.901995+00:00",
+      "last_before": "2026-12-25T23:59:59.056884+00:00",
+      "older_falls": [
+        {
+          "code": 171270,
+          "from_tenths": 43,
+          "name": "Dowell",
+          "observed_at": "2026-12-25T00:00:00+00:00",
+          "to_tenths": 42
+        },
+        {
+          "code": 199798,
+          "from_tenths": 46,
+          "name": "Konsa",
+          "observed_at": "2026-12-25T00:00:00+00:00",
+          "to_tenths": 45
+        },
+        {
+          "code": 432422,
+          "from_tenths": 52,
+          "name": "Tonali",
+          "observed_at": "2026-12-25T00:00:00+00:00",
+          "to_tenths": 51
+        }
+      ],
+      "older_rises": [
+        {
+          "code": 514254,
+          "from_tenths": 50,
+          "name": "Gomez",
+          "observed_at": "2026-12-24T00:00:00+00:00",
+          "to_tenths": 51
+        },
+        {
+          "code": 201666,
+          "from_tenths": 65,
+          "name": "Barnes",
+          "observed_at": "2026-12-23T00:00:00+00:00",
+          "to_tenths": 66
+        },
+        {
+          "code": 219847,
+          "from_tenths": 74,
+          "name": "Havertz",
+          "observed_at": "2026-12-23T00:00:00+00:00",
+          "to_tenths": 75
+        },
+        {
+          "code": 463981,
+          "from_tenths": 59,
+          "name": "Hill",
+          "observed_at": "2026-12-23T00:00:00+00:00",
+          "to_tenths": 60
+        },
+        {
+          "code": 502500,
+          "from_tenths": 78,
+          "name": "Thiago",
+          "observed_at": "2026-12-23T00:00:00+00:00",
+          "to_tenths": 79
+        },
+        {
+          "code": 522047,
+          "from_tenths": 54,
+          "name": "Muharemović",
+          "observed_at": "2026-12-23T00:00:00+00:00",
+          "to_tenths": 55
+        },
+        {
+          "code": 533463,
+          "from_tenths": 63,
+          "name": "O.Dango",
+          "observed_at": "2026-12-23T00:00:00+00:00",
+          "to_tenths": 64
+        },
+        {
+          "code": 653481,
+          "from_tenths": 50,
+          "name": "Alysson",
+          "observed_at": "2026-12-23T00:00:00+00:00",
+          "to_tenths": 51
+        }
+      ],
+      "rises": [],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-26T00:00:00+00:00"
+    },
+    "prepared_at": "2026-12-26T11:50:01.714712+00:00",
+    "sha256": "78d0348b999f07d0cdd241522414e4ee5efc40b841cf1243c4a1dc0a033d3118",
+    "target_at": "2026-12-26T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
