@@ -1,4 +1,19 @@
 {
+  "0a950a787c22482af083181a": {
+    "row": {
+      "fee": "Not disclosed",
+      "from": "Shamrock Rovers",
+      "kind": "Permanent",
+      "name": "Michael Noonan",
+      "position": "ST",
+      "provider": "FotMob",
+      "published": "2026-12-27T17:58:00+00:00",
+      "source": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+      "term": "Not disclosed",
+      "to": "Nottingham Forest"
+    },
+    "seen": "2026-12-27T18:59:40.168992+00:00"
+  },
   "49cb0518aafa8df13ca02589": {
     "batch": "transfer-desk:3e57ff0e2620e8fb27512c91",
     "image_sha": "fed96d1441f961a2f12cb98e722ee40a3436ae3ccd4024f0b70e1417b25d1464",
@@ -16,8 +31,23 @@
     },
     "seen": "2026-12-24T15:10:28.347856+00:00"
   },
+  "80fcc32ee3dc65af080c8ff8": {
+    "row": {
+      "fee": "Not disclosed",
+      "from": "Shamrock Rovers",
+      "kind": "Permanent",
+      "name": "Victor Ozhianvuna",
+      "position": "AM",
+      "provider": "FotMob",
+      "published": "2026-12-27T17:58:00+00:00",
+      "source": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+      "term": "Not disclosed",
+      "to": "Arsenal"
+    },
+    "seen": "2026-12-27T18:59:40.168992+00:00"
+  },
   "_source": {
-    "checked": "2026-12-27T16:42:05.326052+00:00",
+    "checked": "2026-12-27T18:59:40.168992+00:00",
     "url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players"
   },
   "_weekly_status": {
