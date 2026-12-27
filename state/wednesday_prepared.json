@@ -366,5 +366,13 @@
     "semantic": "6615736e4749ac2148d9da63aa688e14d78285990d7a651ed4581fc42c3f3507",
     "sha256": "964ca5e4f66331ff8da258df36a012209b66983d56babd82cb76eabc33ffe7aa",
     "title": "Team Decision Desk"
+  },
+  "2026-12-27:sun-rank-climb": {
+    "built_at": "2026-12-27T14:28:53.719435+00:00",
+    "caption": "32/32 • GW18–23 | CHE lowest mean FDR (2.50, no blanks). TOT by two-week block: 4.50 → 2.50 → 2.00. Check starters before GW22, their easiest block. #FPL #FPLTips #FantasyPremierLeague",
+    "gw": 18,
+    "semantic": "bc536fe263da254f7cccff7e6158d94861de2d3a7fbadd504f7d9c64c59531af",
+    "sha256": "9f48225a6dc3c25a8b61fe8d3d9319ecf551c8432dc9af02a3dfee5f34d7446c",
+    "title": "Six-Gameweek Rank-Climb Plan"
   }
 }

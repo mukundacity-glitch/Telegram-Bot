@@ -4103,6 +4103,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-25T20:00:10.347728+00:00"
   },
+  "2026-12-27:sun-rank-climb": {
+    "caption_sha256": "db4c25ec9d751921427cb03bc06b026f68c6638ee2cd4b3ddd0bb98872abbfe2",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-27T14:29:02.313335+00:00",
+    "discord_message_id": "1586752773196878037",
+    "gameweek": 18,
+    "manager_copy": "GW18 RANK CLIMB\n\nGW18–23 | CHE lowest mean FDR (2.50, no blanks). TOT by two-week block: 4.50 → 2.50 → 2.00. Check starters before GW22, their easiest block.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-27T14:29:00.483354+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 975,
+    "telegram_photo_message_id": 975,
+    "telegram_text_message_id": 976,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-27T14:28:56.977888+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
