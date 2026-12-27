@@ -1,4 +1,22 @@
 {
+  "transfer-desk:309d9f647f620f3a5c53f187": {
+    "caption_sha256": "41a1540c11f58e6f7a9e1d19d220853f817bd575a7711a9dc02d58ceb59e5af0",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-27T19:41:16.667718+00:00",
+    "discord_message_id": "1586831350562955386",
+    "gameweek": 18,
+    "manager_copy": "GW18 CONFIRMED TRANSFERS\n\nConfirmed Transfer Desk 📝 Michael Noonan moves from Shamrock Rovers to Nottingham Forest. 2 confirmed Premier League deals in this update. Check FPL availability and roles before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "FotMob Confirmed",
+    "source_url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+    "telegram_delivered_at": "2026-12-27T19:41:15.277117+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 977,
+    "telegram_photo_message_id": 977,
+    "telegram_text_message_id": 978,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-27T19:41:09.428200+00:00"
+  },
   "transfer-desk:3e57ff0e2620e8fb27512c91": {
     "caption_sha256": "5105c1bb69b7f1ed27c9530a05ef81c1fedfaf5f6f37d7db4d2db1c206d51a90",
     "delivered": true,

@@ -1,5 +1,7 @@
 {
   "0a950a787c22482af083181a": {
+    "batch": "transfer-desk:309d9f647f620f3a5c53f187",
+    "image_sha": "bb45241849ad80657b12889fb81e945902079a7551a2eb7cee735fb04b881c99",
     "row": {
       "fee": "Not disclosed",
       "from": "Shamrock Rovers",
@@ -32,6 +34,8 @@
     "seen": "2026-12-24T15:10:28.347856+00:00"
   },
   "80fcc32ee3dc65af080c8ff8": {
+    "batch": "transfer-desk:309d9f647f620f3a5c53f187",
+    "image_sha": "bb45241849ad80657b12889fb81e945902079a7551a2eb7cee735fb04b881c99",
     "row": {
       "fee": "Not disclosed",
       "from": "Shamrock Rovers",
