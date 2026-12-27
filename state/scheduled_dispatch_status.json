@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-27T18:59:50.445046+00:00",
-  "eastern_at": "2026-12-27T13:59:50.445046-05:00",
+  "at": "2026-12-27T19:08:13.155310+00:00",
+  "eastern_at": "2026-12-27T14:08:13.155310-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -379,7 +379,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "27 * * * *",
+  "scheduled_cron": "43 * * * *",
   "source_error": null,
   "status": "no-new-verified-content",
   "telegram_messages_sent": 0
