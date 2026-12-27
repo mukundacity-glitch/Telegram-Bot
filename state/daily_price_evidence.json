@@ -3248,49 +3248,249 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-26T00:00:00+00:00"
+    },
+    "2026-12-27T00:00:00+00:00": {
+      "compared_players": 689,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 112520,
+          "from_tenths": 39,
+          "name": "Palmer",
+          "to_tenths": 38
+        },
+        {
+          "code": 201658,
+          "from_tenths": 68,
+          "name": "Tavernier",
+          "to_tenths": 67
+        },
+        {
+          "code": 205533,
+          "from_tenths": 53,
+          "name": "Nketiah",
+          "to_tenths": 52
+        },
+        {
+          "code": 215136,
+          "from_tenths": 48,
+          "name": "N.Williams",
+          "to_tenths": 47
+        },
+        {
+          "code": 219168,
+          "from_tenths": 92,
+          "name": "Isak",
+          "to_tenths": 91
+        },
+        {
+          "code": 231747,
+          "from_tenths": 64,
+          "name": "Mateta",
+          "to_tenths": 63
+        },
+        {
+          "code": 444102,
+          "from_tenths": 67,
+          "name": "Evanilson",
+          "to_tenths": 66
+        },
+        {
+          "code": 469142,
+          "from_tenths": 52,
+          "name": "Van Hecke",
+          "to_tenths": 51
+        },
+        {
+          "code": 480457,
+          "from_tenths": 51,
+          "name": "Rudoni",
+          "to_tenths": 50
+        },
+        {
+          "code": 490094,
+          "from_tenths": 50,
+          "name": "Iroegbunam",
+          "to_tenths": 49
+        },
+        {
+          "code": 514514,
+          "from_tenths": 49,
+          "name": "Koumas",
+          "to_tenths": 48
+        },
+        {
+          "code": 587982,
+          "from_tenths": 48,
+          "name": "Bahoya",
+          "to_tenths": 47
+        }
+      ],
+      "first_after": "2026-12-27T00:40:38.689153+00:00",
+      "last_before": "2026-12-26T23:50:24.480876+00:00",
+      "rises": [
+        {
+          "code": 172780,
+          "from_tenths": 62,
+          "name": "Maddison",
+          "to_tenths": 63
+        },
+        {
+          "code": 226597,
+          "from_tenths": 83,
+          "name": "Gabriel",
+          "to_tenths": 84
+        },
+        {
+          "code": 244850,
+          "from_tenths": 80,
+          "name": "Rogers",
+          "to_tenths": 81
+        },
+        {
+          "code": 475168,
+          "from_tenths": 75,
+          "name": "João Pedro",
+          "to_tenths": 76
+        },
+        {
+          "code": 487676,
+          "from_tenths": 41,
+          "name": "Hume",
+          "to_tenths": 42
+        },
+        {
+          "code": 614071,
+          "from_tenths": 62,
+          "name": "Manzambi",
+          "to_tenths": 63
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-27T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
-    "compared_players": 686,
+    "compared_players": 689,
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 195546,
-        "from_tenths": 57,
-        "name": "Buendía",
-        "to_tenths": 56
+        "code": 112520,
+        "from_tenths": 39,
+        "name": "Palmer",
+        "to_tenths": 38
       },
       {
-        "code": 209036,
-        "from_tenths": 59,
-        "name": "Guéhi",
-        "to_tenths": 58
+        "code": 201658,
+        "from_tenths": 68,
+        "name": "Tavernier",
+        "to_tenths": 67
       },
       {
-        "code": 210156,
-        "from_tenths": 54,
-        "name": "Awoniyi",
-        "to_tenths": 53
+        "code": 205533,
+        "from_tenths": 53,
+        "name": "Nketiah",
+        "to_tenths": 52
       },
       {
-        "code": 449434,
-        "from_tenths": 60,
-        "name": "Elanga",
-        "to_tenths": 59
+        "code": 215136,
+        "from_tenths": 48,
+        "name": "N.Williams",
+        "to_tenths": 47
       },
       {
-        "code": 513418,
-        "from_tenths": 58,
-        "name": "Schade",
-        "to_tenths": 57
+        "code": 219168,
+        "from_tenths": 92,
+        "name": "Isak",
+        "to_tenths": 91
+      },
+      {
+        "code": 231747,
+        "from_tenths": 64,
+        "name": "Mateta",
+        "to_tenths": 63
+      },
+      {
+        "code": 444102,
+        "from_tenths": 67,
+        "name": "Evanilson",
+        "to_tenths": 66
+      },
+      {
+        "code": 469142,
+        "from_tenths": 52,
+        "name": "Van Hecke",
+        "to_tenths": 51
+      },
+      {
+        "code": 480457,
+        "from_tenths": 51,
+        "name": "Rudoni",
+        "to_tenths": 50
+      },
+      {
+        "code": 490094,
+        "from_tenths": 50,
+        "name": "Iroegbunam",
+        "to_tenths": 49
+      },
+      {
+        "code": 514514,
+        "from_tenths": 49,
+        "name": "Koumas",
+        "to_tenths": 48
+      },
+      {
+        "code": 587982,
+        "from_tenths": 48,
+        "name": "Bahoya",
+        "to_tenths": 47
       }
     ],
-    "first_after": "2026-12-26T01:53:30.901995+00:00",
-    "last_before": "2026-12-25T23:59:59.056884+00:00",
-    "rises": [],
+    "first_after": "2026-12-27T00:40:38.689153+00:00",
+    "last_before": "2026-12-26T23:50:24.480876+00:00",
+    "rises": [
+      {
+        "code": 172780,
+        "from_tenths": 62,
+        "name": "Maddison",
+        "to_tenths": 63
+      },
+      {
+        "code": 226597,
+        "from_tenths": 83,
+        "name": "Gabriel",
+        "to_tenths": 84
+      },
+      {
+        "code": 244850,
+        "from_tenths": 80,
+        "name": "Rogers",
+        "to_tenths": 81
+      },
+      {
+        "code": 475168,
+        "from_tenths": 75,
+        "name": "João Pedro",
+        "to_tenths": 76
+      },
+      {
+        "code": 487676,
+        "from_tenths": 41,
+        "name": "Hume",
+        "to_tenths": 42
+      },
+      {
+        "code": 614071,
+        "from_tenths": 62,
+        "name": "Manzambi",
+        "to_tenths": 63
+      }
+    ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-26T00:00:00+00:00"
+    "update_at": "2026-12-27T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
