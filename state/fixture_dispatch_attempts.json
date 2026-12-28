@@ -1282,16 +1282,16 @@
     }
   },
   "2026-12-28:elite": {
-    "at": "2026-12-28T14:00:21.559821+00:00",
-    "attempts": 2,
-    "error": "RuntimeError: Current-season coverage gaps: Arsenal 16/17, Crystal Palace 16/17; 2 unresolved fixture/team rows. Details: /home/runner/work/Telegram-Bot/Telegram-Bot/outbox/assets/tmpdbpwktp9/weekly-fdr-fe9wd7lh/cache/2026-27/fdr_coverage_report.json",
+    "at": "2026-12-28T14:51:48.840412+00:00",
+    "attempts": 3,
+    "error": "RuntimeError: Current-season coverage gaps: Arsenal 16/17, Crystal Palace 16/17; 2 unresolved fixture/team rows. Details: /home/runner/work/Telegram-Bot/Telegram-Bot/outbox/assets/tmpd331db82/weekly-fdr-og5sv8xi/cache/2026-27/fdr_coverage_report.json",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 71.623,
-      "dispatch_finished_at": "2026-12-28T14:01:33.324017+00:00",
-      "dispatch_started_at": "2026-12-28T14:00:21.559821+00:00",
+      "dispatch_elapsed_seconds": 71.199,
+      "dispatch_finished_at": "2026-12-28T14:53:00.172373+00:00",
+      "dispatch_started_at": "2026-12-28T14:51:48.840412+00:00",
       "scheduled_at": "2026-12-28T08:00:00-05:00",
-      "start_offset_seconds": 3621.56
+      "start_offset_seconds": 6708.84
     }
   },
   "2026-12-28:fri-keeper-spotlight": {
