@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-28T21:32:12.647605+00:00",
-  "eastern_at": "2026-12-28T16:32:12.647605-05:00",
+  "at": "2026-12-28T21:47:16.692413+00:00",
+  "eastern_at": "2026-12-28T16:47:16.692413-05:00",
   "edition": "wed-team-desk",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -246,17 +246,6 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-31T15:00:00-05:00",
-      "edition": "gw19",
-      "gameweek": 19,
-      "key": "wed-team-desk",
-      "label": "17/32",
-      "note": "Decision Desk / Value Board",
-      "number": 17,
-      "reason": "Retry interval",
-      "status": "planned"
-    },
-    {
       "at": "2026-12-31T15:45:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-31T14:45:00-05:00",
@@ -306,7 +295,7 @@
       "tolerance_end": "2027-01-01T09:00:00-05:00"
     }
   ],
-  "fixture_pending_count": 24,
+  "fixture_pending_count": 23,
   "new_posts": 0,
   "next_due": {
     "post": "due-queue",
