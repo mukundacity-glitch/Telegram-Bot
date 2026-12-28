@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-28T17:13:16.957676+00:00",
-  "eastern_at": "2026-12-28T12:13:16.957676-05:00",
+  "at": "2026-12-28T17:28:21.484759+00:00",
+  "eastern_at": "2026-12-28T12:28:21.484759-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-28T08:00:00-05:00",
@@ -60,7 +60,7 @@
     {
       "at": "2026-12-28T15:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-28T14:45:00-05:00",
+      "eligible_at": "2026-12-28T15:45:00-05:00",
       "gameweek": null,
       "key": "mini-league-buy-hold",
       "label": "14/32",
@@ -72,7 +72,7 @@
     {
       "at": "2026-12-28T19:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-28T18:00:00-05:00",
+      "eligible_at": "2026-12-28T19:00:00-05:00",
       "gameweek": null,
       "key": "daily_stats",
       "label": "2/32",
@@ -84,7 +84,7 @@
     {
       "at": "2026-12-29T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T07:00:00-05:00",
+      "eligible_at": "2026-12-29T08:00:00-05:00",
       "gameweek": null,
       "key": "form-minutes-targets",
       "label": "3/32",
@@ -120,7 +120,7 @@
     {
       "at": "2026-12-29T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T11:00:00-05:00",
+      "eligible_at": "2026-12-29T12:00:00-05:00",
       "gameweek": null,
       "key": "notebook-xg",
       "label": "4/32",
@@ -132,7 +132,7 @@
     {
       "at": "2026-12-29T12:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T11:45:00-05:00",
+      "eligible_at": "2026-12-29T12:45:00-05:00",
       "gameweek": null,
       "key": "notebook-defcon",
       "label": "5/32",
@@ -144,7 +144,7 @@
     {
       "at": "2026-12-29T17:30:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T16:30:00-05:00",
+      "eligible_at": "2026-12-29T17:30:00-05:00",
       "gameweek": null,
       "key": "notebook-game-state",
       "label": "6/32",
@@ -156,7 +156,7 @@
     {
       "at": "2026-12-29T19:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T18:00:00-05:00",
+      "eligible_at": "2026-12-29T19:00:00-05:00",
       "gameweek": null,
       "key": "notebook-opponent-exploit",
       "label": "7/32",
@@ -168,7 +168,7 @@
     {
       "at": "2026-12-29T19:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T18:45:00-05:00",
+      "eligible_at": "2026-12-29T19:45:00-05:00",
       "gameweek": null,
       "key": "wed-fixture-guide",
       "label": "15/32",
@@ -180,7 +180,7 @@
     {
       "at": "2026-12-30T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-30T07:00:00-05:00",
+      "eligible_at": "2026-12-30T08:00:00-05:00",
       "gameweek": null,
       "key": "notebook-chip-strategy",
       "label": "8/32",
@@ -205,7 +205,7 @@
     {
       "at": "2026-12-31T07:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T06:45:00-05:00",
+      "eligible_at": "2026-12-31T07:45:00-05:00",
       "gameweek": null,
       "key": "wed-most-sold",
       "label": "16/32",
@@ -217,7 +217,7 @@
     {
       "at": "2026-12-31T08:30:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T07:30:00-05:00",
+      "eligible_at": "2026-12-31T08:30:00-05:00",
       "gameweek": null,
       "key": "sun-defcon-attack",
       "label": "30/32",
@@ -229,7 +229,7 @@
     {
       "at": "2026-12-31T09:15:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T08:15:00-05:00",
+      "eligible_at": "2026-12-31T09:15:00-05:00",
       "gameweek": null,
       "key": "thu-ball-box",
       "label": "18/32",
@@ -241,7 +241,7 @@
     {
       "at": "2026-12-31T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T09:00:00-05:00",
+      "eligible_at": "2026-12-31T10:00:00-05:00",
       "gameweek": null,
       "key": "thu-bonus",
       "label": "19/32",
@@ -253,7 +253,7 @@
     {
       "at": "2026-12-31T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T11:00:00-05:00",
+      "eligible_at": "2026-12-31T12:00:00-05:00",
       "gameweek": null,
       "key": "thu-goalkeepers",
       "label": "20/32",
@@ -304,7 +304,7 @@
     {
       "at": "2026-12-31T15:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T14:45:00-05:00",
+      "eligible_at": "2026-12-31T15:45:00-05:00",
       "gameweek": null,
       "key": "thu-transfer-decisions",
       "label": "22/32",
@@ -316,7 +316,7 @@
     {
       "at": "2026-12-31T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T15:45:00-05:00",
+      "eligible_at": "2026-12-31T16:45:00-05:00",
       "gameweek": null,
       "key": "fri-fixture-run",
       "label": "26/32",
@@ -341,7 +341,7 @@
     {
       "at": "2027-01-01T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2027-01-01T07:00:00-05:00",
+      "eligible_at": "2027-01-01T08:00:00-05:00",
       "gameweek": null,
       "key": "fri-season-against",
       "label": "23/32",
