@@ -1469,6 +1469,138 @@
     "sha256": "a55b05e124480fc9ecaaf70efeec2f6bb807e4bde409028b019fe828b9ec272e",
     "target_at": "2026-12-27T12:00:00+00:00"
   },
+  "daily-price-confirmed-20261228T1200Z": {
+    "caption": "FPL PRICE CHANGES | LAST 24H\n\nAjer rises to £4.8m. M.Bizot falls to £4.4m. 3 rises, 9 falls confirmed. Recheck your transfer budget; don't sell on price alone.\n\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "copy_version": 2,
+    "gameweek": 18,
+    "identity": "daily-price-confirmed-20261228T1200Z",
+    "payload": {
+      "compared_players": 691,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 72147,
+          "from_tenths": 45,
+          "name": "M.Bizot",
+          "to_tenths": 44
+        },
+        {
+          "code": 176420,
+          "from_tenths": 39,
+          "name": "Furlong",
+          "to_tenths": 38
+        },
+        {
+          "code": 215413,
+          "from_tenths": 67,
+          "name": "Dewsbury-Hall",
+          "to_tenths": 66
+        },
+        {
+          "code": 222531,
+          "from_tenths": 80,
+          "name": "Gibbs-White",
+          "to_tenths": 79
+        },
+        {
+          "code": 224967,
+          "from_tenths": 45,
+          "name": "Mykolenko",
+          "to_tenths": 44
+        },
+        {
+          "code": 247412,
+          "from_tenths": 59,
+          "name": "Strand Larsen",
+          "to_tenths": 58
+        },
+        {
+          "code": 437495,
+          "from_tenths": 49,
+          "name": "Meslier",
+          "to_tenths": 48
+        },
+        {
+          "code": 536108,
+          "from_tenths": 40,
+          "name": "Gunter",
+          "to_tenths": 39
+        },
+        {
+          "code": 616069,
+          "from_tenths": 44,
+          "name": "Zepa",
+          "to_tenths": 43
+        }
+      ],
+      "first_after": "2026-12-28T01:59:55.853771+00:00",
+      "last_before": "2026-12-27T23:54:22.706980+00:00",
+      "older_falls": [],
+      "older_rises": [
+        {
+          "code": 172780,
+          "from_tenths": 62,
+          "name": "Maddison",
+          "observed_at": "2026-12-27T00:00:00+00:00",
+          "to_tenths": 63
+        },
+        {
+          "code": 226597,
+          "from_tenths": 83,
+          "name": "Gabriel",
+          "observed_at": "2026-12-27T00:00:00+00:00",
+          "to_tenths": 84
+        },
+        {
+          "code": 244850,
+          "from_tenths": 80,
+          "name": "Rogers",
+          "observed_at": "2026-12-27T00:00:00+00:00",
+          "to_tenths": 81
+        },
+        {
+          "code": 487676,
+          "from_tenths": 41,
+          "name": "Hume",
+          "observed_at": "2026-12-27T00:00:00+00:00",
+          "to_tenths": 42
+        },
+        {
+          "code": 614071,
+          "from_tenths": 62,
+          "name": "Manzambi",
+          "observed_at": "2026-12-27T00:00:00+00:00",
+          "to_tenths": 63
+        }
+      ],
+      "rises": [
+        {
+          "code": 191866,
+          "from_tenths": 47,
+          "name": "Ajer",
+          "to_tenths": 48
+        },
+        {
+          "code": 201666,
+          "from_tenths": 66,
+          "name": "Barnes",
+          "to_tenths": 67
+        },
+        {
+          "code": 475168,
+          "from_tenths": 76,
+          "name": "João Pedro",
+          "to_tenths": 77
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-28T00:00:00+00:00"
+    },
+    "prepared_at": "2026-12-28T11:58:32.247685+00:00",
+    "sha256": "da021c6034fa7d5b39e9de100090fc6f35881eb64ed4dcd086665b73ef1b5747",
+    "target_at": "2026-12-28T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
