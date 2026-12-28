@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-28T20:47:48.045920+00:00",
-  "eastern_at": "2026-12-28T15:47:48.045920-05:00",
+  "at": "2026-12-28T20:49:06.661926+00:00",
+  "eastern_at": "2026-12-28T15:49:06.661926-05:00",
   "edition": "mini-league-buy-hold",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -640,7 +640,7 @@
   "queue_enumerated": false,
   "queue_items_unprocessed": null,
   "reason": null,
-  "scheduled_cron": "50 8,9,10,11,21,22 * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "deferred-telegram-spacing",
   "telegram_messages_sent": 0,
