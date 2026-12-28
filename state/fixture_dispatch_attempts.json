@@ -1280,5 +1280,18 @@
       "start_offset_seconds": 6233.719,
       "telegram_delivered_at": "2026-12-27T09:29:00.483354-05:00"
     }
+  },
+  "2026-12-28:elite": {
+    "at": "2026-12-28T13:30:35.792503+00:00",
+    "attempts": 1,
+    "error": "RuntimeError: Current-season coverage gaps: Arsenal 16/17, Crystal Palace 16/17; 2 unresolved fixture/team rows. Details: /home/runner/work/Telegram-Bot/Telegram-Bot/outbox/assets/tmpn1r17lru/weekly-fdr-nd56xhr9/cache/2026-27/fdr_coverage_report.json",
+    "status": "held",
+    "timing": {
+      "dispatch_elapsed_seconds": 71.351,
+      "dispatch_finished_at": "2026-12-28T13:31:47.247079+00:00",
+      "dispatch_started_at": "2026-12-28T13:30:35.792503+00:00",
+      "scheduled_at": "2026-12-28T08:00:00-05:00",
+      "start_offset_seconds": 1835.793
+    }
   }
 }
