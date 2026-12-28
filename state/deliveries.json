@@ -4121,6 +4121,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-27T14:28:56.977888+00:00"
   },
+  "2026-12-28:fri-keeper-spotlight": {
+    "caption_sha256": "d8efd71bc379930b8f45f9d0b7fc0439fca62fac5e236075ed358a60633ef639",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-28T14:06:49.633939+00:00",
+    "discord_message_id": "1587109571611074744",
+    "gameweek": 18,
+    "manager_copy": "GW18 GOALKEEPER SPOTLIGHT\n\nHenderson: most saves (4.83/90). Verbruggen: fewest conceded (0.65/90). 🧤 Balance save potential with clean-sheet prospects.\n\n#FPL #FPLGoalkeepers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-28T14:06:47.775429+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 985,
+    "telegram_photo_message_id": 985,
+    "telegram_text_message_id": 986,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-28T14:06:43.292661+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

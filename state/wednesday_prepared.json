@@ -374,5 +374,13 @@
     "semantic": "bc536fe263da254f7cccff7e6158d94861de2d3a7fbadd504f7d9c64c59531af",
     "sha256": "9f48225a6dc3c25a8b61fe8d3d9319ecf551c8432dc9af02a3dfee5f34d7446c",
     "title": "Six-Gameweek Rank-Climb Plan"
+  },
+  "2026-12-28:fri-keeper-spotlight": {
+    "built_at": "2026-12-28T14:06:38.357609+00:00",
+    "caption": "27/32 • Goalkeeper Spotlight\nHenderson: most saves (4.83/90). Verbruggen: fewest conceded (0.65/90). Would you take the saves or back the defence? 🧤 Follow @FPLVORTEXM for more. #FPL #FPLCommunity #FPLVortex",
+    "gw": 18,
+    "semantic": "8fbf3c2e2f3bded40ebaca8b337c1eefefe4149e715e9825a93b2341bfb73a38",
+    "sha256": "bae4b440fb6d446d908710260e82f41ce54c6564c67fe648d5d53f2187bfdc19",
+    "title": "Goalkeeper Spotlight"
   }
 }

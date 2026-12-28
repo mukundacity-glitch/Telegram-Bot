@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-28T14:00:21.559821+00:00",
-  "edition": "elite",
-  "exit": 1,
+  "at": "2026-12-28T14:06:38.357609+00:00",
+  "edition": "fri-keeper-spotlight",
+  "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -13,6 +13,17 @@
   ],
   "fixture_pending": [
     {
+      "at": "2026-12-28T08:00:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "elite",
+      "label": "1/32",
+      "note": "",
+      "number": 1,
+      "reason": "Retry interval",
+      "status": "planned"
+    },
+    {
       "at": "2026-12-28T12:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-28T11:00:00-05:00",
@@ -340,37 +351,28 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-28T10:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-28T09:00:00-05:00",
-      "gameweek": null,
-      "key": "fri-keeper-spotlight",
-      "label": "27/32",
-      "note": "",
-      "number": 27,
-      "status": "planned",
-      "tolerance_end": "2026-12-28T11:00:00-05:00"
-    },
-    {
-      "at": "2026-12-28T08:00:00-05:00",
-      "key": "elite",
-      "label": "1/32",
-      "number": 1,
-      "reason": "Retry interval",
-      "status": "planned"
     }
   ],
-  "fixture_pending_count": 29,
-  "new_posts": 0,
+  "fixture_pending_count": 28,
+  "new_posts": 1,
   "next_due": {
-    "post": "fri-keeper-spotlight",
-    "trigger": "2026-12-28T09:01:21.559821-05:00"
+    "post": "elite",
+    "trigger": "2026-12-28T09:26:38.357609-05:00"
   },
   "next_protected_check": "2026-12-29T16:15:00+00:00",
-  "number": 1,
+  "number": 27,
   "pending": [
+    {
+      "at": "2026-12-28T08:00:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "elite",
+      "label": "1/32",
+      "note": "",
+      "number": 1,
+      "reason": "Retry interval",
+      "status": "planned"
+    },
     {
       "at": "2026-12-28T12:00:00-05:00",
       "edition": "weekly",
@@ -699,39 +701,23 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-28T10:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-28T09:00:00-05:00",
-      "gameweek": null,
-      "key": "fri-keeper-spotlight",
-      "label": "27/32",
-      "note": "",
-      "number": 27,
-      "status": "planned",
-      "tolerance_end": "2026-12-28T11:00:00-05:00"
-    },
-    {
-      "at": "2026-12-28T08:00:00-05:00",
-      "key": "elite",
-      "label": "1/32",
-      "number": 1,
-      "reason": "Retry interval",
-      "status": "planned"
     }
   ],
-  "posts_failed": 1,
-  "posts_generated": 0,
+  "posts_failed": 0,
+  "posts_generated": 1,
   "posts_processed": 1,
   "queue_enumerated": true,
-  "reason": "RuntimeError: Current-season coverage gaps: Arsenal 16/17, Crystal Palace 16/17; 2 unresolved fixture/team rows. Details: /home/runner/work/Telegram-Bot/Telegram-Bot/outbox/assets/tmpdbpwktp9/weekly-fdr-fe9wd7lh/cache/2026-27/fdr_coverage_report.json",
-  "status": "fixture-held",
+  "reason": null,
+  "status": "fixture-published",
   "timing": {
-    "dispatch_elapsed_seconds": 71.623,
-    "dispatch_finished_at": "2026-12-28T14:01:33.324017+00:00",
-    "dispatch_started_at": "2026-12-28T14:00:21.559821+00:00",
-    "scheduled_at": "2026-12-28T08:00:00-05:00",
-    "start_offset_seconds": 3621.56
+    "delivery_offset_seconds": -3192.225,
+    "delivery_within_tolerance": true,
+    "discord_delivered_at": "2026-12-28T09:06:49.633939-05:00",
+    "dispatch_elapsed_seconds": 11.142,
+    "dispatch_finished_at": "2026-12-28T14:06:49.639745+00:00",
+    "dispatch_started_at": "2026-12-28T14:06:38.357609+00:00",
+    "scheduled_at": "2026-12-28T10:00:00-05:00",
+    "start_offset_seconds": -3201.642,
+    "telegram_delivered_at": "2026-12-28T09:06:47.775429-05:00"
   }
 }
