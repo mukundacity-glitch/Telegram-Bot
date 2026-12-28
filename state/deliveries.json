@@ -4139,6 +4139,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-28T14:06:43.292661+00:00"
   },
+  "2026-12-28:mini-league-buy-hold": {
+    "caption_sha256": "6ea679f2483c5d1aea1dd257b7b0833999ce86e8e28191f78519e8fb6d807e87",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-28T20:17:36.209622+00:00",
+    "discord_message_id": "1587202880316899409",
+    "gameweek": 18,
+    "manager_copy": "GW18 BUY vs HOLD\n\nJacquet has the easier five-week run (2.6 vs 3.4). If you already own Mitchell, BOU (H) makes a hold reasonable. Check team news before the deadline. FDR is fixture difficulty, not a points prediction.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-28T20:17:31.790194+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 991,
+    "telegram_photo_message_id": 991,
+    "telegram_text_message_id": 992,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-28T20:17:24.944857+00:00"
+  },
   "2026-12-28:thu-injuries": {
     "caption_sha256": "f4fc6d7c3add361a106fb44ba1a2a88a8c8ff55a427a7af8ceb57e52599d3961",
     "delivered": true,
