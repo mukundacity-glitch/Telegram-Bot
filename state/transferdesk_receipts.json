@@ -35,6 +35,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-24T15:25:36.865846+00:00"
   },
+  "transfer-desk:976d746ce87b3bda4d3e4ecf": {
+    "caption_sha256": "1fd40f63be91dde93ea42d9c948a4fe3005a25b68afc6065b547c696673f6ccf",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-28T12:45:37.420379+00:00",
+    "discord_message_id": "1587089135255163031",
+    "gameweek": 18,
+    "manager_copy": "GW18 CONFIRMED TRANSFERS\n\nConfirmed Transfer Desk 📝 Julián Araujo moves from AFC Bournemouth to Monterrey on loan. Check FPL availability and roles before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "FotMob Confirmed",
+    "source_url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+    "telegram_delivered_at": "2026-12-28T12:45:35.402731+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 983,
+    "telegram_photo_message_id": 983,
+    "telegram_text_message_id": 984,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-28T12:45:31.337334+00:00"
+  },
   "transfer-desk:weekly-status:2026-12-08": {
     "caption_sha256": "ec9f25c37fc2424cea1d8256a9da5ab7310788fba170d6d9ed2391562d7ce5cf",
     "delivered": true,
