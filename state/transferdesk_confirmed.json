@@ -51,7 +51,7 @@
     "seen": "2026-12-27T18:59:40.168992+00:00"
   },
   "_source": {
-    "checked": "2026-12-27T23:00:46.309179+00:00",
+    "checked": "2026-12-28T01:59:55.933114+00:00",
     "url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players"
   },
   "_weekly_status": {
@@ -65,5 +65,20 @@
       "gw": 17,
       "sha256": "14617a3d7f4dd76ef3fc460fd605a392e0781872f11451d55640eb70c5429e94"
     }
+  },
+  "d26a4c25cae8b2eb8e861e8c": {
+    "row": {
+      "fee": "Not disclosed",
+      "from": "AFC Bournemouth",
+      "kind": "Loan",
+      "name": "Julián Araujo",
+      "position": "RB",
+      "provider": "FotMob",
+      "published": "2026-12-27T23:38:19+00:00",
+      "source": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+      "term": "Through Jun 2027",
+      "to": "Monterrey"
+    },
+    "seen": "2026-12-28T01:59:55.933114+00:00"
   }
 }
