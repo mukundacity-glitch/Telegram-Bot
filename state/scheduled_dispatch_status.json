@@ -1,7 +1,5 @@
 {
-  "at": "2026-12-28T19:30:40.419984+00:00",
-  "edition": "thu-injuries",
-  "exit": 0,
+  "at": "2026-12-28T19:46:31.061063+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -41,9 +39,9 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-28T15:00:00-05:00",
+      "at": "2026-12-28T15:30:00-05:00",
       "edition": "gw18",
-      "eligible_at": "2026-12-28T15:00:00-05:00",
+      "eligible_at": "2026-12-28T15:30:00-05:00",
       "gameweek": 18,
       "key": "wed-team-desk",
       "label": "17/32",
@@ -51,18 +49,6 @@
       "number": 17,
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-28T15:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-28T15:45:00-05:00",
-      "gameweek": null,
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "note": "",
-      "number": 14,
-      "status": "planned",
-      "tolerance_end": "2026-12-28T16:45:00-05:00"
     },
     {
       "at": "2026-12-28T19:00:00-05:00",
@@ -271,15 +257,13 @@
     {
       "at": "2026-12-31T13:45:00-05:00",
       "edition": "gw19",
-      "eligible_at": "2026-12-31T13:45:00-05:00",
       "gameweek": 19,
       "key": "thu-injuries",
       "label": "21/32",
       "note": "Injury & Availability / Press Roundup",
       "number": 21,
-      "reason": "Official gameweek changed or kickoff pending",
-      "status": "planned",
-      "tolerance_end": null
+      "reason": "Retry interval",
+      "status": "planned"
     },
     {
       "at": "2026-12-31T15:00:00-05:00",
@@ -344,14 +328,12 @@
       "tolerance_end": "2027-01-01T09:00:00-05:00"
     }
   ],
-  "fixture_pending_count": 27,
-  "new_posts": 1,
+  "fixture_pending_count": 26,
+  "new_posts": 0,
   "next_due": {
-    "post": "sun-suspension-watch",
-    "trigger": "2026-12-28T14:50:40.419984-05:00"
+    "trigger": "2026-12-28T20:16:21.285367+00:00"
   },
   "next_protected_check": "2026-12-29T16:15:00+00:00",
-  "number": 21,
   "pending": [
     {
       "at": "2026-12-28T08:00:00-05:00",
@@ -376,9 +358,9 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-28T15:00:00-05:00",
+      "at": "2026-12-28T15:30:00-05:00",
       "edition": "gw18",
-      "eligible_at": "2026-12-28T15:00:00-05:00",
+      "eligible_at": "2026-12-28T15:30:00-05:00",
       "gameweek": 18,
       "key": "wed-team-desk",
       "label": "17/32",
@@ -386,18 +368,6 @@
       "number": 17,
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-28T15:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-28T15:45:00-05:00",
-      "gameweek": null,
-      "key": "mini-league-buy-hold",
-      "label": "14/32",
-      "note": "",
-      "number": 14,
-      "status": "planned",
-      "tolerance_end": "2026-12-28T16:45:00-05:00"
     },
     {
       "at": "2026-12-28T19:00:00-05:00",
@@ -606,15 +576,13 @@
     {
       "at": "2026-12-31T13:45:00-05:00",
       "edition": "gw19",
-      "eligible_at": "2026-12-31T13:45:00-05:00",
       "gameweek": 19,
       "key": "thu-injuries",
       "label": "21/32",
       "note": "Injury & Availability / Press Roundup",
       "number": 21,
-      "reason": "Official gameweek changed or kickoff pending",
-      "status": "planned",
-      "tolerance_end": null
+      "reason": "Retry interval",
+      "status": "planned"
     },
     {
       "at": "2026-12-31T15:00:00-05:00",
@@ -679,21 +647,7 @@
       "tolerance_end": "2027-01-01T09:00:00-05:00"
     }
   ],
-  "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published",
-  "timing": {
-    "delivery_offset_seconds": 2781.807,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-28T14:31:23.898351-05:00",
-    "dispatch_elapsed_seconds": 43.352,
-    "dispatch_finished_at": "2026-12-28T19:31:23.904734+00:00",
-    "dispatch_started_at": "2026-12-28T19:30:40.419984+00:00",
-    "scheduled_at": "2026-12-28T13:45:00-05:00",
-    "start_offset_seconds": 2740.42,
-    "telegram_delivered_at": "2026-12-28T14:31:21.807248-05:00"
-  }
+  "status": "fixture-spacing"
 }
