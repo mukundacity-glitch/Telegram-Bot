@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-28T01:29:12.845856+00:00",
-  "eastern_at": "2026-12-27T20:29:12.845856-05:00",
+  "at": "2026-12-28T01:44:51.853751+00:00",
+  "eastern_at": "2026-12-27T20:44:51.853751-05:00",
   "fixture_overdue": [],
   "fixture_pending": [
     {
@@ -360,15 +360,15 @@
   "fixture_pending_count": 29,
   "identity": "official-fpl-news:415:d:1798403406",
   "last_news_scan": null,
-  "new_posts": 1,
+  "new_posts": 0,
   "next_due": {
-    "post": "elite",
-    "trigger": "2026-12-28T07:00:00-05:00"
+    "post": "due-queue",
+    "trigger": "2026-12-28T02:14:15.684570+00:00"
   },
   "next_protected_check": "2026-12-29T16:15:00+00:00",
-  "next_telegram_at": null,
+  "next_telegram_at": "2026-12-28T02:14:15.684570+00:00",
   "pending_triggers": [],
-  "posts_due": 0,
+  "posts_due": null,
   "posts_failed": 0,
   "posts_generated": 0,
   "posts_pending_trigger": 0,
@@ -378,11 +378,11 @@
   "price_prediction": {
     "status": "unavailable"
   },
-  "queue_enumerated": true,
-  "queue_items_unprocessed": 0,
-  "scheduled_cron": "0,30 0-3,9-23 * * *",
+  "queue_enumerated": false,
+  "queue_items_unprocessed": null,
+  "scheduled_cron": "50 8,9,10,11,21,22 * * *",
   "source_error": null,
-  "status": "official-news-published",
+  "status": "deferred-telegram-spacing",
   "telegram_message_id": 979,
   "telegram_messages_sent": 0
 }
