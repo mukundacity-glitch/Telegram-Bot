@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-28T13:33:04.368273+00:00",
-  "eastern_at": "2026-12-28T08:33:04.368273-05:00",
+  "at": "2026-12-28T13:48:09.177950+00:00",
+  "eastern_at": "2026-12-28T08:48:09.177950-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-28T08:00:00-05:00",
@@ -367,8 +367,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "elite",
-    "trigger": "2026-12-28T08:53:04.223063-05:00"
+    "post": "fri-keeper-spotlight",
+    "trigger": "2026-12-28T09:00:00-05:00"
   },
   "next_protected_check": "2026-12-29T16:15:00+00:00",
   "next_telegram_at": null,
