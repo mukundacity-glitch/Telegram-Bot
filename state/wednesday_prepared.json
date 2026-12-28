@@ -390,5 +390,13 @@
     "semantic": "efbdc2fd90851aa362412d0f2eff5d05bdfb7e36791eb53ce1d089b2a4b63b6c",
     "sha256": "86a91ecb557a87c9a7f0eea7956b6d4565c0cd7d9490ecab53b9e22eb6ee3435",
     "title": "Injury & Availability Update"
+  },
+  "2026-12-28:wed-team-desk": {
+    "built_at": "2026-12-28T21:15:01.874015+00:00",
+    "caption": "17/32 • Brentford face COV (A) in GW18. Across their last 9 league matches: 15 scored, 8 conceded. Which position would you invest in? Follow FPL VORTEX on X for the next club breakdown. #FPL #FantasyPL #PremierLeague\n\nValue Board: 3-4-3, £99.3m, 84.1 FPL PROJECTED PTS incl. captain. C: Haaland; VC: Barnes.\nVerbruggen, De Cuyper, Hume, O'Nien, B.Fernandes, Barnes, Manzambi, Gomez, Haaland, N.Jackson, Calvert-Lewin",
+    "gw": 18,
+    "semantic": "605d904dce43591ff09508a41a8c0a5abb8e092574e0b10742c1af8ca6876471",
+    "sha256": "98dabbf09418b97dab3d6792c759f2c30b7153bc6d294341087cbe0eb365c1ea",
+    "title": "Team Decision Desk"
   }
 }

@@ -4175,6 +4175,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-28T19:31:16.170445+00:00"
   },
+  "2026-12-28:wed-team-desk": {
+    "caption_sha256": "3e6aecae4f56fccff6374f48ccd1e52620f10283adb998f4d39c47f17c44e2c6",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-28T21:15:18.037955+00:00",
+    "discord_message_id": "1587217400317874260",
+    "gameweek": 18,
+    "manager_copy": "GW18 TEAM DECISION DESK\n\nBrentford face COV (A) in GW18. Across their last 9 league matches: 15 scored, 8 conceded. Value Board: 3-4-3, £99.3m, 84.1 FPL PROJECTED PTS incl. captain. Compare roles and fixtures before investing.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-28T21:15:15.908685+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 993,
+    "telegram_photo_message_id": 993,
+    "telegram_text_message_id": 994,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-28T21:15:11.142847+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
