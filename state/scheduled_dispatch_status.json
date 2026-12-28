@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-28T16:58:39.962350+00:00",
-  "eastern_at": "2026-12-28T11:58:39.962350-05:00",
+  "at": "2026-12-28T17:13:16.957676+00:00",
+  "eastern_at": "2026-12-28T12:13:16.957676-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-28T08:00:00-05:00",
@@ -352,23 +352,29 @@
     }
   ],
   "fixture_pending_count": 28,
+  "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "due-queue",
-    "trigger": "2026-12-28T17:13:14.762837+00:00"
+    "post": "sun-suspension-watch",
+    "trigger": "2026-12-28T12:45:00-05:00"
   },
   "next_protected_check": "2026-12-29T16:15:00+00:00",
-  "next_telegram_at": "2026-12-28T17:13:14.762837+00:00",
-  "posts_due": null,
+  "next_telegram_at": null,
+  "pending_triggers": [],
+  "posts_due": 0,
   "posts_failed": 0,
   "posts_generated": 0,
+  "posts_pending_trigger": 0,
   "posts_processed": 0,
   "posts_retried": 0,
   "posts_retry_pending": 0,
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
+  "price_prediction": {
+    "status": "unavailable"
+  },
+  "queue_enumerated": true,
+  "queue_items_unprocessed": 0,
   "scheduled_cron": "13 * * * *",
   "source_error": null,
-  "status": "deferred-telegram-spacing",
+  "status": "fixture-backlog",
   "telegram_messages_sent": 0
 }
