@@ -4139,6 +4139,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-28T14:06:43.292661+00:00"
   },
+  "2026-12-28:thu-injuries": {
+    "caption_sha256": "f4fc6d7c3add361a106fb44ba1a2a88a8c8ff55a427a7af8ceb57e52599d3961",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-28T19:31:23.898351+00:00",
+    "discord_message_id": "1587191251177050436",
+    "gameweek": 18,
+    "manager_copy": "GW18 INJURIES & AVAILABILITY\n\nGW18 | Injury & Availability Update Check the official flags before making a transfer. Haaland started all three of their club’s last league matches. That’s evidence of a role, not a confirmed lineup.\n\n#FPL #FPLTeamNews #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-28T19:31:21.807248+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 989,
+    "telegram_photo_message_id": 989,
+    "telegram_text_message_id": 990,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-28T19:31:16.170445+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

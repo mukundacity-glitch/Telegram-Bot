@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-28T19:29:38.432686+00:00",
-  "edition": "sun-suspension-watch",
-  "exit": 1,
+  "at": "2026-12-28T19:30:40.419984+00:00",
+  "edition": "thu-injuries",
+  "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -9,12 +9,6 @@
       "key": "elite",
       "number": 1,
       "reason": "Retry limit for today"
-    },
-    {
-      "at": "2026-12-28T13:45:00-05:00",
-      "key": "thu-injuries",
-      "number": 21,
-      "reason": "Awaiting next eligible send"
     },
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -36,6 +30,17 @@
       "status": "planned"
     },
     {
+      "at": "2026-12-28T12:45:00-05:00",
+      "edition": "gw18",
+      "gameweek": 18,
+      "key": "sun-suspension-watch",
+      "label": "31/32",
+      "note": "Suspension Watch",
+      "number": 31,
+      "reason": "Retry interval",
+      "status": "planned"
+    },
+    {
       "at": "2026-12-28T15:00:00-05:00",
       "edition": "gw18",
       "eligible_at": "2026-12-28T15:00:00-05:00",
@@ -255,15 +260,13 @@
     {
       "at": "2026-12-31T12:45:00-05:00",
       "edition": "gw19",
-      "eligible_at": "2026-12-31T12:45:00-05:00",
       "gameweek": 19,
       "key": "sun-suspension-watch",
       "label": "31/32",
       "note": "Suspension Watch",
       "number": 31,
-      "reason": "Official gameweek changed or kickoff pending",
-      "status": "planned",
-      "tolerance_end": null
+      "reason": "Retry interval",
+      "status": "planned"
     },
     {
       "at": "2026-12-31T13:45:00-05:00",
@@ -339,36 +342,16 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-28T13:45:00-05:00",
-      "edition": "gw18",
-      "eligible_at": "2026-12-28T13:45:00-05:00",
-      "gameweek": 18,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-28T12:45:00-05:00",
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
     }
   ],
-  "fixture_pending_count": 28,
-  "new_posts": 0,
+  "fixture_pending_count": 27,
+  "new_posts": 1,
   "next_due": {
-    "post": "thu-injuries",
-    "trigger": "2026-12-28T14:30:38.432686-05:00"
+    "post": "sun-suspension-watch",
+    "trigger": "2026-12-28T14:50:40.419984-05:00"
   },
   "next_protected_check": "2026-12-29T16:15:00+00:00",
-  "number": 31,
+  "number": 21,
   "pending": [
     {
       "at": "2026-12-28T08:00:00-05:00",
@@ -382,6 +365,17 @@
       "status": "planned"
     },
     {
+      "at": "2026-12-28T12:45:00-05:00",
+      "edition": "gw18",
+      "gameweek": 18,
+      "key": "sun-suspension-watch",
+      "label": "31/32",
+      "note": "Suspension Watch",
+      "number": 31,
+      "reason": "Retry interval",
+      "status": "planned"
+    },
+    {
       "at": "2026-12-28T15:00:00-05:00",
       "edition": "gw18",
       "eligible_at": "2026-12-28T15:00:00-05:00",
@@ -601,15 +595,13 @@
     {
       "at": "2026-12-31T12:45:00-05:00",
       "edition": "gw19",
-      "eligible_at": "2026-12-31T12:45:00-05:00",
       "gameweek": 19,
       "key": "sun-suspension-watch",
       "label": "31/32",
       "note": "Suspension Watch",
       "number": 31,
-      "reason": "Official gameweek changed or kickoff pending",
-      "status": "planned",
-      "tolerance_end": null
+      "reason": "Retry interval",
+      "status": "planned"
     },
     {
       "at": "2026-12-31T13:45:00-05:00",
@@ -685,39 +677,23 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-28T13:45:00-05:00",
-      "edition": "gw18",
-      "eligible_at": "2026-12-28T13:45:00-05:00",
-      "gameweek": 18,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
-      "at": "2026-12-28T12:45:00-05:00",
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
     }
   ],
-  "posts_failed": 1,
-  "posts_generated": 0,
+  "posts_failed": 0,
+  "posts_generated": 1,
   "posts_processed": 1,
   "queue_enumerated": true,
-  "reason": "ValueError: Cannot uniquely verify Bruno Fernandes at MUN",
-  "status": "fixture-held",
+  "reason": null,
+  "status": "fixture-published",
   "timing": {
-    "dispatch_elapsed_seconds": 0.592,
-    "dispatch_finished_at": "2026-12-28T19:29:39.159463+00:00",
-    "dispatch_started_at": "2026-12-28T19:29:38.432686+00:00",
-    "scheduled_at": "2026-12-28T12:45:00-05:00",
-    "start_offset_seconds": 6278.433
+    "delivery_offset_seconds": 2781.807,
+    "delivery_within_tolerance": true,
+    "discord_delivered_at": "2026-12-28T14:31:23.898351-05:00",
+    "dispatch_elapsed_seconds": 43.352,
+    "dispatch_finished_at": "2026-12-28T19:31:23.904734+00:00",
+    "dispatch_started_at": "2026-12-28T19:30:40.419984+00:00",
+    "scheduled_at": "2026-12-28T13:45:00-05:00",
+    "start_offset_seconds": 2740.42,
+    "telegram_delivered_at": "2026-12-28T14:31:21.807248-05:00"
   }
 }

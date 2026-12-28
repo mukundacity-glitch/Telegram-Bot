@@ -382,5 +382,13 @@
     "semantic": "8fbf3c2e2f3bded40ebaca8b337c1eefefe4149e715e9825a93b2341bfb73a38",
     "sha256": "bae4b440fb6d446d908710260e82f41ce54c6564c67fe648d5d53f2187bfdc19",
     "title": "Goalkeeper Spotlight"
+  },
+  "2026-12-28:thu-injuries": {
+    "built_at": "2026-12-28T19:30:40.419984+00:00",
+    "caption": "21/32 • GW18 | Injury & Availability Update\nCheck the official flags before making a transfer. Haaland started all three of their club’s last league matches. That’s evidence of a role, not a confirmed lineup. Follow @FPLVORTEXM on X for FPL updates.\n#FPL #FPLTeamNews #FantasyPremierLeague",
+    "gw": 18,
+    "semantic": "efbdc2fd90851aa362412d0f2eff5d05bdfb7e36791eb53ce1d089b2a4b63b6c",
+    "sha256": "86a91ecb557a87c9a7f0eea7956b6d4565c0cd7d9490ecab53b9e22eb6ee3435",
+    "title": "Injury & Availability Update"
   }
 }
