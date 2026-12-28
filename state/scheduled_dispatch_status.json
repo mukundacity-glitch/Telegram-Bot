@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T19:46:31.061063+00:00",
+  "at": "2026-12-28T20:01:47.834694+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -9,10 +9,10 @@
       "reason": "Retry limit for today"
     },
     {
-      "at": "2026-12-28T12:45:00-05:00",
-      "key": "sun-suspension-watch",
-      "number": 31,
-      "reason": "Retry interval"
+      "at": "2026-12-28T13:30:00-05:00",
+      "key": "mini-league-buy-hold",
+      "number": 14,
+      "reason": "Awaiting next eligible send"
     }
   ],
   "fixture_pending": [
@@ -25,17 +25,6 @@
       "note": "",
       "number": 1,
       "reason": "Retry limit for today",
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-28T12:45:00-05:00",
-      "edition": "gw18",
-      "gameweek": 18,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry interval",
       "status": "planned"
     },
     {
@@ -246,24 +235,15 @@
     {
       "at": "2026-12-31T12:45:00-05:00",
       "edition": "gw19",
+      "eligible_at": "2026-12-31T12:45:00-05:00",
       "gameweek": 19,
       "key": "sun-suspension-watch",
       "label": "31/32",
       "note": "Suspension Watch",
       "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-31T13:45:00-05:00",
-      "edition": "gw19",
-      "gameweek": 19,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "reason": "Retry interval",
-      "status": "planned"
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
     },
     {
       "at": "2026-12-31T15:00:00-05:00",
@@ -326,9 +306,21 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
+    },
+    {
+      "at": "2026-12-28T13:30:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-28T13:30:00-05:00",
+      "gameweek": null,
+      "key": "mini-league-buy-hold",
+      "label": "14/32",
+      "note": "",
+      "number": 14,
+      "status": "planned",
+      "tolerance_end": "2026-12-28T14:30:00-05:00"
     }
   ],
-  "fixture_pending_count": 26,
+  "fixture_pending_count": 25,
   "new_posts": 0,
   "next_due": {
     "trigger": "2026-12-28T20:16:21.285367+00:00"
@@ -347,17 +339,6 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-28T12:45:00-05:00",
-      "edition": "gw18",
-      "gameweek": 18,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
-    },
-    {
       "at": "2026-12-28T15:30:00-05:00",
       "edition": "gw18",
       "eligible_at": "2026-12-28T15:30:00-05:00",
@@ -565,24 +546,15 @@
     {
       "at": "2026-12-31T12:45:00-05:00",
       "edition": "gw19",
+      "eligible_at": "2026-12-31T12:45:00-05:00",
       "gameweek": 19,
       "key": "sun-suspension-watch",
       "label": "31/32",
       "note": "Suspension Watch",
       "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
-    },
-    {
-      "at": "2026-12-31T13:45:00-05:00",
-      "edition": "gw19",
-      "gameweek": 19,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "reason": "Retry interval",
-      "status": "planned"
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
     },
     {
       "at": "2026-12-31T15:00:00-05:00",
@@ -645,6 +617,18 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
+    },
+    {
+      "at": "2026-12-28T13:30:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-28T13:30:00-05:00",
+      "gameweek": null,
+      "key": "mini-league-buy-hold",
+      "label": "14/32",
+      "note": "",
+      "number": 14,
+      "status": "planned",
+      "tolerance_end": "2026-12-28T14:30:00-05:00"
     }
   ],
   "posts_processed": 0,
