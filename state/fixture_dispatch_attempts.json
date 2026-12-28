@@ -1281,6 +1281,23 @@
       "telegram_delivered_at": "2026-12-27T09:29:00.483354-05:00"
     }
   },
+  "2026-12-28:daily_stats": {
+    "at": "2026-12-28T23:00:01.935284+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -3583.236,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-28T18:00:25.080197-05:00",
+      "dispatch_elapsed_seconds": 23.059,
+      "dispatch_finished_at": "2026-12-28T23:00:25.086347+00:00",
+      "dispatch_started_at": "2026-12-28T23:00:01.935284+00:00",
+      "scheduled_at": "2026-12-28T19:00:00-05:00",
+      "start_offset_seconds": -3598.065,
+      "telegram_delivered_at": "2026-12-28T18:00:16.763661-05:00"
+    }
+  },
   "2026-12-28:elite": {
     "at": "2026-12-28T14:51:48.840412+00:00",
     "attempts": 3,

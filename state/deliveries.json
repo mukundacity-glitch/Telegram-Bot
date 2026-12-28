@@ -4121,6 +4121,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-27T14:28:56.977888+00:00"
   },
+  "2026-12-28:daily_stats": {
+    "caption_sha256": "d7f2c444ec4bb4f2b099b105bc5a6c4da2b35d3a11e4d625886e14c78fa57648",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-28T23:00:25.080197+00:00",
+    "discord_message_id": "1587243853407060019",
+    "gameweek": 17,
+    "manager_copy": "GW17 FPL STATS OF THE WEEK\n\nTen different players, from officially settled GW17. Attack: Egan · 1 goals scored Defence: Maguire · 1 clean sheets FPL returns: João Pedro · 17 fpl points Check whether the player started and kept the same role.\n\n#FPL #FPLStats #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "https://fantasy.premierleague.com/api/event/17/live/",
+    "telegram_delivered_at": "2026-12-28T23:00:16.763661+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 995,
+    "telegram_photo_message_id": 995,
+    "telegram_text_message_id": 996,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-28T23:00:01.935284+00:00"
+  },
   "2026-12-28:fri-keeper-spotlight": {
     "caption_sha256": "d8efd71bc379930b8f45f9d0b7fc0439fca62fac5e236075ed358a60633ef639",
     "delivered": true,
