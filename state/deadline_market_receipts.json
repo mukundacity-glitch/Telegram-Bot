@@ -70,5 +70,23 @@
     "telegram_text_message_id": 920,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-22T13:43:34.358637+00:00"
+  },
+  "market-vortex:2026-27:GW18:early": {
+    "caption_sha256": "c3db428f7ecea3a6f681c76fab61ee9c7be56154c6ca9edbedbc19ac2877d7d9",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-28T16:28:16.244716+00:00",
+    "discord_message_id": "1587145168015073343",
+    "gameweek": 18,
+    "manager_copy": "GW18 DEADLINE MARKET FORECAST\n\nGW18 Early Market Odds ARS leads for modeled clean sheets (43%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n\n#FPL #FPLPredictions #FantasyPremierLeague",
+    "source": "The Odds API / Solio Analytics / VORTEX",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-28T16:28:15.242636+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 987,
+    "telegram_photo_message_id": 987,
+    "telegram_text_message_id": 988,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-28T16:28:11.160081+00:00"
   }
 }
