@@ -4229,6 +4229,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-29T05:51:42.617908+00:00"
   },
+  "2026-12-29:form-minutes-targets": {
+    "caption_sha256": "18f9e6a5ada892315d3b2cae6ac668372edc660caee0b0e3505d77133a7f3baf",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-29T13:48:06.037458+00:00",
+    "discord_message_id": "1587467246899560588",
+    "gameweek": 18,
+    "manager_copy": "GW18 FORM & MINUTES WATCH\n\n⚽ GW18 | SUNDAY POSITION WATCH MID: Gomez, B.Fernandes, Barnes, Ødegaard DEF: De Cuyper, Hill, O'Nien, Hall GK: Trafford, Suzuki FWD: Haaland, N.Jackson, Havertz Prioritise secure minutes before chasing form.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-29T13:48:03.906807+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1001,
+    "telegram_photo_message_id": 1001,
+    "telegram_text_message_id": 1002,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-29T13:47:26.053963+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
