@@ -1391,5 +1391,18 @@
       "start_offset_seconds": 1.874,
       "telegram_delivered_at": "2026-12-28T16:15:15.908685-05:00"
     }
+  },
+  "2026-12-29:sun-suspension-watch": {
+    "at": "2026-12-29T05:50:23.773248+00:00",
+    "attempts": 1,
+    "error": "ValueError: Cannot uniquely verify Bruno Fernandes at MUN",
+    "status": "held",
+    "timing": {
+      "dispatch_elapsed_seconds": 0.544,
+      "dispatch_finished_at": "2026-12-29T05:50:36.545751+00:00",
+      "dispatch_started_at": "2026-12-29T05:50:23.773248+00:00",
+      "scheduled_at": "2026-12-28T12:45:00-05:00",
+      "start_offset_seconds": 43523.773
+    }
   }
 }
