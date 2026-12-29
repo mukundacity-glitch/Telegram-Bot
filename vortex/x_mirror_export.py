@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .telegram_copy import fit_copy
 
-NUMBER = re.compile(r"^\s*(?:\*\*)?([1-9]|[12][0-9]|3[0-2])/32(?!\d)")
+NUMBER = re.compile(r"^\s*(?:\*\*)?([1-9][0-9]{0,2})/([1-9][0-9]{0,2})(?!\d)")
 PNG = b"\x89PNG\r\n\x1a\n"
 MAX_GRAPHIC = 20_000_000
 
@@ -33,8 +33,9 @@ def _write(root: Path, identity: str, images, caption: str, rows) -> None:
         return
     visible = fit_copy(caption)
     number = NUMBER.match(visible)
-    if not number or any(not row.get("delivered") or
-                         row.get("telegram_verification_source") != "telegram-bot-api" for row in rows):
+    if (not number or int(number.group(1)) > int(number.group(2))
+            or any(not row.get("delivered") or
+                         row.get("telegram_verification_source") != "telegram-bot-api" for row in rows)):
         return
     ids = [row.get("telegram_message_id") for row in rows]
     if any(type(mid) is not int or mid <= 0 for mid in ids) or len(set(ids)) != len(ids):
@@ -68,7 +69,7 @@ def _write(root: Path, identity: str, images, caption: str, rows) -> None:
             "schema": 1,
             "identity": identity,
             "edition": int(number.group(1)),
-            "series_total": 32,
+            "series_total": int(number.group(2)),
             "telegram_message_ids": ids,
             "telegram_delivered_at": delivered_at,
             "caption": visible,

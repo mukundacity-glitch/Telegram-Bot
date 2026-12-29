@@ -45,11 +45,20 @@ def test_skips_unconfirmed_partial_offline_and_legacy_posts(tmp_path, monkeypatc
         ("14/32 | FPL", row(delivered=False)),
         ("14/32 | FPL", row(text_id=None)),
         ("14/32 | FPL", row(telegram_verification_source="manual")),
-        ("14/62 | FPL", row()),
+        ("63/62 | FPL", row()),
         ("No number", row()),
     ]):
         export_confirmed(f"candidate-{idx}", [p], cap, [proof])
     assert not out.exists()
+
+
+def test_exports_later_numbered_series(tmp_path, monkeypatch):
+    out = tmp_path / "out"
+    monkeypatch.setenv("FPL_X_MIRROR_EXPORT_DIR", str(out))
+    export_confirmed("new-series", [graphic(tmp_path / "board.png")],
+                     "33/48 | FPL", [row()])
+    manifest, = out.glob("*/edition.json")
+    assert json.loads(manifest.read_text())["series_total"] == 48
 
 
 def test_preserves_album_group_and_exports_nothing_on_io_failure(tmp_path, monkeypatch):
