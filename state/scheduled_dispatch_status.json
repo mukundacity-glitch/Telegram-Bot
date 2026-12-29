@@ -1,8 +1,5 @@
 {
-  "at": "2026-12-29T23:30:53.255094+00:00",
-  "eastern_at": "2026-12-29T18:30:53.255094-05:00",
-  "edition": "notebook-opponent-exploit",
-  "exit": 0,
+  "at": "2026-12-29T23:45:57.624471+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -25,18 +22,6 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-29T19:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-29T18:45:00-05:00",
-      "gameweek": null,
-      "key": "wed-fixture-guide",
-      "label": "15/32",
-      "note": "",
-      "number": 15,
-      "status": "planned",
-      "tolerance_end": "2026-12-29T20:45:00-05:00"
-    },
-    {
       "at": "2026-12-30T08:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-30T07:00:00-05:00",
@@ -216,15 +201,12 @@
       "tolerance_end": null
     }
   ],
-  "fixture_pending_count": 17,
+  "fixture_pending_count": 16,
   "new_posts": 0,
   "next_due": {
-    "post": "wed-fixture-guide",
-    "trigger": "2026-12-29T18:45:00-05:00"
+    "trigger": "2026-12-30T00:00:45.321339+00:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
-  "next_telegram_at": "2026-12-30T00:00:45.321339+00:00",
-  "number": 7,
   "pending": [
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -238,18 +220,6 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-29T19:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-29T18:45:00-05:00",
-      "gameweek": null,
-      "key": "wed-fixture-guide",
-      "label": "15/32",
-      "note": "",
-      "number": 15,
-      "status": "planned",
-      "tolerance_end": "2026-12-29T20:45:00-05:00"
-    },
-    {
       "at": "2026-12-30T08:00:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-30T07:00:00-05:00",
@@ -429,28 +399,7 @@
       "tolerance_end": null
     }
   ],
-  "posts_due": null,
-  "posts_failed": 0,
-  "posts_generated": 0,
   "posts_processed": 0,
-  "posts_retried": 0,
-  "posts_retry_pending": 0,
-  "queue_enumerated": false,
-  "queue_items_unprocessed": null,
-  "reason": null,
-  "scheduled_cron": "43 * * * *",
-  "source_error": null,
-  "status": "deferred-telegram-spacing",
-  "telegram_messages_sent": 0,
-  "timing": {
-    "delivery_offset_seconds": -2654.021,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-29T18:15:47.554884-05:00",
-    "dispatch_elapsed_seconds": 11.459,
-    "dispatch_finished_at": "2026-12-29T23:15:47.561779+00:00",
-    "dispatch_started_at": "2026-12-29T23:15:36.002752+00:00",
-    "scheduled_at": "2026-12-29T19:00:00-05:00",
-    "start_offset_seconds": -2663.997,
-    "telegram_delivered_at": "2026-12-29T18:15:45.978699-05:00"
-  }
+  "queue_enumerated": true,
+  "status": "fixture-spacing"
 }
