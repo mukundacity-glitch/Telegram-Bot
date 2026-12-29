@@ -398,5 +398,13 @@
     "semantic": "605d904dce43591ff09508a41a8c0a5abb8e092574e0b10742c1af8ca6876471",
     "sha256": "98dabbf09418b97dab3d6792c759f2c30b7153bc6d294341087cbe0eb365c1ea",
     "title": "Team Decision Desk"
+  },
+  "2026-12-29:fri-transfer-radar": {
+    "built_at": "2026-12-29T14:45:01.962050+00:00",
+    "caption": "25/32 • GW18 TRANSFER RADAR\nOfficial FPL snapshot: Barnes has 336,034 transfers in as reported. Popularity, not an xPts forecast. Check starts and fixtures before buying. #FPL #FPLTips #FantasyPremierLeague",
+    "gw": 18,
+    "semantic": "2494429c5554e4c406d648ac5ab17cfb9ae6dec2267fa976585c78e3a198b4a9",
+    "sha256": "11210746a3ee9f96d34e5335606d8fc0b5cafea41ef364653c5905aa34d5c860",
+    "title": "Transfer radar"
   }
 }

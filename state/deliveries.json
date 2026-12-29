@@ -4247,6 +4247,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-29T13:47:26.053963+00:00"
   },
+  "2026-12-29:fri-transfer-radar": {
+    "caption_sha256": "93b36cc8b95db6f7e2f1d57ab5a665550fa1d2db2984286beb06ae12443ac138",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-29T14:45:13.650610+00:00",
+    "discord_message_id": "1587481623140630684",
+    "gameweek": 18,
+    "manager_copy": "GW18 TRANSFER RADAR\n\nOfficial FPL snapshot: Barnes has 336,034 transfers in as reported. Popularity, not an xPts forecast. Check starts and fixtures before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-29T14:45:12.165557+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1003,
+    "telegram_photo_message_id": 1003,
+    "telegram_text_message_id": 1004,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-29T14:45:08.019367+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

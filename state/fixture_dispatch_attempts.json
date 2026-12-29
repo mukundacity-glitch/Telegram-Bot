@@ -1426,6 +1426,23 @@
       "telegram_delivered_at": "2026-12-29T08:48:03.906807-05:00"
     }
   },
+  "2026-12-29:fri-transfer-radar": {
+    "at": "2026-12-29T14:45:01.962050+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 12.166,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2026-12-29T09:45:13.650610-05:00",
+      "dispatch_elapsed_seconds": 11.594,
+      "dispatch_finished_at": "2026-12-29T14:45:13.656390+00:00",
+      "dispatch_started_at": "2026-12-29T14:45:01.962050+00:00",
+      "scheduled_at": "2026-12-29T09:45:00-05:00",
+      "start_offset_seconds": 1.962,
+      "telegram_delivered_at": "2026-12-29T09:45:12.165557-05:00"
+    }
+  },
   "2026-12-29:sun-suspension-watch": {
     "at": "2026-12-29T07:09:43.336141+00:00",
     "attempts": 3,
