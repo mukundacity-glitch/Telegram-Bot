@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-29T21:25:57.315792+00:00",
-  "eastern_at": "2026-12-29T16:25:57.315792-05:00",
+  "at": "2026-12-29T21:30:01.933225+00:00",
+  "eastern_at": "2026-12-29T16:30:01.933225-05:00",
   "fixture_overdue": [
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -30,6 +30,7 @@
       "label": "6/32",
       "note": "",
       "number": 6,
+      "reason": "Requeue after match traffic",
       "status": "planned",
       "tolerance_end": "2026-12-29T18:30:00-05:00"
     },
@@ -241,8 +242,8 @@
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": {
-    "post": "notebook-game-state",
-    "trigger": "2026-12-29T16:30:00-05:00"
+    "post": "notebook-opponent-exploit",
+    "trigger": "2026-12-29T18:00:00-05:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
   "next_telegram_at": null,
