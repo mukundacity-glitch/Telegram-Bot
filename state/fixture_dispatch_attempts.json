@@ -1392,6 +1392,23 @@
       "telegram_delivered_at": "2026-12-28T16:15:15.908685-05:00"
     }
   },
+  "2026-12-29:elite": {
+    "at": "2026-12-29T05:51:42.617908+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 60872.013,
+      "delivery_within_tolerance": false,
+      "discord_delivered_at": "2026-12-29T00:54:33.388566-05:00",
+      "dispatch_elapsed_seconds": 170.658,
+      "dispatch_finished_at": "2026-12-29T05:54:33.395518+00:00",
+      "dispatch_started_at": "2026-12-29T05:51:42.617908+00:00",
+      "scheduled_at": "2026-12-28T08:00:00-05:00",
+      "start_offset_seconds": 60702.618,
+      "telegram_delivered_at": "2026-12-29T00:54:32.013371-05:00"
+    }
+  },
   "2026-12-29:sun-suspension-watch": {
     "at": "2026-12-29T05:50:23.773248+00:00",
     "attempts": 1,
