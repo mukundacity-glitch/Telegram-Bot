@@ -3462,6 +3462,73 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-28T00:00:00+00:00"
+    },
+    "2026-12-29T00:00:00+00:00": {
+      "compared_players": 691,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 108413,
+          "from_tenths": 42,
+          "name": "Hughes",
+          "to_tenths": 41
+        },
+        {
+          "code": 201895,
+          "from_tenths": 48,
+          "name": "Alderete",
+          "to_tenths": 47
+        },
+        {
+          "code": 434752,
+          "from_tenths": 49,
+          "name": "Bijol",
+          "to_tenths": 48
+        },
+        {
+          "code": 443261,
+          "from_tenths": 52,
+          "name": "Clarke",
+          "to_tenths": 51
+        },
+        {
+          "code": 550615,
+          "from_tenths": 55,
+          "name": "George",
+          "to_tenths": 54
+        },
+        {
+          "code": 551466,
+          "from_tenths": 56,
+          "name": "Gonzalo",
+          "to_tenths": 55
+        },
+        {
+          "code": 569577,
+          "from_tenths": 40,
+          "name": "Rowe",
+          "to_tenths": 39
+        }
+      ],
+      "first_after": "2026-12-29T01:03:45.914593+00:00",
+      "last_before": "2026-12-28T23:45:18.062880+00:00",
+      "rises": [
+        {
+          "code": 462424,
+          "from_tenths": 59,
+          "name": "Saliba",
+          "to_tenths": 60
+        },
+        {
+          "code": 607464,
+          "from_tenths": 45,
+          "name": "Kayode",
+          "to_tenths": 46
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-29T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
@@ -3469,85 +3536,67 @@
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 72147,
-        "from_tenths": 45,
-        "name": "M.Bizot",
-        "to_tenths": 44
+        "code": 108413,
+        "from_tenths": 42,
+        "name": "Hughes",
+        "to_tenths": 41
       },
       {
-        "code": 176420,
-        "from_tenths": 39,
-        "name": "Furlong",
-        "to_tenths": 38
+        "code": 201895,
+        "from_tenths": 48,
+        "name": "Alderete",
+        "to_tenths": 47
       },
       {
-        "code": 215413,
-        "from_tenths": 67,
-        "name": "Dewsbury-Hall",
-        "to_tenths": 66
-      },
-      {
-        "code": 222531,
-        "from_tenths": 80,
-        "name": "Gibbs-White",
-        "to_tenths": 79
-      },
-      {
-        "code": 224967,
-        "from_tenths": 45,
-        "name": "Mykolenko",
-        "to_tenths": 44
-      },
-      {
-        "code": 247412,
-        "from_tenths": 59,
-        "name": "Strand Larsen",
-        "to_tenths": 58
-      },
-      {
-        "code": 437495,
+        "code": 434752,
         "from_tenths": 49,
-        "name": "Meslier",
+        "name": "Bijol",
         "to_tenths": 48
       },
       {
-        "code": 536108,
-        "from_tenths": 40,
-        "name": "Gunter",
-        "to_tenths": 39
+        "code": 443261,
+        "from_tenths": 52,
+        "name": "Clarke",
+        "to_tenths": 51
       },
       {
-        "code": 616069,
-        "from_tenths": 44,
-        "name": "Zepa",
-        "to_tenths": 43
+        "code": 550615,
+        "from_tenths": 55,
+        "name": "George",
+        "to_tenths": 54
+      },
+      {
+        "code": 551466,
+        "from_tenths": 56,
+        "name": "Gonzalo",
+        "to_tenths": 55
+      },
+      {
+        "code": 569577,
+        "from_tenths": 40,
+        "name": "Rowe",
+        "to_tenths": 39
       }
     ],
-    "first_after": "2026-12-28T01:59:55.853771+00:00",
-    "last_before": "2026-12-27T23:54:22.706980+00:00",
+    "first_after": "2026-12-29T01:03:45.914593+00:00",
+    "last_before": "2026-12-28T23:45:18.062880+00:00",
     "rises": [
       {
-        "code": 191866,
-        "from_tenths": 47,
-        "name": "Ajer",
-        "to_tenths": 48
+        "code": 462424,
+        "from_tenths": 59,
+        "name": "Saliba",
+        "to_tenths": 60
       },
       {
-        "code": 201666,
-        "from_tenths": 66,
-        "name": "Barnes",
-        "to_tenths": 67
-      },
-      {
-        "code": 475168,
-        "from_tenths": 76,
-        "name": "João Pedro",
-        "to_tenths": 77
+        "code": 607464,
+        "from_tenths": 45,
+        "name": "Kayode",
+        "to_tenths": 46
       }
     ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-28T00:00:00+00:00"
+    "update_at": "2026-12-29T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
