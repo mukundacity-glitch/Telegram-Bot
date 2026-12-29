@@ -4265,6 +4265,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-29T14:45:08.019367+00:00"
   },
+  "2026-12-29:notebook-defcon": {
+    "caption_sha256": "73b86b2ecb9ed770d078c749a5f2631a21041c6d873bc6aabba3c6fdaf0429b6",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-29T17:50:42.147103+00:00",
+    "discord_message_id": "1587528299540783224",
+    "gameweek": 17,
+    "manager_copy": "GW17 DEFENSIVE CONTRIBUTIONS\n\nGW17 defensive contribution watch: Crystal Palace lead with 1506 actions, while Crystal Palace lead per 90 (9.0). Check minutes and distance from the points threshold.\n\n#FPL #DEFCON #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-29T17:50:38.909385+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1009,
+    "telegram_photo_message_id": 1009,
+    "telegram_text_message_id": 1010,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-29T17:50:30.199776+00:00"
+  },
   "2026-12-29:notebook-xg": {
     "caption_sha256": "72f570fc4af6450680fd11040d2ca556e3f63e10fd5118371db2df5f8ad7c2b2",
     "delivered": true,

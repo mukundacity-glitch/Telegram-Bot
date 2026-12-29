@@ -119,6 +119,14 @@
     "report": "CHIP_STRATEGY",
     "sha256": "4bb5cc501e5f6b999512c65700564738d40af3ff06c95aaabd8d6d15805cbce9"
   },
+  "2026-12-29:notebook-defcon": {
+    "caption": "5/32 • FPL Defensive Contributions • 29 Dec 2026\n\nGW17 defensive contribution watch: Crystal Palace lead with 1506 actions, while Crystal Palace lead per 90 (9.0). Useful context for finding FPL defensive assets.\n\n#FPL #DEFCON #PremierLeague",
+    "gw": 17,
+    "image": "2026-12-29-notebook-defcon.png",
+    "number": "5/32",
+    "report": "DEFCON",
+    "sha256": "207bf9d62a5963a633909fe3c5b9521e9b624e9929913d0d3c2e9ea96ede8a53"
+  },
   "2026-12-29:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 29 Dec 2026\n\nGW17 xG check: Brighton lead with 35.2 xG. Chelsea are +7.4 against xG, while Nott'm Forest are -11.0. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 17,
