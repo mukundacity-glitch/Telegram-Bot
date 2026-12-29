@@ -47,5 +47,13 @@
     "digest": "6a049fa8e153b6117129fdba50d91607fb7c710e1a4561766898fe064e018992",
     "name": "Early Market Odds",
     "prepared": "2026-12-28T16:28:09.263716+00:00"
+  },
+  "market-vortex:2026-27:GW18:final": {
+    "asset": "vortex-44d78d3faa877700b4.png",
+    "attempted": "2026-12-29T16:15:02.199893+00:00",
+    "caption": "29/32 • GW18 Final Market Odds\nARS leads for modeled clean sheets (44%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n#FPL #PremierLeague #FPLVortex",
+    "digest": "802fc7653b66a9aa0dc1faa3e326744debff205bf7ef9c79ccaab3d3f2f8d0df",
+    "name": "Final Market Odds",
+    "prepared": "2026-12-29T16:15:02.199893+00:00"
   }
 }
