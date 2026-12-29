@@ -1,5 +1,6 @@
 {
-  "at": "2026-12-29T14:45:01.962050+00:00",
+  "at": "2026-12-29T15:00:19.900647+00:00",
+  "eastern_at": "2026-12-29T10:00:19.900647-05:00",
   "edition": "fri-transfer-radar",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -9,6 +10,12 @@
       "key": "sun-suspension-watch",
       "number": 31,
       "reason": "Retry limit for today"
+    },
+    {
+      "at": "2026-12-29T08:00:00-05:00",
+      "key": "fri-fh-spotlight",
+      "number": 24,
+      "reason": "Reserve protected publication headroom"
     }
   ],
   "fixture_pending": [
@@ -24,21 +31,22 @@
       "status": "planned"
     },
     {
-      "at": "2026-12-29T10:30:00-05:00",
+      "at": "2026-12-29T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T10:30:00-05:00",
+      "eligible_at": "2026-12-29T08:00:00-05:00",
       "gameweek": 18,
       "key": "fri-fh-spotlight",
       "label": "24/32",
       "note": "Live Free Hit shortlist",
       "number": 24,
+      "reason": "Reserve protected publication headroom",
       "status": "planned",
       "tolerance_end": null
     },
     {
       "at": "2026-12-29T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T11:00:00-05:00",
+      "eligible_at": "2026-12-29T12:00:00-05:00",
       "gameweek": null,
       "key": "notebook-xg",
       "label": "4/32",
@@ -50,7 +58,7 @@
     {
       "at": "2026-12-29T12:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T11:45:00-05:00",
+      "eligible_at": "2026-12-29T12:45:00-05:00",
       "gameweek": null,
       "key": "notebook-defcon",
       "label": "5/32",
@@ -62,7 +70,7 @@
     {
       "at": "2026-12-29T17:30:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T16:30:00-05:00",
+      "eligible_at": "2026-12-29T17:30:00-05:00",
       "gameweek": null,
       "key": "notebook-game-state",
       "label": "6/32",
@@ -74,7 +82,7 @@
     {
       "at": "2026-12-29T19:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T18:00:00-05:00",
+      "eligible_at": "2026-12-29T19:00:00-05:00",
       "gameweek": null,
       "key": "notebook-opponent-exploit",
       "label": "7/32",
@@ -86,7 +94,7 @@
     {
       "at": "2026-12-29T19:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-29T18:45:00-05:00",
+      "eligible_at": "2026-12-29T19:45:00-05:00",
       "gameweek": null,
       "key": "wed-fixture-guide",
       "label": "15/32",
@@ -98,7 +106,7 @@
     {
       "at": "2026-12-30T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-30T07:00:00-05:00",
+      "eligible_at": "2026-12-30T08:00:00-05:00",
       "gameweek": null,
       "key": "notebook-chip-strategy",
       "label": "8/32",
@@ -123,7 +131,7 @@
     {
       "at": "2026-12-31T07:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T06:45:00-05:00",
+      "eligible_at": "2026-12-31T07:45:00-05:00",
       "gameweek": null,
       "key": "wed-most-sold",
       "label": "16/32",
@@ -135,7 +143,7 @@
     {
       "at": "2026-12-31T08:30:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T07:30:00-05:00",
+      "eligible_at": "2026-12-31T08:30:00-05:00",
       "gameweek": null,
       "key": "sun-defcon-attack",
       "label": "30/32",
@@ -147,7 +155,7 @@
     {
       "at": "2026-12-31T09:15:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T08:15:00-05:00",
+      "eligible_at": "2026-12-31T09:15:00-05:00",
       "gameweek": null,
       "key": "thu-ball-box",
       "label": "18/32",
@@ -159,7 +167,7 @@
     {
       "at": "2026-12-31T10:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T09:00:00-05:00",
+      "eligible_at": "2026-12-31T10:00:00-05:00",
       "gameweek": null,
       "key": "thu-bonus",
       "label": "19/32",
@@ -171,7 +179,7 @@
     {
       "at": "2026-12-31T12:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T11:00:00-05:00",
+      "eligible_at": "2026-12-31T12:00:00-05:00",
       "gameweek": null,
       "key": "thu-goalkeepers",
       "label": "20/32",
@@ -220,7 +228,7 @@
     {
       "at": "2026-12-31T15:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T14:45:00-05:00",
+      "eligible_at": "2026-12-31T15:45:00-05:00",
       "gameweek": null,
       "key": "thu-transfer-decisions",
       "label": "22/32",
@@ -232,7 +240,7 @@
     {
       "at": "2026-12-31T16:45:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2026-12-31T15:45:00-05:00",
+      "eligible_at": "2026-12-31T16:45:00-05:00",
       "gameweek": null,
       "key": "fri-fixture-run",
       "label": "26/32",
@@ -257,7 +265,7 @@
     {
       "at": "2027-01-01T08:00:00-05:00",
       "edition": "weekly",
-      "eligible_at": "2027-01-01T07:00:00-05:00",
+      "eligible_at": "2027-01-01T08:00:00-05:00",
       "gameweek": null,
       "key": "fri-season-against",
       "label": "23/32",
@@ -268,12 +276,13 @@
     }
   ],
   "fixture_pending_count": 21,
-  "new_posts": 1,
+  "new_posts": 0,
   "next_due": {
-    "post": "fri-fh-spotlight",
-    "trigger": "2026-12-29T10:30:00-05:00"
+    "post": "due-queue",
+    "trigger": "2026-12-29T15:30:11.612495+00:00"
   },
   "next_protected_check": "2026-12-29T16:15:00+00:00",
+  "next_telegram_at": "2026-12-29T15:30:11.612495+00:00",
   "number": 25,
   "pending": [
     {
@@ -531,12 +540,19 @@
       "tolerance_end": "2027-01-01T09:00:00-05:00"
     }
   ],
+  "posts_due": null,
   "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
-  "queue_enumerated": true,
+  "posts_generated": 0,
+  "posts_processed": 0,
+  "posts_retried": 0,
+  "posts_retry_pending": 0,
+  "queue_enumerated": false,
+  "queue_items_unprocessed": null,
   "reason": null,
-  "status": "fixture-published",
+  "scheduled_cron": "27 * * * *",
+  "source_error": null,
+  "status": "deferred-telegram-spacing",
+  "telegram_messages_sent": 0,
   "timing": {
     "delivery_offset_seconds": 12.166,
     "delivery_within_tolerance": true,
