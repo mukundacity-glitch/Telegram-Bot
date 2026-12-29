@@ -1,12 +1,9 @@
 {
-  "at": "2026-12-29T16:15:10.867756+00:00",
-  "eastern_at": "2026-12-29T11:15:10.867756-05:00",
-  "new_posts": 1,
+  "at": "2026-12-29T16:30:17.109712+00:00",
+  "new_posts": 0,
   "next_due": {
-    "post": "regular-queue",
-    "trigger": "2026-12-29T17:00:10.867756+00:00"
+    "trigger": "2026-12-29T17:00:00+00:00"
   },
   "next_protected_check": "2026-12-29T17:00:00+00:00",
-  "queue_enumerated": false,
-  "status": "vortex-market-final"
+  "status": "fixture-final-odds-reserved"
 }
