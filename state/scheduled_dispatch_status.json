@@ -1,7 +1,5 @@
 {
-  "at": "2026-12-29T17:05:19.828842+00:00",
-  "edition": "notebook-xg",
-  "exit": 0,
+  "at": "2026-12-29T17:20:37.098009+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -248,27 +246,13 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-29T13:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-29T12:00:00-05:00",
-      "gameweek": null,
-      "key": "notebook-defcon",
-      "label": "5/32",
-      "note": "",
-      "number": 5,
-      "status": "planned",
-      "tolerance_end": "2026-12-29T14:00:00-05:00"
     }
   ],
-  "fixture_pending_count": 20,
-  "new_posts": 1,
+  "fixture_pending_count": 19,
+  "new_posts": 0,
   "next_due": {
-    "post": "notebook-defcon",
-    "trigger": "2026-12-29T12:06:19.828842-05:00"
+    "trigger": "2026-12-29T17:50:27.993463+00:00"
   },
-  "number": 4,
   "pending": [
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -500,35 +484,9 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
-    },
-    {
-      "at": "2026-12-29T13:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-29T12:00:00-05:00",
-      "gameweek": null,
-      "key": "notebook-defcon",
-      "label": "5/32",
-      "note": "",
-      "number": 5,
-      "status": "planned",
-      "tolerance_end": "2026-12-29T14:00:00-05:00"
     }
   ],
-  "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published",
-  "timing": {
-    "delivery_offset_seconds": -571.408,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-29T12:05:30.434450-05:00",
-    "dispatch_elapsed_seconds": 10.488,
-    "dispatch_finished_at": "2026-12-29T17:05:30.441474+00:00",
-    "dispatch_started_at": "2026-12-29T17:05:19.828842+00:00",
-    "scheduled_at": "2026-12-29T12:15:00-05:00",
-    "start_offset_seconds": -580.171,
-    "telegram_delivered_at": "2026-12-29T12:05:28.591647-05:00"
-  }
+  "status": "fixture-spacing"
 }
