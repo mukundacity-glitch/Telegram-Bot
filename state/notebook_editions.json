@@ -135,6 +135,14 @@
     "report": "GAME_STATE",
     "sha256": "c41debf1cd30f8c3b6e17b8d48a08b94028196ef1d5f176e4e81aee75742c387"
   },
+  "2026-12-29:notebook-opponent-exploit": {
+    "caption": "7/32 • Opponent Exploit Matrix • 29 Dec 2026\n\nGW19 fixture watch: O'Reilly, Hinshelwood, Isak stand out in the positional attacking screen. The matrix shows which defences allow chances to each position, split by venue.\n\n#FPL #FPLTransfers #PremierLeague",
+    "gw": 17,
+    "image": "2026-12-29-notebook-opponent-exploit.png",
+    "number": "7/32",
+    "report": "OPPONENT_EXPLOIT",
+    "sha256": "8f3da1ee6ecd4765ae45f0a42741000a5ce0108eff88165e018d395eaef3d61e"
+  },
   "2026-12-29:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 29 Dec 2026\n\nGW17 xG check: Brighton lead with 35.2 xG. Chelsea are +7.4 against xG, while Nott'm Forest are -11.0. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 17,

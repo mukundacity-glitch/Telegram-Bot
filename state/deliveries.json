@@ -4301,6 +4301,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-29T22:30:21.883341+00:00"
   },
+  "2026-12-29:notebook-opponent-exploit": {
+    "caption_sha256": "29c9a051ab476c792782e07589390a5a2ad293038f48d88d2b211dda8f688400",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-29T23:15:47.554884+00:00",
+    "discord_message_id": "1587610110816026674",
+    "gameweek": 17,
+    "manager_copy": "GW19 OPPONENT EXPLOIT MATRIX\n\nGW19 fixture watch: O'Reilly, Hinshelwood, Isak stand out in the positional attacking screen. Check opponents and minutes before transferring.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-29T23:15:45.978699+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1013,
+    "telegram_photo_message_id": 1013,
+    "telegram_text_message_id": 1014,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-29T23:15:36.002752+00:00"
+  },
   "2026-12-29:notebook-xg": {
     "caption_sha256": "72f570fc4af6450680fd11040d2ca556e3f63e10fd5118371db2df5f8ad7c2b2",
     "delivered": true,
