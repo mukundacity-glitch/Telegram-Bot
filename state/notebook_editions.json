@@ -127,6 +127,14 @@
     "report": "DEFCON",
     "sha256": "207bf9d62a5963a633909fe3c5b9521e9b624e9929913d0d3c2e9ea96ede8a53"
   },
+  "2026-12-29:notebook-game-state": {
+    "caption": "6/32 • FPL Game State • 29 Dec 2026\n\nGW17 game state: Brighton have led for 44% of regulation time, Leeds have been level for 63%, and Ipswich Town have trailed for 51%. Context matters when picking FPL players.\n\n#FPL #PremierLeague #FPLStats",
+    "gw": 17,
+    "image": "2026-12-29-notebook-game-state.png",
+    "number": "6/32",
+    "report": "GAME_STATE",
+    "sha256": "c41debf1cd30f8c3b6e17b8d48a08b94028196ef1d5f176e4e81aee75742c387"
+  },
   "2026-12-29:notebook-xg": {
     "caption": "4/32 • FPL Expected Goals (xG) • 29 Dec 2026\n\nGW17 xG check: Brighton lead with 35.2 xG. Chelsea are +7.4 against xG, while Nott'm Forest are -11.0. Which attack would you back?\n\n#FPL #ExpectedGoals #PremierLeague",
     "gw": 17,

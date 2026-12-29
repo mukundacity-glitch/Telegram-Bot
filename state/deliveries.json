@@ -4283,6 +4283,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-29T17:50:30.199776+00:00"
   },
+  "2026-12-29:notebook-game-state": {
+    "caption_sha256": "9cf0e86743710d2a7bd21f9523e31849db7ed28729b689d5baf678d1117d3fa2",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-29T22:30:35.585822+00:00",
+    "discord_message_id": "1587598736849109012",
+    "gameweek": 17,
+    "manager_copy": "GW17 GAME STATE\n\nGW17 game state: Brighton have led for 44% of regulation time, Leeds have been level for 63%, and Ipswich Town have trailed for 51%. Context matters when picking FPL players. Use game-state context when comparing players.\n\n#FPL #FPLStats #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-29T22:30:34.402644+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1011,
+    "telegram_photo_message_id": 1011,
+    "telegram_text_message_id": 1012,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-29T22:30:21.883341+00:00"
+  },
   "2026-12-29:notebook-xg": {
     "caption_sha256": "72f570fc4af6450680fd11040d2ca556e3f63e10fd5118371db2df5f8ad7c2b2",
     "delivered": true,
