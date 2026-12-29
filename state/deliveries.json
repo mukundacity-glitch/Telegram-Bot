@@ -4265,6 +4265,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-29T14:45:08.019367+00:00"
   },
+  "2026-12-29:notebook-xg": {
+    "caption_sha256": "72f570fc4af6450680fd11040d2ca556e3f63e10fd5118371db2df5f8ad7c2b2",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-29T17:05:30.434450+00:00",
+    "discord_message_id": "1587516925540565114",
+    "gameweek": 17,
+    "manager_copy": "GW17 EXPECTED GOALS\n\nGW17 xG check: Brighton lead with 35.2 xG. Chelsea are +7.4 against xG, while Nott'm Forest are -11.0. Which attack would you back?\n\n#FPL #ExpectedGoals #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-29T17:05:28.591647+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1007,
+    "telegram_photo_message_id": 1007,
+    "telegram_text_message_id": 1008,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-29T17:05:19.828842+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",
