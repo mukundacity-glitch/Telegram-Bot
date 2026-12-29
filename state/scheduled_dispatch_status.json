@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-29T17:52:13.226054+00:00",
-  "eastern_at": "2026-12-29T12:52:13.226054-05:00",
+  "at": "2026-12-29T18:07:18.298960+00:00",
+  "eastern_at": "2026-12-29T13:07:18.298960-05:00",
   "edition": "notebook-defcon",
   "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -10,12 +10,6 @@
       "key": "sun-suspension-watch",
       "number": 31,
       "reason": "Retry limit for today"
-    },
-    {
-      "at": "2026-12-29T08:00:00-05:00",
-      "key": "fri-fh-spotlight",
-      "number": 24,
-      "reason": "Editorial deadline passed"
     }
   ],
   "fixture_pending": [
@@ -29,19 +23,6 @@
       "number": 31,
       "reason": "Retry limit for today",
       "status": "planned"
-    },
-    {
-      "at": "2026-12-29T08:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-29T08:00:00-05:00",
-      "gameweek": 18,
-      "key": "fri-fh-spotlight",
-      "label": "24/32",
-      "note": "Live Free Hit shortlist",
-      "number": 24,
-      "reason": "Editorial deadline passed",
-      "status": "planned",
-      "tolerance_end": null
     },
     {
       "at": "2026-12-29T17:30:00-05:00",
@@ -100,7 +81,6 @@
       "label": "9/32",
       "note": "Approved timed edition",
       "number": 9,
-      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -184,7 +164,6 @@
       "label": "21/32",
       "note": "Injury & Availability / Press Roundup",
       "number": 21,
-      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -197,7 +176,6 @@
       "label": "17/32",
       "note": "Decision Desk / Value Board",
       "number": 17,
-      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -234,7 +212,6 @@
       "label": "10/32",
       "note": "Approved timed edition",
       "number": 10,
-      "reason": "Official gameweek changed or kickoff pending",
       "status": "planned",
       "tolerance_end": null
     },
@@ -249,6 +226,18 @@
       "number": 23,
       "status": "planned",
       "tolerance_end": "2027-01-01T09:00:00-05:00"
+    },
+    {
+      "at": "2027-01-01T11:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2027-01-01T11:00:00-05:00",
+      "gameweek": 19,
+      "key": "fri-fh-spotlight",
+      "label": "24/32",
+      "note": "Live Free Hit shortlist",
+      "number": 24,
+      "status": "planned",
+      "tolerance_end": null
     }
   ],
   "fixture_pending_count": 19,
@@ -257,6 +246,7 @@
     "post": "due-queue",
     "trigger": "2026-12-29T18:35:38.342419+00:00"
   },
+  "next_protected_check": "2027-01-01T16:45:00+00:00",
   "next_telegram_at": "2026-12-29T18:35:38.342419+00:00",
   "number": 5,
   "pending": [
