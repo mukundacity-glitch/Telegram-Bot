@@ -1,5 +1,7 @@
 {
-  "at": "2026-12-29T23:45:57.624471+00:00",
+  "at": "2026-12-30T00:00:47.009346+00:00",
+  "edition": "wed-fixture-guide",
+  "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -202,11 +204,13 @@
     }
   ],
   "fixture_pending_count": 16,
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "trigger": "2026-12-30T00:00:45.321339+00:00"
+    "post": "sun-suspension-watch",
+    "trigger": "2026-12-30T05:00:00-05:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
+  "number": 15,
   "pending": [
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -399,7 +403,21 @@
       "tolerance_end": null
     }
   ],
-  "posts_processed": 0,
+  "posts_failed": 0,
+  "posts_generated": 1,
+  "posts_processed": 1,
   "queue_enumerated": true,
-  "status": "fixture-spacing"
+  "reason": null,
+  "status": "fixture-published",
+  "timing": {
+    "delivery_offset_seconds": -2641.333,
+    "delivery_within_tolerance": true,
+    "discord_delivered_at": "2026-12-29T19:01:02.260327-05:00",
+    "dispatch_elapsed_seconds": 15.163,
+    "dispatch_finished_at": "2026-12-30T00:01:02.267101+00:00",
+    "dispatch_started_at": "2026-12-30T00:00:47.009346+00:00",
+    "scheduled_at": "2026-12-29T19:45:00-05:00",
+    "start_offset_seconds": -2652.991,
+    "telegram_delivered_at": "2026-12-29T19:00:58.666804-05:00"
+  }
 }

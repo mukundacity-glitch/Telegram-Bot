@@ -406,5 +406,13 @@
     "semantic": "2494429c5554e4c406d648ac5ab17cfb9ae6dec2267fa976585c78e3a198b4a9",
     "sha256": "11210746a3ee9f96d34e5335606d8fc0b5cafea41ef364653c5905aa34d5c860",
     "title": "Transfer radar"
+  },
+  "2026-12-29:wed-fixture-guide": {
+    "built_at": "2026-12-30T00:00:47.009346+00:00",
+    "caption": "15/32 · GW19–24 | Lowest average FDR per match: Aston Villa (2.50, 2 home). Highest: Newcastle (3.50). Check starts and blanks before switching. #FPL #FantasyPremierLeague #FixtureGuide",
+    "gw": 19,
+    "semantic": "e5e4872f607a32f761dc5a59059df19852a7d86c096283c57e0a37711443e495",
+    "sha256": "53f6f46d4a1a38afc44d587d103e35bdabf2c36e6e66d4841484f867f2c212af",
+    "title": "FPL Gameweek 19 Fixture Guide"
   }
 }
