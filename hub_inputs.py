@@ -3,14 +3,17 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
-from urllib.request import urlopen
+import os
+from urllib.request import Request, urlopen
 
 BASE = "https://raw.githubusercontent.com/mukundacity-glitch/MY-FPL-DATA/main/exports/metrics_current/"
 MODEL = "VORTEX-V3-LIVE-ROLE-VERIFIED-DEFCON"
 
 
 def get(name, limit):
-    with urlopen(BASE + name, timeout=12) as response:
+    token = os.environ.get("FPL_DATA_READ_TOKEN")
+    headers = {"Authorization": "token " + token} if token else {}
+    with urlopen(Request(BASE + name, headers=headers) if headers else BASE + name, timeout=12) as response:
         raw = response.read(limit+1)
         if response.geturl() != BASE + name or len(raw) > limit:
             raise ValueError("Unexpected hub response")

@@ -48,6 +48,9 @@ on:
         required: false
 permissions:
   contents: read
+env:
+  FPL_DATA_READ_TOKEN: ${{ secrets.FPL_DATA_READ_TOKEN || github.token }}
+
 jobs:
   validate:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}

@@ -17,6 +17,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  FPL_DATA_READ_TOKEN: ${{ secrets.FPL_DATA_READ_TOKEN || github.token }}
+
 jobs:
   native-preview:
     if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'fix/coordinated-sunday-saturday-integration' || github.head_ref == 'fix/telegram-production-recovery')
@@ -50,7 +53,7 @@ jobs:
           AUDIT_KEY: ${{ matrix.key }}
           AUDIT_NUMBER: ${{ matrix.number }}
           GITHUB_TOKEN: ${{ github.token }}
-          FPL_DATA_READ_TOKEN: ${{ github.token }}
+          FPL_DATA_READ_TOKEN: ${{ secrets.FPL_DATA_READ_TOKEN || github.token }}
         run: |
           python - <<'PY'
           import os
