@@ -3533,74 +3533,309 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-29T00:00:00+00:00"
+    },
+    "2026-12-30T00:00:00+00:00": {
+      "compared_players": 692,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 111234,
+          "from_tenths": 55,
+          "name": "Pickford",
+          "to_tenths": 54
+        },
+        {
+          "code": 166477,
+          "from_tenths": 45,
+          "name": "Castagne",
+          "to_tenths": 44
+        },
+        {
+          "code": 220237,
+          "from_tenths": 50,
+          "name": "Botman",
+          "to_tenths": 49
+        },
+        {
+          "code": 442299,
+          "from_tenths": 43,
+          "name": "Affengruber",
+          "to_tenths": 42
+        },
+        {
+          "code": 444102,
+          "from_tenths": 66,
+          "name": "Evanilson",
+          "to_tenths": 65
+        },
+        {
+          "code": 450063,
+          "from_tenths": 49,
+          "name": "Timber",
+          "to_tenths": 48
+        },
+        {
+          "code": 494595,
+          "from_tenths": 81,
+          "name": "Wirtz",
+          "to_tenths": 80
+        },
+        {
+          "code": 543968,
+          "from_tenths": 53,
+          "name": "Emersonn",
+          "to_tenths": 52
+        },
+        {
+          "code": 556637,
+          "from_tenths": 43,
+          "name": "Oriola",
+          "to_tenths": 42
+        },
+        {
+          "code": 557012,
+          "from_tenths": 43,
+          "name": "Walle Egeli",
+          "to_tenths": 42
+        },
+        {
+          "code": 577725,
+          "from_tenths": 51,
+          "name": "King",
+          "to_tenths": 50
+        },
+        {
+          "code": 586309,
+          "from_tenths": 57,
+          "name": "Barry",
+          "to_tenths": 56
+        },
+        {
+          "code": 643970,
+          "from_tenths": 40,
+          "name": "Lienou",
+          "to_tenths": 39
+        }
+      ],
+      "first_after": "2026-12-30T00:17:41.059151+00:00",
+      "last_before": "2026-12-29T23:45:57.571471+00:00",
+      "rises": [
+        {
+          "code": 141746,
+          "from_tenths": 117,
+          "name": "B.Fernandes",
+          "to_tenths": 118
+        },
+        {
+          "code": 176297,
+          "from_tenths": 68,
+          "name": "Rashford",
+          "to_tenths": 69
+        },
+        {
+          "code": 177815,
+          "from_tenths": 65,
+          "name": "Calvert-Lewin",
+          "to_tenths": 66
+        },
+        {
+          "code": 184029,
+          "from_tenths": 68,
+          "name": "Ødegaard",
+          "to_tenths": 69
+        },
+        {
+          "code": 219847,
+          "from_tenths": 75,
+          "name": "Havertz",
+          "to_tenths": 76
+        },
+        {
+          "code": 465730,
+          "from_tenths": 58,
+          "name": "De Cuyper",
+          "to_tenths": 59
+        },
+        {
+          "code": 473284,
+          "from_tenths": 47,
+          "name": "Tzolakis",
+          "to_tenths": 48
+        },
+        {
+          "code": 487838,
+          "from_tenths": 52,
+          "name": "Hall",
+          "to_tenths": 53
+        },
+        {
+          "code": 502500,
+          "from_tenths": 79,
+          "name": "Thiago",
+          "to_tenths": 80
+        },
+        {
+          "code": 610799,
+          "from_tenths": 56,
+          "name": "Vuskovic",
+          "to_tenths": 57
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2026-12-30T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
-    "compared_players": 691,
+    "compared_players": 692,
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 108413,
-        "from_tenths": 42,
-        "name": "Hughes",
-        "to_tenths": 41
-      },
-      {
-        "code": 201895,
-        "from_tenths": 48,
-        "name": "Alderete",
-        "to_tenths": 47
-      },
-      {
-        "code": 434752,
-        "from_tenths": 49,
-        "name": "Bijol",
-        "to_tenths": 48
-      },
-      {
-        "code": 443261,
-        "from_tenths": 52,
-        "name": "Clarke",
-        "to_tenths": 51
-      },
-      {
-        "code": 550615,
+        "code": 111234,
         "from_tenths": 55,
-        "name": "George",
+        "name": "Pickford",
         "to_tenths": 54
       },
       {
-        "code": 551466,
-        "from_tenths": 56,
-        "name": "Gonzalo",
-        "to_tenths": 55
+        "code": 166477,
+        "from_tenths": 45,
+        "name": "Castagne",
+        "to_tenths": 44
       },
       {
-        "code": 569577,
+        "code": 220237,
+        "from_tenths": 50,
+        "name": "Botman",
+        "to_tenths": 49
+      },
+      {
+        "code": 442299,
+        "from_tenths": 43,
+        "name": "Affengruber",
+        "to_tenths": 42
+      },
+      {
+        "code": 444102,
+        "from_tenths": 66,
+        "name": "Evanilson",
+        "to_tenths": 65
+      },
+      {
+        "code": 450063,
+        "from_tenths": 49,
+        "name": "Timber",
+        "to_tenths": 48
+      },
+      {
+        "code": 494595,
+        "from_tenths": 81,
+        "name": "Wirtz",
+        "to_tenths": 80
+      },
+      {
+        "code": 543968,
+        "from_tenths": 53,
+        "name": "Emersonn",
+        "to_tenths": 52
+      },
+      {
+        "code": 556637,
+        "from_tenths": 43,
+        "name": "Oriola",
+        "to_tenths": 42
+      },
+      {
+        "code": 557012,
+        "from_tenths": 43,
+        "name": "Walle Egeli",
+        "to_tenths": 42
+      },
+      {
+        "code": 577725,
+        "from_tenths": 51,
+        "name": "King",
+        "to_tenths": 50
+      },
+      {
+        "code": 586309,
+        "from_tenths": 57,
+        "name": "Barry",
+        "to_tenths": 56
+      },
+      {
+        "code": 643970,
         "from_tenths": 40,
-        "name": "Rowe",
+        "name": "Lienou",
         "to_tenths": 39
       }
     ],
-    "first_after": "2026-12-29T01:03:45.914593+00:00",
-    "last_before": "2026-12-28T23:45:18.062880+00:00",
+    "first_after": "2026-12-30T00:17:41.059151+00:00",
+    "last_before": "2026-12-29T23:45:57.571471+00:00",
     "rises": [
       {
-        "code": 462424,
-        "from_tenths": 59,
-        "name": "Saliba",
-        "to_tenths": 60
+        "code": 141746,
+        "from_tenths": 117,
+        "name": "B.Fernandes",
+        "to_tenths": 118
       },
       {
-        "code": 607464,
-        "from_tenths": 45,
-        "name": "Kayode",
-        "to_tenths": 46
+        "code": 176297,
+        "from_tenths": 68,
+        "name": "Rashford",
+        "to_tenths": 69
+      },
+      {
+        "code": 177815,
+        "from_tenths": 65,
+        "name": "Calvert-Lewin",
+        "to_tenths": 66
+      },
+      {
+        "code": 184029,
+        "from_tenths": 68,
+        "name": "Ødegaard",
+        "to_tenths": 69
+      },
+      {
+        "code": 219847,
+        "from_tenths": 75,
+        "name": "Havertz",
+        "to_tenths": 76
+      },
+      {
+        "code": 465730,
+        "from_tenths": 58,
+        "name": "De Cuyper",
+        "to_tenths": 59
+      },
+      {
+        "code": 473284,
+        "from_tenths": 47,
+        "name": "Tzolakis",
+        "to_tenths": 48
+      },
+      {
+        "code": 487838,
+        "from_tenths": 52,
+        "name": "Hall",
+        "to_tenths": 53
+      },
+      {
+        "code": 502500,
+        "from_tenths": 79,
+        "name": "Thiago",
+        "to_tenths": 80
+      },
+      {
+        "code": 610799,
+        "from_tenths": 56,
+        "name": "Vuskovic",
+        "to_tenths": 57
       }
     ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-29T00:00:00+00:00"
+    "update_at": "2026-12-30T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
