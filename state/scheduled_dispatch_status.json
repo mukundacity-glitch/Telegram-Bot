@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-31T18:29:36.644619+00:00",
+  "at": "2026-12-31T18:56:27.120342+00:00",
   "edition": "sun-suspension-watch",
   "exit": 1,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -53,6 +53,12 @@
       "reason": "Awaiting next eligible send"
     },
     {
+      "at": "2026-12-31T13:45:00-05:00",
+      "key": "thu-injuries",
+      "number": 21,
+      "reason": "Awaiting next eligible send"
+    },
+    {
       "at": "2026-12-31T12:45:00-05:00",
       "key": "sun-suspension-watch",
       "number": 31,
@@ -87,18 +93,6 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-31T13:45:00-05:00",
-      "edition": "gw19",
-      "eligible_at": "2026-12-31T13:45:00-05:00",
-      "gameweek": 19,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
       "at": "2026-12-31T15:00:00-05:00",
       "edition": "gw19",
       "eligible_at": "2026-12-31T15:00:00-05:00",
@@ -243,6 +237,18 @@
       "tolerance_end": "2026-12-31T13:00:00-05:00"
     },
     {
+      "at": "2026-12-31T13:45:00-05:00",
+      "edition": "gw19",
+      "eligible_at": "2026-12-31T13:45:00-05:00",
+      "gameweek": 19,
+      "key": "thu-injuries",
+      "label": "21/32",
+      "note": "Injury & Availability / Press Roundup",
+      "number": 21,
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
       "at": "2026-12-31T12:45:00-05:00",
       "key": "sun-suspension-watch",
       "label": "31/32",
@@ -255,7 +261,7 @@
   "new_posts": 0,
   "next_due": {
     "post": "notebook-chip-strategy",
-    "trigger": "2026-12-31T13:30:36.644619-05:00"
+    "trigger": "2026-12-31T13:57:27.120342-05:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
   "number": 31,
@@ -287,18 +293,6 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-31T13:45:00-05:00",
-      "edition": "gw19",
-      "eligible_at": "2026-12-31T13:45:00-05:00",
-      "gameweek": 19,
-      "key": "thu-injuries",
-      "label": "21/32",
-      "note": "Injury & Availability / Press Roundup",
-      "number": 21,
-      "status": "planned",
-      "tolerance_end": null
-    },
-    {
       "at": "2026-12-31T15:00:00-05:00",
       "edition": "gw19",
       "eligible_at": "2026-12-31T15:00:00-05:00",
@@ -443,6 +437,18 @@
       "tolerance_end": "2026-12-31T13:00:00-05:00"
     },
     {
+      "at": "2026-12-31T13:45:00-05:00",
+      "edition": "gw19",
+      "eligible_at": "2026-12-31T13:45:00-05:00",
+      "gameweek": 19,
+      "key": "thu-injuries",
+      "label": "21/32",
+      "note": "Injury & Availability / Press Roundup",
+      "number": 21,
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
       "at": "2026-12-31T12:45:00-05:00",
       "key": "sun-suspension-watch",
       "label": "31/32",
@@ -455,13 +461,13 @@
   "posts_generated": 0,
   "posts_processed": 1,
   "queue_enumerated": true,
-  "reason": "ValueError: Cannot uniquely verify Bruno Fernandes at MUN",
+  "reason": "HTTPError: 403 Client Error: Forbidden for url: [URL]",
   "status": "fixture-held",
   "timing": {
-    "dispatch_elapsed_seconds": 0.512,
-    "dispatch_finished_at": "2026-12-31T18:29:49.431633+00:00",
-    "dispatch_started_at": "2026-12-31T18:29:36.644619+00:00",
+    "dispatch_elapsed_seconds": 0.094,
+    "dispatch_finished_at": "2026-12-31T18:56:27.269652+00:00",
+    "dispatch_started_at": "2026-12-31T18:56:27.120342+00:00",
     "scheduled_at": "2026-12-31T12:45:00-05:00",
-    "start_offset_seconds": 2676.645
+    "start_offset_seconds": 4287.12
   }
 }

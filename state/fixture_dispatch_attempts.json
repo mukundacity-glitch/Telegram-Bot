@@ -1542,16 +1542,16 @@
     }
   },
   "2026-12-31:sun-suspension-watch": {
-    "at": "2026-12-31T18:29:36.644619+00:00",
-    "attempts": 1,
-    "error": "ValueError: Cannot uniquely verify Bruno Fernandes at MUN",
+    "at": "2026-12-31T18:56:27.120342+00:00",
+    "attempts": 2,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: [URL]",
     "status": "held",
     "timing": {
-      "dispatch_elapsed_seconds": 0.512,
-      "dispatch_finished_at": "2026-12-31T18:29:49.431633+00:00",
-      "dispatch_started_at": "2026-12-31T18:29:36.644619+00:00",
+      "dispatch_elapsed_seconds": 0.094,
+      "dispatch_finished_at": "2026-12-31T18:56:27.269652+00:00",
+      "dispatch_started_at": "2026-12-31T18:56:27.120342+00:00",
       "scheduled_at": "2026-12-31T12:45:00-05:00",
-      "start_offset_seconds": 2676.645
+      "start_offset_seconds": 4287.12
     }
   }
 }
