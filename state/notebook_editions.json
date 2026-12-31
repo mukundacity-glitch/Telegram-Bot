@@ -150,5 +150,13 @@
     "number": "4/32",
     "report": "xG",
     "sha256": "79215afaf65ea42ba36d4c9232d9a4b8f771bc7a682f568d3630655f0bb7c5de"
+  },
+  "2026-12-31:notebook-chip-strategy": {
+    "caption": "8/32 • FPL Chip Strategy • 31 Dec 2026\n\nGW19–23 chip watch: Bench Boost GW19 (+8.6) if all four play. VORTEX estimates for a reference squad. Check your own XI first.\n\n#FPL #FPLChips #PremierLeague",
+    "gw": 18,
+    "image": "2026-12-31-notebook-chip-strategy.png",
+    "number": "8/32",
+    "report": "CHIP_STRATEGY",
+    "sha256": "c94f2e1d39d1c4cb6ceb94f05b33a27767616ad2d6a6a8d25aa60cf52eb05754"
   }
 }

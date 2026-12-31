@@ -4355,6 +4355,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-30T00:00:53.898945+00:00"
   },
+  "2026-12-31:notebook-chip-strategy": {
+    "caption_sha256": "68d7af565a02cd474389ae5719774061c53ea5ba4eb1300479f5fbb7e08f22e0",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-31T19:44:04.462022+00:00",
+    "discord_message_id": "1588281606320423034",
+    "gameweek": 18,
+    "manager_copy": "GW19 CHIP STRATEGY\n\nGW19–23 chip watch: Bench Boost GW19 (+8.6) if all four play. VORTEX estimates for a reference squad. Check your own XI first.\n\n#FPL #FPLChips #FantasyPremierLeague",
+    "source": "FPL VORTEX approved analytics notebook",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-31T19:44:03.203032+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1019,
+    "telegram_photo_message_id": 1019,
+    "telegram_text_message_id": 1020,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-31T19:43:50.849325+00:00"
+  },
   "2026-12-31:thu-injuries": {
     "caption_sha256": "85a3af67715888c0afbdb53a5e5e34fb3951d24555e79cadb145ff6af344d60b",
     "delivered": true,
