@@ -4391,6 +4391,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-31T18:57:43.954319+00:00"
   },
+  "2026-12-31:wed-team-desk": {
+    "caption_sha256": "404086da3680bb905c062775b3347fd2307402632ba91290e470d3d4bcb0ccc2",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-31T22:00:43.872091+00:00",
+    "discord_message_id": "1588315994734989504",
+    "gameweek": 19,
+    "manager_copy": "GW19 TEAM DECISION DESK\n\nAston Villa face BOU (A) in GW19. Across their last 9 league matches: 23 scored, 15 conceded. Value Board: 3-5-2, £99.8m, 85.0 FPL PROJECTED PTS incl. captain. Compare roles and fixtures before investing.\n\n#FPL #FPLTips #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-31T22:00:41.255912+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1021,
+    "telegram_photo_message_id": 1021,
+    "telegram_text_message_id": 1022,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-31T22:00:36.768583+00:00"
+  },
   "2026-27:GW10:press_news:verified-press-availability:0a5191a683228e8a": {
     "discord_delivered": true,
     "discord_message_id": "1566986392335294705",

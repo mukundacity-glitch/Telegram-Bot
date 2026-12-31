@@ -422,5 +422,13 @@
     "semantic": "0b8ab201efdf920f96b6d9877012cd5319ca4f7e8f4daafb3ede470add1a05d2",
     "sha256": "a3fd728d43e0514a51c56204703c946cb2fc4740ddd9ed627b1c4d86f262bbc1",
     "title": "Injury & Availability Update"
+  },
+  "2026-12-31:wed-team-desk": {
+    "built_at": "2026-12-31T22:00:08.218025+00:00",
+    "caption": "17/32 • Aston Villa face BOU (A) in GW19. Across their last 9 league matches: 23 scored, 15 conceded. Which position would you invest in? Follow FPL VORTEX on X for the next club breakdown. #FPL #FantasyPL #PremierLeague\n\nValue Board: 3-5-2, £99.8m, 85.0 FPL PROJECTED PTS incl. captain. C: Barnes; VC: B.Fernandes.\nVerbruggen, De Cuyper, Elvedi, Hume, Barnes, B.Fernandes, Caicedo, Gomez, Wirtz, Haaland, Calvert-Lewin",
+    "gw": 19,
+    "semantic": "4cee5523a7c3d9a895bcaa838055dd72a9cb677bebbd3c77b56308fc93ace020",
+    "sha256": "033f17c39ea24b5c91f8def44153c4531790cf4ff9d299b7a5e52f75afde77da",
+    "title": "Team Decision Desk"
   }
 }
