@@ -414,5 +414,13 @@
     "semantic": "e5e4872f607a32f761dc5a59059df19852a7d86c096283c57e0a37711443e495",
     "sha256": "53f6f46d4a1a38afc44d587d103e35bdabf2c36e6e66d4841484f867f2c212af",
     "title": "FPL Gameweek 19 Fixture Guide"
+  },
+  "2026-12-31:thu-injuries": {
+    "built_at": "2026-12-31T18:57:29.158760+00:00",
+    "caption": "21/32 • GW19 | Injury & Availability Update\nCheck the official flags before making a transfer. Haaland started all three of their club’s last league matches. That’s evidence of a role, not a confirmed lineup. Follow @FPLVORTEXM on X for FPL updates.\n#FPL #FPLTeamNews #FantasyPremierLeague\n\nClub press updates (verified, partial):\nTOT: Roberto: “It’s an injury.” https://www.tottenhamhotspur.com/news/1272309/spurs-vs-brighton-every-word-of-robertos-pre-match-press-conference",
+    "gw": 19,
+    "semantic": "0b8ab201efdf920f96b6d9877012cd5319ca4f7e8f4daafb3ede470add1a05d2",
+    "sha256": "a3fd728d43e0514a51c56204703c946cb2fc4740ddd9ed627b1c4d86f262bbc1",
+    "title": "Injury & Availability Update"
   }
 }
