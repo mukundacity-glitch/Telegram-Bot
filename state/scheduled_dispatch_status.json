@@ -1,5 +1,7 @@
 {
-  "at": "2026-12-31T23:16:00.285521+00:00",
+  "at": "2026-12-31T23:30:49.176362+00:00",
+  "edition": "wed-most-sold",
+  "exit": 0,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -197,11 +199,13 @@
     }
   ],
   "fixture_pending_count": 12,
-  "new_posts": 0,
+  "new_posts": 1,
   "next_due": {
-    "trigger": "2026-12-31T23:30:47.961665+00:00"
+    "post": "sun-defcon-attack",
+    "trigger": "2026-12-31T18:31:49.176362-05:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
+  "number": 16,
   "pending": [
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -347,7 +351,21 @@
       "tolerance_end": "2026-12-31T16:30:00-05:00"
     }
   ],
-  "posts_processed": 0,
+  "posts_failed": 0,
+  "posts_generated": 1,
+  "posts_processed": 1,
   "queue_enumerated": true,
-  "status": "fixture-spacing"
+  "reason": null,
+  "status": "fixture-published",
+  "timing": {
+    "delivery_offset_seconds": 38759.014,
+    "delivery_within_tolerance": false,
+    "discord_delivered_at": "2026-12-31T18:31:01.201205-05:00",
+    "dispatch_elapsed_seconds": 11.942,
+    "dispatch_finished_at": "2026-12-31T23:31:01.209239+00:00",
+    "dispatch_started_at": "2026-12-31T23:30:49.176362+00:00",
+    "scheduled_at": "2026-12-31T07:45:00-05:00",
+    "start_offset_seconds": 38749.176,
+    "telegram_delivered_at": "2026-12-31T18:30:59.013790-05:00"
+  }
 }

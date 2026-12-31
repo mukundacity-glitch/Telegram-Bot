@@ -4391,6 +4391,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-31T18:57:43.954319+00:00"
   },
+  "2026-12-31:wed-most-sold": {
+    "caption_sha256": "156d3ade15bfac5494e79604d3291d93e9d544d6d6fd01cb789176bec4e05a83",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2026-12-31T23:31:01.201205+00:00",
+    "discord_message_id": "1588338718648045648",
+    "gameweek": 19,
+    "manager_copy": "GW19 MOST SOLD PLAYERS\n\nGW19 | Most Sold • Hold or Sell Tavernier has been sold by 427,705 managers. Check the fixtures before following the crowd.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2026-12-31T23:30:59.013790+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1025,
+    "telegram_photo_message_id": 1025,
+    "telegram_text_message_id": 1026,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2026-12-31T23:30:54.234116+00:00"
+  },
   "2026-12-31:wed-team-desk": {
     "caption_sha256": "404086da3680bb905c062775b3347fd2307402632ba91290e470d3d4bcb0ccc2",
     "delivered": true,
