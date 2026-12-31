@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-31T19:12:55.430597+00:00",
+  "at": "2026-12-31T19:27:58.671374+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
       "at": "2026-12-28T12:45:00-05:00",
       "key": "sun-suspension-watch",
       "number": 31,
-      "reason": "Retry interval"
+      "reason": "Official gameweek changed or kickoff pending"
     },
     {
       "at": "2026-12-30T19:00:00-05:00",
@@ -15,10 +15,10 @@
       "reason": "Waiting for original WC/FH pitch preparation"
     },
     {
-      "at": "2026-12-31T12:45:00-05:00",
-      "key": "sun-suspension-watch",
-      "number": 31,
-      "reason": "Retry interval"
+      "at": "2026-12-30T08:00:00-05:00",
+      "key": "notebook-chip-strategy",
+      "number": 8,
+      "reason": "Awaiting next eligible send"
     },
     {
       "at": "2026-12-31T08:30:00-05:00",
@@ -55,13 +55,15 @@
     {
       "at": "2026-12-28T12:45:00-05:00",
       "edition": "gw18",
+      "eligible_at": "2026-12-28T12:45:00-05:00",
       "gameweek": 18,
       "key": "sun-suspension-watch",
       "label": "31/32",
       "note": "Suspension Watch",
       "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
     },
     {
       "at": "2026-12-30T19:00:00-05:00",
@@ -75,17 +77,6 @@
       "reason": "Waiting for original WC/FH pitch preparation",
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-31T12:45:00-05:00",
-      "edition": "gw19",
-      "gameweek": 19,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
     },
     {
       "at": "2026-12-31T15:00:00-05:00",
@@ -158,6 +149,18 @@
       "number": 24,
       "status": "planned",
       "tolerance_end": null
+    },
+    {
+      "at": "2026-12-30T08:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-30T08:00:00-05:00",
+      "gameweek": null,
+      "key": "notebook-chip-strategy",
+      "label": "8/32",
+      "note": "",
+      "number": 8,
+      "status": "planned",
+      "tolerance_end": "2026-12-30T09:00:00-05:00"
     },
     {
       "at": "2026-12-31T08:30:00-05:00",
@@ -230,13 +233,15 @@
     {
       "at": "2026-12-28T12:45:00-05:00",
       "edition": "gw18",
+      "eligible_at": "2026-12-28T12:45:00-05:00",
       "gameweek": 18,
       "key": "sun-suspension-watch",
       "label": "31/32",
       "note": "Suspension Watch",
       "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
     },
     {
       "at": "2026-12-30T19:00:00-05:00",
@@ -250,17 +255,6 @@
       "reason": "Waiting for original WC/FH pitch preparation",
       "status": "planned",
       "tolerance_end": null
-    },
-    {
-      "at": "2026-12-31T12:45:00-05:00",
-      "edition": "gw19",
-      "gameweek": 19,
-      "key": "sun-suspension-watch",
-      "label": "31/32",
-      "note": "Suspension Watch",
-      "number": 31,
-      "reason": "Retry interval",
-      "status": "planned"
     },
     {
       "at": "2026-12-31T15:00:00-05:00",
@@ -333,6 +327,18 @@
       "number": 24,
       "status": "planned",
       "tolerance_end": null
+    },
+    {
+      "at": "2026-12-30T08:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-30T08:00:00-05:00",
+      "gameweek": null,
+      "key": "notebook-chip-strategy",
+      "label": "8/32",
+      "note": "",
+      "number": 8,
+      "status": "planned",
+      "tolerance_end": "2026-12-30T09:00:00-05:00"
     },
     {
       "at": "2026-12-31T08:30:00-05:00",
