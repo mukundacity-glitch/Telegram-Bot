@@ -148,6 +148,10 @@ def select(snapshot, now, state, *, evidence=None, checks=None, advance=False, p
         recovery = (key == "fri-fixture-run" and attempt.get("status") == "held"
                     and attempt.get("attempts") == 3 and attempt.get("error") ==
                     "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed")
+        # Allow one rebuild after a pre-render player lookup failure.
+        if key == "sun-suspension-watch":
+            recovery = (attempt.get("status") == "held" and attempt.get("attempts") == 3
+                        and str(attempt.get("error")).startswith("ValueError: Cannot uniquely verify "))
         # Official settlement is a source prerequisite, not a send attempt.
         # Reopen only a previously exhausted pre-render settlement failure.
         settlement_hold = (key == "daily_stats" and attempt.get("status") == "held"

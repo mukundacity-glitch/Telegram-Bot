@@ -51,3 +51,27 @@ def test_scope_and_freshness():
     with pytest.raises(ValueError): m._weeks("FA Cup GW15")
     with pytest.raises(ValueError,match="stale"): m._parse(DOC.replace("06 Dec","06 Nov"),NOW)
     with pytest.raises(ValueError): m._parse(DOC.replace("Suspended for","Cup matches"),NOW)
+
+
+def test_short_bulletin_name_requires_unique_club_match():
+    s = snapshot()
+    player = dict(first_name="Bruno Miguel", second_name="Borges Fernandes",
+                  web_name="B.Fernandes")
+    s.players = [player]
+    s.team = lambda p: "MUN"
+    row = ("Bruno Fernandes", "MUN")
+    assert m._player(s, row) is player
+    s.players.append(dict(player))
+    with pytest.raises(ValueError, match="uniquely"):
+        m._player(s, row)
+
+
+def test_unknown_watch_entry_preserves_verified_rows(monkeypatch):
+    doc = DOC.replace("<tr><th>Mark Doe", "<tr><th>Unknown</th><td>ARS</td><td>MID</td><td>4</td></tr><tr><th>Mark Doe")
+    monkeypatch.setattr(m, "_bulletin", lambda now: m._parse(doc, now))
+    facts = m.build(snapshot(), NOW)["facts"]
+    assert [p["id"] for p in facts["banned"]] == [1]
+    assert [p["id"] for p in facts["watch"]] == [2]
+    doc = doc.replace("José Perez", "Unknown")
+    with pytest.raises(ValueError, match="uniquely"):
+        m.build(snapshot(), NOW)

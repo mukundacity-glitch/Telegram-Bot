@@ -85,6 +85,12 @@ def _player(snapshot, row):
     name,club=row[:2]; norm=_norm(name)
     pool=[p for p in snapshot.players if snapshot.team(p)==club]
     exact=[p for p in pool if norm in {_norm(str(p.get("web_name") or "")),_norm(f"{p.get('first_name','')} {p.get('second_name','')}")}]
+    # Bulletin names can omit middle names and additional family names.
+    parts = norm.split()
+    if not exact and len(parts) == 2:
+        exact = [p for p in pool
+                 if _norm(p.get("first_name") or "").split()[:1] == parts[:1]
+                 and parts[1] in _norm(p.get("second_name") or "").split()]
     # Compound Spanish surnames and sporting aliases can differ across the two official sources.
     if not exact:
         exact=[p for p in pool if _norm(str(p.get("web_name") or "")) in {" ".join(norm.split()[i:]) for i in range(len(norm.split()))}]
@@ -106,8 +112,13 @@ def build(snapshot,now):
         banned.append(rowinfo(row,p)); ids.add(p["id"])
     if not banned: raise ValueError(f"No verified suspension list for GW{gw}; not evidence of zero bans")
     for row in tables.get("yellow cards",[]):
-        if not row[-1].isdigit(): continue
-        p=_player(snapshot,row)
+        if not row[-1].isdigit() or int(row[-1]) not in (4, 9): continue
+        # The watchlist is supplementary. Never relax verification for bans.
+        try:
+            p=_player(snapshot,row)
+        except ValueError as error:
+            print(f"Skipping unverified booking watch entry: {error}")
+            continue
         if p["id"] in ids or p.get("status")!="a" or p.get("yellow_cards")!=int(row[-1]): continue
         matches=sum(1 for f in snapshot.fixtures if f.get("finished") and p["team"] in (f.get("team_h"),f.get("team_a")))
         if not matches or not ((int(row[-1])==4 and matches<19) or (int(row[-1])==9 and matches<32)): continue

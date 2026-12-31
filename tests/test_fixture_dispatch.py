@@ -1,5 +1,6 @@
 """Route without real Telegram/Discord calls."""
 import json
+import pytest
 from datetime import date, timedelta
 from types import SimpleNamespace
 
@@ -262,14 +263,17 @@ def test_tolerance_report_keeps_actual_nominal_and_receipt(tmp_path,monkeypatch)
     assert report["timing"]["delivery_within_tolerance"]
 
 
-def test_single_recovery_for_obsolete_missing_feed_preserves_pending_receipts(tmp_path,monkeypatch):
+@pytest.mark.parametrize("key,number,error", [
+    ("fri-fixture-run", 26, "RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed"),
+    ("sun-suspension-watch", 31, "ValueError: Cannot uniquely verify Bruno Fernandes at MUN"),
+])
+def test_single_recovery_preserves_pending_receipts(tmp_path,monkeypatch,key,number,error):
     at = eastern_at(START,10,15)
-    key = "fri-fixture-run"
-    item = dict(key=key, number=26, status="planned", at=eastern_at(START,8).isoformat(),
+    item = dict(key=key, number=number, status="planned", at=eastern_at(START,8).isoformat(),
                 gameweek=None)
     monkeypatch.setattr(fixture_dispatch,"plan_cycle",lambda *a, **kw: {"items":[item]})
     attempt = dict(status="held", attempts=3, at=eastern_at(START,9).isoformat(),
-                   error="RequiredInput: Friday Fixture Watch needs the verified VORTEX player projection feed")
+                   error=error)
     def chosen(**changes):
         checks = {f"{START}:{key}":dict(attempt,**changes)}
         return fixture_dispatch.select(snapshot(at),at,tmp_path,checks=checks)[0]
