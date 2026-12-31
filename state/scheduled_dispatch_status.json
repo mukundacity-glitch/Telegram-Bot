@@ -1,7 +1,5 @@
 {
-  "at": "2026-12-31T18:57:29.158760+00:00",
-  "edition": "thu-injuries",
-  "exit": 0,
+  "at": "2026-12-31T19:12:55.430597+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -21,12 +19,6 @@
       "key": "sun-suspension-watch",
       "number": 31,
       "reason": "Retry interval"
-    },
-    {
-      "at": "2026-12-30T08:00:00-05:00",
-      "key": "notebook-chip-strategy",
-      "number": 8,
-      "reason": "Awaiting next eligible send"
     },
     {
       "at": "2026-12-31T08:30:00-05:00",
@@ -168,18 +160,6 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-30T08:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-30T08:00:00-05:00",
-      "gameweek": null,
-      "key": "notebook-chip-strategy",
-      "label": "8/32",
-      "note": "",
-      "number": 8,
-      "status": "planned",
-      "tolerance_end": "2026-12-30T09:00:00-05:00"
-    },
-    {
       "at": "2026-12-31T08:30:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-31T08:30:00-05:00",
@@ -240,14 +220,12 @@
       "tolerance_end": "2026-12-31T13:00:00-05:00"
     }
   ],
-  "fixture_pending_count": 15,
-  "new_posts": 1,
+  "fixture_pending_count": 14,
+  "new_posts": 0,
   "next_due": {
-    "post": "notebook-chip-strategy",
-    "trigger": "2026-12-31T13:58:29.158760-05:00"
+    "trigger": "2026-12-31T19:42:47.787138+00:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
-  "number": 21,
   "pending": [
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -357,18 +335,6 @@
       "tolerance_end": null
     },
     {
-      "at": "2026-12-30T08:00:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2026-12-30T08:00:00-05:00",
-      "gameweek": null,
-      "key": "notebook-chip-strategy",
-      "label": "8/32",
-      "note": "",
-      "number": 8,
-      "status": "planned",
-      "tolerance_end": "2026-12-30T09:00:00-05:00"
-    },
-    {
       "at": "2026-12-31T08:30:00-05:00",
       "edition": "weekly",
       "eligible_at": "2026-12-31T08:30:00-05:00",
@@ -429,21 +395,7 @@
       "tolerance_end": "2026-12-31T13:00:00-05:00"
     }
   ],
-  "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published",
-  "timing": {
-    "delivery_offset_seconds": 768.424,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2026-12-31T13:57:50.568768-05:00",
-    "dispatch_elapsed_seconds": 21.366,
-    "dispatch_finished_at": "2026-12-31T18:57:50.574205+00:00",
-    "dispatch_started_at": "2026-12-31T18:57:29.158760+00:00",
-    "scheduled_at": "2026-12-31T13:45:00-05:00",
-    "start_offset_seconds": 749.159,
-    "telegram_delivered_at": "2026-12-31T13:57:48.423704-05:00"
-  }
+  "status": "fixture-spacing"
 }
