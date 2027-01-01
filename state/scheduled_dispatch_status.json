@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-01T04:04:24.781173+00:00",
-  "eastern_at": "2026-12-31T23:04:24.781173-05:00",
+  "at": "2027-01-01T04:19:28.449439+00:00",
+  "eastern_at": "2026-12-31T23:19:28.449439-05:00",
   "edition": "thu-transfer-decisions",
   "exit": 1,
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
@@ -145,7 +145,7 @@
   "new_posts": 0,
   "next_due": {
     "post": "thu-transfer-decisions",
-    "trigger": "2026-12-31T23:24:24.748081-05:00"
+    "trigger": "2026-12-31T23:39:28.419711-05:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
   "next_telegram_at": "2027-01-01T04:47:50.710109+00:00",
