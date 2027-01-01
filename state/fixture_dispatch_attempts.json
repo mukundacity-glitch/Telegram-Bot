@@ -1622,6 +1622,20 @@
       "telegram_delivered_at": "2026-12-31T21:31:52.045155-05:00"
     }
   },
+  "2026-12-31:thu-goalkeepers": {
+    "at": "2027-01-01T03:16:52.940032+00:00",
+    "attempts": 1,
+    "error": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
+    "status": "held",
+    "timing": {
+      "discord_delivered_at": "2026-12-31T22:17:17.414918-05:00",
+      "dispatch_elapsed_seconds": 24.454,
+      "dispatch_finished_at": "2027-01-01T03:17:17.420430+00:00",
+      "dispatch_started_at": "2027-01-01T03:16:52.940032+00:00",
+      "scheduled_at": "2026-12-31T12:00:00-05:00",
+      "start_offset_seconds": 37012.94
+    }
+  },
   "2026-12-31:thu-injuries": {
     "at": "2026-12-31T18:57:29.158760+00:00",
     "attempts": 1,

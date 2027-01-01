@@ -4427,6 +4427,22 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2027-01-01T02:31:46.790132+00:00"
   },
+  "2026-12-31:thu-goalkeepers": {
+    "caption_sha256": "a6154addaed26a43e1c62e46a49c8d8b741c759444e8011f9ed7d817c36f1720",
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T03:17:17.414918+00:00",
+    "discord_message_id": "1588395661521461442",
+    "gameweek": 19,
+    "manager_copy": "GW19 GOALKEEPER WATCH\n\nGoalkeeper Fixture Difficulty Suzuki starts at £5.1m with a 2.57 average fixture difficulty across the GW19–25 window. Check save volume when clean sheets look unlikely.\n\n#FPL #FPLGoalkeepers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_pending_part": "photo",
+    "telegram_send_pending": true,
+    "telegram_uncertain_at": "2027-01-01T03:16:59.019380+00:00",
+    "telegram_verification_required": true,
+    "timestamp": "2027-01-01T03:16:59.019380+00:00"
+  },
   "2026-12-31:thu-injuries": {
     "caption_sha256": "85a3af67715888c0afbdb53a5e5e34fb3951d24555e79cadb145ff6af344d60b",
     "delivered": true,
