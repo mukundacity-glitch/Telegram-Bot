@@ -1588,6 +1588,23 @@
       "start_offset_seconds": 7069.151
     }
   },
+  "2026-12-31:thu-ball-box": {
+    "at": "2027-01-01T01:46:28.985791+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 46000.164,
+      "delivery_within_tolerance": false,
+      "discord_delivered_at": "2026-12-31T20:46:41.817083-05:00",
+      "dispatch_elapsed_seconds": 12.787,
+      "dispatch_finished_at": "2027-01-01T01:46:41.824108+00:00",
+      "dispatch_started_at": "2027-01-01T01:46:28.985791+00:00",
+      "scheduled_at": "2026-12-31T08:00:00-05:00",
+      "start_offset_seconds": 45988.986,
+      "telegram_delivered_at": "2026-12-31T20:46:40.164085-05:00"
+    }
+  },
   "2026-12-31:thu-injuries": {
     "at": "2026-12-31T18:57:29.158760+00:00",
     "attempts": 1,

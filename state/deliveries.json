@@ -4391,6 +4391,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2027-01-01T01:01:24.236021+00:00"
   },
+  "2026-12-31:thu-ball-box": {
+    "caption_sha256": "6059e6a3d614ad142e33d9c204f8329cbf67fc9a9d32875447d583eb9a386260",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T01:46:41.817083+00:00",
+    "discord_message_id": "1588372863524544522",
+    "gameweek": 19,
+    "manager_copy": "GW18 BALL & BOX ANALYSIS\n\nThrough GW18, Estêvão tops the combined ranking among 169 qualifying midfielders. Check box touches per start before chasing a haul.\n\n#FPL #FPLMidfielders #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2027-01-01T01:46:40.164085+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1031,
+    "telegram_photo_message_id": 1031,
+    "telegram_text_message_id": 1032,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2027-01-01T01:46:35.191393+00:00"
+  },
   "2026-12-31:thu-injuries": {
     "caption_sha256": "85a3af67715888c0afbdb53a5e5e34fb3951d24555e79cadb145ff6af344d60b",
     "delivered": true,
