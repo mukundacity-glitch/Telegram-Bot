@@ -1,12 +1,127 @@
 {
-  "at": "2027-01-01T19:15:39.481997+00:00",
-  "eastern_at": "2027-01-01T14:15:39.481997-05:00",
-  "new_posts": 1,
+  "at": "2027-01-01T19:30:52.840876+00:00",
+  "fixture_coverage": "ESPN cup/Europe listings from FDR",
+  "fixture_overdue": [
+    {
+      "at": "2026-12-30T19:00:00-05:00",
+      "key": "wildcard-pitch",
+      "number": 9,
+      "reason": "Official gameweek changed or kickoff pending"
+    },
+    {
+      "at": "2026-12-31T12:00:00-05:00",
+      "key": "thu-goalkeepers",
+      "number": 20,
+      "reason": "Delivery needs reconciliation"
+    },
+    {
+      "at": "2026-12-31T15:30:00-05:00",
+      "key": "thu-transfer-decisions",
+      "number": 22,
+      "reason": "Delivery needs reconciliation"
+    }
+  ],
+  "fixture_pending": [
+    {
+      "at": "2026-12-30T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-30T19:00:00-05:00",
+      "gameweek": 19,
+      "key": "wildcard-pitch",
+      "label": "9/32",
+      "note": "Approved timed edition",
+      "number": 9,
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": "2026-12-31T12:00:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-goalkeepers",
+      "label": "20/32",
+      "note": "",
+      "number": 20,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": "2026-12-31T15:30:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
+      "note": "",
+      "number": 22,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": null,
+      "edition": "weekly",
+      "gameweek": 19,
+      "key": "free-hit-pitch",
+      "label": "10/32",
+      "note": "Approved timed edition; no safe slot",
+      "number": 10,
+      "status": "held"
+    }
+  ],
+  "fixture_pending_count": 4,
+  "new_posts": 0,
   "next_due": {
-    "post": "regular-queue",
-    "trigger": "2027-01-01T20:00:39.481997+00:00"
+    "trigger": "2027-01-01T20:00:44.710459+00:00"
   },
   "next_protected_check": "2027-01-05T16:15:00+00:00",
-  "queue_enumerated": false,
-  "status": "transfer-desk"
+  "pending": [
+    {
+      "at": "2026-12-30T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-30T19:00:00-05:00",
+      "gameweek": 19,
+      "key": "wildcard-pitch",
+      "label": "9/32",
+      "note": "Approved timed edition",
+      "number": 9,
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": "2026-12-31T12:00:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-goalkeepers",
+      "label": "20/32",
+      "note": "",
+      "number": 20,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": "2026-12-31T15:30:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
+      "note": "",
+      "number": 22,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": null,
+      "edition": "weekly",
+      "gameweek": 19,
+      "key": "free-hit-pitch",
+      "label": "10/32",
+      "note": "Approved timed edition; no safe slot",
+      "number": 10,
+      "status": "held"
+    }
+  ],
+  "posts_processed": 0,
+  "queue_enumerated": true,
+  "status": "fixture-spacing"
 }
