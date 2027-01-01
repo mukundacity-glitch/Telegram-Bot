@@ -1653,6 +1653,20 @@
       "telegram_delivered_at": "2026-12-31T13:57:48.423704-05:00"
     }
   },
+  "2026-12-31:thu-transfer-decisions": {
+    "at": "2027-01-01T04:02:16.380114+00:00",
+    "attempts": 1,
+    "error": "RuntimeError: Partial delivery; retained successful receipts: telegram TelegramDeliveryError",
+    "status": "held",
+    "timing": {
+      "discord_delivered_at": "2026-12-31T23:02:58.041983-05:00",
+      "dispatch_elapsed_seconds": 29.582,
+      "dispatch_finished_at": "2027-01-01T04:02:58.048394+00:00",
+      "dispatch_started_at": "2027-01-01T04:02:16.380114+00:00",
+      "scheduled_at": "2026-12-31T15:30:00-05:00",
+      "start_offset_seconds": 27136.38
+    }
+  },
   "2026-12-31:wed-most-sold": {
     "at": "2026-12-31T23:30:49.176362+00:00",
     "attempts": 1,

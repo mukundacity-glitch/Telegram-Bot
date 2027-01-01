@@ -4461,6 +4461,22 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-31T18:57:43.954319+00:00"
   },
+  "2026-12-31:thu-transfer-decisions": {
+    "caption_sha256": "acb7b554fc7d9cca36a3fba9f3ebf6e31ddf110c53ca2c6071bf335bceea4a90",
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T04:02:58.041983+00:00",
+    "discord_message_id": "1588407156263223507",
+    "gameweek": 19,
+    "manager_copy": "GW19 TRANSFER DECISIONS\n\nBarnes leads the shortlist; Caicedo is the differential at 1.8% ownership. Compare price, minutes and the fixture run before you move.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_pending_part": "photo",
+    "telegram_send_pending": true,
+    "telegram_uncertain_at": "2027-01-01T04:02:34.549189+00:00",
+    "telegram_verification_required": true,
+    "timestamp": "2027-01-01T04:02:34.549189+00:00"
+  },
   "2026-12-31:wed-most-sold": {
     "caption_sha256": "156d3ade15bfac5494e79604d3291d93e9d544d6d6fd01cb789176bec4e05a83",
     "delivered": true,
