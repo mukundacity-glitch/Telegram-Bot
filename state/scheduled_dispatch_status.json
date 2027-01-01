@@ -1,7 +1,5 @@
 {
-  "at": "2027-01-01T12:45:06.674754+00:00",
-  "edition": "fri-fixture-run",
-  "exit": 0,
+  "at": "2027-01-01T13:00:24.582339+00:00",
   "fixture_coverage": "ESPN cup/Europe listings from FDR",
   "fixture_overdue": [
     {
@@ -80,28 +78,14 @@
       "note": "Approved timed edition; no safe slot",
       "number": 10,
       "status": "held"
-    },
-    {
-      "at": "2027-01-01T08:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2027-01-01T07:45:00-05:00",
-      "gameweek": null,
-      "key": "fri-season-against",
-      "label": "23/32",
-      "note": "",
-      "number": 23,
-      "status": "planned",
-      "tolerance_end": "2027-01-01T09:45:00-05:00"
     }
   ],
-  "fixture_pending_count": 6,
-  "new_posts": 1,
+  "fixture_pending_count": 5,
+  "new_posts": 0,
   "next_due": {
-    "post": "fri-season-against",
-    "trigger": "2027-01-01T07:46:06.674754-05:00"
+    "trigger": "2027-01-01T13:30:16.713264+00:00"
   },
   "next_protected_check": "2027-01-01T16:45:00+00:00",
-  "number": 26,
   "pending": [
     {
       "at": "2026-12-30T19:00:00-05:00",
@@ -159,35 +143,9 @@
       "note": "Approved timed edition; no safe slot",
       "number": 10,
       "status": "held"
-    },
-    {
-      "at": "2027-01-01T08:45:00-05:00",
-      "edition": "weekly",
-      "eligible_at": "2027-01-01T07:45:00-05:00",
-      "gameweek": null,
-      "key": "fri-season-against",
-      "label": "23/32",
-      "note": "",
-      "number": 23,
-      "status": "planned",
-      "tolerance_end": "2027-01-01T09:45:00-05:00"
     }
   ],
-  "posts_failed": 0,
-  "posts_generated": 1,
-  "posts_processed": 1,
+  "posts_processed": 0,
   "queue_enumerated": true,
-  "reason": null,
-  "status": "fixture-published",
-  "timing": {
-    "delivery_offset_seconds": -882.869,
-    "delivery_within_tolerance": true,
-    "discord_delivered_at": "2027-01-01T07:45:18.433511-05:00",
-    "dispatch_elapsed_seconds": 11.732,
-    "dispatch_finished_at": "2027-01-01T12:45:18.439810+00:00",
-    "dispatch_started_at": "2027-01-01T12:45:06.674754+00:00",
-    "scheduled_at": "2027-01-01T08:00:00-05:00",
-    "start_offset_seconds": -893.325,
-    "telegram_delivered_at": "2027-01-01T07:45:17.131297-05:00"
-  }
+  "status": "fixture-spacing"
 }
