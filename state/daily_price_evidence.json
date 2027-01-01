@@ -2787,43 +2787,6 @@
     "season": "2026-27"
   },
   "confirmed_history": {
-    "2026-12-17T00:00:00+00:00": {
-      "compared_players": 683,
-      "edition": "daily-price-confirmed",
-      "falls": [
-        {
-          "code": 154043,
-          "from_tenths": 44,
-          "name": "Maitland-Niles",
-          "to_tenths": 43
-        },
-        {
-          "code": 481624,
-          "from_tenths": 54,
-          "name": "Philogene",
-          "to_tenths": 53
-        },
-        {
-          "code": 531442,
-          "from_tenths": 54,
-          "name": "Fatawu",
-          "to_tenths": 53
-        }
-      ],
-      "first_after": "2026-12-17T01:57:06.731034+00:00",
-      "last_before": "2026-12-16T23:45:00.834666+00:00",
-      "rises": [
-        {
-          "code": 184029,
-          "from_tenths": 66,
-          "name": "Ødegaard",
-          "to_tenths": 67
-        }
-      ],
-      "season": "2026-27",
-      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-      "update_at": "2026-12-17T00:00:00+00:00"
-    },
     "2026-12-18T00:00:00+00:00": {
       "compared_players": 683,
       "edition": "daily-price-confirmed",
@@ -3696,158 +3659,249 @@
       "season": "2026-27",
       "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
       "update_at": "2026-12-30T00:00:00+00:00"
+    },
+    "2027-01-01T00:00:00+00:00": {
+      "compared_players": 695,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 97032,
+          "from_tenths": 64,
+          "name": "Virgil",
+          "to_tenths": 63
+        },
+        {
+          "code": 153133,
+          "from_tenths": 54,
+          "name": "Iwobi",
+          "to_tenths": 53
+        },
+        {
+          "code": 155465,
+          "from_tenths": 40,
+          "name": "Zetterer",
+          "to_tenths": 39
+        },
+        {
+          "code": 173878,
+          "from_tenths": 40,
+          "name": "Dasilva",
+          "to_tenths": 39
+        },
+        {
+          "code": 184349,
+          "from_tenths": 43,
+          "name": "Sessegnon",
+          "to_tenths": 42
+        },
+        {
+          "code": 199798,
+          "from_tenths": 45,
+          "name": "Konsa",
+          "to_tenths": 44
+        },
+        {
+          "code": 219168,
+          "from_tenths": 91,
+          "name": "Isak",
+          "to_tenths": 90
+        },
+        {
+          "code": 430871,
+          "from_tenths": 77,
+          "name": "Cunha",
+          "to_tenths": 76
+        },
+        {
+          "code": 445044,
+          "from_tenths": 65,
+          "name": "Kulusevski",
+          "to_tenths": 64
+        },
+        {
+          "code": 455084,
+          "from_tenths": 39,
+          "name": "Davis",
+          "to_tenths": 38
+        },
+        {
+          "code": 463726,
+          "from_tenths": 43,
+          "name": "Dedić",
+          "to_tenths": 42
+        },
+        {
+          "code": 605972,
+          "from_tenths": 45,
+          "name": "Ahanor",
+          "to_tenths": 44
+        }
+      ],
+      "first_after": "2027-01-01T00:15:59.859665+00:00",
+      "last_before": "2026-12-31T23:47:19.444492+00:00",
+      "rises": [
+        {
+          "code": 173774,
+          "from_tenths": 45,
+          "name": "Elvedi",
+          "to_tenths": 46
+        },
+        {
+          "code": 226182,
+          "from_tenths": 49,
+          "name": "Bogle",
+          "to_tenths": 50
+        },
+        {
+          "code": 244850,
+          "from_tenths": 81,
+          "name": "Rogers",
+          "to_tenths": 82
+        },
+        {
+          "code": 494595,
+          "from_tenths": 80,
+          "name": "Wirtz",
+          "to_tenths": 81
+        },
+        {
+          "code": 522047,
+          "from_tenths": 55,
+          "name": "Muharemović",
+          "to_tenths": 56
+        },
+        {
+          "code": 606702,
+          "from_tenths": 53,
+          "name": "Jacquet",
+          "to_tenths": 54
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2027-01-01T00:00:00+00:00"
     }
   },
   "confirmed_preview": {
-    "compared_players": 692,
+    "compared_players": 695,
     "edition": "daily-price-confirmed",
     "falls": [
       {
-        "code": 111234,
-        "from_tenths": 55,
-        "name": "Pickford",
-        "to_tenths": 54
+        "code": 97032,
+        "from_tenths": 64,
+        "name": "Virgil",
+        "to_tenths": 63
       },
       {
-        "code": 166477,
-        "from_tenths": 45,
-        "name": "Castagne",
-        "to_tenths": 44
-      },
-      {
-        "code": 220237,
-        "from_tenths": 50,
-        "name": "Botman",
-        "to_tenths": 49
-      },
-      {
-        "code": 442299,
-        "from_tenths": 43,
-        "name": "Affengruber",
-        "to_tenths": 42
-      },
-      {
-        "code": 444102,
-        "from_tenths": 66,
-        "name": "Evanilson",
-        "to_tenths": 65
-      },
-      {
-        "code": 450063,
-        "from_tenths": 49,
-        "name": "Timber",
-        "to_tenths": 48
-      },
-      {
-        "code": 494595,
-        "from_tenths": 81,
-        "name": "Wirtz",
-        "to_tenths": 80
-      },
-      {
-        "code": 543968,
-        "from_tenths": 53,
-        "name": "Emersonn",
-        "to_tenths": 52
-      },
-      {
-        "code": 556637,
-        "from_tenths": 43,
-        "name": "Oriola",
-        "to_tenths": 42
-      },
-      {
-        "code": 557012,
-        "from_tenths": 43,
-        "name": "Walle Egeli",
-        "to_tenths": 42
-      },
-      {
-        "code": 577725,
-        "from_tenths": 51,
-        "name": "King",
-        "to_tenths": 50
-      },
-      {
-        "code": 586309,
-        "from_tenths": 57,
-        "name": "Barry",
-        "to_tenths": 56
-      },
-      {
-        "code": 643970,
-        "from_tenths": 40,
-        "name": "Lienou",
-        "to_tenths": 39
-      }
-    ],
-    "first_after": "2026-12-30T01:21:02.523671+00:00",
-    "last_before": "2026-12-29T23:45:57.571471+00:00",
-    "rises": [
-      {
-        "code": 141746,
-        "from_tenths": 117,
-        "name": "B.Fernandes",
-        "to_tenths": 118
-      },
-      {
-        "code": 176297,
-        "from_tenths": 68,
-        "name": "Rashford",
-        "to_tenths": 69
-      },
-      {
-        "code": 177815,
-        "from_tenths": 65,
-        "name": "Calvert-Lewin",
-        "to_tenths": 66
-      },
-      {
-        "code": 184029,
-        "from_tenths": 68,
-        "name": "Ødegaard",
-        "to_tenths": 69
-      },
-      {
-        "code": 219847,
-        "from_tenths": 75,
-        "name": "Havertz",
-        "to_tenths": 76
-      },
-      {
-        "code": 465730,
-        "from_tenths": 58,
-        "name": "De Cuyper",
-        "to_tenths": 59
-      },
-      {
-        "code": 473284,
-        "from_tenths": 47,
-        "name": "Tzolakis",
-        "to_tenths": 48
-      },
-      {
-        "code": 487838,
-        "from_tenths": 52,
-        "name": "Hall",
+        "code": 153133,
+        "from_tenths": 54,
+        "name": "Iwobi",
         "to_tenths": 53
       },
       {
-        "code": 502500,
-        "from_tenths": 79,
-        "name": "Thiago",
-        "to_tenths": 80
+        "code": 155465,
+        "from_tenths": 40,
+        "name": "Zetterer",
+        "to_tenths": 39
       },
       {
-        "code": 610799,
-        "from_tenths": 56,
-        "name": "Vuskovic",
-        "to_tenths": 57
+        "code": 173878,
+        "from_tenths": 40,
+        "name": "Dasilva",
+        "to_tenths": 39
+      },
+      {
+        "code": 184349,
+        "from_tenths": 43,
+        "name": "Sessegnon",
+        "to_tenths": 42
+      },
+      {
+        "code": 199798,
+        "from_tenths": 45,
+        "name": "Konsa",
+        "to_tenths": 44
+      },
+      {
+        "code": 219168,
+        "from_tenths": 91,
+        "name": "Isak",
+        "to_tenths": 90
+      },
+      {
+        "code": 430871,
+        "from_tenths": 77,
+        "name": "Cunha",
+        "to_tenths": 76
+      },
+      {
+        "code": 445044,
+        "from_tenths": 65,
+        "name": "Kulusevski",
+        "to_tenths": 64
+      },
+      {
+        "code": 455084,
+        "from_tenths": 39,
+        "name": "Davis",
+        "to_tenths": 38
+      },
+      {
+        "code": 463726,
+        "from_tenths": 43,
+        "name": "Dedić",
+        "to_tenths": 42
+      },
+      {
+        "code": 605972,
+        "from_tenths": 45,
+        "name": "Ahanor",
+        "to_tenths": 44
+      }
+    ],
+    "first_after": "2027-01-01T00:15:59.859665+00:00",
+    "last_before": "2026-12-31T23:47:19.444492+00:00",
+    "rises": [
+      {
+        "code": 173774,
+        "from_tenths": 45,
+        "name": "Elvedi",
+        "to_tenths": 46
+      },
+      {
+        "code": 226182,
+        "from_tenths": 49,
+        "name": "Bogle",
+        "to_tenths": 50
+      },
+      {
+        "code": 244850,
+        "from_tenths": 81,
+        "name": "Rogers",
+        "to_tenths": 82
+      },
+      {
+        "code": 494595,
+        "from_tenths": 80,
+        "name": "Wirtz",
+        "to_tenths": 81
+      },
+      {
+        "code": 522047,
+        "from_tenths": 55,
+        "name": "Muharemović",
+        "to_tenths": 56
+      },
+      {
+        "code": 606702,
+        "from_tenths": 53,
+        "name": "Jacquet",
+        "to_tenths": 54
       }
     ],
     "season": "2026-27",
     "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
-    "update_at": "2026-12-30T00:00:00+00:00"
+    "update_at": "2027-01-01T00:00:00+00:00"
   },
   "forecast_preview": {
     "edition": "daily-price-warning",
