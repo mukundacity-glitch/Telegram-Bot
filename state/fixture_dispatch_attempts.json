@@ -1558,6 +1558,23 @@
       "telegram_delivered_at": "2026-12-31T14:44:03.203032-05:00"
     }
   },
+  "2026-12-31:sun-defcon-attack": {
+    "at": "2027-01-01T01:01:07.384412+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": 92787.941,
+      "delivery_within_tolerance": false,
+      "discord_delivered_at": "2026-12-31T20:01:29.729989-05:00",
+      "dispatch_elapsed_seconds": 10.211,
+      "dispatch_finished_at": "2027-01-01T01:01:29.737074+00:00",
+      "dispatch_started_at": "2027-01-01T01:01:07.384412+00:00",
+      "scheduled_at": "2026-12-30T18:15:00-05:00",
+      "start_offset_seconds": 92767.384,
+      "telegram_delivered_at": "2026-12-31T20:01:27.941147-05:00"
+    }
+  },
   "2026-12-31:sun-suspension-watch": {
     "at": "2026-12-31T19:42:49.150906+00:00",
     "attempts": 3,

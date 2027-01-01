@@ -4373,6 +4373,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-31T19:43:50.849325+00:00"
   },
+  "2026-12-31:sun-defcon-attack": {
+    "caption_sha256": "560c56769609c9a1981f7c2816801555efbbc37a2afe2ba195edec5eb98f70cc",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T01:01:29.729989+00:00",
+    "discord_message_id": "1588361486953226332",
+    "gameweek": 19,
+    "manager_copy": "GW19 DEFCON & ATTACK\n\nDEFCON vs Attacking Threat De Cuyper leads this group for attacking involvement (0.48 xGI/90); Mendy sets the defensive pace (12.1 actions/90). Compare attacking and defensive routes to points.\n\n#FPL #FPLDefenders #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2027-01-01T01:01:27.941147+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1029,
+    "telegram_photo_message_id": 1029,
+    "telegram_text_message_id": 1030,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2027-01-01T01:01:24.236021+00:00"
+  },
   "2026-12-31:thu-injuries": {
     "caption_sha256": "85a3af67715888c0afbdb53a5e5e34fb3951d24555e79cadb145ff6af344d60b",
     "delivered": true,
