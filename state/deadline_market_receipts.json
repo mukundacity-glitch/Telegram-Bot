@@ -124,5 +124,23 @@
     "telegram_text_message_id": 1024,
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-31T22:45:43.896851+00:00"
+  },
+  "market-vortex:2026-27:GW19:final": {
+    "caption_sha256": "3caea180047ed02f172c132c6db55702d766e5364ef8a739f12796462e11fa9a",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T16:57:34.175898+00:00",
+    "discord_message_id": "1588602092531093555",
+    "gameweek": 19,
+    "manager_copy": "GW19 DEADLINE MARKET FORECAST\n\nGW19 Final Market Odds ARS leads for modeled clean sheets (56%). 0 bookmaker and 10 Solio model fixtures (10/10). Exact scores are model probabilities, not quoted prices.\n\n#FPL #FPLPredictions #FantasyPremierLeague",
+    "source": "The Odds API / Solio Analytics / VORTEX",
+    "source_url": "",
+    "telegram_delivered_at": "2027-01-01T16:57:32.537374+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1043,
+    "telegram_photo_message_id": 1043,
+    "telegram_text_message_id": 1044,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2027-01-01T16:57:27.964958+00:00"
   }
 }
