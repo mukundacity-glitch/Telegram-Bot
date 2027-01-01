@@ -4605,6 +4605,24 @@
     "telegram_message_id": 161,
     "timestamp": "2026-11-03T00:01:22.680339+00:00"
   },
+  "2027-01-01:sun-suspension-watch": {
+    "caption_sha256": "da14daa84bf820934090e7357b4e43259178b0e830bebeddcb11d243447fa1bd",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T07:28:03.220518+00:00",
+    "discord_message_id": "1588458767769542659",
+    "gameweek": 19,
+    "manager_copy": "GW19 SUSPENSION WATCH\n\nGW19 suspension check: Tyrone Mings, Ryan Christie, Frank Onyeka, Daichi Kamada, Andrey Santos, Dan Burn miss league action. A player one booking away is not banned. Check your bench before locking in.\n\n#FPL #FPLTeamNews #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2027-01-01T07:28:01.715692+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1035,
+    "telegram_photo_message_id": 1035,
+    "telegram_text_message_id": 1036,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2027-01-01T07:27:58.377742+00:00"
+  },
   "daily-price-confirmed-20261208T1200Z": {
     "caption_sha256": "1bc78f7e71350addbcfaf1c131bf9d93f1455d0577d9bdc60028c4f5ebf7ecce",
     "delivered": true,

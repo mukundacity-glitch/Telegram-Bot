@@ -478,5 +478,13 @@
     "semantic": "4cee5523a7c3d9a895bcaa838055dd72a9cb677bebbd3c77b56308fc93ace020",
     "sha256": "033f17c39ea24b5c91f8def44153c4531790cf4ff9d299b7a5e52f75afde77da",
     "title": "Team Decision Desk"
+  },
+  "2027-01-01:sun-suspension-watch": {
+    "built_at": "2027-01-01T07:27:41.379375+00:00",
+    "caption": "31/32 • GW19 suspension check: Tyrone Mings, Ryan Christie, Frank Onyeka, Daichi Kamada, Andrey Santos, Dan Burn miss league action. A player one booking away is not banned. Check your bench before locking in. #FPL #PremierLeague #FPLVortex",
+    "gw": 19,
+    "semantic": "c67ad4a4b8ef09441cd8107c52198ea1cc0249a03a4eb69bef41a9503203e426",
+    "sha256": "567a3ae201701b11721f88844020dc9c8bdd92f0b482b3d6150bcd9f310312c3",
+    "title": "Suspension Watch"
   }
 }
