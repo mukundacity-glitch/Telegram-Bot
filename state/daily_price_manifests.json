@@ -1730,6 +1730,153 @@
     "sha256": "0a778730e89fcbc67bbfa1c04a1e928b0e3b1aca7d424ac5b3627163b9cba3c8",
     "target_at": "2026-12-29T12:00:00+00:00"
   },
+  "daily-price-confirmed-20270101T1200Z": {
+    "caption": "FPL PRICE CHANGES | LAST 24H\n\nElvedi rises to £4.6m. Virgil falls to £6.3m. 6 rises, 12 falls confirmed. Recheck your transfer budget; don't sell on price alone.\n\n#FPL #FPLPriceChanges #FantasyPremierLeague",
+    "copy_version": 2,
+    "gameweek": 19,
+    "identity": "daily-price-confirmed-20270101T1200Z",
+    "payload": {
+      "compared_players": 695,
+      "edition": "daily-price-confirmed",
+      "falls": [
+        {
+          "code": 97032,
+          "from_tenths": 64,
+          "name": "Virgil",
+          "to_tenths": 63
+        },
+        {
+          "code": 153133,
+          "from_tenths": 54,
+          "name": "Iwobi",
+          "to_tenths": 53
+        },
+        {
+          "code": 155465,
+          "from_tenths": 40,
+          "name": "Zetterer",
+          "to_tenths": 39
+        },
+        {
+          "code": 173878,
+          "from_tenths": 40,
+          "name": "Dasilva",
+          "to_tenths": 39
+        },
+        {
+          "code": 184349,
+          "from_tenths": 43,
+          "name": "Sessegnon",
+          "to_tenths": 42
+        },
+        {
+          "code": 199798,
+          "from_tenths": 45,
+          "name": "Konsa",
+          "to_tenths": 44
+        },
+        {
+          "code": 219168,
+          "from_tenths": 91,
+          "name": "Isak",
+          "to_tenths": 90
+        },
+        {
+          "code": 430871,
+          "from_tenths": 77,
+          "name": "Cunha",
+          "to_tenths": 76
+        },
+        {
+          "code": 445044,
+          "from_tenths": 65,
+          "name": "Kulusevski",
+          "to_tenths": 64
+        },
+        {
+          "code": 455084,
+          "from_tenths": 39,
+          "name": "Davis",
+          "to_tenths": 38
+        },
+        {
+          "code": 463726,
+          "from_tenths": 43,
+          "name": "Dedić",
+          "to_tenths": 42
+        },
+        {
+          "code": 605972,
+          "from_tenths": 45,
+          "name": "Ahanor",
+          "to_tenths": 44
+        }
+      ],
+      "first_after": "2027-01-01T01:46:28.953775+00:00",
+      "last_before": "2026-12-31T23:47:19.444492+00:00",
+      "older_falls": [],
+      "older_rises": [
+        {
+          "code": 141746,
+          "from_tenths": 117,
+          "name": "B.Fernandes",
+          "observed_at": "2026-12-30T00:00:00+00:00",
+          "to_tenths": 118
+        },
+        {
+          "code": 176297,
+          "from_tenths": 68,
+          "name": "Rashford",
+          "observed_at": "2026-12-30T00:00:00+00:00",
+          "to_tenths": 69
+        }
+      ],
+      "rises": [
+        {
+          "code": 173774,
+          "from_tenths": 45,
+          "name": "Elvedi",
+          "to_tenths": 46
+        },
+        {
+          "code": 226182,
+          "from_tenths": 49,
+          "name": "Bogle",
+          "to_tenths": 50
+        },
+        {
+          "code": 244850,
+          "from_tenths": 81,
+          "name": "Rogers",
+          "to_tenths": 82
+        },
+        {
+          "code": 494595,
+          "from_tenths": 80,
+          "name": "Wirtz",
+          "to_tenths": 81
+        },
+        {
+          "code": 522047,
+          "from_tenths": 55,
+          "name": "Muharemović",
+          "to_tenths": 56
+        },
+        {
+          "code": 606702,
+          "from_tenths": 53,
+          "name": "Jacquet",
+          "to_tenths": 54
+        }
+      ],
+      "season": "2026-27",
+      "source": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "update_at": "2027-01-01T00:00:00+00:00"
+    },
+    "prepared_at": "2027-01-01T11:50:01.517207+00:00",
+    "sha256": "c3f2453aa9ce87590cf6c25dd3f797f5b9b5ec125b929cda642393f6d8fc6498",
+    "target_at": "2027-01-01T12:00:00+00:00"
+  },
   "daily-price-warning-20261207T2300Z": {
     "caption": "12/32 | Price watch: 10 rise candidates, 10 fall candidates before the 08 Dec 2026, 00:00 UK update. The % shows projected progress toward the price threshold, not the chance of a move. FPL snapshot: 05:35 PM Eastern.\n\nFollow https://x.com/FPLVORTEXM for FPL updates.\n#FPL #FPLPriceChanges #FantasyPremierLeague",
     "gameweek": 15,
