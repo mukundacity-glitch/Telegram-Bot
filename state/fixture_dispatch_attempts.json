@@ -1701,6 +1701,23 @@
       "telegram_delivered_at": "2026-12-31T17:00:41.255912-05:00"
     }
   },
+  "2027-01-01:fri-fixture-run": {
+    "at": "2027-01-01T12:45:06.674754+00:00",
+    "attempts": 1,
+    "error": null,
+    "status": "sent",
+    "timing": {
+      "delivery_offset_seconds": -882.869,
+      "delivery_within_tolerance": true,
+      "discord_delivered_at": "2027-01-01T07:45:18.433511-05:00",
+      "dispatch_elapsed_seconds": 11.732,
+      "dispatch_finished_at": "2027-01-01T12:45:18.439810+00:00",
+      "dispatch_started_at": "2027-01-01T12:45:06.674754+00:00",
+      "scheduled_at": "2027-01-01T08:00:00-05:00",
+      "start_offset_seconds": -893.325,
+      "telegram_delivered_at": "2027-01-01T07:45:17.131297-05:00"
+    }
+  },
   "2027-01-01:sun-suspension-watch": {
     "at": "2027-01-01T07:27:41.379375+00:00",
     "attempts": 1,

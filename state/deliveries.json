@@ -4605,6 +4605,24 @@
     "telegram_message_id": 161,
     "timestamp": "2026-11-03T00:01:22.680339+00:00"
   },
+  "2027-01-01:fri-fixture-run": {
+    "caption_sha256": "0ffde2407dafe759f835f96465a6fcbd5eae70ab2cc288336fc573fb1a330fee",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T12:45:18.433511+00:00",
+    "discord_message_id": "1588538608397189221",
+    "gameweek": 19,
+    "manager_copy": "GW19 FIXTURE RUN\n\nGW19–23 VORTEX estimates. ARS average FDR 2.62 (attack 2.68, defence 2.55). Check starts before buying Gabriel (23.7 xPts) or Ødegaard (21.5 xPts).\n\n#FPL #FPLFixtures #FantasyPremierLeague",
+    "source": "Official FPL",
+    "source_url": "",
+    "telegram_delivered_at": "2027-01-01T12:45:17.131297+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1039,
+    "telegram_photo_message_id": 1039,
+    "telegram_text_message_id": 1040,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2027-01-01T12:45:13.361213+00:00"
+  },
   "2027-01-01:sun-suspension-watch": {
     "caption_sha256": "da14daa84bf820934090e7357b4e43259178b0e830bebeddcb11d243447fa1bd",
     "delivered": true,

@@ -479,6 +479,14 @@
     "sha256": "033f17c39ea24b5c91f8def44153c4531790cf4ff9d299b7a5e52f75afde77da",
     "title": "Team Decision Desk"
   },
+  "2027-01-01:fri-fixture-run": {
+    "built_at": "2027-01-01T12:45:06.674754+00:00",
+    "caption": "26/32 • GW19–23 VORTEX estimates. ARS average FDR 2.62 (attack 2.68, defence 2.55). Check starts before buying Gabriel (23.7 xPts) or Ødegaard (21.5 xPts). #FPL #FPLFixtures #FantasyPremierLeague",
+    "gw": 19,
+    "semantic": "a6dbf8819820f9a7a6fc06da43bd710aa0203665707be261bffff886bd3a2300",
+    "sha256": "37471bf077a97ee29227e2a377b5bbfc66177aaae5dbe58d45cfb63b0dbbc5b5",
+    "title": "Five-Gameweek Fixture Watch"
+  },
   "2027-01-01:sun-suspension-watch": {
     "built_at": "2027-01-01T07:27:41.379375+00:00",
     "caption": "31/32 • GW19 suspension check: Tyrone Mings, Ryan Christie, Frank Onyeka, Daichi Kamada, Andrey Santos, Dan Burn miss league action. A player one booking away is not banned. Check your bench before locking in. #FPL #PremierLeague #FPLVortex",
