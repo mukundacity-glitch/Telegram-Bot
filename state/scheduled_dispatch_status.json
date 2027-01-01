@@ -1,9 +1,110 @@
 {
-  "at": "2027-01-01T17:27:43.166889+00:00",
+  "at": "2027-01-01T17:30:13.430539+00:00",
+  "eastern_at": "2027-01-01T12:30:13.430539-05:00",
+  "fixture_overdue": [
+    {
+      "at": "2026-12-30T19:00:00-05:00",
+      "key": "wildcard-pitch",
+      "number": 9,
+      "reason": "Editorial deadline passed"
+    },
+    {
+      "at": "2026-12-31T12:00:00-05:00",
+      "key": "thu-goalkeepers",
+      "number": 20,
+      "reason": "Delivery needs reconciliation"
+    },
+    {
+      "at": "2026-12-31T15:30:00-05:00",
+      "key": "thu-transfer-decisions",
+      "number": 22,
+      "reason": "Delivery needs reconciliation"
+    },
+    {
+      "at": "2027-01-01T11:00:00-05:00",
+      "key": "fri-fh-spotlight",
+      "number": 24,
+      "reason": "Editorial deadline passed"
+    }
+  ],
+  "fixture_pending": [
+    {
+      "at": "2026-12-30T19:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2026-12-30T19:00:00-05:00",
+      "gameweek": 19,
+      "key": "wildcard-pitch",
+      "label": "9/32",
+      "note": "Approved timed edition",
+      "number": 9,
+      "reason": "Editorial deadline passed",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": "2026-12-31T12:00:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-goalkeepers",
+      "label": "20/32",
+      "note": "",
+      "number": 20,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": "2026-12-31T15:30:00-05:00",
+      "edition": "weekly",
+      "gameweek": null,
+      "key": "thu-transfer-decisions",
+      "label": "22/32",
+      "note": "",
+      "number": 22,
+      "reason": "Delivery needs reconciliation",
+      "status": "planned"
+    },
+    {
+      "at": "2027-01-01T11:00:00-05:00",
+      "edition": "weekly",
+      "eligible_at": "2027-01-01T11:00:00-05:00",
+      "gameweek": 19,
+      "key": "fri-fh-spotlight",
+      "label": "24/32",
+      "note": "Live Free Hit shortlist",
+      "number": 24,
+      "reason": "Editorial deadline passed",
+      "status": "planned",
+      "tolerance_end": null
+    },
+    {
+      "at": null,
+      "edition": "weekly",
+      "gameweek": 19,
+      "key": "free-hit-pitch",
+      "label": "10/32",
+      "note": "Approved timed edition; no safe slot",
+      "number": 10,
+      "status": "held"
+    }
+  ],
+  "fixture_pending_count": 5,
   "new_posts": 0,
   "next_due": {
-    "trigger": "2027-01-01T17:30:00+00:00"
+    "post": "due-queue",
+    "trigger": "2027-01-01T17:42:31.927805+00:00"
   },
   "next_protected_check": "2027-01-01T17:30:00+00:00",
-  "status": "fixture-final-odds-reserved"
+  "next_telegram_at": "2027-01-01T17:42:31.927805+00:00",
+  "posts_due": null,
+  "posts_failed": 0,
+  "posts_generated": 0,
+  "posts_processed": 0,
+  "posts_retried": 0,
+  "posts_retry_pending": 0,
+  "queue_enumerated": false,
+  "queue_items_unprocessed": null,
+  "scheduled_cron": "50 8,9,10,11,21,22 * * *",
+  "source_error": null,
+  "status": "deferred-telegram-spacing",
+  "telegram_messages_sent": 0
 }
