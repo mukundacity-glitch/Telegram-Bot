@@ -34,6 +34,8 @@
     "seen": "2026-12-24T15:10:28.347856+00:00"
   },
   "6aebbf1b7f555e649db7b083": {
+    "batch": "transfer-desk:5dc17488cd735fd83a258c2a",
+    "image_sha": "605188e4be87e48070fc6dd36c681b5019fe874eaf3ee5e8c9d6c73501081245",
     "row": {
       "fee": "Not disclosed",
       "from": "Liverpool",
@@ -66,7 +68,7 @@
     "seen": "2026-12-27T18:59:40.168992+00:00"
   },
   "_source": {
-    "checked": "2027-01-01T17:42:33.041194+00:00",
+    "checked": "2027-01-01T19:15:37.192219+00:00",
     "url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players"
   },
   "_weekly_status": {

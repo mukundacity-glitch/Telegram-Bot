@@ -35,6 +35,24 @@
     "telegram_verification_source": "telegram-bot-api",
     "timestamp": "2026-12-24T15:25:36.865846+00:00"
   },
+  "transfer-desk:5dc17488cd735fd83a258c2a": {
+    "caption_sha256": "85868130631c8989e9303259198792f3fd023737ab0797858b2d45b18e644c40",
+    "delivered": true,
+    "discord_delivered": true,
+    "discord_delivered_at": "2027-01-01T19:15:46.465154+00:00",
+    "discord_message_id": "1588636872601636904",
+    "gameweek": 20,
+    "manager_copy": "GW20 CONFIRMED TRANSFERS\n\nConfirmed Transfer Desk 📝 Djylian N'Guessan moves from Liverpool to Brest on loan. Check FPL availability and roles before buying.\n\n#FPL #FPLTransfers #FantasyPremierLeague",
+    "source": "FotMob Confirmed",
+    "source_url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+    "telegram_delivered_at": "2027-01-01T19:15:45.201117+00:00",
+    "telegram_delivery_format": "inline-photo-and-text",
+    "telegram_message_id": 1045,
+    "telegram_photo_message_id": 1045,
+    "telegram_text_message_id": 1046,
+    "telegram_verification_source": "telegram-bot-api",
+    "timestamp": "2027-01-01T19:15:39.481997+00:00"
+  },
   "transfer-desk:976d746ce87b3bda4d3e4ecf": {
     "caption_sha256": "1fd40f63be91dde93ea42d9c948a4fe3005a25b68afc6065b547c696673f6ccf",
     "delivered": true,
