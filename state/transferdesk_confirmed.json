@@ -33,6 +33,21 @@
     },
     "seen": "2026-12-24T15:10:28.347856+00:00"
   },
+  "6aebbf1b7f555e649db7b083": {
+    "row": {
+      "fee": "Not disclosed",
+      "from": "Liverpool",
+      "kind": "Loan",
+      "name": "Djylian N'Guessan",
+      "position": "ST",
+      "provider": "FotMob",
+      "published": "2027-01-01T14:01:53+00:00",
+      "source": "https://www.fotmob.com/leagues/47/transfers/premier-league/players",
+      "term": "Through Jun 2027",
+      "to": "Brest"
+    },
+    "seen": "2027-01-01T14:15:26.751136+00:00"
+  },
   "80fcc32ee3dc65af080c8ff8": {
     "batch": "transfer-desk:309d9f647f620f3a5c53f187",
     "image_sha": "bb45241849ad80657b12889fb81e945902079a7551a2eb7cee735fb04b881c99",
@@ -51,7 +66,7 @@
     "seen": "2026-12-27T18:59:40.168992+00:00"
   },
   "_source": {
-    "checked": "2027-01-01T14:01:40.711129+00:00",
+    "checked": "2027-01-01T14:15:26.751136+00:00",
     "url": "https://www.fotmob.com/leagues/47/transfers/premier-league/players"
   },
   "_weekly_status": {
