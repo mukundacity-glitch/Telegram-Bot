@@ -1,7 +1,13 @@
 {
-  "at": "2027-01-02T03:05:36.726706+00:00",
-  "eastern_at": "2027-01-01T22:05:36.726706-05:00",
+  "at": "2027-01-02T07:29:48.599036+00:00",
+  "eastern_at": "2027-01-02T02:29:48.599036-05:00",
   "fixture_overdue": [
+    {
+      "at": "2026-12-28T12:45:00-05:00",
+      "key": "sun-suspension-watch",
+      "number": 31,
+      "reason": "Official gameweek changed or kickoff pending"
+    },
     {
       "at": "2026-12-30T19:00:00-05:00",
       "key": "wildcard-pitch",
@@ -22,6 +28,19 @@
     }
   ],
   "fixture_pending": [
+    {
+      "at": "2026-12-28T12:45:00-05:00",
+      "edition": "gw18",
+      "eligible_at": "2026-12-28T12:45:00-05:00",
+      "gameweek": 18,
+      "key": "sun-suspension-watch",
+      "label": "31/32",
+      "note": "Suspension Watch",
+      "number": 31,
+      "reason": "Official gameweek changed or kickoff pending",
+      "status": "planned",
+      "tolerance_end": null
+    },
     {
       "at": "2026-12-30T19:00:00-05:00",
       "edition": "weekly",
@@ -68,11 +87,11 @@
       "status": "held"
     }
   ],
-  "fixture_pending_count": 4,
+  "fixture_pending_count": 5,
   "last_news_scan": null,
   "new_posts": 0,
   "next_due": null,
-  "next_protected_check": "2027-01-05T16:15:00+00:00",
+  "next_protected_check": "2027-01-02T06:50:00-05:00",
   "next_telegram_at": null,
   "pending_triggers": [],
   "posts_due": 0,
@@ -87,7 +106,7 @@
   },
   "queue_enumerated": true,
   "queue_items_unprocessed": 0,
-  "scheduled_cron": "0,30 0-3,9-23 * * *",
+  "scheduled_cron": "58 * * * *",
   "source_error": null,
   "status": "fixture-backlog",
   "telegram_messages_sent": 0
