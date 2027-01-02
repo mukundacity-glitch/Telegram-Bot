@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T09:02:09.902020+00:00",
+  "edition": "team-decision-desk",
   "fixture_overdue": [
     {
       "at": "2026-12-28T12:45:00-05:00",
@@ -89,7 +89,5 @@
   "fixture_pending_count": 5,
   "new_posts": 0,
   "next_protected_check": "2027-01-02T06:50:00-05:00",
-  "queue_enumerated": false,
-  "status": "deferred-outside-window",
-  "window": "05:00–04:00 next day America/New_York"
+  "status": "research-verified"
 }
