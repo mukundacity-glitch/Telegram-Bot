@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .daily_price_data import _clock, with_recent_history
 from .daily_price_schedule import confirmed_window, WARNING_WINDOW
 from .graphic_numbers import updated_label
@@ -185,7 +186,7 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
     path = root/"state/deliveries.json"
     prior = load_journal(path).get(identity, {})
     m = load_journal(root/"state/daily_price_manifests.json").get(identity)
-    if prior.get("delivered") and prior.get("discord_delivered"):
+    if delivery_complete(prior):
         try:
             _asset(root, m or {})
         except (RequiredInput, KeyError):
@@ -216,7 +217,7 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
         from .telegram import TelegramClient
         from .syndication import DiscordWebhookClient
         assert_dual_destinations()
-        tg,dc=TelegramClient(),DiscordWebhookClient()
+        tg,dc=TelegramClient(),discord_transport(DiscordWebhookClient)
         def sender(post,path,at):
             return publish_shared(post,path,tg,dc,now_iso=at.isoformat())
     at=clock()
@@ -235,7 +236,7 @@ def publish(kind,snapshot,now,*,root=Path("."),renderer=None,sender=None,clock=N
     except RuntimeError:
         receipt=load_journal(path).get(post.identity,{})
     both=all(receipt.get(flag) and str(receipt.get(mid,"")).isdigit() and int(receipt[mid])>0
-             for flag,mid in (("delivered","telegram_message_id"),("discord_delivered","discord_message_id")))
+             for flag,mid,_ in required_platforms())
     new_telegram = bool(receipt.get("delivered") and not prior.get("delivered")
                         and str(receipt.get("telegram_message_id","")).isdigit()
                         and int(receipt["telegram_message_id"])>0)

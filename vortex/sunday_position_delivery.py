@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .fpl import collect_snapshot
 from .official_player_media import OfficialPlayerMedia
 from .publishing_window import ZONE
@@ -27,7 +28,7 @@ def publish(*, snapshot, now, key, journal, assets, telegram, discord, preview=F
     from .schedule import POSITION_WATCH, weekly_board_due
     if not preview and not weekly_board_due(POSITION_WATCH, now):
         raise ValueError("Position Watch is Tuesday 07:00 Eastern only")
-    if not preview and (telegram is None or discord is None):
+    if not preview and (telegram is None or (discord is None and not telegram_only())):
         raise ValueError("Position Watch requires both Telegram and Discord destinations")
 
     asset_dir = Path(assets)
@@ -69,6 +70,6 @@ def publish(*, snapshot, now, key, journal, assets, telegram, discord, preview=F
     receipts = publish_shared(NewsPost(key, TITLE, caption, gw, path,
                               source="Official FPL", telegram_document=True),
                               journal, telegram, discord, send_discord=True, now_iso=now.isoformat())
-    if not receipts.get("delivered") or not receipts.get("discord_delivered"):
+    if not delivery_complete(receipts):
         raise RuntimeError("Both scheduled Position Watch delivery receipts are required")
     return 0

@@ -11,6 +11,7 @@ import re
 from PIL import Image, ImageDraw
 from PIL.PngImagePlugin import PngInfo
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .fpl import upcoming_deadline
 from .graphic_numbers import updated_label
 from .publishing_window import allowed, assert_allowed
@@ -99,9 +100,9 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
     receipt = receipts.get(identity,{})
     if not preview:
         check(now,snapshot,key)
-        if telegram is None or discord is None:
+        if telegram is None or (discord is None and not telegram_only()):
             raise ValueError("Both Telegram and Discord destinations are required")
-        if receipt.get("delivered") and receipt.get("discord_delivered"):
+        if delivery_complete(receipt):
             return 0
         if key in LEGACY:
             old = f"{now.astimezone(ET).date()}:{LEGACY[key]}"
@@ -179,7 +180,7 @@ def publish(key, snapshot, now, *, journal, assets, telegram=None, discord=None,
         result = publish_shared(NewsPost(identity,stored["title"],stored["caption"],stored["gw"],output,
                                source="Official FPL",telegram_document=True),
                                 journal,telegram,discord,now_iso=live.isoformat())
-    if not result.get("delivered") or not result.get("discord_delivered"):
+    if not delivery_complete(result):
         raise RuntimeError("Wednesday board needs both platform receipts")
     return 0
 

@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .fpl import upcoming_deadline
 from .publishing_window import allowed
 from .syndication import NewsPost, load_journal, publish_shared, save_journal
@@ -230,15 +231,14 @@ def weekly_status(snapshot, now, root, since, journal, receipts, telegram_factor
     state = Path(root)/"state"
     batch = "transfer-desk:weekly-status:" + since.date().isoformat()
     prior = receipts.get(batch,{})
-    if prior.get("telegram_send_pending") or prior.get("discord_send_pending"):
+    if delivery_uncertain(prior):
         return None
-    if prior.get("delivered") and prior.get("discord_delivered"):
+    if delivery_complete(prior):
         return None
     # Never replace a real transaction awaiting delivery/reconciliation with a status.
-    if any(v.get("batch") and (receipts.get(v["batch"],{}).get("telegram_send_pending")
-                               or receipts.get(v["batch"],{}).get("discord_send_pending")
-                               or bool(receipts.get(v["batch"],{}).get("delivered"))
-                               != bool(receipts.get(v["batch"],{}).get("discord_delivered")))
+    if any(v.get("batch") and (delivery_uncertain(receipts.get(v["batch"],{}))
+                               or (not telegram_only() and bool(receipts.get(v["batch"],{}).get("delivered"))
+                               != bool(receipts.get(v["batch"],{}).get("discord_delivered"))))
            for k,v in journal.items() if not k.startswith("_")):
         return None
     manifest = journal.get("_weekly_status",{}).get(batch)
@@ -269,8 +269,8 @@ def weekly_status(snapshot, now, root, since, journal, receipts, telegram_factor
         return None
     post=NewsPost(batch,"Confirmed Transfer Desk",manifest["caption"],manifest["gw"],media,
                   "FotMob Confirmed / Official FPL",FOTMOB,telegram_document=True)
-    result=publish_shared(post,state/"transferdesk_receipts.json",telegram_factory(),discord_factory(),now_iso=live.isoformat())
-    return {"status":"transfer-desk","at":live.isoformat(),"new_posts":int(bool(result.get("delivered") and result.get("discord_delivered"))),
+    result=publish_shared(post,state/"transferdesk_receipts.json",telegram_factory(),discord_transport(discord_factory),now_iso=live.isoformat())
+    return {"status":"transfer-desk","at":live.isoformat(),"new_posts":int(bool(delivery_complete(result))),
             "queue_enumerated":False,"next_due":{"post":"regular-queue","trigger":(live+GAP).isoformat()}}
 
 
@@ -336,9 +336,9 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
             continue
         if batch:
             prior=receipts.get(batch,{})
-            if prior.get("delivered") and prior.get("discord_delivered"):
+            if delivery_complete(prior):
                 continue
-            if prior.get("telegram_send_pending") or prior.get("discord_send_pending"):
+            if delivery_uncertain(prior):
                 continue  # operator must reconcile; never replay uncertain sends
             chosen=[(k,v) for k,v in journal.items() if v.get("batch")==batch]
             break
@@ -376,9 +376,9 @@ def tick(snapshot, now, root, telegram_factory, discord_factory, *, clock=None,
         return None
     post=NewsPost(batch,"Confirmed Transfer Desk",caption(rows),snapshot.gameweek(),
                   media,"FotMob Confirmed",FOTMOB,telegram_document=True)
-    result=publish_shared(post,transport,telegram_factory(),discord_factory(),now_iso=live.isoformat())
+    result=publish_shared(post,transport,telegram_factory(),discord_transport(discord_factory),now_iso=live.isoformat())
     return {"status":"transfer-desk","at":live.isoformat(),"eastern_at":live.astimezone(ZoneInfo("America/New_York")).isoformat(),
-            "queue_enumerated":False,"new_posts":int(bool(result.get("delivered") and result.get("discord_delivered"))),
+            "queue_enumerated":False,"new_posts":int(bool(delivery_complete(result))),
             "next_due":{"post":"regular-queue","trigger":(live+GAP).isoformat()}}
 
 

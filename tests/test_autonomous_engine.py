@@ -242,6 +242,7 @@ def test_market_graphic_can_represent_partial_and_mixed_sources(world, monkeypat
     s, now, e, _ = world
     slot = Slot("task2", "afternoon-rotation", 13, 30)
     monkeypatch.setattr('vortex.odds_board.solio_match_projections', lambda *a, **kw: {})
+    monkeypatch.setattr('vortex.odds_board.recover', lambda *a, **kw: {})
     monkeypatch.setattr('vortex.odds_board.verified_match_odds', lambda *a, **kw: {
         101: dict(home_goals=1.9, away_goals=.8, home_cs=45, away_cs=15)
     })
@@ -269,5 +270,7 @@ def test_market_graphic_can_represent_partial_and_mixed_sources(world, monkeypat
     render(mixed, s, now, tmp_path / 'odds-mixed.png')
     monkeypatch.setattr('vortex.odds_board.solio_match_projections', lambda *args, **kw: {})
     monkeypatch.setattr('vortex.odds_board.verified_match_odds', lambda *args, **kw: {})
-    with pytest.raises(RequiredInput, match='No fresh verified projections'):
-        build_odds_board(slot, s, e)
+    outage = build_odds_board(slot, s, e)
+    assert outage.extra['covered'] == 0
+    assert all(row['goals'] is None and row['clean_sheet'] is None for row in outage.extra['rows'])
+    render(outage, s, now, tmp_path / 'odds-outage.png')

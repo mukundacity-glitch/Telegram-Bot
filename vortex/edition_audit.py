@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .fixture_schedule import EAST, GAP, SUNDAY_CUTOVER, cycle_start, cycle_end, received_from_journals, clock
 from .graphic_numbers import UPDATED_POSTS, ACTIVE_UPDATED_NUMBERS, RETIRED_UPDATED_NUMBERS
 from .syndication import load_journal
@@ -200,9 +201,8 @@ def coverage(state, now):
         if not key.startswith("transfer-desk:"):
             continue
         try:
-            if (row.get("delivered") and row.get("discord_delivered")
-                    and int(row["telegram_message_id"]) > 0 and int(row["discord_message_id"]) > 0):
-                stamp = max(clock(row[k]) for k in ("telegram_delivered_at","discord_delivered_at"))
+            if (delivery_complete(row) and all(int(row[mid]) > 0 for _,mid,_ in required_platforms())):
+                stamp = max(clock(row[field]) for _,_,field in required_platforms())
                 if start <= stamp.date() < end and stamp <= now:
                     done.add(28)
         except (ValueError, KeyError, TypeError):
@@ -217,14 +217,15 @@ def summary(state, now):
     if current >= SUNDAY_CUTOVER + timedelta(days=7):
         print_floor(weekly_telegram_floor(state,now,start=current-timedelta(days=7)))
     done = coverage(state, now)
-    print(f"### Week from {cycle_start(now)} ET · {len(done)}/{len(ACTIVE_UPDATED_NUMBERS)} editions confirmed on both platforms")
+    destination = "on Telegram" if telegram_only() else "on both platforms"
+    print(f"### Week from {cycle_start(now)} ET · {len(done)}/{len(ACTIVE_UPDATED_NUMBERS)} editions confirmed {destination}")
     # Categories and physical deliveries are different: daily #11 and early/final #29 repeat.
     print("Historical #12 is retired; distinct category coverage cannot be 32/32.")
     print("| ID | Edition | Receipt status |")
     print("|---|---|---|")
     for n, key in enumerate(UPDATED_POSTS, 1):
         status = "Retired" if n not in ACTIVE_UPDATED_NUMBERS else "Confirmed" if n in done else (
-            "Awaiting event or receipt" if n in (11,28,29) else "No dual receipt this cycle")
+            "Awaiting event or receipt" if n in (11,28,29) else ("No Telegram receipt this cycle" if telegram_only() else "No dual receipt this cycle"))
         print(f"| {n} | {key} | {status} |")
 
 

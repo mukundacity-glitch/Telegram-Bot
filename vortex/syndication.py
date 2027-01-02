@@ -19,6 +19,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .x_mirror_export import export_confirmed
 
 
@@ -287,7 +288,7 @@ def _publish_shared_locked(post: NewsPost, journal_path: Path, telegram: Any,
             post = replace(post, caption=frozen, telegram_copy=frozen)
     entry["caption_sha256"] = digest
     errors: list[str] = []
-    for platform, enabled in (("telegram", send_telegram), ("discord", send_discord)):
+    for platform, enabled in (("telegram", send_telegram), ("discord", send_discord and not telegram_only())):
         if not enabled:
             continue
         already = bool(entry.get("delivered")) if platform == "telegram" else bool(entry.get("discord_delivered"))
@@ -428,7 +429,7 @@ def _publish_album_locked(identity,images,caption,journal_path,telegram,discord,
             caption = frozen
             for row in rows:
                 row["manager_copy"] = frozen
-    for platform in ('telegram', 'discord') if discord is not None else ('telegram',):
+    for platform in ('telegram', 'discord') if discord is not None and not telegram_only() else ('telegram',):
         flag='delivered' if platform=='telegram' else 'discord_delivered'
         if all(row.get(flag) for row in rows):continue
         if any(row.get(flag) for row in rows):

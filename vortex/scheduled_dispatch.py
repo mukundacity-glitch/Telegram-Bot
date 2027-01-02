@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .autonomous_content import Evidence
 from .autonomous_runner import run as run_editions, STATE_FILE
 from .autonomous_schedule import (
@@ -58,7 +59,7 @@ def legacy_jobs(now, ledger, checks):
             original = ledger.get(key, {})
             # Only a *known* partial Sunday board attempt can finish Discord. Pending
             # acceptance still requires reconciliation; never resend Telegram.
-            if not (name in WEEKLY_DUAL_BOARDS and check.get('status') == 'held'
+            if not (not telegram_only() and name in WEEKLY_DUAL_BOARDS and check.get('status') == 'held'
                     and original.get('delivered') and not original.get('discord_delivered')
                     and not original.get('discord_send_pending')):
                 continue
@@ -825,7 +826,7 @@ def main():
                 print("Daily price evidence: " + failure_reason(error))
             if not refreshed_only() and press_run(snapshot, now, read_state, write_state, TelegramClient,
                          live_clock=lambda: datetime.now(timezone.utc),
-                         discord_factory=DiscordWebhookClient if os.getenv('DISCORD_WEBHOOK_URL') else None):
+                         discord_factory=DiscordWebhookClient if not telegram_only() and os.getenv('DISCORD_WEBHOOK_URL') else None):
                 try:
                     observe_during_deferral(snapshot)
                 except (RuntimeError, ValueError, OSError) as error:

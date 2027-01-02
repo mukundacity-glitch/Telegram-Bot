@@ -317,11 +317,17 @@ def generate_extra(kind: str, snapshot: FplSnapshot, now: datetime, *, excluded_
         chosen = {f["id"]: (odds.get(f["id"]) if complete(odds.get(f["id"]))
                              else solio.get(f["id"]) or odds.get(f["id"]))
                   for f in future}
+        from .odds_recovery import recover
+        uncovered = [f for f in future if not complete(chosen.get(f["id"]))]
+        if uncovered:
+            chosen.update({fid: value for fid, value in recover(snapshot, uncovered).items() if complete(value)})
         games = tuple(_fixture_model(snapshot, f, chosen.get(f.get("id"))) for f in future)
         n = len(games)
         confirmed = sum(1 for f in games if complete(chosen.get(f["id"])))
         solio_count = sum(1 for f in games if "Solio Analytics" in f["odds_source"])
-        label = ("Solio Analytics market-informed model" if solio_count == confirmed and confirmed
+        extra_sources = any((chosen.get(f["id"]) or {}).get("forecast_source") in ("W","F") for f in future)
+        label = ("market / Solio / public odds / FPL results model" if extra_sources else
+                 "Solio Analytics market-informed model" if solio_count == confirmed and confirmed
                  else "verified markets + Solio model" if solio_count
                  else "verified independent bookmaker markets" if confirmed
                  else "no fresh verified goal/CS data")

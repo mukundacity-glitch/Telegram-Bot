@@ -28,7 +28,7 @@ def _crest(code):
 
 
 def render(rows,gw,edition,path,at,*,preview=False):
-    if not 2<=len(rows)<=24 or not any(row["cs"] is not None for row in rows):
+    if not 2<=len(rows)<=24:
         raise ValueError("Exact-score board must contain verified gameweek rows")
     board=Image.new("RGB",DIMENSIONS,WHITE)
     d=ImageDraw.Draw(board)
@@ -96,7 +96,7 @@ def render(rows,gw,edition,path,at,*,preview=False):
             txt(s,(x+x2)/2,y+h/2,x2-x-25,min(172,int(h*.64)),ink)
         d.line((98,y+h,4222,y+h),fill="#D7DCE0",width=3)
     box(95,7370,4130,243,NAVY,62)
-    txt("FPL VORTEX  •  M: THE ODDS API  •  S: SOLIO MODEL",2160,7450,3950,100,GOLD)
+    txt("FPL VORTEX • M: ODDS API • S: SOLIO • W: WEB ODDS • F: FPL MODEL",2160,7450,3950,100,GOLD)
     txt("Exact score is a model estimate • — means no inputs  •  @FPLVORTEXM",2160,7545,3940,78,WHITE)
     path=Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)

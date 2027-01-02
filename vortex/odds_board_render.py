@@ -43,7 +43,7 @@ def render_odds_board(plan, output, session):
         text(draw, f"GAMEWEEK {plan.gw}", 32, 93, 1016, 32, GOLD, center=True)
         text(draw, "MARKET OUTLOOK" if market else "PROJECTED GOALS & CLEAN SHEETS", 32, 143, 1016, 48, WHITE, center=True)
         coverage = ("LAYOUT PREVIEW  •  SAMPLE NUMBERS" if plan.extra.get("preview")
-                    else f"{plan.extra['edition_date']} ET  •  MARKET {plan.extra['market_count']}  •  SOLIO MODEL {plan.extra['solio_count']}  •  {plan.extra['covered']}/{plan.extra['fixture_count']} MATCHES")
+                    else f"{plan.extra['edition_date']} ET  •  MARKET {plan.extra['market_count']}  •  S {plan.extra['solio_count']}  •  W {plan.extra.get('web_count', 0)}  •  F {plan.extra.get('fpl_count', 0)}  •  {plan.extra['covered']}/{plan.extra['fixture_count']} MATCHES")
         text(draw, coverage, 32, 211, 1016, 24, CYAN, center=True)
         for index, (label, key) in enumerate(columns):
             x = 28 + 346 * index
@@ -81,20 +81,20 @@ def render_odds_board(plan, output, session):
                     else:
                         text(draw, row["opponent"], x+270, y+inset, 49, min(18, label_size), WHITE, center=True)
                 text(draw, value, x+134, y+inset, 189 if key == "fdr" else 132, label_size, WHITE, center=True)
-                if key in ("goals", "clean_sheet") and row.get("source") == "solio":
-                    text(draw, "S", x+139, y+inset, 22, 15, GOLD)
+                mark = row.get("win_source") if key == "win" else {"solio":"S","web":"W","fpl":"F"}.get(row.get("source"))
+                if key != "fdr" and v is not None and mark and mark != "M":
+                    text(draw, mark, x+139, y+inset, 22, 15, GOLD)
         if market:
             draw_market_fixtures(draw, rows)
             leaders = [max((r for r in rows if r[key] is not None), key=lambda r: r[key], default=None)
                        for key in ("goals", "clean_sheet", "win")]
             attack, defence, win = leaders
-            takeaway = (f"{attack['team']} {attack['goals']:.2f} GOALS   ·   "
-                        f"{defence['team']} {defence['clean_sheet']:.0f}% CLEAN SHEET   ·   "
-                        + (f"{win['team']} {win['win']:.0f}% WIN" if win else "NO VERIFIED WIN ODDS"))
+            takeaway = ((f"{attack['team']} {attack['goals']:.2f} GOALS   ·   "
+                         f"{defence['team']} {defence['clean_sheet']:.0f}% CLEAN SHEET   ·   ") if attack and defence else "FORECASTS UNAVAILABLE   ·   ") + (f"{win['team']} {win['win']:.0f}% WIN" if win else "NO VERIFIED WIN ODDS")
             text(draw, takeaway, 34, 1661, 1012, 19, GOLD, center=True)
         draw.line((34, 1693, 1046, 1693), fill=CYAN, width=2)
-        text(draw, ("WIN: THE ODDS API • S: SOLIO MODEL • —: NO VERIFIED FIGURE" if market else
-                    "FDR: OFFICIAL FPL 1–5  •  S: SOLIO ANALYTICS MODEL  •  —: NO VERIFIED FIGURE"), 36, 1715, 1008, 22, WHITE, center=True)
+        text(draw, ("M: ODDS API • S: SOLIO • W: WEB ODDS • F: FPL MODEL • —: N/A" if market else
+                    "FDR: OFFICIAL FPL • S: SOLIO • W: WEB ODDS • F: FPL MODEL • —: N/A"), 36, 1715, 1008, 22, WHITE, center=True)
         text(draw, ("ONE ROW PER CLUB FIXTURE" if one_image else
                     f"ONE ROW PER CLUB FIXTURE   •   PAGE {page+1}/{total_pages}"),
              36, 1751, 1008, 19, GOLD, center=True)

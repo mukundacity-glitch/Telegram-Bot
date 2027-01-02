@@ -11,6 +11,7 @@ import json
 from dataclasses import asdict, replace
 from typing import Any
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .publication_rules import semantic_fingerprint, publication_group
 
 
@@ -73,7 +74,7 @@ def check_revision(history: dict[str, Any], post: Any,
             return group, post, delivery_key, version, evidence, False
         receipt = deliveries.get(key, {})
         done = bool(receipt.get("delivered")) and (
-            not dual or bool(receipt.get("discord_delivered")))
+            not dual or delivery_complete(receipt))
         return group, post, key, version, evidence, done
     if old and not old.get("confirmed", False):
         # Earlier partial failure: do not silently publish a new version while
@@ -103,5 +104,5 @@ def revision_record(group: str, key: str, version: str,
     return {"group": group, "delivery_key": key, "version": version,
             "evidence": evidence,
             "confirmed": bool(receipt.get("delivered")) and (
-                not dual or bool(receipt.get("discord_delivered"))),
+                not dual or delivery_complete(receipt)),
             "timestamp": now_iso}

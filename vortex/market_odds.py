@@ -64,6 +64,9 @@ def _safe_get(client: requests.Session, path: str, key: str,
                             params={**params, "apiKey": key},
                             headers={"Accept": "application/json"}, timeout=9)
         result.raise_for_status()
+        remaining = getattr(result, "headers", {}).get("x-requests-remaining")
+        if isinstance(remaining, str) and remaining.isdigit():
+            print(f"Odds source credits remaining: {remaining}")
         return result.json()
     except (requests.RequestException, ValueError) as exc:
         # Never log URLs, exception text, request headers, or credentials.
@@ -229,9 +232,14 @@ def verified_match_odds(snapshot: FplSnapshot,
         return {}
     client = session or requests.Session()
     now = snapshot.fetched_at.astimezone(timezone.utc)
-    events = _safe_get(client, "/events", key, {"dateFormat": "iso"})
+    bulk = _safe_get(client, "/odds", key, {"regions": "uk,eu", "markets": "h2h,totals",
+                                          "oddsFormat": "decimal", "dateFormat": "iso"})
+    if bulk is None:
+        return {}  # No repeated per-fixture requests after auth/quota/network failure.
+    events = bulk if isinstance(bulk, list) and bulk else _safe_get(client, "/events", key, {"dateFormat": "iso"})
     if not isinstance(events, list):
         return {}
+    print(f"Odds source available events: {len(events)}")
     verified: dict[int, dict[str, Any]] = {}
     for f in fixtures[:12]:
         if not isinstance(f.get("id"), int):
@@ -241,11 +249,13 @@ def verified_match_odds(snapshot: FplSnapshot,
             continue
         event_id = _matched_event([e for e in events if isinstance(e, dict)], f, snapshot)
         if event_id is None:
+            print(f"Odds source: unmatched official fixture {f['id']}")
             continue
         home = canonical(snapshot.teams.get(f.get("team_h"), {}).get("name", ""))
         away = canonical(snapshot.teams.get(f.get("team_a"), {}).get("name", ""))
+        bulk_event = next((e for e in bulk if isinstance(e, dict) and e.get("id") == event_id), None) if isinstance(bulk, list) else None
         for region in ("uk,eu", "uk"):
-            odds = _safe_get(client, f"/events/{event_id}/odds", key, {
+            odds = bulk_event if region == "uk,eu" and bulk_event is not None else _safe_get(client, f"/events/{event_id}/odds", key, {
                 "regions": region, "markets": "h2h,totals",
                 "oddsFormat": "decimal", "dateFormat": "iso",
             })
@@ -319,4 +329,5 @@ def verified_match_odds(snapshot: FplSnapshot,
                     "away_win_market_pct": h2h["away_win_pct"],
                     "win_market_bookmakers": h2h["bookmakers"],
                 }
+    print(f"Odds source matched projections: {len(verified)}/{len(fixtures)}")
     return verified

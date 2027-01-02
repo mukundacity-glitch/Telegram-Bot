@@ -13,6 +13,7 @@ import re
 
 from PIL import Image
 
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .graphic_numbers import graphic_key, stamp
 from .notebook_slots import BY_KEY as NOTEBOOK_SLOTS
 from .mini_league_model import KEY as MINI_LEAGUE
@@ -228,13 +229,14 @@ def run(now=None, telegram=None, discord=None, *, manual=False, target_file=None
             journal = read_state(RECEIPTS)
             keys = [f'{identity}:page{i+1}' for i in range(len(images))]
             discord_only = record.get('delivery') == 'discord-only'
-            if all(journal.get(k, {}).get('discord_delivered') and
-                   (bool(journal.get(k, {}).get('discord_message_id')) if discord_only else journal.get(k, {}).get('delivered')) for k in keys):
+            if discord_only and telegram_only():
+                continue  # External bridge owns Discord; never publish this legacy job.
+            if all((bool(journal.get(k, {}).get('discord_delivered') and journal.get(k, {}).get('discord_message_id')) if discord_only else delivery_complete(journal.get(k, {}))) for k in keys):
                 continue
             delivery_due = True
             if not discord_only:
                 telegram = telegram or TelegramClient()
-            if discord is None:
+            if discord is None and not telegram_only():
                 try:
                     discord = DiscordWebhookClient()
                 except ValueError:
@@ -269,7 +271,12 @@ def run(now=None, telegram=None, discord=None, *, manual=False, target_file=None
                             raise RuntimeError('Discord receipt missing; publication unconfirmed')
                         print(f"POSTED DISCORD {key} Discord#{result['discord_message_id']}")
                     else:
-                        print(f"POSTED BOTH {key} Telegram#{result.get('telegram_message_id')} Discord#{result.get('discord_message_id')}")
+                        if telegram_only() and not delivery_complete(result):
+                            raise RuntimeError("Telegram receipt missing; publication unconfirmed")
+                        if telegram_only():
+                            print(f"POSTED TELEGRAM {key} Telegram#{result.get('telegram_message_id')}")
+                        else:
+                            print(f"POSTED BOTH {key} Telegram#{result.get('telegram_message_id')} Discord#{result.get('discord_message_id')}")
             status[file.name] = {'status': 'delivered', 'identity': identity, 'at': now.isoformat()}
             write_state(STATUS, status)
         except (ValueError, RuntimeError, KeyError, OSError, TypeError) as exc:

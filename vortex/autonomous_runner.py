@@ -9,6 +9,7 @@ from pathlib import Path
 import json,os
 
 from PIL import Image
+from .delivery_policy import telegram_only, complete as delivery_complete, uncertain as delivery_uncertain, discord_transport, required_platforms
 from .bot import ROOT,STATE,read_state,write_state
 from .fpl import collect_snapshot,price_snapshot,upcoming_deadline
 from .autonomous_schedule import CHIP_STRATEGY, PASSING_CREATORS, SATURDAY_BOARDS, EVENING_WATCH_SLOTS, SHOT_QUALITY, WILDCARD, SERIES, RETIRED_EDITIONS,SLOTS,NEWS_CRONS,SPECIAL_CRONS,CATCHUP_CRONS,SPECIAL_EDITIONS,Slot,due_specials,catchup_slots,slot_for,publication_key,season_id,ET
@@ -278,7 +279,7 @@ def run(*,cron=None,edition=None,audit=False,due=False,manual=False,now=None,sna
                 receipts=read_state(RECEIPTS)
                 sent = [receipts.get(f'{identity}:page{i+1}', {}) for i in range(count)]
                 complete = all(item.get('delivered') and
-                               (selected_slots is not None or item.get('discord_delivered')) for item in sent)
+                               (selected_slots is not None or delivery_complete(item)) for item in sent)
                 new = any(item.get('telegram_message_id') is not None
                           and item['telegram_message_id'] not in known_ids for item in sent)
                 row['status'] = ('delivered' if new else 'already-delivered') if complete else 'queued-or-partial'
